@@ -109,6 +109,19 @@ class MediaSpider(scrapy.Spider):
                 if item.get("kind") == "form_search":
                     await self.collect_form_searches([item])
                     continue
+                if item.get("kind") == "listing_page":
+                    start_url = self.discovery_config.get("start_url", self.task.url)
+                    if (urlparse(item["index_file_url"]).scheme, urlparse(item["index_file_url"]).netloc) != (urlparse(start_url).scheme, urlparse(start_url).netloc):
+                        raise ValueError("Pending listing page no longer matches the source origin")
+                    end_status = self._pagination_end_status()
+                    yield scrapy.Request(
+                        item["index_file_url"], callback=self.retry_listing_page,
+                        errback=self.listing_failed, cb_kwargs={"retry_item": item},
+                        meta={"retry_listing_item": item,
+                              **({"handle_httpstatus_list": [end_status]} if end_status else {})},
+                        dont_filter=True,
+                    )
+                    continue
                 index_url = item["index_file_url"]
                 start_url = self.discovery_config.get("start_url", self.task.url)
                 if (urlparse(index_url).scheme, urlparse(index_url).netloc) != (urlparse(start_url).scheme, urlparse(start_url).netloc):
@@ -213,6 +226,7 @@ class MediaSpider(scrapy.Spider):
         yield scrapy.Request(
             url=start_url,
             callback=self.parse_listing,
+            errback=self.listing_failed,
             cb_kwargs={
                 "page_number": start_page,
             },
@@ -1333,6 +1347,55 @@ class MediaSpider(scrapy.Spider):
             },
         ), should_stop
 
+    def listing_failed(self, failure):
+        request = failure.request
+        item = request.meta.get("retry_listing_item") or {
+            "kind": "listing_page", "record_key": "listing:" + request.url,
+            "index_file_url": request.url,
+            "page_number": request.cb_kwargs["page_number"],
+        }
+        max_failures = self.discovery_config.get("pagination", {}).get("max_consecutive_failures", 3)
+        if type(max_failures) is not int or max_failures < 1:
+            raise ValueError("pagination.max_consecutive_failures must be a positive integer")
+        next_url = (None if request.meta.get("retry_listing_item")
+                    else self._build_next_page_url(current_page=item["page_number"]))
+        if self.persist_pending_work:
+            mediaTodoService.queue_items(self.source_config["dataset_name"], [item])
+        self.discovery_service.mark_discovery_failure("LISTING_FETCH_FAILED")
+        self.discovery_service.record_detail_selected()
+        yield self._failed_json_entry_retry(item, failure.getErrorMessage())
+        if request.meta.get("retry_listing_item"):
+            return
+        failures = request.meta.get("listing_failures", 0) + 1
+        if next_url and failures < max_failures:
+            end_status = self._pagination_end_status()
+            yield scrapy.Request(next_url, callback=self.parse_listing, errback=self.listing_failed,
+                                 cb_kwargs={"page_number": item["page_number"] + 1},
+                                 meta={"listing_failures": failures,
+                                       **({"handle_httpstatus_list": [end_status]} if end_status else {})})
+        elif next_url:
+            self.discovery_service.mark_discovery_failure("LISTING_CONTINUATION_PENDING")
+
+    def retry_listing_page(self, response, retry_item):
+        expected = urlparse(retry_item["index_file_url"])
+        actual = urlparse(response.url)
+        if (expected.scheme, expected.netloc) != (actual.scheme, actual.netloc):
+            self.discovery_service.mark_discovery_failure("LISTING_REDIRECT_FAILED")
+            self.discovery_service.record_detail_selected()
+            yield self._failed_json_entry_retry(retry_item, "Listing redirected to another origin")
+            return
+        before = self.discovery_service.discovery_failure_count
+        for result in self.parse_listing(response, retry_item["page_number"]):
+            if isinstance(result, scrapy.Request) and result.callback == self.parse_listing:
+                continue
+            yield result
+        if self.discovery_service.discovery_failure_count == before:
+            self.discovery_service.mark_source_end()
+            marker = {"record_key": retry_item["record_key"], "discovery_retry_complete": True}
+            self.discovery_service.record_detail_selected()
+            self.records.append(marker)
+            yield marker
+
     def parse_listing(
         self,
         response,
@@ -1456,6 +1519,7 @@ class MediaSpider(scrapy.Spider):
         yield scrapy.Request(
             url=next_url,
             callback=self.parse_listing,
+            errback=self.listing_failed,
             cb_kwargs={
                 "page_number": page_number + 1,
             },

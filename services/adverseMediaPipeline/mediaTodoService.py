@@ -10,6 +10,7 @@ from repositories import jobStateRepository
 
 
 MEDIA_TODO_KIND = "media"
+ACQUISITION_KEY = "acquisition:source"
 _DONE_STATUSES = {"INSERTED", "SKIPPED"}
 
 
@@ -98,6 +99,7 @@ def update_items(
     acquired_records: list[dict[str, Any]],
     record_results: list[dict[str, Any]],
     discovery_retry_items: list[dict[str, Any]] | None = None,
+    acquisition_complete: bool | None = None,
 ) -> dict[str, int]:
     """Remove items that reached Core; add or update items that failed."""
 
@@ -106,6 +108,8 @@ def update_items(
         "items": {},
     }
     items = state["items"]
+    if acquisition_complete:
+        items.pop(ACQUISITION_KEY, None)
     now = datetime.now(timezone.utc).isoformat()
     added = 0
     removed = 0
