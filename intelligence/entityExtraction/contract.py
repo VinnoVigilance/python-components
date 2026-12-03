@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Literal, TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 
 MODEL_KEYS = (
@@ -63,6 +63,10 @@ class Entity(TypedDict):
 
     mentions: list[Mention]
     groupingEvidence: list[dict]
+    # Added by MediaEntityExtractionService after NER; not a legal guilt finding.
+    isAdverseActor: NotRequired[bool]
+    # Intermediate score, persisted in processor_manifest rather than member_payload.
+    adverseActorScore: NotRequired[float]
 
 
 class ExtractionResult(TypedDict):

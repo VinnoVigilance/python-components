@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import re
+from functools import lru_cache
 
 from .contract import ENTITY_TYPES, EntityExtractionError
 
@@ -83,10 +84,11 @@ def chunks(text, tokenizer, size=320, overlap=64):
         index = max(index + 1, end_index - overlap)
 
 
-def context(text, start, end):
-    """Read the evidence sentence/segment directly from the source."""
+@lru_cache(maxsize=4)
+def _evidence_boundaries(text):
+    """Reuse source sentence boundaries across mentions; bound retained text."""
 
-    boundaries = [0]
+    boundaries = []
 
     abbreviations = {
         "mr", "mrs", "ms", "dr", "atty", "prof",
@@ -101,17 +103,11 @@ def context(text, start, end):
     pattern = r"[.!?]+[”’\"')\]]*(?=\s|$)|\n\s*\n"
 
     for match in re.finditer(pattern, text):
-        # A boundary inside the entity itself is ignored.
-        if start < match.end() and match.start() < end:
-            continue
-
         if text[match.start()] == ".":
-            word_match = re.search(
-                r"([\w.]+)$",
-                text[:match.start()],
-            )
-
-            word = word_match.group(1) if word_match else ""
+            first = match.start()
+            while first > 0 and re.fullmatch(r"[\w.]", text[first - 1]):
+                first -= 1
+            word = text[first:match.start()]
 
             is_abbreviation = word.lower() in abbreviations
             is_initial = re.fullmatch(
@@ -122,9 +118,18 @@ def context(text, start, end):
             if is_abbreviation or is_initial:
                 continue
 
-        boundaries.append(match.end())
+        boundaries.append((match.start(), match.end()))
 
-    boundaries.append(len(text))
+    return tuple(boundaries)
+
+
+def context(text, start, end):
+    """Read exact evidence, ignoring boundaries overlapping this entity."""
+    boundaries = [0, len(text)]
+    boundaries.extend(
+        last for first, last in _evidence_boundaries(text)
+        if not (start < last and first < end)
+    )
 
     left = max(
         value for value in boundaries

@@ -1,12 +1,14 @@
 """Validate semantic extraction, compare fingerprints, and persist history."""
 from __future__ import annotations
 
+import math
+
 from utils.hashing import calculate_record_hash
 from infrastructure.database.connection import get_db_connection
 from repositories.mediaPostProcess import mediaMemberPostProcessRepository as repository
 
 
-MAPPING_VERSION = '1.0'
+MAPPING_VERSION = '1.2'  # Internal fingerprint only; not repeated in persisted JSON.
 
 
 def _normalized_unique(values):
@@ -59,11 +61,15 @@ def prepare_members(result, *, title, body, extra_columns=False):
         if not all(isinstance(item, dict) for item in grouped):
             raise ValueError('Invalid groupingEvidence item')
         semantic = {
-            'schemaVersion': result['schemaVersion'], 'entityType':kind, 'memberName':name,
+            'entityType':kind, 'memberName':name,
             'aliases':aliases,
             'mentions': sorted(semantic_mentions, key=calculate_record_hash),
             'groupingEvidence':sorted(grouped, key=calculate_record_hash),
         }
+        if 'isAdverseActor' in entity:
+            if type(entity['isAdverseActor']) is not bool:
+                raise ValueError('isAdverseActor must be a boolean')
+            semantic['isAdverseActor'] = entity['isAdverseActor']
         digest = calculate_record_hash(semantic)
         if digest in seen:
             raise ValueError('Duplicate identical entity in one extraction result')
@@ -74,6 +80,42 @@ def prepare_members(result, *, title, body, extra_columns=False):
         output.append({'hash':digest,'entity_type':kind,'member_name':name,
                        'payload':member_payload})
     return output
+
+
+def model_manifest(metadata, entity):
+    """Keep model identity and per-entity decision evidence together, without training data."""
+    extraction = {
+        'models': {key: {'name': value['repo'], 'version': value['revision']}
+                   for key, value in metadata.get('models', {}).items()},
+        **metadata.get('policy', {}),
+        'comparison': 'score >= threshold',
+        'scoreType': 'model_score',
+        'mentions': [],
+    }
+    for mention in entity['mentions']:
+        scores = mention.get('scores', {})
+        if (not isinstance(scores, dict) or any(type(v) not in (int, float) or
+                not math.isfinite(v) for v in scores.values())):
+            raise ValueError('Invalid entity extraction scores')
+        extraction['mentions'].append({
+            'field': mention['field'], 'start': mention['start'], 'end': mention['end'],
+            'votes': mention.get('votes', 0), 'scores': dict(scores),
+        })
+    result = {'entityExtraction': extraction}
+    actor = metadata.get('adverseActor')
+    if actor is not None:
+        score = entity.get('adverseActorScore')
+        if (type(score) not in (int, float) or not math.isfinite(score) or
+                type(entity.get('isAdverseActor')) is not bool or
+                entity['isAdverseActor'] != (score > actor['threshold'])):
+            raise ValueError('Missing or inconsistent adverse actor score')
+        result['adverseActor'] = {
+            'models': {'svm': {'name': actor['modelVersion'], 'version': actor['modelSha256']}},
+            'threshold': actor['threshold'], 'comparison': 'score > threshold',
+            'score': score, 'scoreType': 'decision_margin',
+            'labelStatus': actor['labelStatus'],
+        }
+    return result
 
 
 def input_fingerprint(source, calculation_version):
@@ -152,11 +194,13 @@ class MediaMemberPostProcessingService:
                 prepared = prepare_members(result, title=snapshot['title'], body=snapshot['body'],
                                            extra_columns=self.extra_columns)
                 manifest = {
-                    'entityExtraction':{k:v for k,v in metadata.items() if k != 'newsModelSeconds'},
-                    'mappingVersion': MAPPING_VERSION, 'inputKey':item['fingerprint'],
+                    'calculationVersion': metadata['calculationVersion'],
+                    'inputKey':item['fingerprint'],
                     'analysisId':snapshot['analysis_id'],
                     'analysisSourceVersion':snapshot['analysis_source_version'],
                 }
+                for member, entity in zip(prepared, result['entities']):
+                    member['processor_manifest'] = {**manifest, **model_manifest(metadata, entity)}
                 outputs.append((snapshot['vv_media_id'], self._persist(snapshot, prepared, manifest), None))
             except Exception as error:
                 outputs.append((item['snapshot']['vv_media_id'], 'FAILED', error))

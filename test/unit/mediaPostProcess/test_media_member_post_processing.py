@@ -177,7 +177,7 @@ def test_incremental_uses_both_delta_and_analysis_feeds(monkeypatch):
     assert result['run_status']=='SUCCESS'
     assert result['counts']['scanned']==2
     assert result['counts']['non_adverse']==2
-    read.assert_any_call(connection,0,40,70,date(2026,11,20),date(2026,11,20),16)
+    read.assert_any_call(connection,0,40,70,date(2026,11,20),date(2026,11,20),3)
     validation.assert_called_once()
 
 

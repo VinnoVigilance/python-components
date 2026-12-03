@@ -135,6 +135,10 @@ class EntityExtractor:
         self._adapter_factory = adapter_factory
         self._assets_checked = False
         self._model_info = {}
+        # GLiNER2's large Windows checkpoint is stable when loaded once and
+        # reused. Reopening the mmap-backed file for the next bounded batch can
+        # terminate the native runtime even after the first batch succeeds.
+        self._persistent_adapters = {}
         self._last_news_model_seconds = []
         self._lock = threading.Lock()
         self._closed = False
@@ -191,6 +195,10 @@ class EntityExtractor:
             "threads": self.threads,
             "versions": dict(self._versions),
             "models": copy.deepcopy(self._model_info),
+            "policy": {
+                "threshold": self._manifest["policy"]["voting_score_cutoff"],
+                "minimumVotes": self._manifest["policy"]["minimum_votes"],
+            },
             "newsModelSeconds": list(
                 self._last_news_model_seconds
             ),
@@ -251,40 +259,34 @@ class EntityExtractor:
 
         for key in MODEL_KEYS:
             adapter = None
+            keep_adapter = os.name == "nt" and key == "gliner25_policy"
+            failed = True
 
             try:
-                started = time.monotonic()
                 spec = self._manifest["models"][key]
-
-                if self._adapter_factory is None:
-                    with torch.random.fork_rng(devices=[]):
-                        torch.manual_seed(42)
-                        adapter = factory(
-                            key,
-                            self.model_dir,
-                            spec,
-                        )
+                adapter = self._persistent_adapters.get(key)
+                if adapter is None:
+                    started = time.monotonic()
+                    if self._adapter_factory is None:
+                        with torch.random.fork_rng(devices=[]):
+                            torch.manual_seed(42)
+                            adapter = factory(key, self.model_dir, spec)
+                    else:
+                        adapter = factory(key, self.model_dir, spec)
+                    if keep_adapter:
+                        self._persistent_adapters[key] = adapter
+                    duration = time.monotonic() - started
+                    previous = self._model_info.get(key, {})
+                    self._model_info[key] = {
+                        "repo": spec["repo"],
+                        "revision": spec["revision"],
+                        "lastLoadSeconds": duration,
+                        "totalLoadSeconds": previous.get("totalLoadSeconds", 0) + duration,
+                        "tokenizerVocabulary": len(adapter.tokenizer),
+                        "loadCount": previous.get("loadCount", 0) + 1,
+                    }
                 else:
-                    adapter = factory(
-                        key,
-                        self.model_dir,
-                        spec,
-                    )
-
-                duration = time.monotonic() - started
-                previous = self._model_info.get(key, {})
-
-                self._model_info[key] = {
-                    "repo": spec["repo"],
-                    "revision": spec["revision"],
-                    "lastLoadSeconds": duration,
-                    "totalLoadSeconds": (
-                        previous.get("totalLoadSeconds", 0)
-                        + duration
-                    ),
-                    "tokenizerVocabulary": len(adapter.tokenizer),
-                    "loadCount": previous.get("loadCount", 0) + 1,
-                }
+                    duration = 0.0
 
                 logger.info(
                     "Entity model loaded: model=%s "
@@ -318,6 +320,7 @@ class EntityExtractor:
                     "Entity model completed: model=%s",
                     key,
                 )
+                failed = False
 
             except Exception as error:
                 raise EntityExtractionError(
@@ -326,8 +329,10 @@ class EntityExtractor:
                 ) from error
 
             finally:
-                if adapter is not None:
+                if adapter is not None and (failed or not keep_adapter):
                     adapter.close()
+                    if failed:
+                        self._persistent_adapters.pop(key, None)
                     del adapter
 
                 gc.collect()
@@ -500,6 +505,9 @@ class EntityExtractor:
     def close(self):
         with self._lock:
             self._closed = True
+            for adapter in self._persistent_adapters.values():
+                adapter.close()
+            self._persistent_adapters.clear()
 
     def __enter__(self):
         return self
