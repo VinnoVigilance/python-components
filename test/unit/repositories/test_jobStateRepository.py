@@ -100,3 +100,10 @@ def test_export_pending_csv_writes_nothing_when_empty(tmp_path):
 
     assert repo.export_pending_csv("watchlist", path) == 0
     assert not path.exists()
+
+
+def test_media_api_pending_report_contains_endpoint_url(tmp_path):
+    repo.save_state("media", "DATA", {"items": {"api:2": {"kind": "api_page", "record_key": "api:2", "url": "https://example.test/api"}}})
+    path = tmp_path / "pending.csv"
+    assert repo.export_pending_csv("media", path) == 1
+    assert _read_csv(path)[0]["url"] == "https://example.test/api"

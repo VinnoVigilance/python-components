@@ -1,6 +1,7 @@
 """API collector orchestration: the I/O layer that pages an API and writes a raw
 JSONL snapshot under ``data/downloads``. Acquisition only."""
 
+import hashlib
 import json
 import logging
 import time
@@ -201,7 +202,7 @@ def collect_source(task: ApiCollectorTask) -> str:
         logger.info(
             f"{task.list_name}: wrote {written} records to {output_path}"
         )
-        _check_completeness(task, written, total_hint)
+        _check_completeness(task, written, total_hint, strict=True)
 
     return str(output_path)
 
@@ -209,6 +210,8 @@ def collect_source(task: ApiCollectorTask) -> str:
 def collect_artifacts(
     task: ApiCollectorTask,
     stop_check: Optional[Callable[[List[Any]], bool]] = None,
+    retry_items: Optional[List[dict]] = None,
+    allow_partial: bool = False,
 ) -> ApiCollectionResult:
     """Collect a multi-file API source and return its raw file paths.
 
@@ -221,11 +224,13 @@ def collect_artifacts(
             "collect_artifacts() requires write_mode=record_files"
         )
 
-    collected_at = datetime.now()
-    transport = _build_transport(task)
+    if retry_items is not None and not allow_partial:
+        raise ValueError("Targeted API retries require allow_partial=True")
 
-    with transport:
-        return _collect_record_files(task, transport, collected_at, stop_check)
+    with _build_transport(task) as transport:
+        return _collect_record_files(
+            task, transport, datetime.now(), stop_check, retry_items, allow_partial
+        )
 
 
 def _collect_list_detail(
@@ -270,7 +275,7 @@ def _collect_list_detail(
         f"{overview_path}"
     )
 
-    _check_completeness(task, written, total_hint)
+    _check_completeness(task, written, total_hint, strict=True)
 
     saved = _fetch_profiles(task, pending_path, members_dir, transport)
 
@@ -332,6 +337,8 @@ def _collect_record_files(
     transport: Any,
     collected_at: datetime,
     stop_check: Optional[Callable[[List[Any]], bool]] = None,
+    retry_items: Optional[List[dict]] = None,
+    allow_partial: bool = False,
 ) -> ApiCollectionResult:
     """Write each collected API record to its own JSON file."""
 
@@ -343,8 +350,14 @@ def _collect_record_files(
     output_dir = _list_detail_base_dir(task, collected_at)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    total_hint = _startup_probe(task, transport)
-    pages = _iter_pages(task, transport, stop_check)
+    result = ApiCollectionResult()
+    recovery_result = result if allow_partial else None
+    total_hint = _startup_probe(task, transport) if retry_items is None else 0
+    pages = (
+        _retry_record_pages(task, transport, retry_items, result)
+        if retry_items is not None
+        else _iter_pages(task, transport, stop_check, recovery_result)
+    )
 
     if task.dedup_path:
         pages = _dedup_pages(pages, task.dedup_path)
@@ -365,10 +378,44 @@ def _collect_record_files(
     )
     _check_completeness(task, written, total_hint)
 
-    return ApiCollectionResult(
-        file_paths=file_paths,
-        record_count=written,
-    )
+    result.file_paths = file_paths
+    result.record_count = written
+    result.completed_safely = result.discovery_complete and not result.pending_requests
+    return result
+
+
+def _pending_page(task: ApiCollectorTask, query: dict, error: Exception) -> dict:
+    identity = json.dumps([task.url, query], sort_keys=True, ensure_ascii=False)
+    return {
+        "kind": "api_page",
+        "record_key": "api_page:" + hashlib.sha256(identity.encode("utf-8")).hexdigest(),
+        "url": task.url,
+        "params": dict(query),
+        "items_path": task.items_path,
+        "record_id_path": task.record_id_path,
+        "error": str(error),
+    }
+
+
+def _retry_record_pages(
+    task: ApiCollectorTask,
+    transport: Any,
+    items: List[dict],
+    result: ApiCollectionResult,
+) -> Iterator[List[Any]]:
+    for item in items:
+        if (item["url"] != task.url or item["items_path"] != task.items_path
+                or item["record_id_path"] != task.record_id_path):
+            raise ValueError("Pending API page no longer matches the source configuration")
+        try:
+            payload = _get_page(task, item["params"], transport)
+        except (requests.RequestException, RuntimeError) as error:
+            result.pending_requests.append(_pending_page(task, item["params"], error))
+            continue
+        yield extract_items(payload, task.items_path)
+        result.completed_request_keys.append(item["record_key"])
+        if task.throttle_delay:
+            time.sleep(task.throttle_delay)
 
 
 def _fetch_profiles(
@@ -547,6 +594,7 @@ def _iter_pages(
     task: ApiCollectorTask,
     transport: Any,
     stop_check: Optional[Callable[[List[Any]], bool]] = None,
+    recovery_result: Optional[ApiCollectionResult] = None,
 ) -> Iterator[List[Any]]:
     """Yield every page: fan-out slices when faceting is on, else param_variants,
     else a single fetch with ``params``."""
@@ -559,7 +607,9 @@ def _iter_pages(
     for index, variant in enumerate(variants):
         params = {**task.params, **variant}
 
-        yield from _iter_variant_pages(task, params, transport, stop_check)
+        yield from _iter_variant_pages(task, params, transport, stop_check, recovery_result)
+        if recovery_result is not None and not recovery_result.discovery_complete:
+            return
 
         if task.throttle_delay and index < len(variants) - 1:
             time.sleep(task.throttle_delay)
@@ -668,13 +718,18 @@ def _check_completeness(
     task: ApiCollectorTask,
     written: int,
     total_hint: int,
+    strict: bool = False,
 ) -> None:
-    """Warn if what we wrote falls short of the API's reported total."""
+    """Reject strict snapshots or warn when below the API's reported total."""
 
     if total_hint <= 0:
         return
 
     gap = total_hint - written
+    if strict and gap > 0:
+        raise RuntimeError(
+            f"Incomplete API snapshot for {task.list_name}: collected {written} of {total_hint}"
+        )
     tolerance = max(10, int(total_hint * 0.005))
 
     if gap > tolerance:
@@ -756,6 +811,7 @@ def _iter_variant_pages(
     params: dict,
     transport: Any,
     stop_check: Optional[Callable[[List[Any]], bool]] = None,
+    recovery_result: Optional[ApiCollectionResult] = None,
 ) -> Iterator[List[Any]]:
     """Page one param-set until an empty (or, for a capped API, a short/over-cap)
     page, or until ``stop_check`` says we've reached already-known records.
@@ -766,6 +822,10 @@ def _iter_variant_pages(
     page_size = task.pagination.get("page_size")
     cap = task.faceting.get("cap")
     fetched = 0
+    consecutive_failures = 0
+    max_failures = task.pagination.get("max_consecutive_failures", 3)
+    if recovery_result is not None and (type(max_failures) is not int or max_failures < 1):
+        raise ValueError("pagination.max_consecutive_failures must be a positive integer")
 
     while True:
         query = build_query(
@@ -774,7 +834,26 @@ def _iter_variant_pages(
             page=page,
         )
 
-        payload = _get_page(task, query, transport)
+        try:
+            payload = _get_page(task, query, transport)
+        except (requests.RequestException, RuntimeError) as error:
+            if recovery_result is None:
+                raise
+            recovery_result.pending_requests.append(_pending_page(task, query, error))
+            if stop_check is not None:
+                stop_check([])
+            consecutive_failures += 1
+            logger.warning("%s: API page pending: %s (%s)", task.list_name, query, error)
+            if pagination_type == "none":
+                return
+            if pagination_type not in {"page", "offset"} or consecutive_failures >= max_failures:
+                recovery_result.discovery_complete = False
+                return
+            page += 1
+            if task.throttle_delay:
+                time.sleep(task.throttle_delay)
+            continue
+        consecutive_failures = 0
 
         items = extract_items(payload, task.items_path)
         page_count = len(items)

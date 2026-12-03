@@ -10,6 +10,10 @@ class ApiCollectionResult:
 
     file_paths: List[str] = field(default_factory=list)
     record_count: int = 0
+    completed_safely: bool = True
+    discovery_complete: bool = True
+    pending_requests: List[Dict[str, Any]] = field(default_factory=list)
+    completed_request_keys: List[str] = field(default_factory=list)
 
 
 @dataclass
