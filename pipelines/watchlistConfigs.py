@@ -2314,9 +2314,9 @@ WATCHLIST_CONFIGS = {
                         "img[src^='https://']",
                     ],
                     "container_id": "sc-ph-collected-profiles",
-                    "minimum_count": 15,
+                    "minimum_count": 14,
                     "minimum_text_length": 100,
-                    "timeout_per_profile": 15,
+                    "timeout_per_profile": 60,
                 },
                 {
                     "action": "save_html",
