@@ -1,10 +1,11 @@
 import logging
 
-from selenium.common.exceptions import StaleElementReferenceException
+from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
 from ingestion.bypassCollector.actions.baseAction import BaseAction
+from ingestion.bypassCollector.actions.saveAction import SaveHtmlAction
 
 
 logger = logging.getLogger(__name__)
@@ -40,14 +41,17 @@ class CollectPopupProfilesAction(BaseAction):
                 )
 
             wait = WebDriverWait(driver, timeout)
+            discovery_counts = None
 
             def discover_keys(current_driver):
+                nonlocal discovery_counts
                 keys = []
-
-                for node in current_driver.find_elements(
+                nodes = current_driver.find_elements(
                     By.CSS_SELECTOR,
                     link_selector,
-                ):
+                )
+
+                for node in nodes:
                     key = node.get_dom_attribute(key_attribute)
 
                     if not key:
@@ -58,14 +62,43 @@ class CollectPopupProfilesAction(BaseAction):
                     if key not in keys:
                         keys.append(key)
 
+                counts = (len(nodes), len(keys))
+                if counts != discovery_counts:
+                    logger.info(
+                        "Popup discovery: matched=%s unique=%s required=%s selector=%s",
+                        *counts,
+                        minimum,
+                        link_selector,
+                    )
+                    discovery_counts = counts
+
                 return keys if len(keys) >= minimum else False
 
-            keys = wait.until(
-                discover_keys,
-                message=(
-                    f"Expected at least {minimum} unique popup links"
-                ),
-            )
+            try:
+                keys = wait.until(
+                    discover_keys,
+                    message=(
+                        f"Expected at least {minimum} unique popup links"
+                    ),
+                )
+            except TimeoutException:
+                try:
+                    logger.error(
+                        "Popup discovery timed out: counts=%s required=%s url=%s title=%r ready_state=%s",
+                        discovery_counts,
+                        minimum,
+                        driver.current_url,
+                        driver.title,
+                        driver.execute_script("return document.readyState"),
+                    )
+                    SaveHtmlAction().execute(
+                        {"filename_pattern": "{source}_{list}_popup_discovery_{timestamp}.html"},
+                        dict(context),
+                        engine,
+                    )
+                except Exception:
+                    logger.exception("Could not capture popup discovery diagnostics")
+                raise
 
             logger.info(
                 "Discovered %s unique popup links",

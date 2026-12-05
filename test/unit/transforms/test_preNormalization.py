@@ -10,6 +10,8 @@ Two layers are tested:
      record through detect-entity-type + rule application without any file.
 """
 
+import json
+
 import pandas as pd
 import pytest
 
@@ -47,6 +49,74 @@ def test_html_unescape_decodes_one_layer_and_preserves_non_strings():
     assert handler.normalize("Fish &amp;amp; chips", "") == "Fish &amp; chips"
     assert handler.normalize(None, "") is None
     assert handler.normalize(["&amp;"], "") == ["&amp;"]
+
+
+QUOTATION_OPTIONS = {
+    "quotation_selectors": ["blockquote#class=twitter-tweet"],
+    "attribution_pattern": r"(?m)^—\s+.+\(@[^)]+\)[^\n]+$",
+}
+QUOTATION_HTML = (
+    '<blockquote class="twitter-tweet"><p>First &amp; second.</p>'
+    '— Example Author (@example) April 19, 2018</blockquote>'
+)
+
+
+def test_html_to_text_preserves_multiple_quotation_and_author_boundaries():
+    value = (
+        "<p>Before.</p>" + QUOTATION_HTML + "<p>Between.</p>"
+        + QUOTATION_HTML.replace("First &amp; second.", "Another statement.")
+        + "<p>After.</p><blockquote>Ordinary quotation.</blockquote>"
+    )
+
+    result = HtmlToTextHandler().normalize(value, json.dumps(QUOTATION_OPTIONS))
+
+    expected = (
+        "Before. “First & second.” — Example Author (@example) April 19, 2018 "
+        "Between. “Another statement.” — Example Author (@example) April 19, 2018 "
+        "After. Ordinary quotation."
+    )
+    assert " ".join(result.split()) == expected
+    assert "“First & second.”\n— Example Author" in result
+    assert "“Another statement.”\n— Example Author" in result
+
+
+@pytest.mark.parametrize("rule", ["", "{}", json.dumps(QUOTATION_OPTIONS)])
+def test_html_to_text_keeps_ordinary_html_without_selected_quotations(rule):
+    value = "<p>First &amp; second.</p><blockquote>Ordinary quotation.</blockquote>"
+    handler = HtmlToTextHandler()
+    assert handler.normalize(value, rule) == handler.normalize(value, "")
+
+
+@pytest.mark.parametrize("rule, message", [
+    ("not JSON", "must be blank or a JSON object"),
+    ("[]", "must contain a JSON object"),
+    ('{"unknown":true}', "Unknown html_to_text options"),
+    ('{"quotation_selectors":"blockquote"}', "must be a list"),
+    ('{"quotation_selectors":["blockquote"]}', "attribution_pattern is required"),
+    (json.dumps({**QUOTATION_OPTIONS, "max_blocks": 0}), "positive integers"),
+])
+def test_html_to_text_rejects_invalid_options(rule, message):
+    with pytest.raises(ValueError, match=message):
+        HtmlToTextHandler().normalize(QUOTATION_HTML, rule)
+
+
+def test_html_to_text_rejects_selected_quotation_without_recognized_author():
+    with pytest.raises(ValueError, match="recognized attribution"):
+        HtmlToTextHandler().normalize(
+            '<blockquote class="twitter-tweet"><p>Statement without author.</p></blockquote>',
+            json.dumps(QUOTATION_OPTIONS),
+        )
+
+
+@pytest.mark.parametrize("option, value, message", [
+    ("max_html_chars", 10, "exceeds max_html_chars"),
+    ("max_blocks", 1, "exceeds max_blocks"),
+])
+def test_html_to_text_enforces_configured_limits(option, value, message):
+    with pytest.raises(ValueError, match=message):
+        HtmlToTextHandler().normalize(
+            QUOTATION_HTML * 2, json.dumps({**QUOTATION_OPTIONS, option: value})
+        )
 
 
 class TestFlattenDictHandler:

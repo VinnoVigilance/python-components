@@ -905,8 +905,12 @@ sources:
         attribute: content
 
       BodyText:
-        selector: '.story_main'
+        selector_type: xpath
+        selector: >-
+          (//*[contains(concat(' ', normalize-space(@class), ' '), ' story_main ')])[1]
+          //text()[not(ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' story_related_content_holder ')])]
         output: text
+        join_with: ' '
 
       AuthorName:
         selector: 'meta[name="author"]'
@@ -986,8 +990,11 @@ sources:
           strategy: regex
           pattern: '([A-Za-z]+\s+\d{1,2},\s+\d{4})'
       BodyText:
-        selector: '#left .single_content'
+        selector_type: xpath
+        selector: >-
+          //*[@id="left"]//*[contains(concat(' ', normalize-space(@class), ' '), ' single_content ')]//text()[not(ancestor::a[contains(@href, '/thebookshelf/showdocsfriendly/')])]
         output: text
+        join_with: ' '
     parser:
       type: html
     identity:
@@ -1435,8 +1442,11 @@ sources:
           pattern: "[Bb]y\\s+(.+)"
 
       BodyText:
-        selector: ".entry-content"
+        selector_type: xpath
+        selector: >-
+          //*[contains(concat(' ', normalize-space(@class), ' '), ' entry-content ')]//text()[not(ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' sharedaddy ') or @id='jp-relatedposts']) and not(ancestor::script) and not(ancestor::style)]
         output: text
+        join_with: ' '
 
       TableEmbedUrls:
         selector: ".entry-content .flourish-table"
@@ -1571,8 +1581,11 @@ sources:
           pattern: "[Bb]y\\s+(.+)"
 
       BodyText:
-        selector: ".entry-content"
+        selector_type: xpath
+        selector: >-
+          //*[contains(concat(' ', normalize-space(@class), ' '), ' entry-content ')]//text()[not(ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' sharedaddy ') or @id='jp-relatedposts']) and not(ancestor::script) and not(ancestor::style)]
         output: text
+        join_with: ' '
 
       TableEmbedUrls:
         selector: ".entry-content .flourish-table"
@@ -2228,8 +2241,6 @@ sources:
     parser:
       type: pdf
       mode: text
-      require_text: true
-      ocr_fallback: {}
 
     identity:
       external_id:
