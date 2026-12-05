@@ -1865,7 +1865,7 @@ WATCHLIST_CONFIGS = {
                 "handler": "split_field_regex",
                 "level": "record",
                 "config": {
-                    "input_field": "detail.profile_name",
+                    "input_field": "list.full_name",
                     "pattern": r'^(?P<last_name>[^,]+),(?P<_pre>[^"]*)("(?P<nickname>[^"]+)")?.*$',
                     "outputs": {
                         "last_name": "last_name",
