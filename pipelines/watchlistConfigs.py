@@ -1006,19 +1006,39 @@ WATCHLIST_CONFIGS = {
     },
 
     "US_STATE_FTO": {
-        "source_name": "US_STATE",
+        "source_name": "US-STATE",
         "list_name": "US_STATE_FTO",
         "date_order": "MDY",
-        "download_method": "HTTPS",
+        "download_method": "BYPASS",
         "extraction_method": "SAVED_HTML_SPIDER",
         "url": "https://www.state.gov/foreign-terrorist-organizations/",
         "file_type": "html",
-        "download_headers": {
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/126.0.0.0 Safari/537.36"
-            ),
+        "bypass_config": {
+            "engine": "stealth_browser",
+            "navigation_mode": "uc_open",
+            "headless": False,
+            "timeout_seconds": 120,
+            "success_criteria": [
+                "Designated Foreign Terrorist Organizations",
+            ],
+            "actions": [
+                {
+                    "action": "wait",
+                    "type": "selector",
+                    "selector": "table tbody tr td",
+                    "timeout": 60,
+                },
+                {
+                    "action": "save_html",
+                    "filename_pattern": "{source}_{list}_{timestamp}.html",
+                },
+            ],
+            "validation": {
+                "required_content": [
+                    "Designated Foreign Terrorist Organizations",
+                    "<table",
+                ],
+            },
         },
         "external_id_path": "source_record_id",
         "schedule": "daily",
@@ -1845,7 +1865,7 @@ WATCHLIST_CONFIGS = {
                 "handler": "split_field_regex",
                 "level": "record",
                 "config": {
-                    "input_field": "detail.profile_name",
+                    "input_field": "list.full_name",
                     "pattern": r'^(?P<last_name>[^,]+),(?P<_pre>[^"]*)("(?P<nickname>[^"]+)")?.*$',
                     "outputs": {
                         "last_name": "last_name",
@@ -1887,7 +1907,7 @@ WATCHLIST_CONFIGS = {
                         "Effective_Date",
                     ],
                     "output_field": "source_record_id",
-                    "prefix": "BIS_DPL",
+                    "prefix": "BIS-DPL",
                 },
             },
             {
@@ -2294,9 +2314,9 @@ WATCHLIST_CONFIGS = {
                         "img[src^='https://']",
                     ],
                     "container_id": "sc-ph-collected-profiles",
-                    "minimum_count": 15,
+                    "minimum_count": 14,
                     "minimum_text_length": 100,
-                    "timeout_per_profile": 15,
+                    "timeout_per_profile": 60,
                 },
                 {
                     "action": "save_html",

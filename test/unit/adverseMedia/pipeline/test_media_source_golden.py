@@ -158,6 +158,31 @@ def test_sample_body_reaches_final_record(dataset):
                 assert "<p" not in content["BodyText"].lower()
 
 
+def test_interaksyon_excel_rule_preserves_quotation_and_original_html_in_canonical_body():
+    global_config, sources = _config()
+    source = sources["INTERAKSYON_POLITICS_ISSUES"]
+    html = (
+        '<p>Article introduction.</p><blockquote class="twitter-tweet">'
+        '<p>The tribunal received the appeal.</p>'
+        '— Example News (@example) April 19, 2018</blockquote>'
+        '<p>Article conclusion.</p>'
+    )
+    with (FIXTURES / SAMPLES["INTERAKSYON_POLITICS_ISSUES"]).open(encoding="utf-8") as handle:
+        sample = json.loads(next(handle))
+    sample["content"]["rendered"] = html
+
+    with redirect_stdout(io.StringIO()):
+        [raw] = MediaRawRecordService().process(source_config=source, records=[sample])
+        result = MediaNormalizationService(global_config, source).normalize(raw)
+
+    assert result["Content"]["BodyOriginalValue"] == html
+    assert " ".join(result["Content"]["BodyText"].split()) == (
+        "Article introduction. “The tribunal received the appeal.” "
+        "— Example News (@example) April 19, 2018 Article conclusion."
+    )
+    assert "BodyAnnotations" not in result["Content"]
+
+
 def test_samples_and_golden_cover_the_same_sources():
     """Guard: a source can never be added to one table but forgotten in the other."""
     assert set(SAMPLES) == set(GOLDEN), (

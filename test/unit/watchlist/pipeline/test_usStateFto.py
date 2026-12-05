@@ -49,6 +49,25 @@ def aliases(record):
     return {a["Alias"]: a for a in record["Aliases"]}
 
 
+def test_browser_recipe_waits_for_the_table_before_saving_html():
+    assert CONFIG["source_name"] == "US-STATE"
+    assert CONFIG["download_method"] == "BYPASS"
+    assert CONFIG["extraction_method"] == "SAVED_HTML_SPIDER"
+    recipe = CONFIG["bypass_config"]
+    assert recipe["engine"] == "stealth_browser"
+    assert recipe["navigation_mode"] == "uc_open"
+    wait, save = recipe["actions"]
+    assert wait["action"] == "wait"
+    assert wait["type"] == "selector"
+    assert save["action"] == "save_html"
+    assert save["filename_pattern"].endswith(".html")
+    html = (ROOT / "test/fixtures/watchlist/us_state_fto/listing.html").read_text()
+    response = HtmlResponse(url=CONFIG["url"], body=html.encode(), encoding="utf-8")
+    assert response.css(wait["selector"])
+    for required in recipe["success_criteria"] + recipe["validation"]["required_content"]:
+        assert required in html
+
+
 def test_only_designated_rows_are_imported(records):
     extracted, raw, canonical = records
     assert len(extracted) == len(raw) == len(canonical) == 9
