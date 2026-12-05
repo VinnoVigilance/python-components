@@ -1,6 +1,6 @@
 fetch_strategy: saved_html
 
-record_mode: list_detail
+record_mode: list_optional_detail
 
 detail_fetch_strategy: browser
 

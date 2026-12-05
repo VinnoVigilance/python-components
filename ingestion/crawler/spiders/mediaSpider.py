@@ -1893,6 +1893,7 @@ class MediaSpider(scrapy.Spider):
 
         multiple: true         -> return a de-duped list of every match
         prefix: "https://..."  -> prepend to the value (or each list item)
+        join_with: " "         -> join all text matches, including XPath text nodes
 
         extraction:
             strategy: regex
@@ -1940,12 +1941,10 @@ class MediaSpider(scrapy.Spider):
             if output == "text":
                 join_with = field_config.get("join_with")
                 if join_with is not None:
-                    texts = [
-                        self._clean_text(
-                            node.get() if isinstance(node.root, str) else node.xpath("string(.)").get()
-                        )
-                        for node in selected_nodes
-                    ]
+                    texts = [self._clean_text(
+                        node.get() if isinstance(node.root, str)
+                        else node.xpath("string(.)").get()
+                    ) for node in selected_nodes]
                     value = join_with.join(text for text in texts if text) or None
                 elif multiple:
                     value = [

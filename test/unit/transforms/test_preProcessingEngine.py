@@ -123,7 +123,7 @@ class TestGenerateAtcUniqueId:
 
 
 class TestGenerateCompositeId:
-    def test_bis_renamed_config_preserves_identity_fields(self, engine):
+    def test_bis_hyphenated_prefix_preserves_identity_fields(self, engine):
         from pipelines.watchlistConfigs import WATCHLIST_CONFIGS
 
         rules = WATCHLIST_CONFIGS["BIS_DPL"]["preprocessing"]
@@ -133,7 +133,7 @@ class TestGenerateCompositeId:
             return engine.preprocess([dict(record)], preprocessing)[0]["source_record_id"]
 
         current = identity(raw)
-        assert current.startswith("BIS_DPL-")
+        assert current.startswith("BIS-DPL-")
         assert identity(raw) == current
         for field, value in (("Name_and_Address", "Another Person, London"),
                              ("Effective_Date", "01/03/2026")):
@@ -142,10 +142,10 @@ class TestGenerateCompositeId:
 
         from copy import deepcopy
         previous_rules = deepcopy(rules)
-        previous_rules[0]["config"]["prefix"] = "BIS-DPL"
+        previous_rules[0]["config"]["prefix"] = "BIS_DPL"
         previous = identity(raw, previous_rules)
         assert previous != current
-        assert previous.removeprefix("BIS-DPL-") == current.removeprefix("BIS_DPL-")
+        assert previous.removeprefix("BIS_DPL-") == current.removeprefix("BIS-DPL-")
 
     @pytest.mark.parametrize("config_key,raw,prefix", [
         ("SEC_US_PAUSE", {"detail_url": "https://example.test/alert"}, "SEC-US-PAUSE-"),

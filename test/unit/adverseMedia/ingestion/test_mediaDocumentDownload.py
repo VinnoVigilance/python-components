@@ -11,6 +11,7 @@ from scrapy.http import HtmlResponse
 from ingestion.crawler.models import CrawlerTask
 from ingestion.crawler.spiders.mediaSpider import MediaSpider
 from ingestion.crawler.spiders.savedHtmlMediaSpider import SavedHtmlMediaSpider
+from parsing.pdfParser import PdfParser
 
 pytestmark = pytest.mark.unit
 
@@ -49,10 +50,24 @@ def _sec_config() -> dict:
         return yaml.safe_load(handle)["sources"]["SEC_PH_ADVISORIES"]
 
 
-def test_sec_pdf_uses_native_text_then_ocr_when_empty():
-    assert _sec_config()["parser"] == {
-        "type": "pdf", "mode": "text", "require_text": True, "ocr_fallback": {}
-    }
+@pytest.mark.parametrize("filename,expected_text", [
+    ("sec_advisory_text.pdf", "EXNESS GLOBAL LIMITED"),
+    ("sec_advisory_scanned.pdf", None),
+])
+def test_sec_pdf_uses_native_text_without_ocr_or_rejecting_empty_text(filename, expected_text):
+    config = _sec_config()
+    assert config["parser"] == {"type": "pdf", "mode": "text"}
+    path = Path(__file__).resolve().parents[3] / "fixtures" / "parsing" / filename
+    original = path.read_bytes()
+    parser = PdfParser()
+    with patch.object(parser, "_ocr_text_record") as ocr:
+        [record] = parser.parse(path, config)
+    ocr.assert_not_called()
+    if expected_text is None:
+        assert record == {"BodyText": None}
+    else:
+        assert expected_text in record["BodyText"]
+    assert path.read_bytes() == original
 
 
 def _detail_page(viewer: str = "", button: str = "", body: str = "") -> HtmlResponse:

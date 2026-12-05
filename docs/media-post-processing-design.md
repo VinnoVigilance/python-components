@@ -27,6 +27,117 @@ Use `incremental` after delta generation completes, or `reprocess` to recalculat
 
 The pipeline decides **which records to process**. The service decides **what a record produces and whether it changes the stored result**. The repository executes the required database operations. Calculate summaries and predictions outside the write transaction. Inside it, lock and recheck the source and active result, then compare and write. This avoids holding database locks during model inference and covers an article version changing between selection and write.
 
+## Configured quotation formatting in pre-normalization
+
+HTML-to-text conversion and optional quotation formatting belong to the existing
+`HtmlToTextHandler` in `transforms/preNormalization.py`. Format parsers extract
+records, normalization prepares text, mapping places it into the canonical
+article, and the unchanged summarizer selects from the saved body.
+
+### Rule configuration
+
+Options belong in the existing pre-normalization workbook rule, not source YAML.
+In `data/rules/mediaPreNormalization.xlsx`, sheet `Sheet1`, locate the existing
+row for source `INTERAKSYON_POLITICS_ISSUES`, entity `Media`, field
+`content.rendered`, normalization type `html_to_text`, and target
+`PreparedBodyText`. The user's updated workbook supplies the following JSON in
+its `normalization_rule` cell (E35 when inspected):
+
+```json
+{"quotation_selectors":["blockquote#class=twitter-tweet"],"attribution_pattern":"(?m)^—\\s+.+\\(@[^)]+\\)[^\\n]+$"}
+```
+
+This is the literal single-cell value, not TSV serialization. Preserve the
+quotes and doubled backslashes: JSON decoding converts the backslashes into the
+regular expression expected by the handler. Paste into the cell's edit mode or
+formula bar. No new row, column, mapping field, or source YAML option is needed.
+The workbook is maintained manually by the user. This nonblank rule activates
+quotation formatting for Interaksyon; blank rules retain ordinary conversion.
+
+The handler decodes nonblank rule text as a JSON object and validates its options.
+Blank rules and an empty object retain ordinary HTML conversion. Malformed JSON,
+a non-object JSON value, and unknown option names raise clear errors. Existing
+pre-normalization engine and service interfaces remain unchanged; there is no
+configuration injection or special in-memory rule replacement.
+
+The output uses ordinary quotation punctuation, for example:
+
+```text
+“First sentence of the post. Second sentence of the post.”
+— Example News (@ExampleNews), April 19, 2018
+```
+
+The existing Inscriptis library converts the article and locates selected
+containers in one conversion. Selectors use Inscriptis annotation syntax, not
+CSS or XPath. Each selected container must contain statement text followed by a
+signature matching `attribution_pattern`. That expression checks layout, not a
+verified author identity. Source wording is retained apart from whitespace and
+added quotation punctuation. Original HTML remains preserved by the existing
+separate target field.
+
+### Flow and ownership
+
+```text
+Acquisition downloads or supplies a record
+  -> format parser extracts records
+  -> existing Excel html_to_text rule supplies JSON options to HtmlToTextHandler
+  -> PreparedBodyText
+  -> existing mapping to Content.BodyText
+  -> existing post-normalization and storage
+  -> unchanged summarizer selects from the saved body
+```
+
+The conversion runs once. Source YAML contains no quotation configuration, and
+services do not interpret quotation settings. No standalone HTML parser,
+parser-side formatting, special loaded-record routing, preparation validation,
+or duplicate-conversion skipping is needed. No separate annotations are stored.
+
+### Summarization and limitations
+
+Post-processing reads ordinary saved article text. It does not load source YAML
+or reconstruct HTML. The summarizer remains at the pre-feature V5.2.7
+implementation, SHA-256
+`48bf2c8264768e9118577c9ba49ac33bf4ecbcfd0aebd89bd9a5e57d61d5913f`.
+Its existing quotation handling and ranking decide what to select. Formatting
+does not guarantee that the summary retains every quotation's author or complete
+text. Long quotations can still produce partial excerpts with manual-review
+flags. Ordinary quotation punctuation also changes the predictor's body input;
+model behavior was not evaluated.
+
+Supported layouts contain post text and attribution inside the same selected
+HTML container. No remote content is fetched. Iframe-only embeds and containers
+matching no selector are not recovered. For non-null input, invalid options,
+non-string HTML, overlapping containers, unrecognized signatures, or exceeded
+limits raise normalization errors rather than silently dropping content. Existing
+null handling is retained. Defaults are one million HTML characters and 100
+containers, configurable as `max_html_chars` and `max_blocks`.
+
+Existing saved articles require ingestion reprocessing and then post-processing
+to receive changed formatting and summaries. This code does not backfill database
+records by itself.
+
+### Saved-sample inspection
+
+Read-only saved-sample inspection on December 5, 2026 covered 11 existing fixture
+articles plus API content for media records 309176 and 309191. Those record IDs
+differ from API publication IDs. All six embedded posts retained their content
+and attribution. Nine articles without selected containers kept their original
+body and summary. Record 309176's summary stayed unchanged; record 309191's
+selected Philippine Star post included its author and date. Fixture 320295 still
+produced a partial quotation with `QUOTATION_CONTEXT_NOT_SELECTED` and
+`UNBALANCED_QUOTE_EXCERPT` manual-review flags, an existing summarizer limitation.
+
+Moving conversion from the JSON parser into pre-normalization preserved canonical
+articles and summary results on all 13 inputs. Switching options from YAML to
+JSON rule text also preserved canonical articles, summary text, status, and flags
+on all 13 inputs. This last inspection placed the proposed cell text only in the
+in-memory copy of the workbook rule; the workbook itself remains unchanged.
+The blank workbook rule was separately observed to retain ordinary conversion.
+Those observations preceded the user's workbook update. The committed regression
+tests cover handler options, quotation boundaries, ordinary HTML conversion, and
+the actual workbook-to-canonical-body flow. They do not download remote pages or
+backfill database records.
+
 ## Summary migration
 
 Post-processing generates its own summary from committed `Content.Title` and `Content.BodyText`, even when `Content.Summary` exists. Existing core summaries can be older generated values, and the payload does not establish whether they came from the source. Keep the existing summarizer and parameters initially (`engine="hybrid"`, `sentences=0`, which chooses length adaptively). Store the text for `AUTO_CANDIDATE`; store null text plus the existing status for `MISSING_BODY` and `MANUAL_REVIEW`. A processor exception fails the calculation and must preserve the previous result.

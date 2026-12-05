@@ -155,6 +155,66 @@ def _pcij_source_config(dataset_name):
     return media_config["sources"][dataset_name]
 
 
+@pytest.mark.parametrize(
+    "dataset_name", ["PCIJ_CORRUPTION_WATCH", "PCIJ_INVESTIGATIVE_REPORTS"]
+)
+@pytest.mark.parametrize("widgets", ["", """
+    <div class="sharedaddy sd-block sd-like"><h3>Like this:</h3>
+      <span>Like Loading…</span></div>
+    <div id="jp-relatedposts"><h3>Related</h3><a>Other story</a></div>
+"""])
+def test_pcij_body_excludes_widgets_without_losing_article_content(dataset_name, widgets):
+    source = _pcij_source_config(dataset_name)
+    response = HtmlResponse(
+        url="https://pcij.org/example/",
+        body=f"""<h1 class="entry-title">Article title</h1>
+          <div class="extra entry-content">
+            <p>We like this report. Related evidence matters.</p>
+            <blockquote>Preserve this quotation.</blockquote>
+            {widgets}
+            <p>Keep this final paragraph.</p>
+            <script>script noise</script><style>style noise</style>
+            <object class="wp-block-file__embed" data="https://pcij.org/report.pdf"></object>
+          </div><aside>Outside story</aside>""".encode("utf-8"),
+        encoding="utf-8",
+    )
+    spider = MediaSpider(
+        task=None, source_config=source, storage=None, records=[], discovery_service=None
+    )
+
+    record = spider._extract_record(response)
+
+    assert record["BodyText"] == (
+        "We like this report. Related evidence matters. "
+        "Preserve this quotation. Keep this final paragraph."
+    )
+    assert record["Title"] == "Article title"
+    assert record["DocumentUrls"] == ["https://pcij.org/report.pdf"]
+
+
+@pytest.mark.parametrize("printer_link", ["", """
+    <a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocsfriendly/1/33466">
+      <span>View printer friendly version</span></a>
+"""])
+def test_supreme_court_body_excludes_printer_control_and_keeps_decision(printer_link):
+    with MEDIA_CONFIG_PATH.open(encoding="utf-8") as handle:
+        source = yaml.safe_load(handle)["sources"][
+            "SUPREME_COURT_PH_DECISIONS_AND_SIGNED_RESOLUTIONS"
+        ]
+    response = HtmlResponse(
+        url="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/33466",
+        body=f"""<div id="left"><div class="single_content">
+          {printer_link}<p>The petition is <strong>denied</strong>.</p>
+          <p>See <a href="/thebookshelf/showdocs/1/123">the cited decision</a>.</p>
+          <p>SO ORDERED.</p></div></div><aside>Outside decision</aside>""".encode(),
+        encoding="utf-8",
+    )
+
+    body = _spider()._extract_field(response, source["extraction"]["BodyText"])
+
+    assert body == "The petition is denied . See the cited decision . SO ORDERED."
+
+
 class TestPcijListingSelectorExcludesPopup:
     """Regression guard for the #main scoping fix: locks in the real
     config's link_selector against a page shaped like PCIJ's, so a future
