@@ -986,8 +986,11 @@ sources:
           strategy: regex
           pattern: '([A-Za-z]+\s+\d{1,2},\s+\d{4})'
       BodyText:
-        selector: '#left .single_content'
+        selector_type: xpath
+        selector: >-
+          //*[@id="left"]//*[contains(concat(' ', normalize-space(@class), ' '), ' single_content ')]//text()[not(ancestor::a[contains(@href, '/thebookshelf/showdocsfriendly/')])]
         output: text
+        join_with: ' '
     parser:
       type: html
     identity:

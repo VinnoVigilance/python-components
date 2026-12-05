@@ -155,6 +155,29 @@ def _pcij_source_config(dataset_name):
     return media_config["sources"][dataset_name]
 
 
+@pytest.mark.parametrize("printer_link", ["", """
+    <a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocsfriendly/1/33466">
+      <span>View printer friendly version</span></a>
+"""])
+def test_supreme_court_body_excludes_printer_control_and_keeps_decision(printer_link):
+    with MEDIA_CONFIG_PATH.open(encoding="utf-8") as handle:
+        source = yaml.safe_load(handle)["sources"][
+            "SUPREME_COURT_PH_DECISIONS_AND_SIGNED_RESOLUTIONS"
+        ]
+    response = HtmlResponse(
+        url="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/33466",
+        body=f"""<div id="left"><div class="single_content">
+          {printer_link}<p>The petition is <strong>denied</strong>.</p>
+          <p>See <a href="/thebookshelf/showdocs/1/123">the cited decision</a>.</p>
+          <p>SO ORDERED.</p></div></div><aside>Outside decision</aside>""".encode(),
+        encoding="utf-8",
+    )
+
+    body = _spider()._extract_field(response, source["extraction"]["BodyText"])
+
+    assert body == "The petition is denied . See the cited decision . SO ORDERED."
+
+
 class TestPcijListingSelectorExcludesPopup:
     """Regression guard for the #main scoping fix: locks in the real
     config's link_selector against a page shaped like PCIJ's, so a future
