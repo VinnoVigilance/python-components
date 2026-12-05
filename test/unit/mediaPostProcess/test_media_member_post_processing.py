@@ -204,6 +204,31 @@ def test_reprocess_forces_model_even_with_current_members(monkeypatch):
     saved.assert_called_once()
 
 @pytest.mark.unit
+def test_batch_log_counts_extracted_entities_even_when_one_save_fails(monkeypatch, caplog):
+    metadata = {'calculationVersion': 'model-v1', 'models': {'gliner25_policy': {
+        'repo': 'test', 'revision': '1', 'loadCount': 1,
+    }}}
+    extractor = Mock(metadata=metadata)
+    extractor.extract_many.return_value = [news_result(), {**news_result(), 'entities': []}]
+    service = MediaMemberPostProcessingService(extra_columns=False, extractor_factory=lambda: extractor)
+    monkeypatch.setattr(service, '_persist', Mock(side_effect=[RuntimeError('db unavailable'), 'EMPTY_UNCHANGED']))
+    memory = Mock(side_effect=[(50.0, 70.0), (60.0, 90.0)])
+    monkeypatch.setattr('services.mediaPostProcess.mediaMemberPostProcessingService._process_memory_mib', memory)
+    caplog.set_level('INFO')
+
+    results = service.extract_and_save_batch([
+        {'snapshot': source(), 'fingerprint': 'first'},
+        {'snapshot': {**source(), 'vv_media_id': 411}, 'fingerprint': 'second'},
+    ])
+
+    assert [status for _, status, _ in results] == ['FAILED', 'EMPTY_UNCHANGED']
+    summaries = [message for message in caplog.messages if message.startswith('Member batch finished:')]
+    assert len(summaries) == 1
+    assert 'news_in_batch=2 news_completed=1 news_failed=1 entities_extracted=1' in summaries[0]
+    assert 'rss_before_mib=50.0 rss_after_mib=60.0 process_peak_rss_mib=90.0 gliner2_loads_total=1' in summaries[0]
+
+
+@pytest.mark.unit
 def test_batch_failure_isolates_one_bad_article(monkeypatch):
     connection = object()
     monkeypatch.setattr(pipeline,'get_db_connection',lambda:nullcontext(connection))

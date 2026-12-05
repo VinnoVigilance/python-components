@@ -135,9 +135,8 @@ class EntityExtractor:
         self._adapter_factory = adapter_factory
         self._assets_checked = False
         self._model_info = {}
-        # GLiNER2's large Windows checkpoint is stable when loaded once and
-        # reused. Reopening the mmap-backed file for the next bounded batch can
-        # terminate the native runtime even after the first batch succeeds.
+        # Reuse GLiNER2 across batches to avoid reloading its large checkpoint.
+        # Reopening the checkpoint can also terminate the Windows runtime.
         self._persistent_adapters = {}
         self._last_news_model_seconds = []
         self._lock = threading.Lock()
@@ -203,7 +202,7 @@ class EntityExtractor:
                 self._last_news_model_seconds
             ),
             "loadingPolicy": (
-                "one model at a time, once per bounded batch"
+                "GLiNER2 reused across batches; other models loaded per batch"
             ),
         }
 
@@ -259,7 +258,7 @@ class EntityExtractor:
 
         for key in MODEL_KEYS:
             adapter = None
-            keep_adapter = os.name == "nt" and key == "gliner25_policy"
+            keep_adapter = key == "gliner25_policy"
             failed = True
 
             try:

@@ -1,14 +1,35 @@
 """Validate semantic extraction, compare fingerprints, and persist history."""
 from __future__ import annotations
 
+import logging
 import math
+import sys
+from time import perf_counter
+
+import psutil
 
 from utils.hashing import calculate_record_hash
 from infrastructure.database.connection import get_db_connection
 from repositories.mediaPostProcess import mediaMemberPostProcessRepository as repository
 
 
+logger = logging.getLogger(__name__)
 MAPPING_VERSION = '1.2'  # Internal fingerprint only; not repeated in persisted JSON.
+
+
+def _process_memory_mib():
+    """Return current RSS and the process-lifetime high-water mark in MiB."""
+    try:
+        memory = psutil.Process().memory_info()
+        if sys.platform == 'win32':
+            peak_mib = memory.peak_wset / 1024**2
+        else:
+            import resource
+            divisor = 1024**2 if sys.platform == 'darwin' else 1024
+            peak_mib = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / divisor
+        return round(memory.rss / 1024**2, 1), round(peak_mib, 1)
+    except (OSError, psutil.Error):
+        return None, None
 
 
 def _normalized_unique(values):
@@ -179,29 +200,50 @@ class MediaMemberPostProcessingService:
         """Batch inference, then one independent transaction per article."""
         if not pending:
             return []
-        extractor = self._get_extractor()
-        inputs = [(item['snapshot']['title'], item['snapshot']['body']) for item in pending]
-        results = extractor.extract_many(inputs, batch_size=len(inputs))
-        if len(results) != len(pending):
-            raise ValueError('Entity extraction returned a different number of results')
         outputs = []
-        metadata = extractor.metadata
-        for item, result in zip(pending, results):
-            try:
-                if result.get('calculationVersion') != metadata['calculationVersion']:
-                    raise ValueError('Entity extraction calculationVersion changed mid-run')
-                snapshot = item['snapshot']
-                prepared = prepare_members(result, title=snapshot['title'], body=snapshot['body'],
-                                           extra_columns=self.extra_columns)
-                manifest = {
-                    'calculationVersion': metadata['calculationVersion'],
-                    'inputKey':item['fingerprint'],
-                    'analysisId':snapshot['analysis_id'],
-                    'analysisSourceVersion':snapshot['analysis_source_version'],
-                }
-                for member, entity in zip(prepared, result['entities']):
-                    member['processor_manifest'] = {**manifest, **model_manifest(metadata, entity)}
-                outputs.append((snapshot['vv_media_id'], self._persist(snapshot, prepared, manifest), None))
-            except Exception as error:
-                outputs.append((item['snapshot']['vv_media_id'], 'FAILED', error))
-        return outputs
+        entities_extracted = 0
+        gliner2_loads = None
+        inference_seconds = None
+        before_rss, _ = _process_memory_mib()
+        started = perf_counter()
+        try:
+            extractor = self._get_extractor()
+            inputs = [(item['snapshot']['title'], item['snapshot']['body']) for item in pending]
+            results = extractor.extract_many(inputs, batch_size=len(inputs))
+            if len(results) != len(pending):
+                raise ValueError('Entity extraction returned a different number of results')
+            inference_seconds = perf_counter() - started
+            metadata = extractor.metadata
+            gliner2_loads = metadata.get('models', {}).get('gliner25_policy', {}).get('loadCount')
+            for item, result in zip(pending, results):
+                try:
+                    if result.get('calculationVersion') != metadata['calculationVersion']:
+                        raise ValueError('Entity extraction calculationVersion changed mid-run')
+                    snapshot = item['snapshot']
+                    prepared = prepare_members(result, title=snapshot['title'], body=snapshot['body'],
+                                               extra_columns=self.extra_columns)
+                    entities_extracted += len(prepared)
+                    manifest = {
+                        'calculationVersion': metadata['calculationVersion'],
+                        'inputKey':item['fingerprint'],
+                        'analysisId':snapshot['analysis_id'],
+                        'analysisSourceVersion':snapshot['analysis_source_version'],
+                    }
+                    for member, entity in zip(prepared, result['entities']):
+                        member['processor_manifest'] = {**manifest, **model_manifest(metadata, entity)}
+                    outputs.append((snapshot['vv_media_id'], self._persist(snapshot, prepared, manifest), None))
+                except Exception as error:
+                    outputs.append((item['snapshot']['vv_media_id'], 'FAILED', error))
+            return outputs
+        finally:
+            duration_seconds = perf_counter() - started
+            after_rss, peak_rss = _process_memory_mib()
+            completed = sum(error is None for _, _, error in outputs)
+            logger.info(
+                'Member batch finished: news_in_batch=%d news_completed=%d news_failed=%d '
+                'entities_extracted=%d inference_seconds=%s duration_seconds=%.3f '
+                'rss_before_mib=%s rss_after_mib=%s process_peak_rss_mib=%s gliner2_loads_total=%s',
+                len(pending), completed, len(pending) - completed, entities_extracted,
+                round(inference_seconds, 3) if inference_seconds is not None else None,
+                duration_seconds, before_rss, after_rss, peak_rss, gliner2_loads,
+            )
