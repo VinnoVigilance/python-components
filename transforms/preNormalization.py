@@ -6,7 +6,8 @@ import pandas as pd
 import pycountry
 from pathlib import Path
 from copy import deepcopy
-from inscriptis import get_text
+from inscriptis import get_annotated_text, get_text
+from inscriptis.model.config import ParserConfig
 
 
 # =========================================================
@@ -99,14 +100,66 @@ class HtmlUnescapeHandler(BaseHandler):
 
 
 class HtmlToTextHandler(BaseHandler):
-    """Convert declared HTML to text; use target_field to preserve the original."""
+    """Convert HTML, optionally formatting configured attributed quotations."""
 
     def normalize(self, value, rule):
         if value is None:
             return None
         if not isinstance(value, str):
             raise TypeError("html_to_text requires a string or None")
-        return get_text(html.unescape(value))
+        if not rule:
+            return get_text(html.unescape(value))
+        try:
+            config = json.loads(rule)
+        except (TypeError, json.JSONDecodeError) as exc:
+            raise ValueError("html_to_text normalization_rule must be blank or a JSON object") from exc
+        if not isinstance(config, dict):
+            raise ValueError("html_to_text normalization_rule must contain a JSON object")
+        if not config:
+            return get_text(html.unescape(value))
+        unknown = set(config) - {
+            "quotation_selectors", "attribution_pattern", "max_html_chars", "max_blocks"}
+        if unknown:
+            raise ValueError(f"Unknown html_to_text options: {sorted(unknown)}")
+        selectors = config.get("quotation_selectors", [])
+        if (not isinstance(selectors, list)
+                or any(not isinstance(selector, str) or not selector.strip() for selector in selectors)):
+            raise ValueError("quotation_selectors must be a list of nonempty strings")
+        pattern = config.get("attribution_pattern")
+        if selectors:
+            if not isinstance(pattern, str) or not pattern:
+                raise ValueError("attribution_pattern is required for quotation selectors")
+            re.compile(pattern)
+        max_html_chars = config.get("max_html_chars", 1_000_000)
+        max_blocks = config.get("max_blocks", 100)
+        if any(type(value) is not int or value < 1 for value in (max_html_chars, max_blocks)):
+            raise ValueError("HTML preparation limits must be positive integers")
+
+        if len(value) > max_html_chars:
+            raise ValueError("HTML input exceeds max_html_chars")
+
+        rendered = get_annotated_text(html.unescape(value), ParserConfig(
+            annotation_rules={selector: ["quotation"] for selector in selectors}))
+        text = rendered.get("text", "")
+        containers = sorted(set(rendered.get("label", ())))
+        if len(containers) > max_blocks:
+            raise ValueError("HTML body exceeds max_blocks")
+        parts, previous_end = [], 0
+        for start, end, _ in containers:
+            if start < previous_end:
+                raise ValueError("Selected quotation containers overlap")
+            block = "\n".join(line.strip() for line in text[start:end].strip().splitlines())
+            attribution = re.search(pattern, block)
+            if (not attribution or not block[:attribution.start()].strip()
+                    or block[attribution.end():].strip()):
+                raise ValueError("Selected quotation must end with a recognized attribution")
+            statement = block[:attribution.start()].strip()
+            signature = block[attribution.start():].strip()
+            parts.extend((text[previous_end:start].rstrip(),
+                          f"\n\n“{statement}”\n{signature}\n\n"))
+            previous_end = end
+        parts.append(text[previous_end:])
+        return "".join(parts)
 
 
 # =========================================================
