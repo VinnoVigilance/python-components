@@ -1907,7 +1907,7 @@ WATCHLIST_CONFIGS = {
                         "Effective_Date",
                     ],
                     "output_field": "source_record_id",
-                    "prefix": "BIS_DPL",
+                    "prefix": "BIS-DPL",
                 },
             },
             {
