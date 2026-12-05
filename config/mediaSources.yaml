@@ -905,8 +905,12 @@ sources:
         attribute: content
 
       BodyText:
-        selector: '.story_main'
+        selector_type: xpath
+        selector: >-
+          (//*[contains(concat(' ', normalize-space(@class), ' '), ' story_main ')])[1]
+          //text()[not(ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' story_related_content_holder ')])]
         output: text
+        join_with: ' '
 
       AuthorName:
         selector: 'meta[name="author"]'

@@ -1940,7 +1940,12 @@ class MediaSpider(scrapy.Spider):
             if output == "text":
                 join_with = field_config.get("join_with")
                 if join_with is not None:
-                    texts = [self._clean_text(node.xpath("string(.)").get()) for node in selected_nodes]
+                    texts = [
+                        self._clean_text(
+                            node.get() if isinstance(node.root, str) else node.xpath("string(.)").get()
+                        )
+                        for node in selected_nodes
+                    ]
                     value = join_with.join(text for text in texts if text) or None
                 elif multiple:
                     value = [
