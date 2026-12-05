@@ -77,6 +77,22 @@ class ModelAdapter:
             if key == "gliner25_policy":
                 from gliner2 import AutoExtractor
 
+                # On Windows, safetensors' default mmap backend can raise a
+                # native access violation while materialising this 1.15 GB
+                # checkpoint on CPU. Use direct reads for this model only.
+                if os.name == "nt":
+                    from safetensors.torch import load_file as _load_file
+                    import gliner2.models.loading as gliner2_loading
+
+                    def _load_file_pread(filename, device="cpu"):
+                        return _load_file(
+                            filename,
+                            device=device,
+                            backend="pread",
+                        )
+
+                    gliner2_loading.load_file = _load_file_pread
+
                 self.model = AutoExtractor.from_pretrained(
                     str(path),
                     map_location="cpu",

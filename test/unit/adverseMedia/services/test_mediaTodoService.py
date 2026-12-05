@@ -1,4 +1,4 @@
-"""Unit tests for services/adverseMediaPipeline/mediaTodoService.py (failed-item to-do list)."""
+"""Unit tests for services/adverseMediaPipeline/todo.py (failed-item to-do list)."""
 
 import pytest
 
@@ -174,3 +174,17 @@ def test_metadata_success_keeps_attachment_failure_pending_until_documents_succe
         assert todo.load_items(DATASET) == []
     finally:
         records.close()
+
+
+@pytest.mark.parametrize("complete", [False, None, True])
+def test_acquisition_marker_handoff_preserves_failed_children(tmp_path, complete):
+    todo.queue_items("DATA", [
+        {"kind": "acquisition", "record_key": todo.ACQUISITION_KEY},
+        {"kind": "fetch", "record_key": "unrelated", "detail_url": "https://x/old"},
+    ])
+    child = {"record_key": "child", "detail_url": "https://x/child"}
+    todo.update_items("DATA", [child], [{"status": "FAILED", "record_key": "child"}], acquisition_complete=complete)
+    items = {item["record_key"]: item for item in todo.load_items("DATA")}
+    assert (todo.ACQUISITION_KEY in items) is (complete is not True)
+    assert items["child"]["kind"] == "fetch"
+    assert "unrelated" in items

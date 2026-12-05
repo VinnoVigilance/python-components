@@ -217,14 +217,17 @@ def save_members(connection, expected, prepared, manifest, *, extra_columns=Fals
         raise PendingSource('Article/analysis changed while entity extraction was running')
     news_id = expected['vv_media_id']
     with connection.cursor(cursor_factory=RealDictCursor) as cur:
-        cur.execute('''SELECT id, media_record_id, media_version, extracted_member_id, member_hash
+        cur.execute('''SELECT id, media_record_id, media_version, extracted_member_id, member_hash,
+                             processor_manifest
             FROM core.media_member_post_process WHERE vv_media_id=%s AND is_current=TRUE
             ORDER BY id FOR UPDATE''', (news_id,))
         old = [dict(row) for row in cur.fetchall()]
         hashes_same = sorted(row['member_hash'] for row in old) == sorted(x['hash'] for x in prepared)
         version_same = all(row['media_record_id'] == expected['core_id'] and
                            row['media_version'] == expected['version'] for row in old)
-        if hashes_same and version_same:
+        processing_same = all((row['processor_manifest'] or {}).get('inputKey') == manifest.get('inputKey')
+                              for row in old)
+        if hashes_same and version_same and processing_same:
             return 'UNCHANGED' if prepared else 'EMPTY_UNCHANGED'
         cur.execute('''SELECT COALESCE(MAX(extracted_member_id),0)
                        FROM core.media_member_post_process WHERE vv_media_id=%s''', (news_id,))
@@ -241,7 +244,8 @@ def save_members(connection, expected, prepared, manifest, *, extra_columns=Fals
             columns = ['media_record_id','vv_media_id','media_version','extracted_member_id',
                        'member_payload','processor_manifest','member_hash','from_date','is_current']
             values = [expected['core_id'],news_id,expected['version'],last_id+offset,
-                      Json(entity['payload']),Json(manifest),entity['hash'],boundary,True]
+                      Json(entity['payload']),Json(entity.get('processor_manifest', manifest)),
+                      entity['hash'],boundary,True]
             if extra_columns:
                 columns.extend(('entity_type','member_name'))
                 values.extend((entity['entity_type'],entity['member_name']))

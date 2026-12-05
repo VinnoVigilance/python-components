@@ -1,10 +1,11 @@
 import logging
 import hashlib
 import json
+from datetime import datetime, timezone
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from itertools import islice
+from itertools import chain, islice
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import perf_counter
@@ -86,6 +87,7 @@ class MediaAcquisitionResult:
     reached_source_end: bool | None = None
     stop_reason: str = "UNEXPECTED_STOP"
     completed_safely: bool = False
+    acquisition_complete: bool | None = None
 
     records: list[dict[str, Any]] = field(
         default_factory=list
@@ -93,6 +95,7 @@ class MediaAcquisitionResult:
     record_spool_path: str | None = None
     record_spool_manifest_path: str | None = None
     processed_spool_path: str | None = None
+    additional_spool_paths: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -113,6 +116,7 @@ class MediaSourceAcquisitionResult:
     reached_source_end: bool | None = None
     stop_reason: str = "UNEXPECTED_STOP"
     completed_safely: bool = False
+    discovery_complete: bool | None = None
     record_spool_path: str | None = None
     record_spool_manifest_path: str | None = None
 
@@ -169,7 +173,11 @@ class MediaAcquisitionService:
                 "INITIAL, INCREMENTAL or RETRY."
             )
 
-        mode_config = source_config.get("discovery_by_mode", {}).get(mode)
+        pending_acquisition = next((item for item in mediaTodoService.load_items(
+            source_config["dataset_name"]
+        ) if item.get("kind") == "acquisition"), None)
+        acquisition_mode = pending_acquisition.get("mode", "INITIAL") if pending_acquisition else mode
+        mode_config = source_config.get("discovery_by_mode", {}).get(acquisition_mode)
         if mode_config:
             discovery_settings = {
                 key: value
@@ -308,7 +316,29 @@ class MediaAcquisitionService:
         # 4. Acquire source files
         # =================================================
 
-        if mode == "RETRY":
+        full_acquisition = mode != "RETRY" or pending_acquisition is not None
+        if mode == "RETRY" and acquisition_type == "api" and not full_acquisition:
+            api_items = [item for item in mediaTodoService.load_items(dataset_name)
+                         if item.get("kind") == "api_page"]
+        else:
+            api_items = []
+        if full_acquisition:
+            mediaTodoService.queue_items(dataset_name, [{
+                "kind": "acquisition", "record_key": mediaTodoService.ACQUISITION_KEY,
+                "mode": acquisition_mode, "url": source_url,
+            }])
+            source_result = self._acquire_source(
+                source_config=source_config, acquisition_type=acquisition_type,
+                source_id=source_id, dataset_id=dataset_id, mode=acquisition_mode,
+                discovery_policy="full_scan" if pending_acquisition else discovery_policy,
+                known_threshold=known_threshold,
+            )
+        elif api_items:
+            source_result = self._collect_api_source(
+                source_config, source_id, dataset_id, False, known_threshold,
+                retry_items=api_items,
+            )
+        else:
             if (source_config.get("discovery", {}).get("strategy") == "list_only"
                     and any(item.get("kind") == "list_only"
                             for item in mediaTodoService.load_items(dataset_name))):
@@ -320,22 +350,40 @@ class MediaAcquisitionService:
                     discovery_policy="full_scan", known_threshold=known_threshold,
                 )
             else:
-                source_result = self._acquire_todo_items(source_config=source_config)
-
-        else:
-            source_result = (
-                self._acquire_source(
-                    source_config=source_config,
-                    acquisition_type=acquisition_type,
-                    source_id=source_id,
-                    dataset_id=dataset_id,
-                    mode=mode,
-                    discovery_policy=discovery_policy,
-                    known_threshold=known_threshold,
+                source_result = self._acquire_todo_items(
+                    source_config=source_config, source_id=source_id, dataset_id=dataset_id,
                 )
-            )
 
-        acquired_records = source_result.records
+        source_record_count = len(source_result.records)
+        source_completed_safely = source_result.completed_safely
+        source_discovery_failed_count = source_result.discovery_failed_count
+        source_missing_detail_count = source_result.missing_detail_count
+        pending_records = []
+        additional_spool_paths = []
+        if mode == "RETRY" and (full_acquisition or api_items):
+            pending_result = self._acquire_todo_items(
+                source_config=source_config, source_id=source_id, dataset_id=dataset_id,
+            )
+            additional_spool_paths = [path for path in (
+                pending_result.record_spool_manifest_path, pending_result.record_spool_path,
+            ) if path]
+            seen = {record.get("detail_file_path") or record.get("record_key")
+                    for record in source_result.records}
+            for record in pending_result.records:
+                key = record.get("detail_file_path") or record.get("record_key")
+                if not key or key not in seen:
+                    pending_records.append(record)
+                    seen.add(key)
+                    source_result.selected_detail_count += 1
+                    source_result.discovered_count += 1
+                    source_result.new_count += 1
+            source_result.missing_detail_count += pending_result.missing_detail_count
+            source_result.selected_detail_count += pending_result.missing_detail_count
+            source_result.discovery_failed_count += pending_result.discovery_failed_count
+            source_result.completed_safely &= pending_result.completed_safely
+
+        acquired_count = source_record_count + len(pending_records)
+        acquired_records = chain(source_result.records, pending_records)
 
         # =================================================
         # 5. Persist every acquired detail file
@@ -361,7 +409,8 @@ class MediaAcquisitionService:
             + source_result.missing_detail_count
         )
         record_failed_count = 0
-        persistence_total = len(acquired_records)
+        targeted_discovery_count = len(source_result.discovery_retry_items)
+        persistence_total = acquired_count
         persistence_started_at = perf_counter()
 
         def persist_one(record):
@@ -422,6 +471,8 @@ class MediaAcquisitionService:
 
             try:
                 processed_results.append(processed_record)
+                if record_index <= source_record_count:
+                    targeted_discovery_count += bool(processed_record.get("discovery_retry_item"))
                 if outcome == "control":
                     continue
                 if outcome == "failed":
@@ -458,11 +509,22 @@ class MediaAcquisitionService:
 
         if executor is not None:
             executor.shutdown(wait=True)
-        if isinstance(acquired_records, JsonlRecordBuffer):
-            acquired_records.close()
+        if isinstance(source_result.records, JsonlRecordBuffer):
+            source_result.records.close()
         if isinstance(processed_results, JsonlRecordBuffer):
             processed_results.close()
             processed_results = JsonlRecordBuffer(processed_spool_path)
+
+        acquisition_complete = None
+        if full_acquisition:
+            if source_result.discovery_complete is not None:
+                acquisition_complete = source_result.discovery_complete
+            else:
+                acquisition_complete = bool(source_completed_safely or (
+                    source_discovery_failed_count > 0
+                    and targeted_discovery_count >= source_discovery_failed_count
+                    and not source_missing_detail_count
+                ))
 
         # =================================================
         # 6. Return acquisition result
@@ -480,9 +542,7 @@ class MediaAcquisitionService:
             duplicate_count=duplicate_count,
             failed_count=failed_count,
 
-            acquired_count=len(
-                acquired_records
-            ),
+            acquired_count=acquired_count,
             known_count=source_result.known_count,
             new_count=source_result.new_count,
             selected_detail_count=(
@@ -505,11 +565,13 @@ class MediaAcquisitionService:
             completed_safely=(
                 source_result.completed_safely
             ),
+            acquisition_complete=acquisition_complete,
 
             records=processed_results,
             record_spool_path=source_result.record_spool_path,
             record_spool_manifest_path=source_result.record_spool_manifest_path,
             processed_spool_path=processed_spool_path,
+            additional_spool_paths=additional_spool_paths,
         )
 
     # =====================================================
@@ -715,11 +777,14 @@ class MediaAcquisitionService:
     @staticmethod
     def _acquire_todo_items(
         source_config: dict[str, Any],
+        source_id: int,
+        dataset_id: int,
     ) -> MediaSourceAcquisitionResult:
         """Rebuild records for to-do items: saved files as-is, failed pages fetched again."""
 
         dataset_name = source_config["dataset_name"]
-        items = mediaTodoService.load_items(dataset_name)
+        items = [item for item in mediaTodoService.load_items(dataset_name)
+                 if item.get("kind") not in {"acquisition", "api_page"}]
 
         records = [
             {
@@ -740,12 +805,13 @@ class MediaAcquisitionService:
             if item["kind"] == "fetch"
         ]
 
-        discovery_items = [item for item in items if item["kind"] in {"json_manifest_entry", "month_index", "form_search"}]
+        discovery_items = [item for item in items if item["kind"] in {"json_manifest_entry", "month_index", "form_search", "listing_page"}]
         discovery_items.extend(item["discovery_context"] for item in items
                                if item["kind"] == "process" and item.get("discovery_context")
                                and not Path(item["detail_file_path"]).is_file())
 
         crawl_completed = True
+        discovery_failed_count = 0
         record_spool_path = None
         record_spool_manifest_path = None
         if fetch_items or discovery_items:
@@ -759,23 +825,41 @@ class MediaAcquisitionService:
                 )
             ).strip().lower()
 
-            crawl_result = crawl(
-                task=CrawlerTask(
-                    url=source_config["url"],
-                    source_name=source_config["source_name"],
-                    list_name=dataset_name,
-                    source_config=source_config,
-                    fetch_strategy=fetch_strategy,
-                    download_dir=str(
-                        ROOT_DIR
-                        / "data"
-                        / "downloads"
+            connection = connection_pool.getconn() if discovery_items else None
+            cursor = None
+            try:
+                discovery = None
+                if connection is not None:
+                    cursor = connection.cursor()
+                    discovery = MediaDiscoveryService(
+                        cursor=cursor, source_id=source_id, dataset_id=dataset_id,
+                        source_config=source_config, stop_after_known=False,
+                    )
+                crawl_result = crawl(
+                    task=CrawlerTask(
+                        url=source_config["url"],
+                        source_name=source_config["source_name"],
+                        list_name=dataset_name,
+                        source_config=source_config,
+                        fetch_strategy=fetch_strategy,
+                        download_dir=str(
+                            ROOT_DIR
+                            / "data"
+                            / "downloads"
+                        ),
+                        detail_items=fetch_items,
+                        discovery_items=discovery_items,
+                        spool_scope="retry",
                     ),
-                    detail_items=fetch_items,
-                    discovery_items=discovery_items,
-                    spool_scope="retry",
-                ),
-            )
+                    discovery_service=discovery,
+                )
+            finally:
+                try:
+                    if cursor is not None:
+                        cursor.close()
+                finally:
+                    if connection is not None:
+                        connection_pool.putconn(connection)
 
             records.extend(
                 crawl_result.records
@@ -783,7 +867,11 @@ class MediaAcquisitionService:
             close_crawl_records = getattr(crawl_result.records, "close", None)
             if callable(close_crawl_records):
                 close_crawl_records()
-            crawl_completed = bool(getattr(crawl_result, "completed_safely", True))
+            discovery_failed_count = int(getattr(crawl_result, "discovery_failure_count", 0))
+            crawl_completed = getattr(crawl_result, "completed_safely", None) is not False and not (
+                discovery_failed_count
+                or getattr(crawl_result, "missing_detail_count", 0)
+            )
             record_spool_path = getattr(crawl_result, "record_spool_path", None)
             record_spool_manifest_path = getattr(
                 crawl_result, "record_spool_manifest_path", None
@@ -792,15 +880,22 @@ class MediaAcquisitionService:
         if any(item.get("kind") == "form_search" for item in discovery_items):
             records = list({record["record_key"]: record for record in records}.values())
 
+        expected = sum(item["kind"] != "form_search" for item in items)
+        returned_keys = {record.get("record_key") for record in records}
+        missing_listings = sum(item["record_key"] not in returned_keys
+                               for item in discovery_items if item["kind"] == "listing_page")
+        missing = max(expected - len(records), missing_listings, 0)
+
         return MediaSourceAcquisitionResult(
             records=records,
             discovered_count=len(items),
             new_count=len(items),
-            selected_detail_count=len(records),
-            missing_detail_count=max(sum(item["kind"] != "form_search" for item in items) - len(records), 0),
+            selected_detail_count=len(records) + missing,
+            missing_detail_count=missing,
+            discovery_failed_count=discovery_failed_count,
             reached_source_end=True,
             stop_reason="TODO_RETRY",
-            completed_safely=(len(records) >= sum(item["kind"] != "form_search" for item in items)
+            completed_safely=(not missing
                               and crawl_completed
                               and not any(record.get("failed") for record in records)),
             record_spool_path=record_spool_path,
@@ -1015,115 +1110,68 @@ class MediaAcquisitionService:
         dataset_id: int,
         stop_after_known: bool,
         known_threshold: int,
+        retry_items: list[dict[str, Any]] | None = None,
     ) -> MediaSourceAcquisitionResult:
-        """
-        Acquire an API-based Media source; with stop_after_known, stop paging
-        once known_threshold already-saved records appear in a row.
-        """
-
-        if not stop_after_known:
-
-            collection_result = (
-                collect_artifacts(
-                    ApiCollectorTask.from_config(
-                        source_config
-                    )
-                )
-            )
-
-            records = [
-                {
-                    "detail_file_path": file_path,
-                }
-                for file_path
-                in collection_result.file_paths
-            ]
-
-            return MediaSourceAcquisitionResult(
-                records=records,
-                discovered_count=collection_result.record_count,
-                new_count=collection_result.record_count,
-                selected_detail_count=len(records),
-                reached_source_end=True,
-                stop_reason="SOURCE_EXHAUSTED",
-                completed_safely=True,
-            )
-
-        connection = (
-            connection_pool.getconn()
-        )
-
+        connection = connection_pool.getconn() if stop_after_known else None
+        cursor = None
         try:
-            with connection.cursor() as cursor:
-
-                discovery_service = (
-                    MediaDiscoveryService(
-                        cursor=cursor,
-                        source_id=source_id,
-                        dataset_id=dataset_id,
-                        source_config=(
-                            source_config
-                        ),
-                        stop_after_known=True,
-                        known_threshold=(
-                            known_threshold
-                        ),
-                    )
+            discovery = None
+            if connection is not None:
+                cursor = connection.cursor()
+                discovery = MediaDiscoveryService(
+                    cursor=cursor, source_id=source_id, dataset_id=dataset_id,
+                    source_config=source_config, stop_after_known=True,
+                    known_threshold=known_threshold,
                 )
-
-                collection_result = (
-                    collect_artifacts(
-                        ApiCollectorTask.from_config(
-                            source_config
-                        ),
-                        stop_check=(
-                            MediaAcquisitionService
-                            ._build_api_stop_check(
-                                discovery_service=(
-                                    discovery_service
-                                ),
-                                source_config=(
-                                    source_config
-                                ),
-                            )
-                        ),
-                    )
-                )
-
-                records = [
-                    {
-                        "detail_file_path": file_path,
-                    }
-                    for file_path
-                    in collection_result.file_paths
-                ]
-
-                if discovery_service.stop_reason is None:
-                    discovery_service.mark_source_end()
-
-                summary = discovery_service.get_summary()
-
-                return MediaSourceAcquisitionResult(
-                    records=records,
-                    discovered_count=summary["discovered_count"],
-                    known_count=summary["known_count"],
-                    new_count=summary["new_count"],
-                    selected_detail_count=len(records),
-                    discovery_failed_count=(
-                        summary["discovery_failure_count"]
-                    ),
-                    identity_failure_count=(
-                        summary["identity_failure_count"]
-                    ),
-                    reached_source_end=summary["reached_source_end"],
-                    stop_reason=summary["stop_reason"],
-                    completed_safely=summary["completed_safely"],
-                )
-
-        finally:
-            connection_pool.putconn(
-                connection
+            collection = collect_artifacts(
+                ApiCollectorTask.from_config(source_config),
+                stop_check=(MediaAcquisitionService._build_api_stop_check(discovery, source_config)
+                            if discovery else None),
+                retry_items=retry_items,
+                allow_partial=True,
             )
+            if collection.pending_requests:
+                previous = {item["record_key"]: item for item in
+                            mediaTodoService.load_items(source_config["dataset_name"])}
+                now = datetime.now(timezone.utc).isoformat()
+                for item in collection.pending_requests:
+                    old = previous.get(item["record_key"], {})
+                    item.update(attempts=old.get("attempts", 0) + 1,
+                                first_failed_at=old.get("first_failed_at", now),
+                                last_failed_at=now, error_stage="DISCOVERY")
+                mediaTodoService.queue_items(source_config["dataset_name"], collection.pending_requests)
+            records = [{"detail_file_path": path} for path in collection.file_paths]
+            records.extend({"record_key": key, "discovery_retry_complete": True}
+                           for key in set(collection.completed_request_keys))
+            if discovery:
+                if collection.discovery_complete and discovery.stop_reason is None:
+                    discovery.mark_source_end()
+                summary = discovery.get_summary()
+            else:
+                summary = {"discovered_count": collection.record_count, "known_count": 0,
+                           "new_count": collection.record_count,
+                           "reached_source_end": collection.discovery_complete,
+                           "stop_reason": "SOURCE_EXHAUSTED"}
+            return MediaSourceAcquisitionResult(
+                records=records, discovered_count=summary["discovered_count"],
+                known_count=summary["known_count"], new_count=summary["new_count"],
+                selected_detail_count=len(records),
+                discovery_failed_count=(len(collection.pending_requests)
+                                        + summary.get("discovery_failure_count", 0)
+                                        + int(not collection.discovery_complete and not collection.pending_requests)),
+                identity_failure_count=summary.get("identity_failure_count", 0),
+                reached_source_end=summary["reached_source_end"],
+                stop_reason=(summary["stop_reason"] if collection.completed_safely else "API_REQUEST_PENDING"),
+                completed_safely=collection.completed_safely and summary.get("completed_safely", True),
+                discovery_complete=collection.discovery_complete and not summary.get("identity_failure_count"),
+            )
+        finally:
+            try:
+                if cursor is not None:
+                    cursor.close()
+            finally:
+                if connection is not None:
+                    connection_pool.putconn(connection)
 
     @staticmethod
     def _build_api_stop_check(
@@ -1144,6 +1192,10 @@ class MediaAcquisitionService:
             items: list[dict[str, Any]],
         ) -> bool:
 
+            if not items:
+                discovery_service.consecutive_known_records = 0
+                return False
+
             for item in items:
 
                 try:
@@ -1158,6 +1210,7 @@ class MediaAcquisitionService:
                     )
 
                 except ValueError as exc:
+                    discovery_service.record_identity_failure()
 
                     logger.warning(
                         "Could not build media identity "
@@ -1179,6 +1232,8 @@ class MediaAcquisitionService:
                     )
 
                 except Exception:
+
+                    discovery_service.record_identity_failure()
 
                     logger.exception(
                         "Could not check media record "

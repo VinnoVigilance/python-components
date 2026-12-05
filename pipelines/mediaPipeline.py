@@ -657,6 +657,7 @@ def run_media_pipeline(
             acquired_records=acquisition_result.records,
             record_results=record_results,
             discovery_retry_items=getattr(acquisition_result, "discovery_retry_items", []),
+            acquisition_complete=getattr(acquisition_result, "acquisition_complete", None),
         )
 
     # =====================================================
@@ -935,6 +936,7 @@ def run_media_pipeline(
         getattr(acquisition_result, "processed_spool_path", None),
         getattr(acquisition_result, "record_spool_manifest_path", None),
         getattr(acquisition_result, "record_spool_path", None),
+        *getattr(acquisition_result, "additional_spool_paths", []),
     ):
         if spool_file:
             try:

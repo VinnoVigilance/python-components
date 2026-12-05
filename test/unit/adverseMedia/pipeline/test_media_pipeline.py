@@ -387,3 +387,31 @@ class TestMediaTodoList:
 
         assert result["mode"] == "RETRY"
         assert mocks.acquisition.acquire.call_args.kwargs["mode"] == "RETRY"
+
+
+def test_completed_discovery_hands_off_failed_child_and_cleans_retry_spools(monkeypatch, tmp_path):
+    todo = mp.mediaTodoService
+    todo.queue_items("TEST_DATASET", [
+        {"kind": "acquisition", "record_key": todo.ACQUISITION_KEY},
+        {"kind": "api_page", "record_key": "api:2"},
+    ])
+    records = [
+        {"record_key": "child", "failed": True, "detail_url": "https://example.test/child", "error": "timeout"},
+        {"record_key": "api:2", "discovery_retry_complete": True},
+    ]
+    mocks = _wire(monkeypatch, records)
+    acquisition = mocks.acquisition.acquire.return_value
+    acquisition.acquisition_complete = True
+    acquisition.stored_count = 0
+    paths = [tmp_path / "retry.jsonl", tmp_path / "retry.manifest.json"]
+    for path in paths:
+        path.write_text("{}", encoding="utf-8")
+    acquisition.additional_spool_paths = [str(path) for path in paths]
+
+    result = mp.run_media_pipeline("TEST_DATASET", mode="RETRY")
+
+    items = todo.load_items("TEST_DATASET")
+    assert [item["record_key"] for item in items] == ["child"]
+    assert items[0]["kind"] == "fetch"
+    assert result["todo_pending_count"] == 1
+    assert all(not path.exists() for path in paths)

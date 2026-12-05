@@ -31,6 +31,8 @@ from services.adverseMediaPipeline import (  # noqa: E402
 )
 
 
+from ingestion.apiCollector.models import ApiCollectionResult
+
 pytestmark = pytest.mark.unit
 
 
@@ -40,9 +42,7 @@ def _mock_database(
     connection = MagicMock()
     cursor = MagicMock()
 
-    connection.cursor.return_value.__enter__.return_value = (
-        cursor
-    )
+    connection.cursor.return_value = cursor
 
     connection_pool = MagicMock()
 
@@ -57,6 +57,12 @@ def _mock_database(
     )
 
     discovery_service = MagicMock()
+    discovery_service.stop_reason = None
+    discovery_service.get_summary.return_value = {
+        "discovered_count": 1, "known_count": 0, "new_count": 1,
+        "reached_source_end": True, "stop_reason": "SOURCE_EXHAUSTED",
+        "completed_safely": True,
+    }
 
     discovery_service_class = MagicMock(
         return_value=discovery_service
@@ -138,7 +144,7 @@ class TestCollectApiSourceWithoutStopAfterKnown:
             monkeypatch
         )
 
-        collection_result = MagicMock()
+        collection_result = ApiCollectionResult()
         collection_result.file_paths = [
             "a.json",
             "b.json",
@@ -175,11 +181,9 @@ class TestCollectApiSourceWithoutStopAfterKnown:
 
         collect_artifacts_mock.assert_called_once()
 
-        # No stop_check kwarg at all -- collect_artifacts must run exactly
-        # as it did before this feature existed.
-        assert "stop_check" not in (
-            collect_artifacts_mock.call_args.kwargs
-        )
+        assert collect_artifacts_mock.call_args.kwargs["stop_check"] is None
+        assert collect_artifacts_mock.call_args.kwargs["allow_partial"] is True
+
 
 
 class TestCollectApiSourceWithStopAfterKnown:
@@ -198,7 +202,7 @@ class TestCollectApiSourceWithStopAfterKnown:
             monkeypatch
         )
 
-        collection_result = MagicMock()
+        collection_result = ApiCollectionResult()
         collection_result.file_paths = [
             "a.json",
         ]
@@ -229,7 +233,7 @@ class TestCollectApiSourceWithStopAfterKnown:
         ]
 
         discovery_service_class.assert_called_once_with(
-            cursor=connection.cursor.return_value.__enter__.return_value,
+            cursor=connection.cursor.return_value,
             source_id=5,
             dataset_id=6,
             source_config=_ukgov_style_config(),
@@ -370,8 +374,6 @@ class TestBuildApiStopCheck:
         )
 
     def test_missing_identity_field_is_skipped_not_fatal(self):
-        # A record missing content_id must not crash the page, and must not
-        # count toward (or reset) the consecutive-known streak.
         source_config = _ukgov_style_config()
 
         discovery_service = MagicMock()
@@ -397,6 +399,7 @@ class TestBuildApiStopCheck:
         result = stop_check(items)
 
         assert result is True
+        discovery_service.record_identity_failure.assert_called_once_with()
         # The malformed record must have been skipped, not passed through
         # to the discovery service.
         assert (

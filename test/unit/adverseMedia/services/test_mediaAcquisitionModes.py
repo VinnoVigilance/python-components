@@ -29,6 +29,14 @@ from services.adverseMediaPipeline.mediaAcquisitionService import (
 pytestmark = pytest.mark.unit
 
 
+@pytest.fixture(autouse=True)
+def mock_retry_database(monkeypatch):
+    from services.adverseMediaPipeline import mediaAcquisitionService as module
+    pool = MagicMock()
+    monkeypatch.setattr(module, "connection_pool", pool)
+    return pool
+
+
 def _crawler_config():
     return {
         "source_name": "SRC",
@@ -181,7 +189,7 @@ def test_retry_mode_rebuilds_records_from_the_todo_list(monkeypatch):
     crawl = MagicMock(return_value=SimpleNamespace(records=[{"record_key": "k2"}]))
     monkeypatch.setattr(module, "crawl", crawl)
 
-    result = MediaAcquisitionService._acquire_todo_items(_crawler_config())
+    result = MediaAcquisitionService._acquire_todo_items(_crawler_config(), source_id=1, dataset_id=2)
 
     task = crawl.call_args.kwargs["task"]
     assert [item["record_key"] for item in task.detail_items] == ["k2"]
@@ -200,7 +208,7 @@ def test_retry_mode_without_fetch_items_does_not_crawl(monkeypatch):
     crawl = MagicMock()
     monkeypatch.setattr(module, "crawl", crawl)
 
-    result = MediaAcquisitionService._acquire_todo_items(_crawler_config())
+    result = MediaAcquisitionService._acquire_todo_items(_crawler_config(), source_id=1, dataset_id=2)
 
     crawl.assert_not_called()
     assert len(result.records) == 1
@@ -232,7 +240,7 @@ def _retry_pending(monkeypatch, items, returned_records, *, completed=True):
     jobStateRepository.save_state("media", "DATA", {"items": {item["record_key"]: item for item in items}})
     crawl = MagicMock(return_value=SimpleNamespace(records=returned_records, completed_safely=completed))
     monkeypatch.setattr(module, "crawl", crawl)
-    result = MediaAcquisitionService._acquire_todo_items(_crawler_config())
+    result = MediaAcquisitionService._acquire_todo_items(_crawler_config(), source_id=1, dataset_id=2)
     return result, crawl
 
 
@@ -492,3 +500,13 @@ def test_four_raw_workers_preserve_order_and_isolate_one_failure(monkeypatch):
     assert result.failed_count == 1
     assert result.records[3]["failed"] is True
     assert result.records[3]["error_stage"] == "RAW_PERSISTENCE"
+
+
+def test_other_retry_results_cannot_hide_a_missing_listing_result(monkeypatch):
+    listing = {"kind": "listing_page", "record_key": "listing:2", "index_file_url": "https://example.test/page/2", "page_number": 2}
+    search = {"kind": "form_search", "record_key": "search"}
+    result, _ = _retry_pending(monkeypatch, [listing, search], [
+        {"record_key": "publication:1"}, {"record_key": "publication:2"},
+    ])
+    assert result.missing_detail_count == 1
+    assert result.completed_safely is False
