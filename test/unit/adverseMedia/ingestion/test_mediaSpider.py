@@ -155,6 +155,43 @@ def _pcij_source_config(dataset_name):
     return media_config["sources"][dataset_name]
 
 
+@pytest.mark.parametrize(
+    "dataset_name", ["PCIJ_CORRUPTION_WATCH", "PCIJ_INVESTIGATIVE_REPORTS"]
+)
+@pytest.mark.parametrize("widgets", ["", """
+    <div class="sharedaddy sd-block sd-like"><h3>Like this:</h3>
+      <span>Like Loading…</span></div>
+    <div id="jp-relatedposts"><h3>Related</h3><a>Other story</a></div>
+"""])
+def test_pcij_body_excludes_widgets_without_losing_article_content(dataset_name, widgets):
+    source = _pcij_source_config(dataset_name)
+    response = HtmlResponse(
+        url="https://pcij.org/example/",
+        body=f"""<h1 class="entry-title">Article title</h1>
+          <div class="extra entry-content">
+            <p>We like this report. Related evidence matters.</p>
+            <blockquote>Preserve this quotation.</blockquote>
+            {widgets}
+            <p>Keep this final paragraph.</p>
+            <script>script noise</script><style>style noise</style>
+            <object class="wp-block-file__embed" data="https://pcij.org/report.pdf"></object>
+          </div><aside>Outside story</aside>""".encode("utf-8"),
+        encoding="utf-8",
+    )
+    spider = MediaSpider(
+        task=None, source_config=source, storage=None, records=[], discovery_service=None
+    )
+
+    record = spider._extract_record(response)
+
+    assert record["BodyText"] == (
+        "We like this report. Related evidence matters. "
+        "Preserve this quotation. Keep this final paragraph."
+    )
+    assert record["Title"] == "Article title"
+    assert record["DocumentUrls"] == ["https://pcij.org/report.pdf"]
+
+
 @pytest.mark.parametrize("printer_link", ["", """
     <a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocsfriendly/1/33466">
       <span>View printer friendly version</span></a>
