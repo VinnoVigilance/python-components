@@ -1006,19 +1006,39 @@ WATCHLIST_CONFIGS = {
     },
 
     "US_STATE_FTO": {
-        "source_name": "US_STATE",
+        "source_name": "US-STATE",
         "list_name": "US_STATE_FTO",
         "date_order": "MDY",
-        "download_method": "HTTPS",
+        "download_method": "BYPASS",
         "extraction_method": "SAVED_HTML_SPIDER",
         "url": "https://www.state.gov/foreign-terrorist-organizations/",
         "file_type": "html",
-        "download_headers": {
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/126.0.0.0 Safari/537.36"
-            ),
+        "bypass_config": {
+            "engine": "stealth_browser",
+            "navigation_mode": "uc_open",
+            "headless": False,
+            "timeout_seconds": 120,
+            "success_criteria": [
+                "Designated Foreign Terrorist Organizations",
+            ],
+            "actions": [
+                {
+                    "action": "wait",
+                    "type": "selector",
+                    "selector": "table tbody tr td",
+                    "timeout": 60,
+                },
+                {
+                    "action": "save_html",
+                    "filename_pattern": "{source}_{list}_{timestamp}.html",
+                },
+            ],
+            "validation": {
+                "required_content": [
+                    "Designated Foreign Terrorist Organizations",
+                    "<table",
+                ],
+            },
         },
         "external_id_path": "source_record_id",
         "schedule": "daily",
