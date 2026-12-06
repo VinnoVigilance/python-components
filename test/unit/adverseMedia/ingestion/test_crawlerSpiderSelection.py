@@ -25,6 +25,45 @@ from ingestion.crawler.spiders.savedHtmlSpider import (
 pytestmark = pytest.mark.unit
 
 
+def _hybrid_task(tmp_path):
+    config = {
+        "source_name": "EXAMPLE", "dataset_name": "EXAMPLE_NEWS",
+        "acquisition": {"spider": "media", "fetch_strategy": "direct",
+                        "detail_fetch_strategy": "browser"},
+        "discovery": {"strategy": "listing_groups", "groups": [
+            {"url": "https://example.test/news", "link_selector": "article a"},
+        ]},
+    }
+    return CrawlerTask(url="https://example.test/news", source_name="EXAMPLE",
+                       list_name="EXAMPLE_NEWS", source_config=config,
+                       download_dir=str(tmp_path))
+
+
+def test_direct_listings_with_browser_details_need_no_saved_listing(tmp_path):
+    task = _hybrid_task(tmp_path)
+    spider, _, result = _run_crawler_without_starting_scrapy(task, MagicMock())
+    assert spider is SavedHtmlMediaSpider
+    assert result.source_file_path is None
+
+
+@pytest.mark.parametrize("discovery", [
+    {"strategy": "list_detail"},
+    {"strategy": "listing_groups", "groups": []},
+    {"strategy": "listing_groups", "parallel_groups": True,
+     "groups": [{"url": "https://example.test/news", "link_selector": "a"}]},
+    {"strategy": "listing_groups", "groups": [{"detail_urls": ["https://example.test/article"]}]},
+    {"strategy": "listing_groups", "groups": [
+        {"url": "https://example.test/news", "link_selector": "a", "include_page": True}]},
+])
+def test_hybrid_rejects_unsupported_discovery_before_starting_scrapy(tmp_path, discovery):
+    task = _hybrid_task(tmp_path)
+    task.source_config["discovery"] = discovery
+    with patch("ingestion.crawler.crawler.CrawlerProcess") as process:
+        with pytest.raises(ValueError, match="sequential HTML"):
+            crawl_source(task, discovery_service=MagicMock())
+        process.assert_not_called()
+
+
 def _run_crawler_without_starting_scrapy(
     task,
     discovery_service=None,

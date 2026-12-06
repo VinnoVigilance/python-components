@@ -234,6 +234,50 @@ def test_empty_later_html_listing_page_is_the_group_end(monkeypatch):
     assert discovery.get_summary()["completed_safely"]
 
 
+def test_valid_empty_html_pages_follow_next_until_navigation_ends(monkeypatch):
+    spider, discovery, _ = make_spider(monkeypatch, set(), incremental=False)
+    spider.discovery_config["groups"][2] = {
+        "url": BASE + "section", "link_selector": "article a",
+        "page_selector": "h1", "empty_page_policy": "follow_next",
+        "pagination": {"type": "next_link", "selector": "a.next"},
+    }
+    [first] = list(spider._start_listing_group(2))
+    body = b'<h1>News</h1><a class="next" href="?page=2">Next</a>'
+    [next_page] = list(first.callback(HtmlResponse(first.url, body=body), **first.cb_kwargs))
+    assert next_page.url == BASE + "section?page=2"
+    assert not discovery.reached_source_end
+    assert list(next_page.callback(HtmlResponse(next_page.url, body=b"<h1>News</h1>"),
+                                   **next_page.cb_kwargs)) == []
+    assert discovery.discovery_failure_count == 0
+    assert discovery.get_summary()["completed_safely"]
+
+
+def test_html_page_validation_failure_cannot_complete_safely(monkeypatch):
+    spider, discovery, _ = make_spider(monkeypatch, set(), incremental=False)
+    spider.discovery_config["groups"][2] = {
+        "url": BASE + "section", "link_selector": "article a",
+        "page_selector": "h1.news", "empty_page_policy": "follow_next",
+    }
+    [first] = list(spider._start_listing_group(2))
+    challenge = HtmlResponse(first.url, body=b"<h1>Verification required</h1>")
+    assert list(first.callback(challenge, **first.cb_kwargs)) == []
+    assert discovery.discovery_failure_count == 1
+    assert not discovery.get_summary()["completed_safely"]
+
+
+@pytest.mark.parametrize("options", [
+    {"empty_page_policy": "follow_next"},
+    {"empty_page_policy": "unknown", "page_selector": "h1"},
+])
+def test_html_empty_page_policy_requires_valid_configuration(monkeypatch, options):
+    spider, _, _ = make_spider(monkeypatch, set(), incremental=False)
+    spider.discovery_config["groups"][2] = {
+        "url": BASE + "section", "link_selector": "article a", **options}
+    [first] = list(spider._start_listing_group(2))
+    with pytest.raises(ValueError, match="empty_page_policy|page_selector"):
+        list(first.callback(HtmlResponse(first.url, body=b"<h1>News</h1>"), **first.cb_kwargs))
+
+
 def test_parallel_html_groups_keep_pagination_state_isolated(monkeypatch):
     spider, discovery, _ = make_spider(monkeypatch, set(), incremental=False)
     spider.discovery_config["groups"] = [
