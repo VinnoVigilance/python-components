@@ -41,6 +41,7 @@ MEDIA_CONFIG = ROOT / "config" / "mediaSources.yaml"
 
 # dataset_name -> committed extracted sample file.
 SAMPLES = {
+    "DOJ_US_FRAUD_ENFORCEMENT_NEWS": "DOJ_US_FRAUD_ENFORCEMENT_NEWS_extracted_sample.jsonl",
     "NBI_PRESS_RELEASES": "NBI_PRESS_RELEASES_extracted_sample.jsonl",
     "AMLC_NEWS_AND_ANNOUNCEMENTS": "AMLC_NEWS_AND_ANNOUNCEMENTS_extracted_sample.jsonl",
     "PCIJ_CORRUPTION_WATCH": "PCIJ_CORRUPTION_WATCH_extracted_sample.jsonl",
@@ -58,6 +59,10 @@ SAMPLES = {
 # These mirror the `constant` handlers under each dataset's column in
 # data/rules/mediaMapping.xlsx.
 GOLDEN = {
+    "DOJ_US_FRAUD_ENFORCEMENT_NEWS": {
+        "SourceType": "Official", "DatasetCategory": "Regulatory",
+        "DatasetName": "DOJ_US_FRAUD_ENFORCEMENT_NEWS", "SourceName": "DOJ_US",
+    },
     "NBI_PRESS_RELEASES": {
         "SourceType": "Official", "DatasetCategory": "Media",
         "DatasetName": "NBI_PRESS_RELEASES", "SourceName": "NBI",
