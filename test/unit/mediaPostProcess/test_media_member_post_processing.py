@@ -173,7 +173,8 @@ def test_incremental_uses_both_delta_and_analysis_feeds(monkeypatch):
         def prepare(self,row,force=False):return ('NON_ADVERSE',None)
         def expire(self,row):return 'NON_ADVERSE'
     monkeypatch.setattr(pipeline,'MediaMemberPostProcessingService',FakeService)
-    result=pipeline.run_media_member_post_processing('incremental',effective_date=date(2026,11,20))
+    result=pipeline.run_media_member_post_processing(
+        'incremental',effective_date=date(2026,11,20),batch_size=3)
     assert result['run_status']=='SUCCESS'
     assert result['counts']['scanned']==2
     assert result['counts']['non_adverse']==2
