@@ -2348,3 +2348,149 @@ sources:
           - dataset_name
           - CaseNumber
           - EntityType
+
+
+  DOJ_US_FRAUD_ENFORCEMENT_NEWS:
+    enabled: true
+    active: true
+    source_name: DOJ_US
+    dataset_name: DOJ_US_FRAUD_ENFORCEMENT_NEWS
+    dataset_category: Regulatory
+    schedule: daily
+    date_order: MDY
+    source_page_url: https://www.justice.gov/fraud/fraud-enforcement-news
+    url: https://www.justice.gov/fraud/fraud-enforcement-news
+
+    acquisition:
+      type: crawler
+      spider: media
+      fetch_strategy: direct
+      detail_fetch_strategy: browser
+      download_method: CRAWLER
+      crawler_settings:
+        transport: chrome
+        concurrent_requests: 1
+        concurrent_requests_per_domain: 1
+        download_delay: 1
+        randomize_download_delay: true
+        download_timeout: 60
+        retry_times: 3
+        retry_http_codes: [403, 408, 429, 500, 502, 503, 504]
+
+    discovery:
+      strategy: listing_groups
+      policy: full_scan
+      article_base_url: https://www.justice.gov/
+      groups:
+        - url: https://www.justice.gov/fraud/fraud-enforcement-news
+          page_selector: 'article.content-type-landing-page h1.block-heading'
+          empty_page_policy: follow_next
+          link_selector: 'article.news-content-listing.node-press-release a[rel="bookmark"][href*="/pr/"]'
+          pagination:
+            type: next_link
+            selector: 'nav.usa-pagination a[aria-label="Next page"]'
+
+    # Scan every listing to retain late/backdated additions. Daily collection
+    # skips known articles; INITIAL refreshes them to discover content changes.
+    discovery_by_mode:
+      INITIAL: {policy: full_scan, skip_known_details: false}
+      INCREMENTAL: {policy: full_scan, skip_known_details: true}
+
+    detail_browser:
+      headless: true
+      timeout_seconds: 60
+      navigation_mode: uc_open
+      wait_selector: '.node-press-release .node-body .field_body'
+
+    extraction:
+      SourceURL: {source: response_url}
+      SourceRecordId:
+        source: response_url
+        extraction:
+          strategy: regex
+          pattern: '^https://www\.justice\.gov/((?:[^/?#]+/)*pr/[^?#]+?)/?$'
+      Title:
+        selector: '.node-press-release h1.page-title'
+        required: true
+      BodyOriginalValue:
+        selector: '.node-press-release .node-body .field_body'
+        output: html
+        required: true
+      BodyText:
+        selector: '.node-press-release .node-body .field_body'
+        required: true
+      date.originalValue:
+        selector: '.node-press-release .node-date time[datetime]'
+        output: attribute
+        attribute: datetime
+        required: true
+      DateModified:
+        selector: 'meta[property="article:modified_time"]'
+        output: attribute
+        attribute: content
+      PublishingOffice:
+        selector: '.node-press-release .node-office'
+      ReleaseStatus:
+        selector: '.node-press-release .node-info-box > strong'
+      Language:
+        selector: 'html[lang]'
+        output: attribute
+        attribute: lang
+      UpdatedDateDisplay:
+        selector: '.node-press-release .node-updated-date'
+        extraction:
+          strategy: regex
+          pattern: '^Updated\s+(.+)$'
+      PressReleaseNumber:
+        selector_type: xpath
+        selector: '//div[contains(concat(" ",normalize-space(@class)," ")," node-press-release ")]//span[normalize-space(.)="Press Release Number:"]/following-sibling::text()[1]'
+        join_with: ''
+      Summary:
+        selector: '.node-press-release .node-subtitle'
+      Topics:
+        selector: '.node-press-release .node-topics .field__item'
+        multiple: true
+      Components:
+        selector: '.node-press-release .node-component .field__item'
+        multiple: true
+      ComponentNames:
+        selector: '.node-press-release .node-component .field__item'
+        join_with: '; '
+      ComponentUrls:
+        selector: '.node-press-release .node-component .field__item a[href]'
+        output: attribute
+        attribute: href
+        multiple: true
+      PdfUrls:
+        selector_type: xpath
+        selector: '//div[contains(concat(" ",normalize-space(@class)," ")," node-body ")]//a[@href][contains(translate(@href,"PDF","pdf"),".pdf") or contains(@href,"/media/") and contains(@href,"/dl")]'
+        output: attribute
+        attribute: href
+        multiple: true
+
+    document_download:
+      required: false
+      manifest: true
+      failure_policy: retain_metadata
+      transport: browser
+      type: pdf
+      url_fields: [PdfUrls]
+      timeout_seconds: 60
+      retry: 3
+      max_size_bytes: 100000000
+      parser:
+        type: pdf
+        mode: text
+        require_text: true
+        ocr_empty_pages: true
+        ocr_fallback: {}
+
+    # The existing portable manifest retains article fields, original HTML,
+    # and durable PDF references; every release remains one publication.
+    parser: {type: json}
+    # PressReleaseNumber is an optional additional source reference; retain
+    # the office-qualified URL path as the stable publication identity.
+    identity:
+      external_id: {field: SourceRecordId}
+      record_key:
+        fields: [source_name, dataset_name, SourceRecordId]

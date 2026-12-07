@@ -26,6 +26,60 @@ from ingestion.crawler.storage import (
 pytestmark = pytest.mark.unit
 
 
+@pytest.mark.parametrize("retry", [False, True])
+def test_live_listing_start_and_browser_only_article_retry(tmp_path, monkeypatch, retry):
+    spider, _, _, discovery = _build_spider(tmp_path)
+    spider.source_config["acquisition"].update(
+        fetch_strategy="direct", detail_fetch_strategy="browser")
+    spider.discovery_config.update(strategy="listing_groups", groups=[
+        {"url": "https://example.test/news", "link_selector": "article a"}])
+    spider.task.source_file_path = None
+    spider.persist_pending_work = False
+    discovery.stop_after_known = False
+    pending = {"detail_url": "https://example.test/article", "record_key": "article-key",
+               "source_record_id": "article", "discovery_retry_key": "original-retry",
+               "identity_fields": {"SourceRecordId": "article"}}
+    spider.task.detail_items = [pending] if retry else None
+    batches = []
+    calling_thread = threading.get_ident()
+
+    def fetch(items):
+        assert threading.get_ident() != calling_thread
+        batches.append(items)
+        return iter([{"record_key": items[0]["record_key"]}])
+
+    monkeypatch.setattr(spider, "_fetch_and_parse_details", fetch)
+
+    async def collect():
+        return [result async for result in spider.start()]
+
+    [result] = asyncio.run(collect())
+    if retry:
+        assert result == {"record_key": "article-key"}
+        assert batches[0][0]["discovery_retry_key"] == "original-retry"
+        assert batches[0][0]["identity_fields"] == pending["identity_fields"]
+    else:
+        assert result.url == "https://example.test/news"
+        assert result.callback == spider.parse_html_listing_group
+        assert not batches
+
+
+@pytest.mark.parametrize("invalid", ["parser", "failure_policy", "store_as_record_file"])
+def test_detail_manifest_rejects_incompatible_configuration(tmp_path, invalid):
+    spider, _, _, _ = _build_spider(tmp_path)
+    spider.source_config["parser"] = {"type": "json"}
+    spider.source_config["document_download"] = {
+        "manifest": True, "failure_policy": "retain_metadata", "url_fields": ["PdfUrls"]}
+    if invalid == "parser":
+        spider.source_config["parser"] = {"type": "html"}
+    elif invalid == "failure_policy":
+        spider.source_config["document_download"][invalid] = "fail"
+    else:
+        spider.source_config["document_download"][invalid] = True
+    with pytest.raises(ValueError, match="Document manifests require"):
+        spider._download_documents({"extracted": {"SourceURL": "https://example.test/article"}}, MagicMock())
+
+
 def _build_spider(
     tmp_path,
 ):

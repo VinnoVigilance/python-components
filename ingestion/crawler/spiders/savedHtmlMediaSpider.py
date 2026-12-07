@@ -23,7 +23,7 @@ from ingestion.crawler.spiders.mediaSpider import (
 
 class SavedHtmlMediaSpider(MediaSpider):
     """
-    Media Spider for protected list-detail sources.
+    Media Spider for saved listings or live HTTP listings with browser details.
 
     Flow:
 
@@ -46,10 +46,30 @@ class SavedHtmlMediaSpider(MediaSpider):
     name = "saved_html_media_spider"
 
     async def start(self):
+        """Start saved listings, live HTTP listings, or pending article retries.
+
+        Live listings delegate discovery to MediaSpider and route selected
+        article requests through the existing browser batch processor.
         """
-        Start from the listing HTML previously saved
-        by BypassCollector.
-        """
+
+        acquisition = self.source_config.get("acquisition", {})
+        if (acquisition.get("fetch_strategy", self.task.fetch_strategy) == "direct"
+                and acquisition.get("detail_fetch_strategy") == "browser"):
+            pending_details, listing_requests = [], []
+            async for request in super().start():
+                if isinstance(request, scrapy.Request) and "record_key" in request.cb_kwargs:
+                    pending_details.append({"detail_url": request.url, **request.cb_kwargs})
+                else:
+                    listing_requests.append(request)
+            if pending_details:
+                results = await asyncio.to_thread(
+                    lambda: list(self._fetch_and_parse_details(pending_details))
+                )
+                for result in results:
+                    yield result
+            for request in listing_requests:
+                yield request
+            return
 
         if self.task.detail_items:
             pending_details = [
@@ -163,6 +183,30 @@ class SavedHtmlMediaSpider(MediaSpider):
 
         for result in detail_results:
             yield result
+
+    async def parse_html_listing_group(self, response, index):
+        """Keep HTTP pagination and fetch one page's selected articles in a browser.
+
+        The crawler selects this path only for sequential HTML groups. Finish
+        each batch in one worker before requesting the next listing, bounding
+        memory and browser lifetime to one page. Discovery, identity, record
+        storage and failed-item contracts remain owned by the existing paths.
+        """
+        pending_details = []
+        listing_requests = []
+        for output in super().parse_html_listing_group(response, index):
+            if isinstance(output, scrapy.Request) and "record_key" in output.cb_kwargs:
+                pending_details.append({"detail_url": output.url, **output.cb_kwargs})
+            else:
+                listing_requests.append(output)
+        if pending_details:
+            results = await asyncio.to_thread(
+                lambda: list(self._fetch_and_parse_details(pending_details))
+            )
+            for result in results:
+                yield result
+        for request in listing_requests:
+            yield request
 
     def _discover_from_saved_listing(
         self,
@@ -368,6 +412,7 @@ class SavedHtmlMediaSpider(MediaSpider):
                 identity_fields=item.get(
                     "identity_fields"
                 ),
+                discovery_retry_key=item.get("discovery_retry_key"),
                 prepare_record=lambda result: self._download_documents(
                     result=result, fetcher=fetcher),
             )
@@ -436,6 +481,21 @@ class SavedHtmlMediaSpider(MediaSpider):
 
         if not document_config or not extracted:
             return
+
+        # Listing-only manifests are prepared and validated by
+        # _collect_listing_rows; extend the contract to detail records here.
+        if (document_config.get("manifest")
+                and self.discovery_config.get("strategy") != "list_only"):
+            if (document_config.get("failure_policy") != "retain_metadata"
+                    or document_config.get("store_as_record_file")
+                    or self.source_config.get("parser", {}).get("type") != "json"):
+                raise ValueError(
+                    "Document manifests require a JSON parser, retain_metadata, "
+                    "and cannot replace the publication with a document"
+                )
+            # Use the existing durable attachment registration and portable raw
+            # manifest for detail publications as well as listing-only rows.
+            result["attachment_manifest"] = True
 
         document_urls = []
 
