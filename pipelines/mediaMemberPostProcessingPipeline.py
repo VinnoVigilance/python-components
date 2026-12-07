@@ -22,8 +22,8 @@ logger = logging.getLogger(__name__)
 def run_media_member_post_processing(
         mode: str, *, effective_date: date | None = None,
         through_date: date | None = None, vv_media_ids: list[int] | None = None,
-        all_current: bool = False, batch_size: int = 3,
-        max_batch_chars: int = 30_000, threads: int = 2,
+        all_current: bool = False, batch_size: int = 8,
+        max_batch_chars: int = 80_000, threads: int = 4,
         model_dir=None, extractor_factory=None):
     """Return explicit SUCCESS/PARTIAL and per-action counts.
 
