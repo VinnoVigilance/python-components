@@ -1,4 +1,5 @@
 import asyncio
+import math
 
 from scrapy.downloadermiddlewares.retry import RetryMiddleware
 from scrapy.utils.response import response_status_message
@@ -19,7 +20,10 @@ class MediaRetryMiddleware(RetryMiddleware):
         third retry failure
             -> pause entire crawler for 1800 seconds
 
-    Other retryable HTTP status codes use normal Scrapy retry behaviour.
+    Sources may override MEDIA_RETRY_BACKOFF_STATUSES and
+    MEDIA_RETRY_BACKOFF_DELAYS, and opt retryable transport exceptions into
+    the same pause with MEDIA_RETRY_BACKOFF_EXCEPTIONS. Defaults are unchanged.
+    This middleware uses configured delays; it does not read Retry-After.
     """
 
     BACKOFF_STATUSES = {
@@ -39,6 +43,21 @@ class MediaRetryMiddleware(RetryMiddleware):
 
         self.crawler = None
         self._pause_lock = asyncio.Lock()
+        self.backoff_statuses = {
+            int(status) for status in settings.getlist(
+                "MEDIA_RETRY_BACKOFF_STATUSES", sorted(self.BACKOFF_STATUSES),
+            )
+        }
+        self.backoff_delays = [
+            float(delay) for delay in settings.getlist(
+                "MEDIA_RETRY_BACKOFF_DELAYS", list(self.RETRY_DELAYS.values()),
+            )
+        ]
+        if (any(status < 100 or status > 599 for status in self.backoff_statuses)
+                or not self.backoff_delays
+                or any(not math.isfinite(delay) or delay <= 0 for delay in self.backoff_delays)):
+            raise ValueError("Media retry backoff requires valid HTTP statuses and positive finite delays")
+        self.backoff_exceptions = settings.getbool("MEDIA_RETRY_BACKOFF_EXCEPTIONS", False)
 
     @classmethod
     def from_crawler(cls, crawler):
@@ -82,7 +101,7 @@ class MediaRetryMiddleware(RetryMiddleware):
         # Retry limit already reached
         if (
             retry_number
-            > self.max_retry_times
+            > request.meta.get("max_retry_times", self.max_retry_times)
         ):
             return response
 
@@ -92,7 +111,7 @@ class MediaRetryMiddleware(RetryMiddleware):
 
         if (
             response.status
-            not in self.BACKOFF_STATUSES
+            not in self.backoff_statuses
         ):
             retry_request = self._retry(
                 request,
@@ -108,10 +127,21 @@ class MediaRetryMiddleware(RetryMiddleware):
         # Source-wide pause
         # =================================================
 
-        delay = self.RETRY_DELAYS.get(
-            retry_number,
-            1800,
-        )
+        await self._pause(request, reason, retry_number)
+
+        retry_request = self._retry(request, reason)
+        return retry_request if retry_request is not None else response
+
+    async def process_exception(self, request, exception):
+        # Let Scrapy decide whether the exception is retryable and enforce its
+        # existing retry budget. IgnoreRequest/circuit-open is not retried.
+        retry_request = super().process_exception(request, exception)
+        if retry_request is not None and self.backoff_exceptions:
+            await self._pause(request, type(exception).__name__, retry_request.meta["retry_times"])
+        return retry_request
+
+    async def _pause(self, request, reason, retry_number):
+        delay = self.backoff_delays[min(retry_number, len(self.backoff_delays)) - 1]
 
         async with self._pause_lock:
             spider = (
@@ -122,27 +152,29 @@ class MediaRetryMiddleware(RetryMiddleware):
 
             if spider is not None:
                 spider.logger.warning(
-                    "Temporary HTTP %s. "
+                    "Temporary source error %s. "
                     "Pausing entire Media crawler "
                     "for %s seconds. "
                     "retry=%s/%s "
                     "url=%s",
-                    response.status,
+                    reason,
                     delay,
                     retry_number,
-                    self.max_retry_times,
+                    request.meta.get("max_retry_times", self.max_retry_times),
                     request.url,
                 )
 
-            if self.crawler is not None:
-                self.crawler.engine.pause()
+            engine = self.crawler.engine if self.crawler is not None else None
+            was_paused = engine.paused if engine is not None else False
+            if engine is not None and not was_paused:
+                engine.pause()
 
             try:
                 await asyncio.sleep(delay)
 
             finally:
-                if self.crawler is not None:
-                    self.crawler.engine.unpause()
+                if engine is not None and not was_paused:
+                    engine.unpause()
 
                 if spider is not None:
                     spider.logger.info(
@@ -150,13 +182,3 @@ class MediaRetryMiddleware(RetryMiddleware):
                         "after %s seconds.",
                         delay,
                     )
-
-        retry_request = self._retry(
-            request,
-            reason,
-        )
-
-        if retry_request is not None:
-            return retry_request
-
-        return response

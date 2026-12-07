@@ -570,6 +570,14 @@ def crawl_source(
 
     if is_media:
 
+        for option, setting in (
+            ("retry_backoff_statuses", "MEDIA_RETRY_BACKOFF_STATUSES"),
+            ("retry_backoff_delays", "MEDIA_RETRY_BACKOFF_DELAYS"),
+            ("retry_backoff_exceptions", "MEDIA_RETRY_BACKOFF_EXCEPTIONS"),
+        ):
+            if option in crawler_settings:
+                settings.set(setting, crawler_settings[option])
+
         settings.set(
             "DOWNLOADER_MIDDLEWARES",
             {
@@ -594,6 +602,15 @@ def crawl_source(
         handler = "ingestion.crawler.chromeDownloadHandler.ChromeDownloadHandler"
         handlers = settings.getdict("DOWNLOAD_HANDLERS")
         settings.set("DOWNLOAD_HANDLERS", {**handlers, "http": handler, "https": handler})
+    elif crawler_settings.get("transport") == "browser":
+        settings.set("BROWSER_NAVIGATION", acquisition_config["browser_navigation"])
+        handler = "ingestion.crawler.browserDownloadHandler.BrowserDownloadHandler"
+        handlers = settings.getdict("DOWNLOAD_HANDLERS")
+        settings.set("DOWNLOAD_HANDLERS", {**handlers, "http": handler, "https": handler})
+        # One browser cannot navigate concurrently, even across different hosts.
+        settings.set("CONCURRENT_REQUESTS", 1)
+        settings.set("CONCURRENT_REQUESTS_PER_DOMAIN", 1)
+        settings.set("COOKIES_ENABLED", False)  # Chrome owns its session cookies.
 
     process = CrawlerProcess(
         settings=settings,
