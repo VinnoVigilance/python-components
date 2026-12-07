@@ -67,9 +67,14 @@ class MediaDiscoveryService:
     def check_record_key(
         self,
         record_key: str,
+        *,
+        count_discovery: bool = True,
     ) -> tuple[bool, bool]:
         """
         Check whether record_key already exists.
+
+        A repeated identity in another archive may update its known streak
+        with count_discovery=False without inflating unique discovery totals.
 
         Returns:
             is_known,
@@ -83,15 +88,18 @@ class MediaDiscoveryService:
             record_key=record_key,
         )
 
-        self.discovered_count += 1
+        if count_discovery:
+            self.discovered_count += 1
 
         if is_known:
             self.consecutive_known_records += 1
-            self.known_count += 1
+            if count_discovery:
+                self.known_count += 1
 
         else:
             self.consecutive_known_records = 0
-            self.new_count += 1
+            if count_discovery:
+                self.new_count += 1
 
         should_stop = (
             self.stop_after_known
