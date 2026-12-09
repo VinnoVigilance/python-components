@@ -793,6 +793,8 @@ class MediaAcquisitionService:
                 "extracted": item.get("extracted"),
                 "detail_file_path": item["detail_file_path"],
                 "discovery_context": item.get("discovery_context"),
+                "source_record_id": item.get("source_record_id"),
+                "identity_fields": item.get("identity_fields") or {},
             }
             for item in items
             if item["kind"] == "process" and (
@@ -1404,6 +1406,8 @@ class MediaAcquisitionService:
 
             "failed": False,
             "retry_listing": record.get("retry_listing", False),
+            "source_record_id": record.get("source_record_id"),
+            "identity_fields": record.get("identity_fields") or {},
             "discovery_retry_key": record.get("discovery_retry_key"),
             "discovery_context": record.get("discovery_context"),
             "discovery_retry_item": record.get("discovery_retry_item"),

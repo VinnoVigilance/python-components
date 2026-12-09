@@ -7,6 +7,7 @@ import pytest
 
 from infrastructure.storage import seaweedClient
 from services.adverseMediaPipeline import mediaAcquisitionService as acquisition
+from services.adverseMediaPipeline import mediaTodoService
 from services.adverseMediaPipeline.mediaRawRecordService import MediaRawRecordService
 from utils.hashing import calculate_file_hash
 
@@ -87,6 +88,25 @@ def test_attachment_storage_failure_still_persists_metadata_and_records_error(tm
     assert manifest["DocumentErrors"][0]["stage"] == "storage"
     assert manifest["DocumentFiles"] == [{"url": PDF}]
     assert not result["failed"]
+
+
+def test_detail_listing_context_survives_storage_and_processing_retry(tmp_path, monkeypatch):
+    record = _record(tmp_path)
+    record.pop("retry_listing")
+    context = {"Title": "Listed title", "ListingPublishedDate": "2026-10-01"}
+    record.update(source_record_id="publication-id", identity_fields=context)
+    persisted, _ = _persist(monkeypatch, record)
+    mediaTodoService.update_items("ENTRIES", [persisted], [{
+        "status": "INSERTED", "document_errors": [{"stage": "parse", "error": "OCR failed"}],
+    }])
+    retried = acquisition.MediaAcquisitionService._acquire_todo_items(
+        source_config={"dataset_name": "ENTRIES"}, source_id=1, dataset_id=2)
+    [recovered] = retried.records
+    assert recovered["identity_fields"] == context
+    assert recovered["source_record_id"] == "publication-id"
+    assert recovered["extracted"]["DocumentFiles"][0]["storage_path"]
+    assert recovered["detail_file_path"] == persisted["detail_file_path"]
+    assert retried.completed_safely is True
 
 
 @pytest.mark.parametrize("preloaded", [True, False])

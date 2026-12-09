@@ -53,6 +53,7 @@ SAMPLES = {
     "SEC_PH_ADVISORIES": "SEC_PH_ADVISORIES_extracted_sample.jsonl",
     "PTV_NEWS": "PTV_NEWS_extracted_sample.jsonl",
     "INTERAKSYON_POLITICS_ISSUES": "INTERAKSYON_POLITICS_ISSUES_extracted_sample.jsonl",
+    "ATC_PH_RESOLUTIONS": "ATC_PH_RESOLUTIONS_extracted_sample.jsonl",
 }
 
 # dataset_name -> the constant Sources[]/Publisher fields every record must carry.
@@ -118,6 +119,11 @@ GOLDEN = {
         "SourceType": "Media", "DatasetCategory": "Media",
         "DatasetName": "INTERAKSYON_POLITICS_ISSUES", "SourceName": "INTERAKSYON",
         "PublisherName": "Interaksyon",
+    },
+    "ATC_PH_RESOLUTIONS": {
+        "SourceType": "Official", "DatasetCategory": "Regulatory",
+        "DatasetName": "ATC_PH_RESOLUTIONS", "SourceName": "ATC_PH",
+        "PublisherName": "Anti-Terrorism Council (Philippines)",
     },
 }
 
