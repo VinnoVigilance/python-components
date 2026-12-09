@@ -6,12 +6,16 @@ import io
 import json
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import MagicMock
 
 import pytest
 import yaml
 from scrapy.http import HtmlResponse
 
 from ingestion.crawler.spiders.mediaSpider import MediaSpider
+from ingestion.crawler.spiders.savedHtmlMediaSpider import SavedHtmlMediaSpider
+from ingestion.crawler.models import CrawlerTask
+from ingestion.crawler.storage import CrawlerStorage
 from parsing.pdfParser import PdfParser
 from services.adverseMediaPipeline import mediaTodoService
 from services.adverseMediaPipeline.mediaIdentityService import MediaIdentityService
@@ -62,31 +66,75 @@ def test_workbook_preserves_publication_and_pdf_metadata(settings, samples, inde
     ]
 
 
-def test_prepared_html_exposes_metadata_and_all_document_links(settings, samples):
+@pytest.mark.parametrize("index", [0, 1], ids=["recent", "older"])
+def test_listing_to_rendered_article_download_preserves_metadata(
+        settings, samples, index, tmp_path, monkeypatch):
     _, source = settings
-    sample = samples[0]
+    sample = samples[index]
     second_pdf = "https://atc.gov.ph/wp-content/uploads/2026/10/annex.pdf"
     links = sample["PdfUrls"] + [second_pdf]
-    html = (
-        '<article data-atc-publication="true" '
-        f'data-source-url="{escape(sample["SourceURL"])}" '
-        f'data-source-record-id="{escape(sample["SourceRecordId"])}" '
-        f'data-published="{escape(sample["date.originalValue"])}">'
-        f'<h1 class="atc-title">{escape(sample["Title"])}</h1>'
-        '<pre class="atc-original">&lt;p&gt;Original article&lt;/p&gt;</pre>'
-        + ''.join(f'<a data-atc-pdf="true" href="{url}">PDF</a>' for url in links)
-        + '</article>'
+    listing = (
+        '<article><ul class="wp-block-latest-posts__list"><li>'
+        f'<a class="wp-block-latest-posts__post-title" href="{escape(sample["SourceURL"])}">'
+        f'{escape(sample["Title"])}</a><time class="wp-block-latest-posts__post-date" '
+        f'datetime="{escape(sample["date.originalValue"])}"></time></li></ul></article>'
     )
-    response = HtmlResponse(url=source["url"], body=html.encode(), encoding="utf-8")
-    spider = MediaSpider(task=None, source_config=source, storage=None,
-                         records=[], discovery_service=None)
-    fields = spider._extract_identity_fields(response.css("article")[0])
-    assert fields["Title"] == sample["Title"]
-    assert fields["SourceURL"] == sample["SourceURL"]
-    assert fields["date.originalValue"] == sample["date.originalValue"]
-    assert spider._extract_field(response, source["extraction"]["PdfUrls"]) == links
-    assert "Original article" in spider._extract_field(
-        response, source["extraction"]["BodyOriginalValue"])
+    article = '<html><body><article><div class="entry-content">Original article' + ''.join(
+        f'<a download="" class="df-ui-btn df-ui-download df-icon-download" href="{url}">'
+        'Download PDF File</a>' for url in links + links[:1]
+    ) + '</div></article></body></html>'
+    response = HtmlResponse(url=sample["SourceURL"], body=article.encode(), encoding="utf-8")
+    discovery = MagicMock()
+    discovery.build_record_key.side_effect = lambda fields: MediaIdentityService.generate_record_key(source, fields)
+    discovery.check_record_key.return_value = (False, False)
+    task = CrawlerTask(url=source["url"], source_name=source["source_name"],
+                       list_name=DATASET, source_config=source)
+    spider = SavedHtmlMediaSpider(
+        task=task, source_config=source,
+        storage=CrawlerStorage(source["source_name"], DATASET, base_dir=str(tmp_path)),
+        records=[], discovery_service=discovery)
+    pending = spider._discover_from_saved_listing(HtmlResponse(
+        url=source["url"], body=listing.encode(), encoding="utf-8"))
+    fetcher = MagicMock()
+    fetcher.fetch.side_effect = lambda items: iter([(items[0], response)])
+    fetcher.download_binary.return_value = b"%PDF-original"
+    factory = MagicMock(return_value=fetcher)
+    monkeypatch.setattr("ingestion.crawler.spiders.savedHtmlMediaSpider.BrowserDetailFetcher", factory)
+    [record] = list(spider._fetch_and_parse_details(pending))
+    extracted = record["extracted"]
+    assert extracted["SourceURL"] == sample["SourceURL"]
+    assert extracted["SourceRecordId"] == sample["SourceRecordId"]
+    assert extracted["Title"] == sample["Title"]
+    assert extracted["date.originalValue"] == sample["date.originalValue"]
+    assert extracted["PdfUrls"] == links
+    assert extracted["DocumentUrls"] == links
+    assert len(extracted["DocumentFiles"]) == 2
+    assert record["attachment_manifest"] is True
+    assert record["identity_fields"]["Title"] == sample["Title"]
+    assert "Original article" in extracted["BodyOriginalValue"]
+    assert factory.call_args.kwargs["browser_config"]["wait_selector"] == 'article a.df-ui-download[href]'
+    assert all(action["action"] != "execute_js" for action in source["bypass_config"]["actions"])
+
+
+def test_missing_rendered_pdf_link_is_a_retryable_article_failure(settings, samples, tmp_path):
+    _, source = settings
+    sample = samples[0]
+    spider = MediaSpider(
+        task=None, source_config=source,
+        storage=CrawlerStorage(source["source_name"], DATASET, base_dir=str(tmp_path)),
+        records=[], discovery_service=None)
+    context = {name: sample[name] for name in ("Title", "date.originalValue")}
+    [record] = list(spider.parse_detail(
+        HtmlResponse(url=sample["SourceURL"], body=b"<html><article>No link</article></html>",
+                     encoding="utf-8"),
+        record_key="publication", is_known=False,
+        source_record_id=sample["SourceRecordId"], identity_fields=context))
+    assert record["failed"] is True
+    mediaTodoService.update_items(DATASET, [record], [{"status": "ACQUISITION_FAILED"}])
+    [pending] = mediaTodoService.load_items(DATASET)
+    assert pending["kind"] == "fetch"
+    assert pending["detail_url"] == sample["SourceURL"]
+    assert pending["identity_fields"] == context
 
 
 def test_identity_uses_original_url_identifier_despite_resolution_title(settings, samples):
@@ -132,20 +180,26 @@ def test_no_text_after_ocr_raises_and_retains_original(settings, tmp_path, monke
     assert path.read_bytes() == original
 
 
-@pytest.mark.parametrize("stage", ["article", "download", "parse"])
-def test_failed_publication_remains_pending_until_documents_succeed(settings, samples, stage):
+@pytest.mark.parametrize("stage", ["article", "download", "storage", "parse"])
+def test_failed_publication_remains_pending_until_documents_succeed(settings, samples, stage, tmp_path):
     _, source = settings
     sample = deepcopy(samples[0])
     key = MediaIdentityService.generate_record_key(source, sample)
-    record = {"record_key": key, "retry_listing": True, "extracted": sample}
+    context = {name: sample[name] for name in ("Title", "date.originalValue")}
+    record = {"record_key": key, "extracted": sample,
+              "source_record_id": sample["SourceRecordId"], "identity_fields": context}
     result = {"record_key": key, "status": "ACQUISITION_FAILED", "error": "Article unavailable"}
     if stage != "article":
+        saved = tmp_path / "publication.json"
+        saved.write_text("{}", encoding="utf-8")
+        record["detail_file_path"] = str(saved)
         result = {"record_key": key, "status": "INSERTED", "document_errors": [
             {"url": sample["PdfUrls"][0], "stage": stage, "error": "Document unavailable"}]}
     mediaTodoService.update_items(DATASET, [record], [result])
     [pending] = mediaTodoService.load_items(DATASET)
-    assert pending["kind"] == "list_only"
+    assert pending["kind"] == ("process" if stage == "parse" else "fetch")
     assert pending["record_key"] == key
+    assert pending["identity_fields"] == context
     mediaTodoService.update_items(DATASET, [record], [
         {"record_key": key, "status": "SKIPPED", "document_errors": []}])
     assert mediaTodoService.load_items(DATASET) == []
