@@ -58,7 +58,10 @@ def _candidate_keys(
     return [str(key) for key in keys if key]
 
 
-def _retry_item(acquired: dict[str, Any]) -> dict[str, Any] | None:
+def _retry_item(
+    acquired: dict[str, Any],
+    document_errors: list[dict[str, Any]] | None = None,
+) -> dict[str, Any] | None:
     """Keep what a later run needs to retry one failed item."""
 
     if acquired.get("retry_listing"):
@@ -66,6 +69,24 @@ def _retry_item(acquired: dict[str, Any]) -> dict[str, Any] | None:
 
     if acquired.get("discovery_retry_item"):
         return dict(acquired["discovery_retry_item"])
+
+    extracted = acquired.get("extracted") or {}
+    detail_url = acquired.get("detail_url") or extracted.get("SourceURL")
+    errors = document_errors if document_errors is not None else extracted.get("DocumentErrors", [])
+    # A saved article cannot repair a missing attachment by being parsed again.
+    # Fetch it through the ordinary article/downloader path. Parse-only failures
+    # below reuse the saved manifest and PDFs instead. Unstaged legacy errors
+    # are acquisition errors, matching the downloader's original error format.
+    if (detail_url and acquired.get("record_key")
+            and (acquired.get("error_stage") == "DOCUMENT_FETCH"
+                 or any(error.get("stage") != "parse" for error in errors))):
+        return {
+            "kind": "fetch",
+            "record_key": acquired["record_key"],
+            "detail_url": detail_url,
+            "source_record_id": acquired.get("source_record_id") or extracted.get("SourceRecordId"),
+            "identity_fields": acquired.get("identity_fields") or {},
+        }
 
     detail_file_path = acquired.get("detail_file_path")
 
@@ -75,12 +96,10 @@ def _retry_item(acquired: dict[str, Any]) -> dict[str, Any] | None:
             "record_key": acquired.get("record_key"),
             "detail_file_path": detail_file_path,
             "extracted": acquired.get("extracted"),
+            "source_record_id": acquired.get("source_record_id"),
+            "identity_fields": acquired.get("identity_fields") or {},
             **({"discovery_context": acquired["discovery_context"]} if acquired.get("discovery_context") else {}),
         }
-
-    detail_url = acquired.get("detail_url") or (
-        acquired.get("extracted") or {}
-    ).get("SourceURL")
 
     if detail_url and acquired.get("record_key"):
         return {
@@ -146,7 +165,7 @@ def update_items(
             (items.pop(key) for key in keys if key in items),
             {},
         )
-        item = _retry_item(acquired) or (dict(previous) if previous else None)
+        item = _retry_item(acquired, document_errors) or (dict(previous) if previous else None)
 
         if item is None or not keys:
             unretryable += 1

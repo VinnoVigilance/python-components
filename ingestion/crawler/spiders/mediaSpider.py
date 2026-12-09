@@ -1751,6 +1751,8 @@ class MediaSpider(scrapy.Spider):
             "detail_file_path": detail_file_path,
             "extracted": extracted_record,
             "discovery_retry_key": discovery_retry_key,
+            "source_record_id": source_record_id,
+            "identity_fields": dict(identity_fields or {}),
         }
 
         if prepare_record is not None:

@@ -2494,3 +2494,94 @@ sources:
       external_id: {field: SourceRecordId}
       record_key:
         fields: [source_name, dataset_name, SourceRecordId]
+
+  ATC_PH_RESOLUTIONS:
+    enabled: true
+    active: true
+    source_name: ATC_PH
+    dataset_name: ATC_PH_RESOLUTIONS
+    dataset_category: Regulatory
+    schedule: daily
+    date_order: YMD
+    source_page_url: https://atc.gov.ph/atc-resolutions/
+    url: https://atc.gov.ph/atc-resolutions/
+    acquisition:
+      type: crawler
+      spider: media
+      fetch_strategy: saved_html
+      download_method: BYPASS
+      crawler_settings:
+        concurrent_requests: 1
+        concurrent_requests_per_domain: 1
+        download_timeout: 120
+        retry_times: 3
+    bypass_config:
+      engine: stealth_browser
+      challenge: cloudflare
+      navigation_mode: safe_get
+      headless: false
+      timeout_seconds: 300
+      actions:
+        - action: wait
+          type: selector
+          selector: 'article ul.wp-block-latest-posts__list a.wp-block-latest-posts__post-title'
+          timeout: 90
+        - action: save_html
+          filename_pattern: '{source}_{list}_{timestamp}.html'
+      validation:
+        required_content: ['wp-block-latest-posts__post-title']
+        min_size_bytes: 1000
+    discovery:
+      strategy: list_detail
+      policy: full_scan
+      pagination: {type: none}
+      article:
+        link_selector: 'article ul.wp-block-latest-posts__list a.wp-block-latest-posts__post-title'
+        identity_fields:
+          Title: {source: link_text}
+          date.originalValue:
+            source: xpath
+            selectors: ['ancestor::li[1]//time[contains(@class, "wp-block-latest-posts__post-date")]/@datetime']
+    extraction:
+      SourceURL:
+        source: response_url
+      SourceRecordId:
+        source: response_url
+        extraction:
+          strategy: regex
+          pattern: '^https://atc\.gov\.ph/(.+?)/?(?:[?#].*)?$'
+      BodyOriginalValue:
+        selector: html
+        output: html
+      PdfUrls:
+        selector: 'article a.df-ui-download[href]'
+        output: attribute
+        attribute: href
+        multiple: true
+        required: true
+    detail_browser:
+      headless: false
+      navigation_mode: safe_get
+      timeout_seconds: 180
+      wait_selector: 'article a.df-ui-download[href]'
+    document_download:
+      required: true
+      manifest: true
+      failure_policy: retain_metadata
+      transport: browser
+      type: pdf
+      url_fields: [PdfUrls]
+      timeout_seconds: 180
+      retry: 3
+      max_size_bytes: 100000000
+      parser:
+        type: pdf
+        mode: text
+        require_text: true
+        ocr_empty_pages: true
+        ocr_fallback: {}
+    parser: {type: json}
+    identity:
+      external_id: {field: SourceRecordId}
+      record_key:
+        fields: [source_name, dataset_name, SourceRecordId]
