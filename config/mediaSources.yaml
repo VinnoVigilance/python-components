@@ -2494,3 +2494,210 @@ sources:
       external_id: {field: SourceRecordId}
       record_key:
         fields: [source_name, dataset_name, SourceRecordId]
+
+  ATC_PH_RESOLUTIONS:
+    enabled: true
+    active: true
+    source_name: ATC_PH
+    dataset_name: ATC_PH_RESOLUTIONS
+    dataset_category: Regulatory
+    schedule: daily
+    date_order: YMD
+    source_page_url: https://atc.gov.ph/atc-resolutions/
+    url: https://atc.gov.ph/atc-resolutions/
+    acquisition:
+      type: crawler
+      spider: media
+      fetch_strategy: saved_html
+      download_method: BYPASS
+      crawler_settings:
+        concurrent_requests: 1
+        concurrent_requests_per_domain: 1
+        download_timeout: 120
+        retry_times: 3
+    bypass_config:
+      engine: stealth_browser
+      challenge: cloudflare
+      navigation_mode: safe_get
+      headless: false
+      timeout_seconds: 300
+      actions:
+        - action: wait
+          type: selector
+          selector: 'article ul.wp-block-latest-posts__list a.wp-block-latest-posts__post-title'
+          timeout: 90
+        - action: execute_js
+          await: true
+          script: |
+            (async () => {
+              const rules = {
+                links: 'article ul.wp-block-latest-posts__list a.wp-block-latest-posts__post-title',
+                date: 'time.wp-block-latest-posts__post-date[datetime]',
+                content: 'article .entry-content',
+                assignment: /window\.option_df_\d+\s*=\s*(\{[\s\S]*?\})\s*;/g,
+                maxArticles: 500, attempts: 3, timeoutMs: 120000, delayMs: 1000,
+                retryDelaysMs: [15000, 45000]
+              };
+              const origin = location.origin;
+              const entries = [...document.querySelectorAll(rules.links)].map(link => ({
+                url: new URL(link.getAttribute('href'), location.href),
+                title: link.textContent.trim(),
+                date: link.closest('li')?.querySelector(rules.date)?.getAttribute('datetime')
+              }));
+              if (!entries.length || entries.length > rules.maxArticles
+                  || new Set(entries.map(entry => entry.url.href)).size !== entries.length) {
+                throw new Error('Missing, duplicate or excessive publication entries');
+              }
+              const output = document.createElement('main');
+              for (const entry of entries) {
+                if (entry.url.origin !== origin || entry.url.username || entry.url.password
+                    || !entry.title || !entry.date || Number.isNaN(Date.parse(entry.date))) {
+                  throw new Error('Invalid listing metadata: ' + entry.url.href);
+                }
+                let page;
+                let failure;
+                for (let attempt = 1; attempt <= rules.attempts; attempt++) {
+                  const controller = new AbortController();
+                  const timer = setTimeout(() => controller.abort(), rules.timeoutMs);
+                  const started = performance.now();
+                  try {
+                    const response = await fetch(entry.url.href, {
+                      credentials: 'same-origin', signal: controller.signal
+                    });
+                    if (!response.ok || response.url !== entry.url.href) {
+                      throw new Error('Article response ' + response.status + ': ' + entry.url.href
+                        + ' (attempt=' + attempt + '/' + rules.attempts
+                        + ', elapsedMs=' + Math.round(performance.now() - started)
+                        + ', cf-mitigated=' + (response.headers.get('cf-mitigated') || 'none')
+                        + ', cf-cache-status=' + (response.headers.get('cf-cache-status') || 'none')
+                        + ', content-type=' + (response.headers.get('content-type') || 'none')
+                        + ', redirected=' + response.redirected + ')');
+                    }
+                    const candidate = new DOMParser().parseFromString(await response.text(), 'text/html');
+                    if (!candidate.querySelector(rules.content)) {
+                      throw new Error('Article content missing: ' + entry.url.href);
+                    }
+                    page = candidate;
+                    break;
+                  } catch (error) {
+                    failure = error;
+                  } finally {
+                    clearTimeout(timer);
+                  }
+                  if (attempt < rules.attempts) {
+                    await new Promise(resolve => setTimeout(resolve, rules.retryDelaysMs[attempt - 1]));
+                  }
+                }
+                const urls = new Set();
+                if (page) try {
+                for (const script of page.querySelectorAll('article script')) {
+                  for (const match of script.textContent.matchAll(rules.assignment)) {
+                    const settings = JSON.parse(match[1]);
+                    if (typeof settings.source !== 'string' || !settings.source.trim()) {
+                      throw new Error('Viewer PDF source missing: ' + entry.url.href);
+                    }
+                    const pdf = new URL(settings.source, entry.url.href);
+                    if (pdf.origin !== origin || pdf.username || pdf.password
+                        || !/\.pdf$/i.test(pdf.pathname)) {
+                      throw new Error('Unexpected viewer PDF URL: ' + pdf.href);
+                    }
+                    urls.add(pdf.href);
+                  }
+                }
+                } catch (error) {
+                  failure = error;
+                  urls.clear();
+                }
+                const row = document.createElement('article');
+                row.dataset.atcPublication = 'true';
+                row.dataset.sourceUrl = entry.url.href;
+                row.dataset.sourceRecordId = entry.url.pathname.replace(/^\/|\/$/g, '');
+                row.dataset.published = entry.date;
+                if (!urls.size) {
+                  row.dataset.acquisitionError = String(failure || 'No viewer PDFs found');
+                }
+                const heading = document.createElement('h1');
+                heading.className = 'atc-title';
+                heading.textContent = entry.title;
+                row.append(heading);
+                // Preserve fetched HTML as inert text; never execute article scripts.
+                const original = document.createElement('pre');
+                original.className = 'atc-original';
+                original.textContent = page ? page.documentElement.outerHTML : '';
+                row.append(original);
+                for (const url of urls) {
+                  const link = document.createElement('a');
+                  link.dataset.atcPdf = 'true';
+                  link.href = url;
+                  link.textContent = url;
+                  row.append(link);
+                }
+                output.append(row);
+                await new Promise(resolve => setTimeout(resolve, rules.delayMs));
+              }
+              output.dataset.atcComplete = 'true';
+              output.dataset.atcCount = String(entries.length);
+              document.body.replaceChildren(output);
+              return entries.length;
+            })()
+        - action: wait
+          type: selector
+          selector: 'main[data-atc-complete="true"] > article[data-atc-publication]'
+          timeout: 10
+        - action: save_html
+          filename_pattern: '{source}_{list}_{timestamp}.html'
+      validation:
+        required_content: ['data-atc-complete="true"', 'data-atc-publication=']
+        min_size_bytes: 1000
+    discovery:
+      strategy: list_only
+      policy: full_scan
+      pagination: {type: none}
+      article:
+        row_selector: 'main[data-atc-complete="true"] > article[data-atc-publication]'
+        identity_fields:
+          # parse_detail sets the response URL first; restore each article URL here.
+          SourceURL: {source: xpath, selectors: ['./@data-source-url']}
+          SourceRecordId: {source: xpath, selectors: ['./@data-source-record-id']}
+          Title: {source: xpath, selectors: ['./h1/text()']}
+          date.originalValue: {source: xpath, selectors: ['./@data-published']}
+    extraction:
+      BodyOriginalValue:
+        selector: 'pre.atc-original'
+      AcquisitionError:
+        selector: 'article[data-atc-publication]'
+        output: attribute
+        attribute: data-acquisition-error
+      PdfUrls:
+        selector: 'a[data-atc-pdf]'
+        output: attribute
+        attribute: href
+        multiple: true
+        # Missing PDFs reach document_download.required and the existing pending queue.
+    detail_browser:
+      headless: false
+      navigation_mode: safe_get
+      timeout_seconds: 180
+      # The attachment browser opens the original index, not the prepared HTML.
+      wait_selector: 'article ul.wp-block-latest-posts__list a.wp-block-latest-posts__post-title'
+    document_download:
+      required: true
+      manifest: true
+      failure_policy: retain_metadata
+      transport: browser
+      type: pdf
+      url_fields: [PdfUrls]
+      timeout_seconds: 180
+      retry: 3
+      max_size_bytes: 100000000
+      parser:
+        type: pdf
+        mode: text
+        require_text: true
+        ocr_empty_pages: true
+        ocr_fallback: {}
+    parser: {type: json}
+    identity:
+      external_id: {field: SourceRecordId}
+      record_key:
+        fields: [source_name, dataset_name, SourceRecordId]
