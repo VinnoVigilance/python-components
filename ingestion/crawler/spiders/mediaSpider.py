@@ -654,7 +654,7 @@ class MediaSpider(scrapy.Spider):
         service.stop_after_known = (
             self.group_known_stop
             and "detail_urls" not in group
-            and ("link_selector" not in group or group.get("verify_date_order", False))
+            and "link_selector" not in group
         )
         if "detail_urls" in group:
             for url in group["detail_urls"]:
@@ -668,7 +668,6 @@ class MediaSpider(scrapy.Spider):
             self.group_seen_urls = set()
             self.group_seen_pages = set()
             self.group_seen_page_urls = set()
-            self.group_last_date = None
             yield scrapy.Request(
                 group["url"], callback=self.parse_html_listing_group,
                 errback=self.html_listing_group_failed,
@@ -721,9 +720,9 @@ class MediaSpider(scrapy.Spider):
             raise ValueError("Article URL is missing")
         base = self.discovery_config["article_base_url"]
         parsed = urlsplit(urljoin(base, href))
-        origins = self.discovery_config.get("allowed_origins", [base])
-        allowed = {(urlsplit(value).scheme, urlsplit(value).netloc) for value in origins}
-        if (parsed.scheme, parsed.netloc) not in allowed or parsed.username or parsed.password:
+        origin = urlsplit(base)
+        if ((parsed.scheme, parsed.netloc) != (origin.scheme, origin.netloc)
+                or parsed.username or parsed.password):
             raise ValueError(f"Unexpected article host: {parsed.netloc}")
         url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", ""))
         if not self._extract_source_record_id(url):
@@ -888,33 +887,6 @@ class MediaSpider(scrapy.Spider):
             return
         seen_urls.update(new_urls)
 
-        # Like JSON listing groups, HTML groups may use the known-record
-        # boundary only while observed dates remain newest first. There is no
-        # age cutoff. An unverifiable order falls back to scanning the group.
-        if self.discovery_service.stop_after_known and group.get("verify_date_order"):
-            try:
-                rows = response.css(group["row_selector"])
-                dated_urls = {}
-                previous = self.group_last_date
-                if not rows:
-                    raise ValueError("Ordered listing has no rows")
-                for row in rows:
-                    href = row.css(f'{group["row_link_selector"]}::attr(href)').get()
-                    url = self._listing_group_url(response.urljoin(href or ""))
-                    text = " ".join(row.css(group["date_selector"]).xpath("string(.)").getall()).strip()
-                    published = datetime.strptime(text, group["date_format"]).date()
-                    if previous is not None and published > previous:
-                        raise ValueError("Listing dates are not newest first")
-                    previous = published
-                    dated_urls[url] = published
-                if set(dated_urls) != set(urls):
-                    raise ValueError("Listing links and dated rows do not match")
-                self.group_last_date = previous
-            except (KeyError, TypeError, ValueError) as exc:
-                self.logger.warning("Listing order could not be verified, scanning the rest of %s: %s", response.url, exc)
-                self.discovery_service.stop_after_known = False
-                self.discovery_service.consecutive_known_records = 0
-
         if group.get("include_page"):
             request, stop = self._discover_detail(response.url)
             if request is not None:
@@ -923,21 +895,14 @@ class MediaSpider(scrapy.Spider):
                 return
 
         for url in new_urls:
-            request, stop = self._discover_detail(
-                url, count_duplicate_known=self.discovery_service.stop_after_known,
-            )
+            request, stop = self._discover_detail(url)
             if request is not None:
                 yield request
             if stop:
-                if self.discovery_service.stop_reason == "KNOWN_THRESHOLD_REACHED":
-                    self.group_stopped_early = True
-                    yield from self._finish_html_listing_group(index)
                 return
 
         if pagination:
-            links = (response.xpath(pagination["selector"])
-                     if pagination.get("selector_type") == "xpath"
-                     else response.css(pagination["selector"]))
+            links = response.css(pagination["selector"])
             if len(links) > 1:
                 self.discovery_service.mark_discovery_failure("INVALID_HTML_LISTING_GROUP_NEXT")
                 yield from self._finish_html_listing_group(index)
@@ -1334,7 +1299,7 @@ class MediaSpider(scrapy.Spider):
             dont_filter=True,
         )
 
-    def _discover_detail(self, detail_url, link_node=None, *, count_duplicate_known=False):
+    def _discover_detail(self, detail_url, link_node=None):
         """Apply shared identity and selection rules to one discovered detail URL."""
         try:
             source_record_id = self._extract_source_record_id(detail_url)
@@ -1359,16 +1324,6 @@ class MediaSpider(scrapy.Spider):
         # KNOWN counters.
         if record_key in self.seen_record_keys:
             self.logger.debug("Duplicate media link ignored | key=%s", record_key)
-            if count_duplicate_known:
-                try:
-                    # A duplicate across archive groups still contributes to
-                    # this group's boundary, without duplicating global counts
-                    # or selecting the same detail twice.
-                    _, stop = self.discovery_service.check_record_key(record_key, count_discovery=False)
-                    return None, stop
-                except Exception as exc:
-                    self.discovery_service.record_identity_failure()
-                    self.logger.warning("Could not check duplicate media key=%s: %s", record_key, exc)
             return None, False
         self.seen_record_keys.add(record_key)
 
