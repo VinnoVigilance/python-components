@@ -602,15 +602,6 @@ def crawl_source(
         handler = "ingestion.crawler.chromeDownloadHandler.ChromeDownloadHandler"
         handlers = settings.getdict("DOWNLOAD_HANDLERS")
         settings.set("DOWNLOAD_HANDLERS", {**handlers, "http": handler, "https": handler})
-    elif crawler_settings.get("transport") == "browser":
-        settings.set("BROWSER_NAVIGATION", acquisition_config["browser_navigation"])
-        handler = "ingestion.crawler.browserDownloadHandler.BrowserDownloadHandler"
-        handlers = settings.getdict("DOWNLOAD_HANDLERS")
-        settings.set("DOWNLOAD_HANDLERS", {**handlers, "http": handler, "https": handler})
-        # One browser cannot navigate concurrently, even across different hosts.
-        settings.set("CONCURRENT_REQUESTS", 1)
-        settings.set("CONCURRENT_REQUESTS_PER_DOMAIN", 1)
-        settings.set("COOKIES_ENABLED", False)  # Chrome owns its session cookies.
 
     process = CrawlerProcess(
         settings=settings,
