@@ -2488,8 +2488,8 @@ sources:
         fields: [source_name, dataset_name, SourceRecordId]
 
   INQUIRER_NET:
-    enabled: false
-    active: false
+    enabled: true
+    active: true
     source_name: INQUIRER_NET
     dataset_name: INQUIRER_NET
     dataset_category: Media
