@@ -2487,11 +2487,11 @@ sources:
       record_key:
         fields: [source_name, dataset_name, SourceRecordId]
 
-  INQUIRER_NET_NEWS:
+  INQUIRER_NET:
     enabled: false
     active: false
     source_name: INQUIRER_NET
-    dataset_name: INQUIRER_NET_NEWS
+    dataset_name: INQUIRER_NET
     dataset_category: Media
     schedule: daily
     date_order: DMY
@@ -2500,10 +2500,9 @@ sources:
     acquisition:
       type: crawler
       spider: media
-      fetch_strategy: direct
+      fetch_strategy: saved_html
       download_method: BYPASS
       crawler_settings:
-        transport: browser
         concurrent_requests: 1
         concurrent_requests_per_domain: 1
         download_delay: 2
@@ -2511,59 +2510,60 @@ sources:
         download_timeout: 120
         retry_times: 2
         retry_http_codes: [403, 408, 429, 500, 502, 503, 504]
-        retry_backoff_statuses: [403, 429, 521, 522, 524]
-        retry_backoff_delays: [60, 600, 1800]
-        retry_backoff_exceptions: true
-      browser_navigation:
-        headless: false
-        timeout_seconds: 45
-        max_consecutive_failures: 5
-        allowed_origins: &inquirer_origins
-          - https://newsinfo.inquirer.net
-          - https://business.inquirer.net
-          - https://globalnation.inquirer.net
-        pages:
-          - url_pattern: '^https://(?:newsinfo|business|globalnation)\.inquirer\.net/category/'
-            ready_selector: '#inq-channel-left #ch-ls-box'
-          - url_pattern: '^https://(?:newsinfo|business|globalnation)\.inquirer\.net/[0-9]+/'
-            ready_selector: '#FOR_target_content > p'
+      allow_partial_listings: true
+    bypass_config:
+      engine: stealth_browser
+      headless: false
+      timeout_seconds: 120
+      actions:
+        - action: save_paginated_html
+          pagination_type: next_link
+          next_selector_type: xpath
+          next_selector: '//*[@id="ch-more-news"]/a[normalize-space(.)="Next"]'
+          content_selector: '#inq-channel-left'
+          item_link_selector: '#inq-channel-left #ch-ls-head h2 a'
+          wait_selector: '#inq-channel-left #ch-ls-box'
+          wait_timeout: 120
+          delay_seconds: 2
+          max_pages: 10000
+          filename_pattern: '{source}_{list}_{timestamp}.html'
+          page_attempts: 3
+          page_retry_delay_seconds: 5
+      validation:
+        required_content: ['data-bypass-pagination-complete="true"', 'data-listing-url=', 'ch-ls-box']
+        min_size_bytes: 1000
+        partial_required_content: ['data-bypass-pagination-complete="false"', 'data-listing-url=', 'ch-ls-box']
+    detail_fetch_strategy: browser
+    detail_browser:
+      headless: false
+      timeout_seconds: 120
+      wait_selector: '#FOR_target_content > p'
+    storage:
+      save_detail_pages: true
+      reuse_saved_detail_pages: false
+      minimum_detail_size_bytes: 1000
     discovery:
-      strategy: listing_groups
+      strategy: list_detail
       policy: full_scan
-      article_base_url: https://newsinfo.inquirer.net/
-      allowed_origins: *inquirer_origins
-      groups:
-        - &inquirer_archive
-          url: https://newsinfo.inquirer.net/category/inquirer-headlines/nation
-          page_selector: '#inq-channel-left #ch-ls-box'
-          link_selector: '#inq-channel-left #ch-ls-head h2 a'
-          row_selector: '#inq-channel-left #ch-ls-box'
-          row_link_selector: '#ch-ls-head h2 a'
-          date_selector: '#ch-postdate span:first-child'
-          date_format: '%B %d, %Y'
-          verify_date_order: true
-          pagination:
-            type: next_link
-            selector_type: xpath
-            selector: '//*[@id="ch-more-news"]/a[normalize-space(.)="Next"]'
-        - <<: *inquirer_archive
-          url: https://newsinfo.inquirer.net/category/latest-stories/nation-latest-stories
-        - <<: *inquirer_archive
-          url: https://newsinfo.inquirer.net/category/inquirer-headlines/metro
-        - <<: *inquirer_archive
-          url: https://newsinfo.inquirer.net/category/latest-stories/metro-latest-stories
-        - <<: *inquirer_archive
-          url: https://newsinfo.inquirer.net/category/regions-latest-stories
-        - <<: *inquirer_archive
-          url: https://business.inquirer.net/category/latest-stories
-        - <<: *inquirer_archive
-          url: https://globalnation.inquirer.net/category/latest-stories
+      archive_urls:
+        - https://newsinfo.inquirer.net/category/inquirer-headlines/nation
+        - https://newsinfo.inquirer.net/category/latest-stories/nation-latest-stories
+        - https://newsinfo.inquirer.net/category/inquirer-headlines/metro
+        - https://newsinfo.inquirer.net/category/latest-stories/metro-latest-stories
+        - https://newsinfo.inquirer.net/category/regions-latest-stories
+        - https://business.inquirer.net/category/latest-stories
+        - https://globalnation.inquirer.net/category/latest-stories
+      pagination: {type: none}
+      article:
+        link_selector: '#inq-channel-left #ch-ls-head h2 a'
     discovery_by_mode:
       INITIAL:
         policy: full_scan
+        skip_known_details: false
       INCREMENTAL:
         policy: stop_after_known
-        threshold: 20
+        skip_known_details: true
+        threshold: 10
     extraction:
       SourceURL: {source: response_url}
       SourceRecordId:

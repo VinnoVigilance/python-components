@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pytest
+import yaml
 
 from ingestion.bypassCollector.actions.saveAction import SavePaginatedHtmlAction
 from ingestion.bypassCollector.collector import BypassCollector
@@ -10,6 +11,10 @@ from ingestion.bypassCollector.collector import BypassCollector
 pytestmark = pytest.mark.unit
 
 BASE = "https://archive.example/news"
+
+INQUIRER = yaml.safe_load((Path(__file__).resolve().parents[3] / "config/mediaSources.yaml").read_text(
+    encoding="utf-8"))["sources"]["INQUIRER_NET"]
+
 
 class Browser:
     def __init__(self, failures=0):
@@ -118,3 +123,26 @@ def test_collector_keeps_complete_only_callers_compatible(tmp_path, monkeypatch,
         assert result.continuation_url == BASE + "/page/2"
     else:
         assert result is None
+
+
+@pytest.mark.parametrize("archive", INQUIRER["discovery"]["archive_urls"])
+def test_inquirer_yaml_follows_real_archive_url_formats(tmp_path, monkeypatch, archive):
+    browser = Browser()
+    browser.url = archive
+    next_url = archive + "/page/2"
+    def html():
+        page = 2 if browser.url == next_url else 1
+        next_link = f'<div id="ch-more-news"><a href="{next_url}">Next</a></div>' if page == 1 else ""
+        return (f'<html><div id="inq-channel-left"><div id="ch-ls-box">'
+                f'<div id="ch-ls-head"><h2><a href="https://newsinfo.inquirer.net/{page}/story">'
+                f'{page}</a></h2></div></div></div>{next_link}</html>')
+    monkeypatch.setattr(browser, "getHtml", html)
+    action = {**INQUIRER["bypass_config"]["actions"][-1], "delay_seconds": 0}
+    _, context = setup(tmp_path)
+    context["url"] = archive
+    assert SavePaginatedHtmlAction().execute(action, context, browser)
+    assert browser.calls == [next_url]
+    assert context["paginationOutcome"]["page_count"] == 2
+    saved = Path(context["savedFile"]).read_text(encoding="utf-8")
+    assert "https://newsinfo.inquirer.net/1/story" in saved
+    assert "https://newsinfo.inquirer.net/2/story" in saved
