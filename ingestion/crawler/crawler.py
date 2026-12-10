@@ -570,14 +570,6 @@ def crawl_source(
 
     if is_media:
 
-        for option, setting in (
-            ("retry_backoff_statuses", "MEDIA_RETRY_BACKOFF_STATUSES"),
-            ("retry_backoff_delays", "MEDIA_RETRY_BACKOFF_DELAYS"),
-            ("retry_backoff_exceptions", "MEDIA_RETRY_BACKOFF_EXCEPTIONS"),
-        ):
-            if option in crawler_settings:
-                settings.set(setting, crawler_settings[option])
-
         settings.set(
             "DOWNLOADER_MIDDLEWARES",
             {
