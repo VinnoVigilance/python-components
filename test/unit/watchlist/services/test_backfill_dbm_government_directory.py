@@ -80,7 +80,7 @@ def test_dry_run_writes_raw_jsonl_without_loader(monkeypatch, tmp_path):
     result = backfill.run_edition(2020, ({}, [{"name": "José"}], tmp_path / "source.pdf"),
                                  dry_run=True, jsonl_dir=tmp_path / "output")
     assert result["status"] == "PARSED"
-    assert (tmp_path / "output/2020.jsonl").read_text() == '{"name": "José"}\n'
+    assert (tmp_path / "output/2020.jsonl").read_text(encoding="utf-8") == '{"name": "José"}\n'
     loader.assert_not_called()
 
 

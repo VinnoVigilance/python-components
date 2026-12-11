@@ -1721,8 +1721,6 @@ sources:
       article:
         link_selector: "#blog-full-width h3.blogpost-title a, #blog-full-width table td[align='justify'] > a"
 
-        # DOJ regenerates the newsid query token on every listing request.
-        # Published date + normalized title stays stable for the same article.
         identity_fields:
           ListingPublishedDate:
             source: xpath
@@ -2390,8 +2388,6 @@ sources:
             type: next_link
             selector: 'nav.usa-pagination a[aria-label="Next page"]'
 
-    # Scan every listing to retain late/backdated additions. Daily collection
-    # skips known articles; INITIAL refreshes them to discover content changes.
     discovery_by_mode:
       INITIAL: {policy: full_scan, skip_known_details: false}
       INCREMENTAL: {policy: full_scan, skip_known_details: true}
@@ -2485,11 +2481,140 @@ sources:
         ocr_empty_pages: true
         ocr_fallback: {}
 
-    # The existing portable manifest retains article fields, original HTML,
-    # and durable PDF references; every release remains one publication.
     parser: {type: json}
-    # PressReleaseNumber is an optional additional source reference; retain
-    # the office-qualified URL path as the stable publication identity.
+    identity:
+      external_id: {field: SourceRecordId}
+      record_key:
+        fields: [source_name, dataset_name, SourceRecordId]
+
+  INQUIRER_NET:
+    enabled: true
+    active: true
+    source_name: INQUIRER_NET
+    dataset_name: INQUIRER_NET
+    dataset_category: Media
+    schedule: daily
+    date_order: DMY
+    source_page_url: https://www.inquirer.net/
+    url: https://newsinfo.inquirer.net/category/inquirer-headlines/nation
+    acquisition:
+      type: crawler
+      spider: media
+      fetch_strategy: saved_html
+      download_method: BYPASS
+      crawler_settings:
+        concurrent_requests: 1
+        concurrent_requests_per_domain: 1
+        download_delay: 2
+        randomize_download_delay: true
+        download_timeout: 120
+        retry_times: 2
+        retry_http_codes: [403, 408, 429, 500, 502, 503, 504]
+      allow_partial_listings: true
+    bypass_config:
+      engine: stealth_browser
+      headless: false
+      timeout_seconds: 120
+      actions:
+        - action: save_paginated_html
+          pagination_type: next_link
+          next_selector_type: xpath
+          next_selector: '//*[@id="ch-more-news"]/a[normalize-space(.)="Next"]'
+          content_selector: '#inq-channel-left'
+          item_link_selector: '#inq-channel-left #ch-ls-head h2 a'
+          wait_selector: '#inq-channel-left #ch-ls-box'
+          wait_timeout: 120
+          delay_seconds: 2
+          max_pages: 10000
+          filename_pattern: '{source}_{list}_{timestamp}.html'
+          page_attempts: 3
+          page_retry_delay_seconds: 5
+      validation:
+        required_content: ['data-bypass-pagination-complete="true"', 'data-listing-url=', 'ch-ls-box']
+        min_size_bytes: 1000
+        partial_required_content: ['data-bypass-pagination-complete="false"', 'data-listing-url=', 'ch-ls-box']
+    detail_fetch_strategy: browser
+    detail_browser:
+      headless: false
+      timeout_seconds: 120
+      wait_selector: '#FOR_target_content > p'
+    storage:
+      save_detail_pages: true
+      reuse_saved_detail_pages: false
+      minimum_detail_size_bytes: 1000
+    discovery:
+      strategy: list_detail
+      policy: full_scan
+      archive_urls:
+        - https://newsinfo.inquirer.net/category/inquirer-headlines/nation
+        - https://newsinfo.inquirer.net/category/latest-stories/nation-latest-stories
+        - https://newsinfo.inquirer.net/category/inquirer-headlines/metro
+        - https://newsinfo.inquirer.net/category/latest-stories/metro-latest-stories
+        - https://newsinfo.inquirer.net/category/regions-latest-stories
+        - https://business.inquirer.net/category/latest-stories
+        - https://globalnation.inquirer.net/category/latest-stories
+      pagination: {type: none}
+      article:
+        link_selector: '#inq-channel-left #ch-ls-head h2 a'
+    discovery_by_mode:
+      INITIAL:
+        policy: full_scan
+        skip_known_details: false
+      INCREMENTAL:
+        policy: stop_after_known
+        skip_known_details: true
+        threshold: 10
+    extraction:
+      SourceURL: {source: response_url}
+      SourceRecordId:
+        source: response_url
+        extraction:
+          strategy: regex
+          pattern: '^https://((?:newsinfo|business|globalnation)\.inquirer\.net/[0-9]+)(?:/|$)'
+      Title:
+        selector: 'meta[property="og:title"]'
+        output: attribute
+        attribute: content
+        required: true
+      BodyText:
+        selector_type: xpath
+        selector: '//*[@id="FOR_target_content"]/*[self::p or self::h2 or self::h3 or self::ul or self::ol or self::blockquote]'
+        join_with: "\n\n"
+        required: true
+      PublishedAtRaw:
+        selector: 'meta[property="article:published_time"]'
+        output: attribute
+        attribute: content
+        required: true
+      date.originalValue:
+        selector: 'meta[property="article:published_time"]'
+        output: attribute
+        attribute: content
+        required: true
+        extraction:
+          strategy: regex
+          pattern: '^[A-Za-z]{3}, ([0-9]{1,2} [A-Za-z]{3} [0-9]{4}) '
+      AuthorName: {selector: 'meta[name="author"]', output: attribute, attribute: content}
+      AuthorNames:
+        selector: '#art_author a[href*="/byline/"]'
+        output: text
+        multiple: true
+      BodyTextPrepared:
+        selector_type: xpath
+        selector: >-
+          //*[@id="FOR_target_content"]/*[
+            self::p or self::h2 or self::h3 or self::ul or self::ol or self::blockquote
+          ][not(self::p[
+            starts-with(normalize-space(.), "READ:")
+            and count(.//a)=1
+            and normalize-space(.)=concat("READ: ", normalize-space(.//a))
+          ])]
+        join_with: "\n\n"
+        required: true
+      Summary: {selector: 'meta[name="description"]', output: attribute, attribute: content}
+      FeaturedImageUrl: {selector: 'meta[property="og:image"]', output: attribute, attribute: content}
+    required_article_fields: [Title, BodyText, date.originalValue]
+    parser: {type: html}
     identity:
       external_id: {field: SourceRecordId}
       record_key:

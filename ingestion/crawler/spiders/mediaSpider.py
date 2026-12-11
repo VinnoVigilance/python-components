@@ -721,7 +721,8 @@ class MediaSpider(scrapy.Spider):
         base = self.discovery_config["article_base_url"]
         parsed = urlsplit(urljoin(base, href))
         origin = urlsplit(base)
-        if (parsed.scheme, parsed.netloc) != (origin.scheme, origin.netloc):
+        if ((parsed.scheme, parsed.netloc) != (origin.scheme, origin.netloc)
+                or parsed.username or parsed.password):
             raise ValueError(f"Unexpected article host: {parsed.netloc}")
         url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", ""))
         if not self._extract_source_record_id(url):
@@ -1701,6 +1702,9 @@ class MediaSpider(scrapy.Spider):
         try:
             extracted_record = (self._extract_record(response) if extracted_record is None
                                 else dict(extracted_record))
+            if (source_record_id and extracted_record.get("SourceRecordId")
+                    and source_record_id != extracted_record["SourceRecordId"]):
+                raise ValueError("Detail response identity differs from the discovered publication")
 
         except Exception as error:
             self.logger.exception(

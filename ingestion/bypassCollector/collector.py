@@ -4,13 +4,25 @@ Main BypassCollector orchestrator.
 
 import logging
 import shutil
+from dataclasses import dataclass
 from pathlib import Path
 from datetime import datetime
-from typing import Dict, Any, Optional
+from typing import Callable, Dict, Any, Optional
 
 from ingestion.bypassCollector.engines.stealthBrowserEngine import StealthBrowserEngine
 from ingestion.bypassCollector.actionExecutor import ActionExecutor
 logger = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class BypassCollectionResult:
+    """A validated artifact and its optional pagination continuation."""
+
+    file_path: Path
+    status: str = "complete"
+    page_count: int | None = None
+    continuation_url: str | None = None
+    error: str | None = None
 
 
 class BypassCollector:
@@ -59,14 +71,19 @@ class BypassCollector:
         self.actionExecutor = ActionExecutor()
     
     def collect(self, config: Dict[str, Any]) -> Optional[Path]:
-        """
-        Collect artifact from protected source.
-        
-        Args:
-            config: Full source config from WATCHLIST_CONFIGS
-            
-        Returns:
-            Path to saved artifact or None if failed
+        """Return only complete artifacts for existing callers."""
+        result = self.collect_result(config)
+        return result.file_path if result is not None and result.status == "complete" else None
+
+    def collect_result(
+        self, config: Dict[str, Any], *, allow_partial: bool = False,
+        page_callback: Callable[[str, str], bool] | None = None,
+    ) -> Optional[BypassCollectionResult]:
+        """Collect an artifact; a Next-link callback returns whether to keep paging.
+
+        The callback receives the validated page URL and HTML, once per page.
+        A False result completes the caller's requested discovery boundary.
+        It is a runtime dependency, never executable code from configuration.
         """
         
         bypassConfig = config.get("bypass_config", {})
@@ -76,7 +93,9 @@ class BypassCollector:
             "source_name": config.get("source_name", "UNKNOWN"),
             "list_name": config.get("list_name", "UNKNOWN"),
             "url": config.get("url"),
-            "outputDir": self._buildOutputDir(config)
+            "outputDir": self._buildOutputDir(config),
+            "allowPartial": allow_partial,
+            "pageCallback": page_callback,
         }
         
         # Initialize engine
@@ -108,6 +127,19 @@ class BypassCollector:
                 if not actions:
                     logger.error("No actions defined in bypass_config")
                     return None
+                if page_callback is not None and (
+                    actions[-1].get("action") != "save_paginated_html"
+                    or actions[-1].get("pagination_type", "query") != "next_link"
+                ):
+                    logger.error("A page callback requires a final Next-link save action")
+                    return None
+                if (allow_partial or page_callback is not None) and any(
+                    action.get("action") == "save_paginated_html"
+                    and action.get("pagination_type", "query") == "next_link"
+                    for action in actions[:-1]
+                ):
+                    logger.error("Partial pagination saving must be the final collection action")
+                    return None
                 
                 success = self.actionExecutor.executeActions(
                     actions,
@@ -124,11 +156,20 @@ class BypassCollector:
                     context,
                     bypassConfig
                 ):
-                    logger.info("Collection successful")
                     savedFile = context.get("savedFile")
                     
                     if savedFile:
-                        return Path(savedFile)
+                        outcome = context.get("paginationOutcome", {})
+                        status = outcome.get("status", "complete")
+                        if status == "partial" and not allow_partial:
+                            return None
+                        logger.info("Collection saved with status %s", status)
+                        return BypassCollectionResult(
+                            file_path=Path(savedFile), status=status,
+                            page_count=outcome.get("page_count"),
+                            continuation_url=outcome.get("continuation_url"),
+                            error=outcome.get("error"),
+                        )
                 
                 return None
         except Exception as e:
@@ -302,6 +343,8 @@ class BypassCollector:
         
         # Content validation
         requiredContent = validation.get("required_content", [])
+        if context.get("paginationOutcome", {}).get("status") == "partial":
+            requiredContent = validation.get("partial_required_content", requiredContent)
         
         if requiredContent:
             try:

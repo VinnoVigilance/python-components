@@ -9,7 +9,11 @@ from itertools import chain, islice
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import perf_counter
-from typing import Any
+from typing import Any, Callable
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+from scrapy.http import HtmlResponse
 
 from infrastructure.database.connection import (
     connection_pool,
@@ -30,7 +34,9 @@ from ingestion.crawler.interface import (
 
 from ingestion.crawler.models import (
     CrawlerTask,
+    CrawlResult,
 )
+from ingestion.crawler.spiders.savedHtmlMediaSpider import SavedHtmlMediaSpider
 
 from repositories.adverseMedia import (
     mediaRepository,
@@ -327,12 +333,24 @@ class MediaAcquisitionService:
                 "kind": "acquisition", "record_key": mediaTodoService.ACQUISITION_KEY,
                 "mode": acquisition_mode, "url": source_url,
             }])
-            source_result = self._acquire_source(
-                source_config=source_config, acquisition_type=acquisition_type,
-                source_id=source_id, dataset_id=dataset_id, mode=acquisition_mode,
-                discovery_policy="full_scan" if pending_acquisition else discovery_policy,
-                known_threshold=known_threshold,
-            )
+            if mode == "RETRY" and acquisition_config.get("allow_partial_listings"):
+                source_result = self._acquire_todo_items(
+                    source_config=source_config, source_id=source_id, dataset_id=dataset_id,
+                    resume_acquisition=True,
+                )
+            else:
+                source_result = self._acquire_source(
+                    source_config=source_config, acquisition_type=acquisition_type,
+                    source_id=source_id, dataset_id=dataset_id, mode=acquisition_mode,
+                    discovery_policy="full_scan" if pending_acquisition else discovery_policy,
+                    known_threshold=known_threshold,
+                    listing_items=(
+                        [item for item in mediaTodoService.load_items(dataset_name)
+                         if item.get("kind") in {"listing_segment", "listing_continuation"}]
+                        if pending_acquisition and acquisition_config.get("allow_partial_listings")
+                        else None
+                    ),
+                )
         elif api_items:
             source_result = self._collect_api_source(
                 source_config, source_id, dataset_id, False, known_threshold,
@@ -360,7 +378,8 @@ class MediaAcquisitionService:
         source_missing_detail_count = source_result.missing_detail_count
         pending_records = []
         additional_spool_paths = []
-        if mode == "RETRY" and (full_acquisition or api_items):
+        if (mode == "RETRY" and (full_acquisition or api_items)
+                and not acquisition_config.get("allow_partial_listings")):
             pending_result = self._acquire_todo_items(
                 source_config=source_config, source_id=source_id, dataset_id=dataset_id,
             )
@@ -646,6 +665,8 @@ class MediaAcquisitionService:
         mode: str,
         discovery_policy: str,
         known_threshold: int,
+        listing_items: list[dict[str, Any]] | None = None,
+        detail_items: list[dict[str, Any]] | None = None,
     ) -> MediaSourceAcquisitionResult:
 
         if acquisition_type == "crawler":
@@ -674,6 +695,8 @@ class MediaAcquisitionService:
                         "url"
                     ],
                     mode=mode,
+                    listing_items=listing_items,
+                    detail_items=detail_items,
                 )
             )
 
@@ -746,6 +769,7 @@ class MediaAcquisitionService:
                         False,
                     )
                 ),
+                discovery_complete=getattr(crawl_result, "discovery_complete", None),
                 record_spool_path=getattr(crawl_result, "record_spool_path", None),
                 record_spool_manifest_path=getattr(
                     crawl_result, "record_spool_manifest_path", None
@@ -779,12 +803,17 @@ class MediaAcquisitionService:
         source_config: dict[str, Any],
         source_id: int,
         dataset_id: int,
+        resume_acquisition: bool = False,
     ) -> MediaSourceAcquisitionResult:
         """Rebuild records for to-do items: saved files as-is, failed pages fetched again."""
 
         dataset_name = source_config["dataset_name"]
         items = [item for item in mediaTodoService.load_items(dataset_name)
                  if item.get("kind") not in {"acquisition", "api_page"}]
+        spool_scope = "retry"
+        pending_kind = mediaTodoService.pending_kind()
+        if pending_kind != mediaTodoService.MEDIA_TODO_KIND:
+            spool_scope += "_" + pending_kind.replace("/", "_").replace("-", "_")
 
         records = [
             {
@@ -811,6 +840,31 @@ class MediaAcquisitionService:
         discovery_items.extend(item["discovery_context"] for item in items
                                if item["kind"] == "process" and item.get("discovery_context")
                                and not Path(item["detail_file_path"]).is_file())
+
+        listing_items = [item for item in items
+                         if item["kind"] in {"listing_segment", "listing_continuation"}]
+        if listing_items or resume_acquisition:
+            if discovery_items:
+                raise ValueError("Browser listing recovery cannot mix other discovery retry types")
+            listing_result = MediaAcquisitionService._acquire_source(
+                source_config=source_config, acquisition_type="crawler",
+                source_id=source_id, dataset_id=dataset_id,
+                mode="INITIAL" if resume_acquisition else "RETRY",
+                discovery_policy="full_scan", known_threshold=1,
+                listing_items=listing_items, detail_items=fetch_items,
+            )
+            listing_records = listing_result.records
+            listing_result.records = records + list(listing_records)
+            close_records = getattr(listing_records, "close", None)
+            if callable(close_records):
+                close_records()
+            listing_result.discovered_count += len(records)
+            listing_result.new_count += len(records)
+            listing_result.selected_detail_count += len(records)
+            listing_result.completed_safely &= not any(
+                record.get("failed") for record in listing_result.records
+            )
+            return listing_result
 
         crawl_completed = True
         discovery_failed_count = 0
@@ -851,7 +905,7 @@ class MediaAcquisitionService:
                         ),
                         detail_items=fetch_items,
                         discovery_items=discovery_items,
-                        spool_scope="retry",
+                        spool_scope=spool_scope,
                     ),
                     discovery_service=discovery,
                 )
@@ -915,6 +969,8 @@ class MediaAcquisitionService:
         dataset_name: str,
         source_url: str,
         mode: str = "INITIAL",
+        listing_items: list[dict[str, Any]] | None = None,
+        detail_items: list[dict[str, Any]] | None = None,
     ):
         """
         Acquire a crawler-based Media source.
@@ -945,8 +1001,111 @@ class MediaAcquisitionService:
         source_file_path = None
         saved_listing_files = {}
         failed_listing_urls = []
+        spool_scope = mode.lower()
+        pending_kind = mediaTodoService.pending_kind()
+        if pending_kind != mediaTodoService.MEDIA_TODO_KIND:
+            spool_scope += "_" + pending_kind.replace("/", "_").replace("-", "_")
 
-        if fetch_strategy == "saved_html":
+        partial_listings = bool(acquisition_config.get("allow_partial_listings"))
+        saved_listing_discovery = {}
+        segments = []
+        continuations = []
+        coverage_complete = False
+        if partial_listings:
+            if (fetch_strategy != "saved_html"
+                    or source_config.get("discovery", {}).get("strategy") != "list_detail"):
+                raise ValueError("Partial browser listings require saved_html list_detail discovery")
+            if source_config.get("discovery", {}).get("pagination", {}).get("type", "none") != "none":
+                raise ValueError("Saved browser listings must delegate pagination to the bypass action")
+            archives = list(dict.fromkeys(
+                source_config.get("discovery", {}).get("archive_urls") or [source_url]
+            ))
+            if listing_items is None:
+                requests = [{"archive_url": url, "url": url} for url in archives]
+                requested_archives = set(archives)
+            else:
+                requested_archives = {item["archive_url"] for item in listing_items}
+                requests = [item for item in listing_items if item["kind"] == "listing_continuation"]
+                if mode != "RETRY":
+                    requests += [{"archive_url": url, "url": url} for url in archives
+                                 if url not in requested_archives]
+                    requested_archives.update(archives)
+            if not requested_archives <= set(archives):
+                raise ValueError("Pending listing is outside the configured archives")
+            for item in requests:
+                archive_url, url = item["archive_url"], item["url"]
+                if archive_url not in archives or urlsplit(url)[:2] != urlsplit(archive_url)[:2]:
+                    raise ValueError("Pending listing is outside the configured archives")
+                page_callback = None
+                listing_discovery = None
+                if stop_after_known and mode == "INCREMENTAL" and listing_items is None:
+                    # One existing discovery/parser instance per archive keeps its
+                    # streak and duplicate filtering independent of other archives.
+                    archive_discovery = MediaDiscoveryService(
+                        cursor=None, source_id=source_id, dataset_id=dataset_id,
+                        source_config=source_config, stop_after_known=True,
+                        known_threshold=known_threshold,
+                    )
+                    listing_parser = SavedHtmlMediaSpider(
+                        task=CrawlerTask(url=url, source_name=source_name, list_name=dataset_name),
+                        source_config=source_config, storage=None, records=[],
+                        discovery_service=archive_discovery,
+                    )
+                    listing_discovery = {"detail_items": [], "summary": {}}
+
+                    def page_callback(page_url, html):
+                        # Borrow a connection only during page discovery, never
+                        # while the browser navigates or waits for the next page.
+                        page_connection = connection_pool.getconn()
+                        try:
+                            with page_connection:
+                                with page_connection.cursor() as page_cursor:
+                                    archive_discovery.cursor = page_cursor
+                                    listing_discovery["detail_items"].extend(
+                                        listing_parser.discover_listing_page(HtmlResponse(
+                                            url=page_url, body=html.encode("utf-8"), encoding="utf-8",
+                                        ))
+                                    )
+                        finally:
+                            archive_discovery.cursor = None
+                            connection_pool.putconn(page_connection)
+                        # parse_listing sees an isolated saved page. The browser
+                        # action, rather than that parser, owns its actual end.
+                        archive_discovery.reached_source_end = False
+                        if archive_discovery.stop_reason == "SOURCE_EXHAUSTED":
+                            archive_discovery.stop_reason = None
+                        if archive_discovery.identity_failure_count:
+                            archive_discovery.stop_after_known = False
+                            if archive_discovery.stop_reason == "KNOWN_THRESHOLD_REACHED":
+                                archive_discovery.stop_reason = None
+                        listing_discovery["summary"] = archive_discovery.get_summary()
+                        return archive_discovery.stop_reason != "KNOWN_THRESHOLD_REACHED"
+
+                try:
+                    MediaAcquisitionService._collect_bypass_listing(
+                        source_config={**source_config, "url": url,
+                                       "bypass_config": item.get("bypass_config", source_config.get("bypass_config", {}))},
+                        dataset_name=dataset_name, archive_url=archive_url,
+                        page_callback=page_callback, listing_discovery=listing_discovery,
+                        continuation_key=item.get("record_key"),
+                    )
+                except (RuntimeError, OSError):
+                    logger.warning("Could not collect browser listing: %s", url, exc_info=True)
+            work = [item for item in mediaTodoService.load_items(dataset_name)
+                    if item.get("kind") in {"listing_segment", "listing_continuation"}
+                    and item.get("archive_url") in requested_archives]
+            segments = [item for item in work if item["kind"] == "listing_segment"]
+            continuations = [item for item in work if item["kind"] == "listing_continuation"]
+            coverage_complete = requested_archives <= {item["archive_url"] for item in work}
+            saved_listing_files = [(item["url"], item["listing_file_path"]) for item in segments]
+            saved_listing_discovery = {
+                item["listing_file_path"]: item["listing_discovery"]
+                for item in segments if "listing_discovery" in item
+            }
+            batch = [saved_listing_files, [item["record_key"] for item in detail_items or []]]
+            spool_scope += "_" + hashlib.sha256(json.dumps(batch).encode()).hexdigest()[:16]
+
+        elif fetch_strategy == "saved_html":
             listing_urls = source_config.get("discovery", {}).get("archive_urls")
 
             if listing_urls:
@@ -980,9 +1139,16 @@ class MediaAcquisitionService:
             raise ValueError(f"Unsupported Media fetch_strategy: {fetch_strategy}")
 
 
-        # Bypass collection does not need a DB connection.
-        # Obtain the connection only after the listing
-        # has been saved.
+        if partial_listings and not saved_listing_files and not detail_items:
+            return CrawlResult(
+                source_file_path=None, records=[], record_count=0, discovered_count=0,
+                discovery_failure_count=len(continuations) or 1, reached_source_end=False,
+                stop_reason="LISTING_CONTINUATION_PENDING", completed_safely=False,
+                discovery_complete=coverage_complete,
+            )
+
+        # Page callbacks release their DB connections before browser navigation.
+        # The crawler gets its discovery connection after listings are saved.
         connection = (
             connection_pool.getconn()
         )
@@ -999,7 +1165,7 @@ class MediaAcquisitionService:
                             source_config
                         ),
                         stop_after_known=(
-                            stop_after_known
+                            stop_after_known and not partial_listings
                         ),
                         known_threshold=(
                             known_threshold
@@ -1011,6 +1177,11 @@ class MediaAcquisitionService:
                     discovery_service.mark_discovery_failure(
                         f"LISTING_COLLECTION_FAILED: {listing_url}"
                     )
+
+                if partial_listings and detail_items and not saved_listing_files:
+                    discovery_service.discovered_count += len(detail_items)
+                    discovery_service.new_count += len(detail_items)
+                    discovery_service.selected_detail_count += len(detail_items)
 
 
                 task = CrawlerTask(
@@ -1030,16 +1201,19 @@ class MediaAcquisitionService:
                         source_file_path
                     ),
                     saved_listing_files=saved_listing_files,
+                    listing_segment_keys=[item["record_key"] for item in segments],
+                    saved_listing_discovery=saved_listing_discovery,
+                    detail_items=detail_items,
 
                     download_dir=str(
                         ROOT_DIR
                         / "data"
                         / "downloads"
                     ),
-                    spool_scope=mode.lower(),
+                    spool_scope=spool_scope,
                 )
 
-                return crawl(
+                result = crawl(
                     task=task,
                     discovery_service=(
                         discovery_service
@@ -1050,11 +1224,23 @@ class MediaAcquisitionService:
             connection_pool.putconn(
                 connection
             )
+        if partial_listings:
+            result.discovery_complete = coverage_complete
+            if continuations or not coverage_complete:
+                result.discovery_failure_count += len(continuations) or 1
+                result.reached_source_end = False
+                result.stop_reason = "LISTING_CONTINUATION_PENDING"
+                result.completed_safely = False
+        return result
 
     @staticmethod
     def _collect_bypass_listing(
         source_config: dict[str, Any],
         dataset_name: str,
+        archive_url: str | None = None,
+        page_callback: Callable[[str, str], bool] | None = None,
+        listing_discovery: dict[str, Any] | None = None,
+        continuation_key: str | None = None,
     ) -> str:
         """
         Save a protected Media listing page through
@@ -1080,9 +1266,62 @@ class MediaAcquisitionService:
             )
         )
 
-        collected_path = collector.collect(
-            bypass_source_config
-        )
+        partial_listings = source_config.get("acquisition", {}).get("allow_partial_listings", False)
+        if partial_listings:
+            actions = [dict(action) for action in source_config.get("bypass_config", {}).get("actions", [])]
+            if (not actions or actions[-1].get("action") != "save_paginated_html"
+                    or actions[-1].get("pagination_type") != "next_link"):
+                raise ValueError("Partial listing recovery requires a final next_link save action")
+            filename = Path(actions[-1].get("filename_pattern", "{source}_{list}_{timestamp}.html"))
+            actions[-1]["filename_pattern"] = str(filename.with_name(
+                f"{filename.stem}_{uuid4().hex}{filename.suffix}"
+            ))
+            bypass_source_config["bypass_config"] = {
+                **source_config.get("bypass_config", {}), "actions": actions,
+            }
+            archive_url = archive_url or source_config["url"]
+            # Each fresh scan owns its continuation. Reaching a fresh known
+            # boundary must never clear an older unfinished historical tail.
+            continuation_key = continuation_key or "listing_continuation:" + uuid4().hex
+            intent = {
+                "kind": "listing_continuation", "record_key": continuation_key,
+                "archive_url": archive_url, "url": source_config["url"],
+                "bypass_config": source_config.get("bypass_config", {}),
+            }
+            mediaTodoService.queue_items(dataset_name, [intent])
+            collection = collector.collect_result(
+                bypass_source_config, allow_partial=True, page_callback=page_callback,
+            )
+            if collection is None:
+                raise RuntimeError("Bypass listing collection failed: " + source_config["url"])
+            collected_path = collection.file_path
+            segment = {
+                "kind": "listing_segment",
+                "record_key": "listing_segment:" + hashlib.sha256(str(collected_path.resolve()).encode()).hexdigest(),
+                "archive_url": archive_url, "url": source_config["url"],
+                "listing_file_path": str(collected_path.resolve()),
+                "page_count": collection.page_count,
+            }
+            if (listing_discovery is not None and listing_discovery["summary"]
+                    and not listing_discovery["summary"].get("identity_failure_count")
+                    and not listing_discovery["summary"].get("discovery_failure_count")):
+                summary = listing_discovery["summary"]
+                stopped_known = summary.get("stop_reason") == "KNOWN_THRESHOLD_REACHED"
+                summary["reached_source_end"] = collection.status == "complete" and not stopped_known
+                summary["stop_reason"] = ("KNOWN_THRESHOLD_REACHED" if stopped_known else
+                                          "SOURCE_EXHAUSTED" if collection.status == "complete" else
+                                          "LISTING_CONTINUATION_PENDING")
+                segment["listing_discovery"] = listing_discovery
+            pending = [segment]
+            if collection.status == "partial":
+                pending.append({**intent, "url": collection.continuation_url,
+                                "error": collection.error, "error_stage": "DISCOVERY"})
+            mediaTodoService.queue_items(
+                dataset_name, pending,
+                completed_keys=[continuation_key] if collection.status == "complete" else None,
+            )
+        else:
+            collected_path = collector.collect(bypass_source_config)
 
         if collected_path is None:
             raise RuntimeError(

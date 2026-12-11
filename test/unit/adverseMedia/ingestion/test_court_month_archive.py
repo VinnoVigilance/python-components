@@ -80,7 +80,7 @@ def test_retry_month_invalid_page_remains_pending():
 
 
 def test_decision_date_ignores_earlier_publication_date():
-    with (Path(__file__).resolve().parents[4] / "config" / "mediaSources.yaml").open() as source:
+    with (Path(__file__).resolve().parents[4] / "config" / "mediaSources.yaml").open(encoding="utf-8") as source:
         config = yaml.safe_load(source)["sources"]["SUPREME_COURT_PH_DECISIONS_AND_SIGNED_RESOLUTIONS"]
     spider = MediaSpider(None, config, None, [], MagicMock())
     page = response("https://example.com/decision/1", '''

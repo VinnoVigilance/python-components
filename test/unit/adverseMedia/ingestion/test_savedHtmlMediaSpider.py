@@ -26,6 +26,40 @@ from ingestion.crawler.storage import (
 pytestmark = pytest.mark.unit
 
 
+@pytest.mark.parametrize("has_articles", [False, True])
+def test_saved_selection_replays_without_database_rediscovery(tmp_path, monkeypatch, has_articles):
+    from services.adverseMediaPipeline.mediaDiscoveryService import MediaDiscoveryService
+
+    spider, _, records, _ = _build_spider(tmp_path)
+    discovery = MediaDiscoveryService(None, 1, 2, spider.source_config, False)
+    spider.discovery_service = discovery
+    spider.source_config["acquisition"]["detail_fetch_strategy"] = "direct"
+    path = spider.task.source_file_path
+    spider.task.saved_listing_files = [(spider.task.url, path), (spider.task.url, path)]
+    spider.task.listing_segment_keys = ["segment-a", "segment-b"]
+    selected = [{"detail_url": "https://example.test/article/1", "record_key": "article-1",
+                 "source_record_id": "1", "identity_fields": {}, "is_known": False}] if has_articles else []
+    spider.task.saved_listing_discovery = {path: {
+        "detail_items": selected,
+        "summary": {"discovered_count": 3, "known_count": 2, "new_count": 1,
+                    "stop_reason": "KNOWN_THRESHOLD_REACHED", "reached_source_end": False},
+    }}
+    def rediscover(*args):
+        raise AssertionError("Durable selections must not repeat identity lookups")
+    monkeypatch.setattr(spider, "_discover_from_saved_listing", rediscover)
+    async def collect():
+        return [result async for result in spider.start()]
+    results = asyncio.run(collect())
+    marker = results[0]
+    assert marker["listing_segment_complete"] == ["segment-a", "segment-b"]
+    assert marker["expected_detail_keys"] == (["article-1"] if has_articles else [])
+    assert records == [marker]
+    assert len(results) == (2 if has_articles else 1)
+    if has_articles:
+        assert results[1].cb_kwargs["record_key"] == "article-1"
+    assert discovery.selected_detail_count == (2 if has_articles else 1)
+
+
 @pytest.mark.parametrize("retry", [False, True])
 def test_live_listing_start_and_browser_only_article_retry(tmp_path, monkeypatch, retry):
     spider, _, _, discovery = _build_spider(tmp_path)
@@ -630,6 +664,8 @@ def test_media_details_are_saved_as_individual_files(
         "detail_file_path",
         "extracted",
         "discovery_retry_key",
+        "source_record_id",
+        "identity_fields",
     }
 
     assert results[0]["discovery_retry_key"] is None
