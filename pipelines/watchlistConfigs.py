@@ -2314,7 +2314,8 @@ WATCHLIST_CONFIGS = {
                         "img[src^='https://']",
                     ],
                     "container_id": "sc-ph-collected-profiles",
-                    "minimum_count": 14,
+                    # Collect every popup currently published on the page.
+                    "minimum_count": 1,
                     "minimum_text_length": 100,
                     "timeout_per_profile": 60,
                 },

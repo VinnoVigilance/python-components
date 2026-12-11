@@ -499,6 +499,100 @@ sources:
       record_key:
         fields: [source_name, dataset_name, SourceRecordId]
 
+  MANILA_BULLETIN:
+    enabled: true
+    source_name: MANILA_BULLETIN
+    dataset_name: MANILA_BULLETIN
+    dataset_category: Media
+    schedule: daily
+    date_order: YMD
+    source_page_url: https://mb.com.ph/category/philippines
+    url: https://mb.com.ph/category/philippines
+
+    acquisition:
+      type: crawler
+      spider: media
+      download_method: CRAWLER
+
+    # RSS is the only supported route for this source.  INITIAL intentionally
+    # uses the same bounded feed window as INCREMENTAL; there is no historical
+    # sitemap override.
+    discovery:
+      strategy: rss
+      policy: full_scan
+      feed_urls:
+        - https://mb.com.ph/rss/philippines
+        - https://mb.com.ph/rss/business
+        - https://mb.com.ph/rss/world
+      article_url_pattern: '^https://mb\.com\.ph/article/[0-9]+/(?:philippines|business|world)/(?!(?:[^/]+/)*notitle/?$)[^/]+(?:/[^/]+)*/?$'
+      item_fields:
+        Title:
+          selector_type: xpath
+          selector: './title/text()'
+          output: html
+          required: true
+        BodyHTML:
+          selector_type: xpath
+          selector: './description/text()'
+          output: html
+          required: true
+        BodyText:
+          selector_type: xpath
+          selector: './description/text()'
+          output: html
+          required: true
+        date.originalValue:
+          selector_type: xpath
+          selector: './pubDate/text()'
+          output: html
+          required: true
+        CategoryName:
+          source: response_url
+          extraction: {strategy: regex, pattern: '/article/[0-9]+/([^/]+)/'}
+          values: {philippines: Philippines, business: Business, world: World}
+          required: true
+
+    extraction:
+      SourceURL:
+        source: response_url
+      SourceRecordId:
+        source: response_url
+        extraction: {strategy: regex, pattern: '^https://mb\.com\.ph/article/([0-9]+)/'}
+      Title:
+        selector: '.article-title h1'
+        required: true
+      BodyHTML:
+        selector: '.article-body-preview'
+        output: html
+        required: true
+      BodyText:
+        selector: '.article-body-preview'
+        output: html
+        required: true
+      date.originalValue:
+        selector: 'meta[property="article:published_time"]'
+        output: attribute
+        attribute: content
+        required: true
+      CategoryName:
+        source: response_url
+        extraction: {strategy: regex, pattern: '/article/[0-9]+/([^/]+)/'}
+        values: {philippines: Philippines, business: Business, world: World}
+        required: true
+
+    parser: {type: json}
+    detail_browser:
+      headless: true
+      timeout_seconds: 120
+      navigation_mode: safe_get
+      wait_selector: '.article-body-preview'
+      success_criteria:
+        - 'Manila Bulletin'
+    identity:
+      external_id: {field: SourceRecordId}
+      record_key:
+        fields: [source_name, dataset_name, SourceRecordId]
+
   PHILSTAR_NEWS:
     enabled: true
     active: true

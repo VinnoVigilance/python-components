@@ -942,6 +942,8 @@ class MediaSpider(scrapy.Spider):
 
     def parse_rss(self, response, feed_url=None, offset=0):
         paginated = bool(getattr(self, "rss_pagination", None))
+        item_fields = self.discovery_config.get("item_fields")
+        inline_records = []
         try:
             channel = ElementTree.fromstring(response.body).find("channel")
             if channel is None:
@@ -996,15 +998,37 @@ class MediaSpider(scrapy.Spider):
                 article_url_pattern = self.discovery_config.get("article_url_pattern")
                 if article_url_pattern and not re.search(article_url_pattern, url):
                     continue
-                if not self._extract_source_record_id(url):
+                if item_fields:
+                    url = parsed._replace(query="", fragment="").geturl()
+                source_record_id = self._extract_source_record_id(url)
+                if not source_record_id:
                     self.discovery_service.mark_discovery_failure(
                         "INVALID_RSS_ARTICLE_URL", prevent_known_stop=paginated,
                     )
                     continue
 
+                if item_fields:
+                    try:
+                        node = scrapy.Selector(text=ElementTree.tostring(item, encoding="unicode"), type="xml")
+                        fields = self._extract_record(node, fields=item_fields, base_url=url)
+                    except (TypeError, ValueError) as exc:
+                        self.logger.warning("Invalid RSS article %s: %s", url, exc)
+                        self.discovery_service.mark_discovery_failure(
+                            "INVALID_RSS_ARTICLE_CONTENT", prevent_known_stop=paginated,
+                        )
+                        continue
+
                 request, should_stop = self._discover_detail(url)
                 if request is not None:
-                    if self.discovery_config.get("use_item_pub_date"):
+                    if item_fields:
+                        inline_records.append({
+                            "record_key": request.cb_kwargs["record_key"],
+                            "is_known": request.cb_kwargs["is_known"],
+                            "extracted": {
+                                **fields, "SourceURL": url, "SourceRecordId": source_record_id,
+                            },
+                        })
+                    elif self.discovery_config.get("use_item_pub_date"):
                         if published is None:
                             self.discovery_service.mark_discovery_failure(
                                 "INVALID_RSS_DATE", prevent_known_stop=paginated,
@@ -1014,11 +1038,14 @@ class MediaSpider(scrapy.Spider):
                                 **request.cb_kwargs.get("identity_fields", {}),
                                 "date.originalValue": published.date().isoformat(),
                             }
-                    yield request
-                if paginated and should_stop:
+                    if not item_fields:
+                        yield request
+                if (paginated or item_fields) and should_stop:
+                    yield from self._persist_rss_records(inline_records)
                     self.finish_rss_feed(reached_end=False)
                     return
 
+            yield from self._persist_rss_records(inline_records)
             if paginated:
                 yield scrapy.Request(
                     self._rss_page_url(feed_url, offset + len(items)),
@@ -1037,6 +1064,20 @@ class MediaSpider(scrapy.Spider):
         self.logger.warning("RSS download failed: %s", failure)
         self.discovery_service.mark_discovery_failure("RSS_FETCH_FAILED")
         self.finish_rss_feed()
+
+    def _persist_rss_records(self, records):
+        """Save each full-text item and queue the page before handing off its records."""
+        for record in records:
+            payload = json.dumps(record["extracted"], ensure_ascii=False, sort_keys=True).encode("utf-8")
+            digest = hashlib.sha256(payload).hexdigest()
+            record["detail_file_path"] = self.storage.save_detail_file(digest, payload, "json")
+        if self.persist_pending_work and records:
+            mediaTodoService.queue_items(
+                self.source_config["dataset_name"], [{**record, "kind": "process"} for record in records],
+            )
+        for record in records:
+            self.records.append(record)
+            yield record
 
     def finish_rss_feed(self, *, reached_end=True):
         self.pending_rss_feeds -= 1
