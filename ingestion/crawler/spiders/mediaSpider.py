@@ -831,23 +831,13 @@ class MediaSpider(scrapy.Spider):
             seen_page_urls = self.group_seen_page_urls
         if pagination and pagination.get("type", "next_link") != "next_link":
             raise ValueError("HTML listing groups support next-link pagination only")
-        page_selector = group.get("page_selector")
-        empty_page_policy = group.get("empty_page_policy", "legacy")
-        if empty_page_policy not in {"legacy", "follow_next"}:
-            raise ValueError("HTML listing empty_page_policy must be legacy or follow_next")
-        if empty_page_policy == "follow_next" and not page_selector:
-            raise ValueError("Following empty listing pages requires page_selector validation")
-        if page_selector and not response.css(page_selector):
-            self.discovery_service.mark_discovery_failure("INVALID_HTML_LISTING_GROUP_PAGE")
-            yield from self._finish_html_listing_group(index)
-            return
         if response.url in seen_page_urls:
             self.discovery_service.mark_discovery_failure("REPEATED_HTML_LISTING_GROUP_PAGE")
             yield from self._finish_html_listing_group(index)
             return
         seen_page_urls.add(response.url)
         hrefs = response.css(f'{group["link_selector"]}::attr(href)').getall()
-        if not hrefs and empty_page_policy == "legacy":
+        if not hrefs:
             if pagination and len(seen_page_urls) > 1:
                 self.logger.info("HTML listing group reached its end: %s", response.url)
                 yield from self._finish_html_listing_group(index)
@@ -857,13 +847,12 @@ class MediaSpider(scrapy.Spider):
             yield from self._finish_html_listing_group(index)
             return
 
-        if hrefs:
-            signature = hashlib.sha256(json.dumps(hrefs).encode()).digest()
-            if signature in seen_pages:
-                self.discovery_service.mark_discovery_failure("REPEATED_HTML_LISTING_GROUP_PAGE")
-                yield from self._finish_html_listing_group(index)
-                return
-            seen_pages.add(signature)
+        signature = hashlib.sha256(json.dumps(hrefs).encode()).digest()
+        if signature in seen_pages:
+            self.discovery_service.mark_discovery_failure("REPEATED_HTML_LISTING_GROUP_PAGE")
+            yield from self._finish_html_listing_group(index)
+            return
+        seen_pages.add(signature)
 
         urls = []
         for href in hrefs:
@@ -876,13 +865,13 @@ class MediaSpider(scrapy.Spider):
             if url not in urls:
                 urls.append(url)
 
-        if hrefs and not urls:
+        if not urls:
             self.discovery_service.mark_discovery_failure("EMPTY_HTML_LISTING_GROUP")
             yield from self._finish_html_listing_group(index)
             return
 
         new_urls = [url for url in urls if url not in seen_urls]
-        if pagination and urls and not new_urls:
+        if pagination and not new_urls:
             self.discovery_service.mark_discovery_failure("HTML_LISTING_GROUP_NO_NEW_URLS")
             yield from self._finish_html_listing_group(index)
             return
