@@ -11,6 +11,7 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlsplit, urlu
 from xml.etree import ElementTree
 
 import scrapy
+from twisted.python.failure import Failure
 
 from scrapy.http import HtmlResponse
 from ingestion.apiCollector.pagination import build_query, read_path
@@ -1471,6 +1472,13 @@ class MediaSpider(scrapy.Spider):
                 response.status,
             )
             self.discovery_service.mark_source_end()
+            return
+
+        page_selector = self.discovery_config.get("page_selector")
+        if page_selector and not response.css(page_selector):
+            failure = Failure(ValueError("Listing response is missing the configured page_selector"))
+            failure.request = response.request
+            yield from self.listing_failed(failure)
             return
 
         article_config = self.discovery_config.get(
