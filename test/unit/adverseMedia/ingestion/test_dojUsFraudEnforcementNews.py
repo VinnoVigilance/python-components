@@ -83,6 +83,7 @@ def test_real_release_metadata_and_saved_mapping(source, normalizer, name, url, 
     assert len(raw["Components"]) == component_count
     assert final["Publisher"]["Name"] == office
     assert final["Content"]["Title"] == raw["Title"]
+    assert final["Content"]["Subtitle"] == (raw["Summary"] or "")
     assert final["Content"]["BodyOriginalValue"] == raw["BodyOriginalValue"]
     assert "<p" not in final["Content"]["BodyText"]
     assert "\n\n" in final["Content"]["BodyText"]
@@ -104,6 +105,39 @@ def test_optional_metadata_does_not_create_empty_dates_or_identifiers(source, no
     assert [d["Type"] for d in final["Dates"]] == ["Published"]
     assert [i["Value"] for i in final["Identifiers"]] == [raw["SourceRecordId"]]
     assert not final["Sources"][0]["Note"]
+
+
+@pytest.mark.parametrize("pdf_urls,include_component", [
+    (None, True),
+    (["https://www.justice.gov/media/123/dl"], True),
+    (["https://www.justice.gov/example.PDF?download=1", "https://www.justice.gov/media/123/dl"], True),
+    ([], False),
+])
+def test_post_normalized_core_urls_keep_links_without_attachments(source, normalizer, pdf_urls, include_component):
+    raw = MediaSpider(None, source, None, [], None)._extract_record(response("new-jersey"))
+    raw["PdfUrls"] = pdf_urls
+    if not include_component:
+        raw["ComponentUrls"] = []
+        raw["ComponentNames"] = None
+    # Old downloaded-document metadata must no longer populate DOJ attachments.
+    raw["DocumentUrls"] = ["https://www.justice.gov/obsolete-download.pdf"]
+    final = normalizer.normalize(raw)
+    expected = [{"URLType": "Article", "URL": raw["SourceURL"]}]
+    expected.extend({"URLType": "Related", "URL": url} for url in (pdf_urls or []))
+    expected.extend({"URLType": "Related", "URL": url} for url in raw["ComponentUrls"])
+    assert final["URLs"] == expected
+    assert final["Attachments"] == []
+    assert final["Content"]["BodyOriginalValue"] == raw["BodyOriginalValue"]
+    assert "<p" not in final["Content"]["BodyText"]
+    assert final["Publisher"]["Name"] == raw["PublishingOffice"]
+    assert final["Metadata"]["Topics"] == raw["Topics"]
+    assert raw["ReleaseStatus"] in final["Sources"][0]["Note"]
+    assert [(date["Type"], date["FullDate"]) for date in final["Dates"]] == [
+        ("Published", "2026-12-02"), ("Updated", "2026-12-02"),
+    ]
+    assert [identifier["Value"] for identifier in final["Identifiers"]] == [
+        raw["SourceRecordId"], raw["PressReleaseNumber"],
+    ]
 
 
 def test_verification_page_is_not_an_article(source):
