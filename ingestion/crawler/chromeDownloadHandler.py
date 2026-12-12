@@ -15,6 +15,9 @@ class ChromeDownloadHandler(BaseDownloadHandler):
 
     def __init__(self, crawler):
         super().__init__(crawler)
+        self._impersonate = crawler.settings.get("CURL_IMPERSONATE", "chrome")
+        if not isinstance(self._impersonate, str) or not self._impersonate.strip():
+            raise ValueError("crawler_settings.impersonate must be a nonempty HTTP profile name")
         # asyncio's shared executor has its own smaller worker limit. Match
         # Scrapy's configured limit so it remains the concurrency authority.
         self._executor = ThreadPoolExecutor(
@@ -40,7 +43,7 @@ class ChromeDownloadHandler(BaseDownloadHandler):
             request.url,
             headers=headers,
             data=request.body or None,
-            impersonate="chrome",
+            impersonate=self._impersonate,
             allow_redirects=False,
             timeout=request.meta.get("download_timeout", 30),
         )

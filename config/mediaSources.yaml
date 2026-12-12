@@ -2437,7 +2437,6 @@ sources:
       type: crawler
       spider: media
       fetch_strategy: direct
-      detail_fetch_strategy: browser
       download_method: CRAWLER
       crawler_settings:
         transport: chrome
@@ -2448,29 +2447,23 @@ sources:
         download_timeout: 60
         retry_times: 3
         retry_http_codes: [403, 408, 429, 500, 502, 503, 504]
+        impersonate: chrome120
 
     discovery:
-      strategy: listing_groups
+      strategy: list_detail
       policy: full_scan
-      article_base_url: https://www.justice.gov/
-      groups:
-        - url: https://www.justice.gov/fraud/fraud-enforcement-news
-          page_selector: 'article.content-type-landing-page h1.block-heading'
-          empty_page_policy: follow_next
-          link_selector: 'article.news-content-listing.node-press-release a[rel="bookmark"][href*="/pr/"]'
-          pagination:
-            type: next_link
-            selector: 'nav.usa-pagination a[aria-label="Next page"]'
+      start_url: https://www.justice.gov/fraud/fraud-enforcement-news
+      start_page: 0
+      pagination:
+        type: page_number
+        url_pattern: 'https://www.justice.gov/fraud/fraud-enforcement-news?page={page}'
+      article:
+        link_selector: 'article.news-content-listing.node-press-release a[rel="bookmark"][href*="/pr/"]'
+      page_selector: 'article.content-type-landing-page h1.block-heading'
 
     discovery_by_mode:
       INITIAL: {policy: full_scan, skip_known_details: false}
-      INCREMENTAL: {policy: full_scan, skip_known_details: true}
-
-    detail_browser:
-      headless: true
-      timeout_seconds: 60
-      navigation_mode: uc_open
-      wait_selector: '.node-press-release .node-body .field_body'
+      INCREMENTAL: {policy: stop_after_known, threshold: 10, skip_known_details: true}
 
     extraction:
       SourceURL: {source: response_url}
@@ -2537,23 +2530,6 @@ sources:
         output: attribute
         attribute: href
         multiple: true
-
-    document_download:
-      required: false
-      manifest: true
-      failure_policy: retain_metadata
-      transport: browser
-      type: pdf
-      url_fields: [PdfUrls]
-      timeout_seconds: 60
-      retry: 3
-      max_size_bytes: 100000000
-      parser:
-        type: pdf
-        mode: text
-        require_text: true
-        ocr_empty_pages: true
-        ocr_fallback: {}
 
     parser: {type: json}
     identity:

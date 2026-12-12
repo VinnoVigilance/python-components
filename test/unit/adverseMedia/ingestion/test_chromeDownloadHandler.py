@@ -7,7 +7,8 @@ import pytest
 
 @pytest.mark.unit
 @pytest.mark.parametrize("scenario", ["paced_retry", "abs_cbn_limit"])
-def test_chrome_downloads_respect_scrapy_queue(tmp_path, scenario):
+@pytest.mark.parametrize("profile", ["default", "null", "chrome120"])
+def test_chrome_downloads_respect_scrapy_queue(tmp_path, scenario, profile):
     # Scrapy owns a process-wide reactor, so verify the real queue in a fresh
     # process. Mock the HTTP exchange only; no network requests are made.
     script = dedent("""
@@ -26,6 +27,8 @@ def test_chrome_downloads_respect_scrapy_queue(tmp_path, scenario):
         from scripts.adverseMedia._media_harness import get_media_config
 
         scenario = sys.argv[2]
+        profile = sys.argv[3]
+        expected_profile = "chrome" if profile in {"default", "null"} else profile
         high_concurrency = scenario == "abs_cbn_limit"
         expected_peak = 100 if high_concurrency else 1
         starts = []
@@ -36,7 +39,7 @@ def test_chrome_downloads_respect_scrapy_queue(tmp_path, scenario):
 
         def exchange(method, url, **options):
             global inflight, peak
-            assert options["impersonate"] == "chrome"
+            assert options["impersonate"] == expected_profile
             assert options["allow_redirects"] is False
             with lock:
                 inflight += 1
@@ -76,6 +79,8 @@ def test_chrome_downloads_respect_scrapy_queue(tmp_path, scenario):
                 "randomize_download_delay": False,
                 "retry_times": 1,
             }
+        if profile != "default":
+            settings["impersonate"] = None if profile == "null" else profile
         task = CrawlerTask(
             url=urls[0], source_name="TEST", list_name="TRANSPORT",
             download_dir=sys.argv[1],
@@ -109,7 +114,21 @@ def test_chrome_downloads_respect_scrapy_queue(tmp_path, scenario):
     if sys.platform == "win32" and not output_dir.startswith("\\\\?\\"):
         output_dir = "\\\\?\\" + output_dir
     process = subprocess.run(
-        [sys.executable, "-c", script, output_dir, scenario],
+        [sys.executable, "-c", script, output_dir, scenario, profile],
         capture_output=True, text=True, timeout=30,
     )
     assert process.returncode == 0, process.stdout + process.stderr
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("profile", ["", "   ", 120, False, ["chrome120"]])
+def test_invalid_http_profile_is_rejected_before_requests(profile):
+    from types import SimpleNamespace
+
+    from scrapy.settings import Settings
+
+    from ingestion.crawler.chromeDownloadHandler import ChromeDownloadHandler
+
+    crawler = SimpleNamespace(settings=Settings({"CURL_IMPERSONATE": profile}))
+    with pytest.raises(ValueError, match="must be a nonempty HTTP profile name"):
+        ChromeDownloadHandler(crawler)
