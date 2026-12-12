@@ -25,7 +25,7 @@ from ingestion.crawler.spiders.savedHtmlSpider import (
 pytestmark = pytest.mark.unit
 
 
-def _hybrid_task(tmp_path):
+def _direct_task_with_legacy_browser_option(tmp_path):
     config = {
         "source_name": "EXAMPLE", "dataset_name": "EXAMPLE_NEWS",
         "acquisition": {"spider": "media", "fetch_strategy": "direct",
@@ -39,10 +39,10 @@ def _hybrid_task(tmp_path):
                        download_dir=str(tmp_path))
 
 
-def test_direct_listings_with_browser_details_need_no_saved_listing(tmp_path):
-    task = _hybrid_task(tmp_path)
+def test_legacy_browser_option_does_not_override_direct_media_strategy(tmp_path):
+    task = _direct_task_with_legacy_browser_option(tmp_path)
     spider, _, result = _run_crawler_without_starting_scrapy(task, MagicMock())
-    assert spider is SavedHtmlMediaSpider
+    assert spider is MediaSpider
     assert result.source_file_path is None
 
 
@@ -55,11 +55,20 @@ def test_direct_listings_with_browser_details_need_no_saved_listing(tmp_path):
     {"strategy": "listing_groups", "groups": [
         {"url": "https://example.test/news", "link_selector": "a", "include_page": True}]},
 ])
-def test_hybrid_rejects_unsupported_discovery_before_starting_scrapy(tmp_path, discovery):
-    task = _hybrid_task(tmp_path)
+def test_direct_media_discovery_is_not_subject_to_browser_group_restrictions(tmp_path, discovery):
+    task = _direct_task_with_legacy_browser_option(tmp_path)
     task.source_config["discovery"] = discovery
+    spider, process, result = _run_crawler_without_starting_scrapy(task, MagicMock())
+    assert spider is MediaSpider
+    process.crawl.assert_called_once()
+    assert result.source_file_path is None
+
+
+def test_saved_html_media_still_requires_saved_input_or_detail_retries(tmp_path):
+    task = _direct_task_with_legacy_browser_option(tmp_path)
+    task.source_config["acquisition"]["fetch_strategy"] = "saved_html"
     with patch("ingestion.crawler.crawler.CrawlerProcess") as process:
-        with pytest.raises(ValueError, match="sequential HTML"):
+        with pytest.raises(ValueError, match="requires a saved listing or detail_items"):
             crawl_source(task, discovery_service=MagicMock())
         process.assert_not_called()
 

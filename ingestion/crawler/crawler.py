@@ -314,18 +314,6 @@ def crawl_source(
 
         if media_fetch_strategy == "direct":
             spider_class = MediaSpider
-            if acquisition_config.get("detail_fetch_strategy") == "browser":
-                discovery_config = crawler_config.get("discovery", {})
-                if (discovery_config.get("strategy") != "listing_groups"
-                        or discovery_config.get("parallel_groups")
-                        or not discovery_config.get("groups")
-                        or any(not group.get("link_selector") or group.get("include_page")
-                               for group in discovery_config.get("groups", []))):
-                    raise ValueError(
-                        "Direct listings with browser details require sequential HTML "
-                        "listing_groups with link_selector and without include_page"
-                    )
-                spider_class = SavedHtmlMediaSpider
 
         elif media_fetch_strategy == "saved_html":
 
