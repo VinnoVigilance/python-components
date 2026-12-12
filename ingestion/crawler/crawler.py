@@ -594,6 +594,7 @@ def crawl_source(
         handler = "ingestion.crawler.chromeDownloadHandler.ChromeDownloadHandler"
         handlers = settings.getdict("DOWNLOAD_HANDLERS")
         settings.set("DOWNLOAD_HANDLERS", {**handlers, "http": handler, "https": handler})
+        settings.set("CURL_IMPERSONATE", crawler_settings.get("impersonate", "chrome"))
 
     process = CrawlerProcess(
         settings=settings,
