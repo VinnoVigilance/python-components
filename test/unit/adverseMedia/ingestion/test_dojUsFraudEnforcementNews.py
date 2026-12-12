@@ -1,6 +1,5 @@
 """Offline DOJ source contract checks using reduced public-page captures."""
 
-import asyncio
 from copy import deepcopy
 from pathlib import Path
 from unittest.mock import MagicMock
@@ -147,25 +146,18 @@ def test_known_articles_do_not_stop_full_listing_scan(source, monkeypatch, tmp_p
     assert discovery.known_count == 12
 
 
-def test_hybrid_fetches_selected_articles_before_next_listing(source, monkeypatch, tmp_path):
-    spider, _ = make_spider(source, monkeypatch, tmp_path, browser=True)
-    batches = []
+def test_http_listing_emits_article_requests_without_browser_batch(source, monkeypatch, tmp_path):
+    spider, _ = make_spider(source, monkeypatch, tmp_path)
+    browser_fetch = MagicMock(side_effect=AssertionError("Direct DOJ discovery must not fetch browser batches"))
+    monkeypatch.setattr(SavedHtmlMediaSpider, "_fetch_and_parse_details", browser_fetch)
 
-    def fetch(items):
-        batches.append(items)
-        return ({"article": item["detail_url"]} for item in items)
-
-    monkeypatch.setattr(spider, "_fetch_and_parse_details", fetch)
-
-    async def collect():
-        return [r async for r in spider.parse_html_listing_group(response("listing-first", BASE), 0)]
-
-    outputs = asyncio.run(collect())
-    assert len(batches) == 1 and len(batches[0]) == 12
-    assert all("article" in r for r in outputs[:-1])
-    assert isinstance(outputs[-1], scrapy.Request)
-    assert outputs[-1].url == BASE + "?page=1"
-
+    outputs = list(spider.parse_html_listing_group(response("listing-first", BASE), 0))
+    details = [request for request in outputs if "record_key" in request.cb_kwargs]
+    listings = [request for request in outputs if "record_key" not in request.cb_kwargs]
+    assert len(details) == 12
+    assert all(request.callback == spider.parse_detail for request in details)
+    assert [request.url for request in listings] == [BASE + "?page=1"]
+    browser_fetch.assert_not_called()
 
 @pytest.mark.parametrize("fail", [False, True])
 def test_optional_pdf_manifest_preserves_article_on_download_failure(source, monkeypatch, tmp_path, fail):
