@@ -148,10 +148,11 @@ def input_fingerprint(source, calculation_version):
 
 
 class MediaMemberPostProcessingService:
-    def __init__(self, *, extra_columns, extractor_factory):
+    def __init__(self, *, extra_columns, extractor_factory, disabled_dataset_ids=frozenset()):
         self.extra_columns = extra_columns
         self._factory = extractor_factory
         self._extractor = None
+        self._disabled_dataset_ids = disabled_dataset_ids
 
     def __enter__(self):
         return self
@@ -167,7 +168,9 @@ class MediaMemberPostProcessingService:
 
     def read(self, vv_media_id):
         with get_db_connection() as db:
-            return repository.snapshot(db, vv_media_id)
+            return repository.snapshot(
+                db, vv_media_id, disabled_dataset_ids=self._disabled_dataset_ids,
+            )
 
     def _persist(self, snapshot, entities, manifest):
         with get_db_connection() as db:

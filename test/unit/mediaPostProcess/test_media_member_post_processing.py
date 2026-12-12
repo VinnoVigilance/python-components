@@ -183,7 +183,12 @@ def test_incremental_uses_both_delta_and_analysis_feeds(monkeypatch):
 
 
 @pytest.mark.unit
-def test_reprocess_forces_model_even_with_current_members(monkeypatch):
+@pytest.mark.parametrize('stage_config', [{}, {'member_post_processing': {}},
+                                         {'member_post_processing': {'enabled': True}}])
+def test_reprocess_forces_model_even_with_current_members(monkeypatch, stage_config):
+    monkeypatch.setattr(pipeline, 'load_media_config', lambda: {'sources': {
+        'NEWS': {'source_name': 'Publisher', 'dataset_name': 'News', 'enabled': True, **stage_config},
+    }})
     connection = object()
     monkeypatch.setattr(pipeline,'get_db_connection',lambda:nullcontext(connection))
     monkeypatch.setattr(repo,'preflight',lambda conn:False)
@@ -193,7 +198,7 @@ def test_reprocess_forces_model_even_with_current_members(monkeypatch):
     extractor.close.return_value=None
     monkeypatch.setattr('services.mediaPostProcess.mediaMemberPostProcessingService.get_db_connection',
                         lambda:nullcontext(connection))
-    monkeypatch.setattr(repo,'snapshot',lambda conn,vv:source())
+    monkeypatch.setattr(repo,'snapshot',lambda conn,vv,**kwargs:source())
     monkeypatch.setattr(repo,'current_members',lambda conn,vv:[])
     saved=Mock(return_value='UNCHANGED')
     monkeypatch.setattr(repo,'save_members',saved)
@@ -201,8 +206,64 @@ def test_reprocess_forces_model_even_with_current_members(monkeypatch):
                          extractor_factory=lambda:extractor)
     assert result['run_status']=='SUCCESS'
     assert result['counts']['unchanged']==1
+    assert result['counts']['skipped_disabled']==0
     extractor.extract_many.assert_called_once()
     saved.assert_called_once()
+
+@pytest.mark.unit
+@pytest.mark.parametrize('dataset_flags', [
+    {'enabled': True, 'member_post_processing': {'enabled': False}},
+    {'enabled': False, 'member_post_processing': {'enabled': True}},
+    {'enabled': False},
+])
+@pytest.mark.parametrize(('mode', 'options'), [
+    ('initial', {}),
+    ('incremental', {'effective_date': date(2026, 11, 20)}),
+    ('reprocess', {'all_current': True}),
+    ('reprocess', {'vv_media_ids': [410]}),
+])
+def test_disabled_dataset_skips_analysis_and_member_writes(monkeypatch, mode, options, dataset_flags):
+    load_config = Mock(return_value={'sources': {
+        'DISABLED': {
+            'source_name': 'Publisher A', 'dataset_name': 'News', **dataset_flags,
+        },
+        'ENABLED': {'source_name': 'Publisher B', 'dataset_name': 'News'},
+    }})
+    monkeypatch.setattr(pipeline, 'load_media_config', load_config)
+    lookup_cursor = Mock()
+    lookup_cursor.fetchall.return_value = [(17,)]
+    article_cursor = Mock()
+    article_cursor.fetchall.return_value = [{
+        'id': 9001, 'vv_media_id': 410, 'version_no': 1, 'dataset_id': 17,
+        'change_type': 'NEW', 'media_payload': {},
+    }]
+    connection = Mock()
+    connection.cursor.side_effect = [nullcontext(lookup_cursor), nullcontext(article_cursor)]
+    monkeypatch.setattr(pipeline, 'get_db_connection', lambda: nullcontext(connection))
+    monkeypatch.setattr('services.mediaPostProcess.mediaMemberPostProcessingService.get_db_connection',
+                        lambda: nullcontext(connection))
+    monkeypatch.setattr(repo, 'preflight', lambda db: False)
+    monkeypatch.setattr(repo, 'scan_bounds', lambda db: (9999, 40, 70))
+    monkeypatch.setattr(repo, 'validate_delta_references', Mock())
+    monkeypatch.setattr(repo, 'find_initial_batch', Mock(side_effect=[[(9001, 410)], []]))
+    monkeypatch.setattr(repo, 'find_incremental_batch', Mock(side_effect=[[410], []]))
+    save_members = Mock()
+    monkeypatch.setattr(repo, 'save_members', save_members)
+    extractor_factory = Mock()
+
+    result = pipeline.run_media_member_post_processing(mode, extractor_factory=extractor_factory, **options)
+
+    assert result['run_status'] == 'SUCCESS'
+    assert result['counts']['scanned'] == result['counts']['skipped_disabled'] == 1
+    assert result['error_count'] == 0
+    load_config.assert_called_once_with()
+    lookup_cursor.execute.assert_called_once()
+    assert lookup_cursor.execute.call_args.args[1] == (['Publisher A'], ['News'])
+    article_cursor.execute.assert_called_once()
+    assert 'FROM core.media_record WHERE' in article_cursor.execute.call_args.args[0]
+    extractor_factory.assert_not_called()
+    save_members.assert_not_called()
+
 
 @pytest.mark.unit
 def test_batch_log_counts_extracted_entities_even_when_one_save_fails(monkeypatch, caplog):

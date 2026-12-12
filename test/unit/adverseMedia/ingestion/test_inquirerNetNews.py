@@ -76,7 +76,7 @@ def test_identity_ignores_slug_but_keeps_host(source):
 def test_source_uses_shared_listing_path_and_separate_run_modes(source):
     assert source["source_name"] == source["dataset_name"] == DATASET
     assert source["schedule"] == "daily"
-    assert source["enabled"] and source["active"]
+    assert source["enabled"] is True
     archives = source["discovery"]["archive_urls"]
     assert len(archives) == len(set(archives)) == 7
     assert {url.split("/")[2] for url in archives} == {

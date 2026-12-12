@@ -22,7 +22,8 @@ def _make_empty_schema(db_connection):
             CREATE SCHEMA delivery;
             CREATE TABLE core.media_record (
                 id bigint PRIMARY KEY, vv_media_id bigint NOT NULL, version_no int NOT NULL,
-                is_current boolean NOT NULL, change_type text, media_payload jsonb NOT NULL
+                is_current boolean NOT NULL, change_type text, media_payload jsonb NOT NULL,
+                dataset_id bigint NOT NULL DEFAULT 17
             );
             CREATE TABLE core.media_record_post_process (
                 id bigint PRIMARY KEY, media_record_id bigint NOT NULL,

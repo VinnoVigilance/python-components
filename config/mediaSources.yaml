@@ -16,9 +16,13 @@ global:
 
 sources:
 
+  # To skip a dataset in Media Member Post Process, add this to its block:
+  # member_post_processing:
+  #   enabled: false
+  # The stage defaults to enabled. The dataset's top-level enabled: false takes precedence.
+
   SANDIGANBAYAN_FLOOD_CONTROL_AND_INFRASTRUCTURE_CASES:
     enabled: true
-    active: true
     source_name: SANDIGANBAYAN
     dataset_name: SANDIGANBAYAN_FLOOD_CONTROL_AND_INFRASTRUCTURE_CASES
     dataset_category: Crime / Judicial Records
@@ -145,7 +149,6 @@ sources:
 
   SANDIGANBAYAN_DECISIONS:
     enabled: true
-    active: true
     source_name: SANDIGANBAYAN
     dataset_name: SANDIGANBAYAN_DECISIONS
     dataset_category: Crime / Judicial Records
@@ -256,7 +259,6 @@ sources:
 
   SANDIGANBAYAN_RESOLUTIONS:
     enabled: true
-    active: true
     source_name: SANDIGANBAYAN
     dataset_name: SANDIGANBAYAN_RESOLUTIONS
     dataset_category: Crime / Judicial Records
@@ -347,7 +349,6 @@ sources:
 
   AL_JAZEERA_PHILIPPINES_NEWS:
     enabled: true
-    active: true
     source_name: AL_JAZEERA
     dataset_name: AL_JAZEERA_PHILIPPINES_NEWS
     dataset_category: Media
@@ -416,7 +417,6 @@ sources:
 
   ABS_CBN_NEWS:
     enabled: true
-    active: true
     source_name: ABS_CBN
     dataset_name: ABS_CBN_NEWS
     dataset_category: Media
@@ -595,7 +595,6 @@ sources:
 
   PHILSTAR_NEWS:
     enabled: true
-    active: true
     source_name: PHILSTAR_NEWS
     dataset_name: PHILSTAR_NEWS
     dataset_category: Media
@@ -676,7 +675,6 @@ sources:
 
   NCA_NEWS:
     enabled: true
-    active: true
     source_name: NCA
     dataset_name: NCA_NEWS
     dataset_category: Media
@@ -729,8 +727,9 @@ sources:
         fields: [source_name, dataset_name, SourceRecordId]
 
   COURT_OF_APPEALS_PH_DECISIONS_AND_RESOLUTIONS:
-    enabled: true
-    active: true
+    enabled: false
+    member_post_processing:
+      enabled: false
     source_name: COURT_OF_APPEALS_PH
     dataset_name: COURT_OF_APPEALS_PH_DECISIONS_AND_RESOLUTIONS
     dataset_category: Crime / Judicial Records
@@ -891,7 +890,6 @@ sources:
 
   GMA_NEWS:
     enabled: true
-    active: true
 
     source_name: GMA_NEWS
     dataset_name: GMA_NEWS
@@ -1044,7 +1042,6 @@ sources:
 
   SUPREME_COURT_PH_DECISIONS_AND_SIGNED_RESOLUTIONS:
     enabled: true
-    active: true
     source_name: SUPREME_COURT_PH
     dataset_name: SUPREME_COURT_PH_DECISIONS_AND_SIGNED_RESOLUTIONS
     dataset_category: Crime / Judicial Records
@@ -1099,7 +1096,6 @@ sources:
 
   ONENEWS_PH_POLITICS_AND_OTHER_NEWS_FEATURES:
     enabled: true
-    active: true
     source_name: ONENEWS_PH
     dataset_name: ONENEWS_PH_POLITICS_AND_OTHER_NEWS_FEATURES
     dataset_category: Media
@@ -1150,7 +1146,6 @@ sources:
 
   US_TREASURY_PRESS_RELEASES:
     enabled: true
-    active: true
     source_name: US_TREASURY
     dataset_name: US_TREASURY_PRESS_RELEASES
     dataset_category: Media
@@ -1208,7 +1203,6 @@ sources:
 
   PANAY_NEWS:
     enabled: true
-    active: true
     source_name: PANAY_NEWS
     dataset_name: PANAY_NEWS
     dataset_category: Media
@@ -1260,7 +1254,6 @@ sources:
 
   OMBUDSMAN_PH_LATEST_NEWS:
     enabled: true
-    active: true
     source_name: OMBUDSMAN_PH
     dataset_name: OMBUDSMAN_PH_LATEST_NEWS
     dataset_category: Media
@@ -1302,7 +1295,6 @@ sources:
 
   NBI_PRESS_RELEASES:
     enabled: true
-    active: true
 
     source_name: NBI
     dataset_name: NBI_PRESS_RELEASES
@@ -1397,7 +1389,6 @@ sources:
 
   AMLC_NEWS_AND_ANNOUNCEMENTS:
     enabled: true
-    active: true
 
     source_name: AMLC
     dataset_name: AMLC_NEWS_AND_ANNOUNCEMENTS
@@ -1460,7 +1451,6 @@ sources:
 
   PCIJ_CORRUPTION_WATCH:
     enabled: true
-    active: true
 
     source_name: PCIJ
     dataset_name: PCIJ_CORRUPTION_WATCH
@@ -1599,7 +1589,6 @@ sources:
 
   PCIJ_INVESTIGATIVE_REPORTS:
     enabled: true
-    active: true
 
     source_name: PCIJ
     dataset_name: PCIJ_INVESTIGATIVE_REPORTS
@@ -1738,7 +1727,6 @@ sources:
 
   DOJ_PH_NEWS:
     enabled: true
-    active: true
 
     source_name: DOJ_PH
     dataset_name: DOJ_PH_NEWS
@@ -1862,7 +1850,6 @@ sources:
 
   UK_GOV_NEWS_COMMUNICATIONS:
     enabled: true
-    active: true
 
     source_name: UK_GOV
     dataset_name: UK_GOV_NEWS_COMMUNICATIONS
@@ -1938,7 +1925,6 @@ sources:
 
   DTI_PH_FAIR_TRADE_PRESS_RELEASES:
     enabled: true
-    active: true
 
     source_name: DTI_PH
     dataset_name: DTI_PH_FAIR_TRADE_PRESS_RELEASES
@@ -1998,7 +1984,6 @@ sources:
 
   DTI_PH_FAIR_TRADE_UPDATES:
     enabled: true
-    active: true
 
     source_name: DTI_PH
     dataset_name: DTI_PH_FAIR_TRADE_UPDATES
@@ -2058,7 +2043,6 @@ sources:
 
   PTV_NEWS:
     enabled: true
-    active: true
 
     source_name: PTV
     dataset_name: PTV_NEWS
@@ -2120,7 +2104,6 @@ sources:
 
   INTERAKSYON_POLITICS_ISSUES:
     enabled: true
-    active: true
 
     source_name: INTERAKSYON
     dataset_name: INTERAKSYON_POLITICS_ISSUES
@@ -2182,7 +2165,6 @@ sources:
 
   SEC_PH_ADVISORIES:
     enabled: true
-    active: true
 
     source_name: SEC_PH
     dataset_name: SEC_PH_ADVISORIES
@@ -2347,7 +2329,6 @@ sources:
 
   ADB_CASE_SUMMARIES:
     enabled: true
-    active: true
 
     source_name: ADB
     dataset_name: ADB_CASE_SUMMARIES
@@ -2444,7 +2425,6 @@ sources:
 
   DOJ_US_FRAUD_ENFORCEMENT_NEWS:
     enabled: true
-    active: true
     source_name: DOJ_US
     dataset_name: DOJ_US_FRAUD_ENFORCEMENT_NEWS
     dataset_category: Regulatory
@@ -2583,7 +2563,6 @@ sources:
 
   INQUIRER_NET:
     enabled: true
-    active: true
     source_name: INQUIRER_NET
     dataset_name: INQUIRER_NET
     dataset_category: Media
@@ -2716,7 +2695,6 @@ sources:
 
   ATC_PH_RESOLUTIONS:
     enabled: true
-    active: true
     source_name: ATC_PH
     dataset_name: ATC_PH_RESOLUTIONS
     dataset_category: Regulatory

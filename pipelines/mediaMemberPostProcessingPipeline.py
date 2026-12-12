@@ -11,6 +11,7 @@ from collections import Counter
 from datetime import date
 from time import perf_counter
 
+from config.mediaConfig import load_media_config
 from infrastructure.database.connection import get_db_connection
 from repositories.mediaPostProcess import mediaMemberPostProcessRepository as repository
 from services.mediaPostProcess.mediaEntityExtractionService import MediaEntityExtractionService
@@ -58,10 +59,20 @@ def run_media_member_post_processing(
     if mode == 'reprocess' and bool(selected_ids) == bool(all_current):
         raise ValueError('reprocess requires exactly one of --vv-media-id or --all')
 
+    disabled_datasets = [
+        (source['source_name'], source['dataset_name'])
+        for source in load_media_config().get('sources', {}).values()
+        if (
+            not source.get('enabled', True)
+            or (source.get('member_post_processing') or {}).get('enabled', True) is False
+        )
+    ]
     counts = Counter()
+    counts['skipped_disabled'] = 0
     errors = []
     started = perf_counter()
     with get_db_connection() as db:
+        disabled_dataset_ids = repository.find_dataset_ids(db, disabled_datasets)
         extra_columns = repository.preflight(db)
         core_cap, delta_cap, analysis_cap = repository.scan_bounds(db)
         if mode == 'incremental':
@@ -136,7 +147,8 @@ def run_media_member_post_processing(
         run_subset(batch)
 
     with MediaMemberPostProcessingService(extra_columns=extra_columns,
-                                          extractor_factory=extractor_creator) as service:
+                                          extractor_factory=extractor_creator,
+                                          disabled_dataset_ids=disabled_dataset_ids) as service:
         for page in candidate_pages():
             for vv_media_id in page:
                 counts['scanned'] += 1
@@ -144,6 +156,9 @@ def run_media_member_post_processing(
                     source = service.read(vv_media_id)
                     if source['core_id'] > core_cap:
                         raise repository.PendingSource('Core changed after scan began; replay this date')
+                    if source.get('disabled'):
+                        counts['skipped_disabled'] += 1
+                        continue
                     if (not source['deleted'] and
                             source['analysis_source_version'] < source['version']):
                         counts['analysis_carried_forward'] += 1
