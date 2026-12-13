@@ -97,7 +97,9 @@ def test_listing_to_rendered_article_download_preserves_metadata(
         url=source["url"], body=listing.encode(), encoding="utf-8"))
     fetcher = MagicMock()
     fetcher.fetch.side_effect = lambda items: iter([(items[0], response)])
-    fetcher.download_binary.return_value = b"%PDF-original"
+    fetcher.download_document.side_effect = lambda url, **kwargs: (
+        b"%PDF-original", {"content_type": "application/pdf", "final_url": url},
+    )
     factory = MagicMock(return_value=fetcher)
     monkeypatch.setattr("ingestion.crawler.spiders.savedHtmlMediaSpider.BrowserDetailFetcher", factory)
     [record] = list(spider._fetch_and_parse_details(pending))
@@ -109,6 +111,10 @@ def test_listing_to_rendered_article_download_preserves_metadata(
     assert extracted["PdfUrls"] == links
     assert extracted["DocumentUrls"] == links
     assert len(extracted["DocumentFiles"]) == 2
+    assert [document["url"] for document in extracted["DocumentFiles"]] == links
+    assert all(document["file_type"] == "pdf" for document in extracted["DocumentFiles"])
+    assert fetcher.download_document.call_count == 2
+    fetcher.download_binary.assert_not_called()
     assert record["attachment_manifest"] is True
     assert record["identity_fields"]["Title"] == sample["Title"]
     assert "Original article" in extracted["BodyOriginalValue"]
