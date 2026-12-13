@@ -1041,7 +1041,9 @@ sources:
           - SourceRecordId
 
   SUPREME_COURT_PH_DECISIONS_AND_SIGNED_RESOLUTIONS:
-    enabled: true
+    enabled: false
+    member_post_processing:
+      enabled: false
     source_name: SUPREME_COURT_PH
     dataset_name: SUPREME_COURT_PH_DECISIONS_AND_SIGNED_RESOLUTIONS
     dataset_category: Crime / Judicial Records
