@@ -157,6 +157,7 @@ def test_validation_of_mode_and_explicit_incremental_date():
 def test_incremental_uses_both_delta_and_analysis_feeds(monkeypatch):
     connection = object()
     monkeypatch.setattr(pipeline,'get_db_connection',lambda:nullcontext(connection))
+    monkeypatch.setattr(repo, 'find_dataset_ids', Mock(return_value=frozenset()))
     monkeypatch.setattr(repo,'preflight',lambda conn:False)
     monkeypatch.setattr(repo,'scan_bounds',lambda conn:(9999,40,70))
     validation=Mock()
@@ -294,6 +295,7 @@ def test_batch_log_counts_extracted_entities_even_when_one_save_fails(monkeypatc
 def test_batch_failure_isolates_one_bad_article(monkeypatch):
     connection = object()
     monkeypatch.setattr(pipeline,'get_db_connection',lambda:nullcontext(connection))
+    monkeypatch.setattr(repo, 'find_dataset_ids', Mock(return_value=frozenset()))
     monkeypatch.setattr(repo,'preflight',lambda db:False)
     monkeypatch.setattr(repo,'scan_bounds',lambda db:(10000,10,10))
     monkeypatch.setattr(repo,'find_initial_batch',Mock(side_effect=[[(9001,410),(9002,411)],[]]))
