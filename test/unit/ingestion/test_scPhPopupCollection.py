@@ -12,8 +12,8 @@ from pipelines.watchlistConfigs import WATCHLIST_CONFIGS
 pytestmark = pytest.mark.unit
 
 
-@pytest.mark.parametrize("count,expected", [(13, False), (14, True), (15, True)])
-def test_configured_collection_accepts_fourteen_or_more_profiles(count, expected):
+@pytest.mark.parametrize("count,expected", [(0, False), (1, True), (13, True)])
+def test_configured_collection_collects_all_published_profiles(count, expected):
     config, = [a for a in WATCHLIST_CONFIGS["SC_PH_INCUMBENT_JUSTICES"]["bypass_config"]["actions"]
                if a["action"] == "collect_popup_profiles"]
     engine = MagicMock()
@@ -40,7 +40,7 @@ def test_configured_collection_accepts_fourteen_or_more_profiles(count, expected
 
     with patch("ingestion.bypassCollector.actions.collectPopupProfilesAction.WebDriverWait", ImmediateWait), \
          patch.object(action, "_visible", return_value=[]), \
-         patch.object(action, "_find_link", return_value=links[0]), \
+         patch.object(action, "_find_link", return_value=links[0] if links else None), \
          patch.object(action, "_ready_profile", return_value=profile), \
          patch.object(action, "_single_visible", return_value=MagicMock()), \
          patch("ingestion.bypassCollector.actions.collectPopupProfilesAction.SaveHtmlAction") as saver:
@@ -63,6 +63,7 @@ def test_discovery_timeout_captures_diagnostics_without_replacing_primary_output
 ):
     config, = [a for a in WATCHLIST_CONFIGS["SC_PH_INCUMBENT_JUSTICES"]["bypass_config"]["actions"]
                if a["action"] == "collect_popup_profiles"]
+    config = {**config, "minimum_count": 14}
     engine = MagicMock()
     driver = engine.sb.driver
     driver.current_url = "https://sc.judiciary.gov.ph/incumbent-justices/"

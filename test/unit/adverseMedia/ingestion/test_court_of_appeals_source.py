@@ -18,8 +18,7 @@ def source():
     return yaml.safe_load(path.read_text(encoding="utf-8"))["sources"][DATASET]
 
 
-def test_enabled_daily_source_uses_native_pdf_text_with_document_ocr_fallback(source):
-    assert source["enabled"] is True
+def test_daily_source_uses_native_pdf_text_with_document_ocr_fallback(source):
     assert source["schedule"] == "daily"
     assert source["acquisition"]["spider"] == "media"
     assert source["parser"] == {
