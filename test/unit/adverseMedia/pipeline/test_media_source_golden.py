@@ -41,6 +41,7 @@ MEDIA_CONFIG = ROOT / "config" / "mediaSources.yaml"
 
 # dataset_name -> committed extracted sample file.
 SAMPLES = {
+    "DOJ_US_FRAUD_ENFORCEMENT_NEWS": "DOJ_US_FRAUD_ENFORCEMENT_NEWS_extracted_sample.jsonl",
     "NBI_PRESS_RELEASES": "NBI_PRESS_RELEASES_extracted_sample.jsonl",
     "AMLC_NEWS_AND_ANNOUNCEMENTS": "AMLC_NEWS_AND_ANNOUNCEMENTS_extracted_sample.jsonl",
     "PCIJ_CORRUPTION_WATCH": "PCIJ_CORRUPTION_WATCH_extracted_sample.jsonl",
@@ -52,12 +53,17 @@ SAMPLES = {
     "SEC_PH_ADVISORIES": "SEC_PH_ADVISORIES_extracted_sample.jsonl",
     "PTV_NEWS": "PTV_NEWS_extracted_sample.jsonl",
     "INTERAKSYON_POLITICS_ISSUES": "INTERAKSYON_POLITICS_ISSUES_extracted_sample.jsonl",
+    "ATC_PH_RESOLUTIONS": "ATC_PH_RESOLUTIONS_extracted_sample.jsonl",
 }
 
 # dataset_name -> the constant Sources[]/Publisher fields every record must carry.
 # These mirror the `constant` handlers under each dataset's column in
 # data/rules/mediaMapping.xlsx.
 GOLDEN = {
+    "DOJ_US_FRAUD_ENFORCEMENT_NEWS": {
+        "SourceType": "Official", "DatasetCategory": "Regulatory",
+        "DatasetName": "DOJ_US_FRAUD_ENFORCEMENT_NEWS", "SourceName": "DOJ_US",
+    },
     "NBI_PRESS_RELEASES": {
         "SourceType": "Official", "DatasetCategory": "Media",
         "DatasetName": "NBI_PRESS_RELEASES", "SourceName": "NBI",
@@ -113,6 +119,11 @@ GOLDEN = {
         "SourceType": "Media", "DatasetCategory": "Media",
         "DatasetName": "INTERAKSYON_POLITICS_ISSUES", "SourceName": "INTERAKSYON",
         "PublisherName": "Interaksyon",
+    },
+    "ATC_PH_RESOLUTIONS": {
+        "SourceType": "Official", "DatasetCategory": "Regulatory",
+        "DatasetName": "ATC_PH_RESOLUTIONS", "SourceName": "ATC_PH",
+        "PublisherName": "Anti-Terrorism Council (Philippines)",
     },
 }
 

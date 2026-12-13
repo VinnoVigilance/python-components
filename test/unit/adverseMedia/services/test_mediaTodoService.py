@@ -48,6 +48,49 @@ def test_failed_item_with_saved_file_becomes_process_item(tmp_path):
     assert item["extracted"] == {"Title": "t"}
 
 
+@pytest.mark.parametrize("stage,kind", [
+    ("download", "fetch"), ("storage", "fetch"), (None, "fetch"), ("parse", "process"),
+])
+@pytest.mark.parametrize("status", ["INSERTED", "SKIPPED"])
+def test_detail_attachment_retry_resumes_the_failed_stage_with_listing_context(tmp_path, stage, kind, status):
+    saved = tmp_path / "publication.json"
+    saved.write_text("{}", encoding="utf-8")
+    context = {"Title": "Publication", "ListingPublishedDate": "2026-10-01"}
+    acquired = {
+        "record_key": "publication", "detail_file_path": str(saved),
+        "source_record_id": "publication-id", "identity_fields": context,
+        "extracted": {"SourceURL": "https://x/article", "DocumentErrors": []},
+    }
+    error = {"url": "https://x/document.pdf", "error": "unavailable"}
+    if stage is not None:
+        error["stage"] = stage
+    todo.update_items(DATASET, [acquired], [{"status": status, "document_errors": [error]}])
+    [pending] = todo.load_items(DATASET)
+    assert pending["kind"] == kind
+    assert pending["source_record_id"] == "publication-id"
+    assert pending["identity_fields"] == context
+    if kind == "fetch":
+        assert pending["detail_url"] == "https://x/article"
+    else:
+        assert pending["detail_file_path"] == str(saved)
+    todo.update_items(DATASET, [acquired], [{"status": "SKIPPED", "document_errors": []}])
+    assert todo.load_items(DATASET) == []
+
+
+def test_required_document_failure_refetches_even_with_saved_article(tmp_path):
+    saved = tmp_path / "article.html"
+    saved.write_text("<article/>", encoding="utf-8")
+    acquired = {
+        "record_key": "publication", "failed": True, "error_stage": "DOCUMENT_FETCH",
+        "detail_file_path": str(saved),
+        "extracted": {"SourceURL": "https://x/article", "SourceRecordId": "publication-id"},
+    }
+    todo.update_items(DATASET, [acquired], [{"status": "ACQUISITION_FAILED"}])
+    [pending] = todo.load_items(DATASET)
+    assert pending["kind"] == "fetch"
+    assert pending["source_record_id"] == "publication-id"
+
+
 def test_failing_again_counts_attempts_and_keeps_first_failure():
     todo.update_items(DATASET, [_failed_fetch()], [{"status": "FAILED", "error": "one"}])
     first = todo.load_items(DATASET)[0]["first_failed_at"]
@@ -188,3 +231,60 @@ def test_acquisition_marker_handoff_preserves_failed_children(tmp_path, complete
     assert (todo.ACQUISITION_KEY in items) is (complete is not True)
     assert items["child"]["kind"] == "fetch"
     assert "unrelated" in items
+
+
+@pytest.mark.parametrize("outcome", ["success", "fetch_failure", "missing_result", "unretryable"])
+def test_listing_segment_handoff_requires_durable_article_outcomes(outcome):
+    parent = {"kind": "listing_segment", "record_key": "segment", "file_path": "listing.html"}
+    todo.queue_items(DATASET, [parent])
+    marker = {"record_key": "segment", "listing_segment_complete": ["segment"],
+              "expected_detail_keys": ["article"]}
+    article = {"record_key": "article"}
+    if outcome != "unretryable":
+        article["detail_url"] = "https://example.test/article"
+    records = [marker, article]
+    results = [{"status": "SKIPPED"}]
+    if outcome != "missing_result":
+        results.append({"status": "INSERTED" if outcome == "success" else "FAILED"})
+
+    todo.update_items(DATASET, records, results)
+
+    items = {item["record_key"]: item for item in todo.load_items(DATASET)}
+    assert ("segment" in items) == (outcome in {"missing_result", "unretryable"})
+    if outcome == "fetch_failure":
+        assert items["article"]["kind"] == "fetch"
+        assert items["article"]["detail_url"] == article["detail_url"]
+    elif outcome == "success":
+        assert items == {}
+
+
+def test_listing_handoff_storage_failure_preserves_original_queue(monkeypatch):
+    parent = {"kind": "listing_segment", "record_key": "segment"}
+    todo.queue_items(DATASET, [parent])
+    def fail_save(*args, **kwargs):
+        raise OSError("disk unavailable")
+    monkeypatch.setattr(jobStateRepository, "save_state", fail_save)
+    with pytest.raises(OSError, match="disk unavailable"):
+        todo.update_items(DATASET, [
+            {"record_key": "segment", "listing_segment_complete": ["segment"],
+             "expected_detail_keys": ["article"]},
+            {"record_key": "article", "detail_url": "https://example.test/article"},
+        ], [{"status": "SKIPPED"}, {"status": "FAILED"}])
+    assert todo.load_items(DATASET) == [parent]
+
+
+def test_initial_queues_merge_only_selected_sources_and_preserve_existing_work():
+    todo.queue_items(DATASET, [{"record_key": "old", "kind": "fetch"}])
+    kind = todo.start_initial_run("run-a", [DATASET, "OTHER"])
+    with todo.pending_scope(kind):
+        assert todo.load_items(DATASET) == []
+        todo.queue_items(DATASET, [{"record_key": "new", "kind": "listing_continuation"}])
+        todo.queue_items("OTHER", [{"record_key": "other", "kind": "fetch"}])
+    todo.recover_initial_runs([DATASET])
+    assert {item["record_key"] for item in todo.load_items(DATASET)} == {"old", "new"}
+    assert todo.load_items("OTHER") == []
+    with todo.pending_scope(kind):
+        assert todo.load_items(DATASET) == []
+        assert todo.load_items("OTHER")[0]["record_key"] == "other"
+    todo.recover_initial_runs([DATASET])
+    assert len(todo.load_items(DATASET)) == 2

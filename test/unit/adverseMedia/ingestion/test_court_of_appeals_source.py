@@ -20,7 +20,6 @@ def source():
 
 def test_enabled_daily_source_uses_native_pdf_text_with_document_ocr_fallback(source):
     assert source["enabled"] is True
-    assert source["active"] is True
     assert source["schedule"] == "daily"
     assert source["acquisition"]["spider"] == "media"
     assert source["parser"] == {

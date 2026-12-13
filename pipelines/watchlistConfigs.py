@@ -2314,7 +2314,8 @@ WATCHLIST_CONFIGS = {
                         "img[src^='https://']",
                     ],
                     "container_id": "sc-ph-collected-profiles",
-                    "minimum_count": 14,
+                    # Collect every popup currently published on the page.
+                    "minimum_count": 1,
                     "minimum_text_length": 100,
                     "timeout_per_profile": 60,
                 },
@@ -3067,7 +3068,7 @@ WATCHLIST_CONFIGS = {
     "DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY": {
         "source_name": "DBM_PH",
         "list_name": "DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY",
-        # No source dates are mapped; canonical date strings use ISO order.
+        "schedule": "weekly",
         "date_order": "YMD",
         "download_method": "HTTPS",
         "url_resolver": {

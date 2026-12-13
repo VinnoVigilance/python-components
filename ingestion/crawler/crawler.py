@@ -313,9 +313,6 @@ def crawl_source(
         ).strip().lower()
 
         if media_fetch_strategy == "direct":
-
-            # Existing direct Media behaviour,
-            # including NBI.
             spider_class = MediaSpider
 
         elif media_fetch_strategy == "saved_html":
@@ -585,6 +582,7 @@ def crawl_source(
         handler = "ingestion.crawler.chromeDownloadHandler.ChromeDownloadHandler"
         handlers = settings.getdict("DOWNLOAD_HANDLERS")
         settings.set("DOWNLOAD_HANDLERS", {**handlers, "http": handler, "https": handler})
+        settings.set("CURL_IMPERSONATE", crawler_settings.get("impersonate", "chrome"))
 
     process = CrawlerProcess(
         settings=settings,

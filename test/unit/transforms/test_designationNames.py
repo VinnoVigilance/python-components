@@ -47,6 +47,17 @@ def test_same_name_amendment_keeps_date_without_duplicate_alias():
     assert "July 2, 2019" in result["primary_note"]
 
 
+@pytest.mark.parametrize("text,primary,aliases", [
+    ("Basarun Aruk a.k.a Abdulbasser", "Basarun Aruk", ["Abdulbasser"]),
+    ("Sarah Abellon Alikes a.k.a. Sara Abellon", "Sarah Abellon Alikes", ["Sara Abellon"]),
+    ("Kabataang Makabayan (KM) or Patriotic Youth", "Kabataang Makabayan", ["KM", "Patriotic Youth"]),
+])
+def test_atc_inline_designations_are_split(text, primary, aliases):
+    result = DesignationNamesHandler().normalize(text, "")
+    assert result["primary_name"] == primary
+    assert [item["value"] for item in result["aliases"]] == aliases
+
+
 def test_unrecognized_amendment_is_rejected():
     with pytest.raises(ValueError, match="Unsupported designation amendment"):
         DesignationNamesHandler().normalize("Group— Something changed", "")

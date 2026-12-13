@@ -12,6 +12,7 @@ import logging
 import os
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .contract import (
@@ -135,8 +136,9 @@ class EntityExtractor:
         self._adapter_factory = adapter_factory
         self._assets_checked = False
         self._model_info = {}
-        # Reuse GLiNER2 across batches to avoid reloading its large checkpoint.
-        # Reopening the checkpoint can also terminate the Windows runtime.
+        # Keep every ensemble adapter alive for the lifetime of the job.
+        # Reloading GLiNER21/XLM-R for every batch is very expensive and
+        # provides no accuracy benefit.
         self._persistent_adapters = {}
         self._last_news_model_seconds = []
         self._lock = threading.Lock()
@@ -201,9 +203,7 @@ class EntityExtractor:
             "newsModelSeconds": list(
                 self._last_news_model_seconds
             ),
-            "loadingPolicy": (
-                "GLiNER2 reused across batches; other models loaded per batch"
-            ),
+            "loadingPolicy": "All ensemble models reused across batches",
         }
 
     def _verify_assets(self):
@@ -243,11 +243,16 @@ class EntityExtractor:
     def _run_models(self, rows):
         factory = self._adapter_factory
         inference_context = contextlib.nullcontext
+        torch = None
 
         if factory is None:
             import torch
             from .modelAdapters import ModelAdapter
 
+            # Each independent ensemble model runs in its own worker. The
+            # benchmark showed the best server throughput when each worker
+            # keeps the requested PyTorch thread count (threads=4 means four
+            # threads per model, twelve active CPU threads in total).
             torch.set_num_threads(self.threads)
             factory = ModelAdapter
             inference_context = torch.inference_mode
@@ -256,51 +261,51 @@ class EntityExtractor:
         predictions = {}
         timings = {}
 
+        # Load all adapters before starting concurrent inference. This keeps
+        # model initialization deterministic and reuses every adapter across
+        # subsequent batches.
         for key in MODEL_KEYS:
-            adapter = None
-            keep_adapter = key == "gliner25_policy"
-            failed = True
-
-            try:
-                spec = self._manifest["models"][key]
-                adapter = self._persistent_adapters.get(key)
-                if adapter is None:
-                    started = time.monotonic()
+            spec = self._manifest["models"][key]
+            adapter = self._persistent_adapters.get(key)
+            if adapter is None:
+                started = time.monotonic()
+                try:
                     if self._adapter_factory is None:
                         with torch.random.fork_rng(devices=[]):
                             torch.manual_seed(42)
                             adapter = factory(key, self.model_dir, spec)
                     else:
                         adapter = factory(key, self.model_dir, spec)
-                    if keep_adapter:
-                        self._persistent_adapters[key] = adapter
-                    duration = time.monotonic() - started
-                    previous = self._model_info.get(key, {})
-                    self._model_info[key] = {
-                        "repo": spec["repo"],
-                        "revision": spec["revision"],
-                        "lastLoadSeconds": duration,
-                        "totalLoadSeconds": previous.get("totalLoadSeconds", 0) + duration,
-                        "tokenizerVocabulary": len(adapter.tokenizer),
-                        "loadCount": previous.get("loadCount", 0) + 1,
-                    }
-                else:
-                    duration = 0.0
+                except Exception as error:
+                    raise EntityExtractionError(
+                        f"Model load/inference failed: {error}",
+                        model_key=key,
+                    ) from error
+                self._persistent_adapters[key] = adapter
+                duration = time.monotonic() - started
+                previous = self._model_info.get(key, {})
+                self._model_info[key] = {
+                    "repo": spec["repo"],
+                    "revision": spec["revision"],
+                    "lastLoadSeconds": duration,
+                    "totalLoadSeconds": previous.get("totalLoadSeconds", 0) + duration,
+                    "tokenizerVocabulary": len(adapter.tokenizer),
+                    "loadCount": previous.get("loadCount", 0) + 1,
+                }
+            else:
+                duration = 0.0
+            logger.info(
+                "Entity model loaded: model=%s seconds=%.2f batch_news=%s",
+                key, duration, len(rows),
+            )
 
-                logger.info(
-                    "Entity model loaded: model=%s "
-                    "seconds=%.2f batch_news=%s",
-                    key,
-                    duration,
-                    len(rows),
-                )
-
-                predictions[key] = []
-                timings[key] = []
-
+        def run_model(key):
+            adapter = self._persistent_adapters[key]
+            model_predictions = []
+            model_timings = []
+            try:
                 for row in rows:
                     started = time.monotonic()
-
                     with inference_context():
                         mentions = collect_mentions(
                             row,
@@ -308,33 +313,31 @@ class EntityExtractor:
                             chunk_tokens=policy["chunk_tokens"],
                             chunk_overlap=policy["chunk_overlap"],
                         )
-
-                    predictions[key].append(mentions)
-
-                    timings[key].append(
-                        time.monotonic() - started
-                    )
-
-                logger.info(
-                    "Entity model completed: model=%s",
-                    key,
-                )
-                failed = False
-
+                    model_predictions.append(mentions)
+                    model_timings.append(time.monotonic() - started)
+                logger.info("Entity model completed: model=%s", key)
+                return key, model_predictions, model_timings
             except Exception as error:
                 raise EntityExtractionError(
                     f"Model load/inference failed: {error}",
                     model_key=key,
                 ) from error
 
-            finally:
-                if adapter is not None and (failed or not keep_adapter):
+        try:
+            with ThreadPoolExecutor(max_workers=len(MODEL_KEYS)) as pool:
+                for key, model_predictions, model_timings in pool.map(
+                    run_model, MODEL_KEYS
+                ):
+                    predictions[key] = model_predictions
+                    timings[key] = model_timings
+        except Exception:
+            # A failed adapter must not be reused on the next batch.
+            for key, adapter in list(self._persistent_adapters.items()):
+                if key not in predictions:
                     adapter.close()
-                    if failed:
-                        self._persistent_adapters.pop(key, None)
-                    del adapter
-
-                gc.collect()
+                    self._persistent_adapters.pop(key, None)
+            gc.collect()
+            raise
 
         return predictions, timings
 

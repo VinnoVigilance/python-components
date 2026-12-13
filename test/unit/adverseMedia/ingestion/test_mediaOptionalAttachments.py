@@ -61,6 +61,22 @@ def _response(*links):
     return HtmlResponse(url=URL, body=f"<table><tbody>{rows}</tbody></table>", encoding="utf-8")
 
 
+def test_detail_serialization_keeps_listing_context_for_later_attachment_retry(tmp_path, monkeypatch):
+    spider, _, _ = _spider(tmp_path, monkeypatch)
+    context = {"Title": "Listed title", "ListingPublishedDate": "2026-10-01"}
+    try:
+        list(spider.parse_detail(
+            _response(), record_key="publication", is_known=False,
+            source_record_id="publication-id", identity_fields=context))
+        [record] = list(spider.records)
+        assert record["identity_fields"] == context
+        assert record["source_record_id"] == "publication-id"
+        assert record["extracted"]["Title"] == context["Title"]
+        assert record["extracted"]["ListingPublishedDate"] == context["ListingPublishedDate"]
+    finally:
+        spider.records.close()
+
+
 def test_listing_attachments_are_serialized_before_buffering_and_downloaded_once(tmp_path, monkeypatch):
     spider, fetcher, closed = _spider(tmp_path, monkeypatch)
     try:

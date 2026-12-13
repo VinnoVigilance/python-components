@@ -214,7 +214,8 @@ def test_html_listing_group_repeated_page_does_not_claim_complete(monkeypatch):
     assert not discovery.get_summary()["completed_safely"]
 
 
-def test_empty_later_html_listing_page_is_the_group_end(monkeypatch):
+@pytest.mark.parametrize("next_link", [b"", b"<div class='next'><a href='?page=2'>next</a></div>"])
+def test_empty_later_html_listing_page_is_the_group_end(monkeypatch, next_link):
     spider, discovery, _ = make_spider(monkeypatch, set(), incremental=False)
     spider.discovery_config["groups"][2] = {
         "url": BASE + "section",
@@ -228,10 +229,24 @@ def test_empty_later_html_listing_page_is_the_group_end(monkeypatch):
         encoding="utf-8",
     )
     _, next_page = list(landing.callback(first, **landing.cb_kwargs))
-    empty = HtmlResponse(next_page.url, body=b"<div>No more articles</div>", encoding="utf-8")
+    empty = HtmlResponse(next_page.url, body=b"<div>No more articles</div>" + next_link, encoding="utf-8")
     assert list(next_page.callback(empty, **next_page.cb_kwargs)) == []
     assert discovery.discovery_failure_count == 0
     assert discovery.get_summary()["completed_safely"]
+
+
+@pytest.mark.parametrize("next_link", [b"", b'<a class="next" href="?page=2">Next</a>'])
+def test_empty_first_html_listing_page_fails_even_with_next_link(monkeypatch, next_link):
+    spider, discovery, _ = make_spider(monkeypatch, set(), incremental=False)
+    spider.discovery_config["groups"][2] = {
+        "url": BASE + "section", "link_selector": "article a",
+        "pagination": {"type": "next_link", "selector": "a.next"},
+    }
+    [first] = list(spider._start_listing_group(2))
+    empty = HtmlResponse(first.url, body=b"<h1>News</h1>" + next_link)
+    assert list(first.callback(empty, **first.cb_kwargs)) == []
+    assert discovery.discovery_failure_count == 1
+    assert not discovery.get_summary()["completed_safely"]
 
 
 def test_parallel_html_groups_keep_pagination_state_isolated(monkeypatch):

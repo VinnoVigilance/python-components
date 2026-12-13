@@ -83,6 +83,22 @@ def scan_bounds(connection):
         return core_id, delta_id, analysis_id
 
 
+def find_dataset_ids(connection, datasets):
+    """Resolve configured (source name, dataset name) pairs in one query."""
+    if not datasets:
+        return frozenset()
+    source_names, dataset_names = zip(*datasets)
+    with connection.cursor() as cur:
+        cur.execute('''
+            SELECT d.id
+            FROM unnest(%s::text[], %s::text[]) AS configured(source_name, dataset_name)
+            JOIN common.lkup_media_source s ON s.name = configured.source_name
+            JOIN common.lkup_media_dataset d
+                ON d.source_id = s.id AND d.name = configured.dataset_name
+        ''', (list(source_names), list(dataset_names)))
+        return frozenset(row[0] for row in cur.fetchall())
+
+
 def validate_delta_references(connection, start: date, end: date, delta_cap: int):
     """Reject broken delta references rather than silently losing work."""
     with connection.cursor() as cur:
@@ -132,7 +148,7 @@ def find_incremental_batch(connection, after_vv, delta_cap, analysis_cap,
         return [row[0] for row in cur.fetchall()]
 
 
-def snapshot(connection, vv_media_id, *, lock=False):
+def snapshot(connection, vv_media_id, *, lock=False, disabled_dataset_ids=frozenset()):
     """Read current article & current analysis. Safe across prior version carry-forward.
 
     The first pipeline intentionally retains an older current analysis row if
@@ -142,7 +158,7 @@ def snapshot(connection, vv_media_id, *, lock=False):
     lock_core = ' FOR UPDATE' if lock else ''
     lock_analysis = ' FOR SHARE' if lock else ''
     with connection.cursor(cursor_factory=RealDictCursor) as cur:
-        cur.execute('''SELECT id, vv_media_id, version_no, media_payload, change_type
+        cur.execute('''SELECT id, vv_media_id, version_no, media_payload, change_type, dataset_id
                        FROM core.media_record WHERE vv_media_id=%s AND is_current=TRUE'''
                     + lock_core, (vv_media_id,))
         core_rows = cur.fetchall()
@@ -151,7 +167,7 @@ def snapshot(connection, vv_media_id, *, lock=False):
         if not core_rows:
             # A DELETE delta can legitimately leave no active core row. Only a
             # latest explicit deletion tombstone is sufficient to expire members.
-            cur.execute('''SELECT id, vv_media_id, version_no, media_payload, change_type
+            cur.execute('''SELECT id, vv_media_id, version_no, media_payload, change_type, dataset_id
                            FROM core.media_record WHERE vv_media_id=%s
                            ORDER BY version_no DESC, id DESC LIMIT 1''' + lock_core,
                         (vv_media_id,))
@@ -161,6 +177,8 @@ def snapshot(connection, vv_media_id, *, lock=False):
             core = dict(found)
         else:
             core = dict(core_rows[0])
+        if core['dataset_id'] in disabled_dataset_ids:
+            return {'core_id': core['id'], 'disabled': True}
         if (core['change_type'] or '').upper() == 'DELETED':
             return {'vv_media_id':vv_media_id, 'core_id':core['id'],
                     'version':core['version_no'], 'deleted':True}

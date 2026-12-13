@@ -23,7 +23,7 @@ from ingestion.crawler.spiders.mediaSpider import (
 
 class SavedHtmlMediaSpider(MediaSpider):
     """
-    Media Spider for protected list-detail sources.
+    Media Spider for protected sources with saved listings.
 
     Flow:
 
@@ -46,12 +46,9 @@ class SavedHtmlMediaSpider(MediaSpider):
     name = "saved_html_media_spider"
 
     async def start(self):
-        """
-        Start from the listing HTML previously saved
-        by BypassCollector.
-        """
+        """Start saved listings or pending article retries."""
 
-        if self.task.detail_items:
+        if self.task.detail_items and not self.task.saved_listing_files:
             pending_details = [
                 {
                     "detail_url": item["detail_url"],
@@ -82,9 +79,19 @@ class SavedHtmlMediaSpider(MediaSpider):
             listing_files = {self.task.url: self.task.source_file_path}
 
         list_only = self.discovery_config.get("strategy") == "list_only"
-        pending_details = []
+        pending_details = [
+            {"detail_url": item["detail_url"], **self.detail_item_kwargs(item)}
+            for item in self.task.detail_items or []
+        ]
+        for item in pending_details:
+            self.seen_record_keys.add(item["record_key"])
+            self.discovery_service.record_detail_selected()
+            self.discovery_service.discovered_count += 1
+            self.discovery_service.new_count += 1
 
-        for listing_url, file_path in listing_files.items():
+        listing_pairs = listing_files.items() if isinstance(listing_files, dict) else listing_files
+        scanned = 0
+        for listing_url, file_path in listing_pairs:
             source_file = Path(file_path).resolve()
             if not source_file.is_file():
                 raise FileNotFoundError(
@@ -108,15 +115,47 @@ class SavedHtmlMediaSpider(MediaSpider):
                     yield result
                 continue
 
-            pending_details.extend(
-                self._discover_from_saved_listing(listing_response)
-            )
-            if self.discovery_service.stop_reason == "KNOWN_THRESHOLD_REACHED":
+            saved_discovery = self.task.saved_listing_discovery.get(file_path)
+            if saved_discovery is not None:
+                for name in ("discovered_count", "known_count", "new_count"):
+                    setattr(self.discovery_service, name,
+                            getattr(self.discovery_service, name) + saved_discovery["summary"][name])
+                for item in saved_discovery["detail_items"]:
+                    if item["record_key"] in self.seen_record_keys:
+                        continue
+                    self.seen_record_keys.add(item["record_key"])
+                    self.discovery_service.record_detail_selected()
+                    pending_details.append(item)
+            else:
+                pending_details.extend(self._discover_from_saved_listing(listing_response))
+            scanned += 1
+            if (saved_discovery is None
+                    and self.discovery_service.stop_reason == "KNOWN_THRESHOLD_REACHED"):
                 break
 
         if list_only:
             return
 
+        if self.task.saved_listing_discovery:
+            summaries = [item["summary"] for item in self.task.saved_listing_discovery.values()]
+            if any(item["stop_reason"] == "KNOWN_THRESHOLD_REACHED" for item in summaries):
+                self.discovery_service.stop_reason = "KNOWN_THRESHOLD_REACHED"
+                self.discovery_service.reached_source_end = False
+            elif all(item["reached_source_end"] for item in summaries):
+                self.discovery_service.mark_source_end()
+
+        if (self.task.listing_segment_keys and scanned == len(listing_files)
+                and not self.discovery_service.discovery_failure_count
+                and not self.discovery_service.identity_failure_count):
+            marker = {
+                "record_key": self.task.listing_segment_keys[0],
+                "discovery_retry_complete": True,
+                "listing_segment_complete": self.task.listing_segment_keys,
+                "expected_detail_keys": [item["record_key"] for item in pending_details],
+            }
+            self.discovery_service.record_detail_selected()
+            self.records.append(marker)
+            yield marker
 
         if not pending_details:
             self.logger.info(
@@ -255,6 +294,10 @@ class SavedHtmlMediaSpider(MediaSpider):
 
         return pending_details
 
+    # Expose the existing parser for live-page discovery while preserving its
+    # saved-listing entry point for current callers.
+    discover_listing_page = _discover_from_saved_listing
+
     def _fetch_and_parse_details(
         self,
         pending_details: list[dict],
@@ -368,6 +411,7 @@ class SavedHtmlMediaSpider(MediaSpider):
                 identity_fields=item.get(
                     "identity_fields"
                 ),
+                discovery_retry_key=item.get("discovery_retry_key"),
                 prepare_record=lambda result: self._download_documents(
                     result=result, fetcher=fetcher),
             )
@@ -436,6 +480,21 @@ class SavedHtmlMediaSpider(MediaSpider):
 
         if not document_config or not extracted:
             return
+
+        # Listing-only manifests are prepared and validated by
+        # _collect_listing_rows; extend the contract to detail records here.
+        if (document_config.get("manifest")
+                and self.discovery_config.get("strategy") != "list_only"):
+            if (document_config.get("failure_policy") != "retain_metadata"
+                    or document_config.get("store_as_record_file")
+                    or self.source_config.get("parser", {}).get("type") != "json"):
+                raise ValueError(
+                    "Document manifests require a JSON parser, retain_metadata, "
+                    "and cannot replace the publication with a document"
+                )
+            # Use the existing durable attachment registration and portable raw
+            # manifest for detail publications as well as listing-only rows.
+            result["attachment_manifest"] = True
 
         document_urls = []
 

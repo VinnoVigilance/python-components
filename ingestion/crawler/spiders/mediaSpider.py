@@ -11,6 +11,7 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlsplit, urlu
 from xml.etree import ElementTree
 
 import scrapy
+from twisted.python.failure import Failure
 
 from scrapy.http import HtmlResponse
 from ingestion.apiCollector.pagination import build_query, read_path
@@ -721,7 +722,8 @@ class MediaSpider(scrapy.Spider):
         base = self.discovery_config["article_base_url"]
         parsed = urlsplit(urljoin(base, href))
         origin = urlsplit(base)
-        if (parsed.scheme, parsed.netloc) != (origin.scheme, origin.netloc):
+        if ((parsed.scheme, parsed.netloc) != (origin.scheme, origin.netloc)
+                or parsed.username or parsed.password):
             raise ValueError(f"Unexpected article host: {parsed.netloc}")
         url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", ""))
         if not self._extract_source_record_id(url):
@@ -930,6 +932,8 @@ class MediaSpider(scrapy.Spider):
 
     def parse_rss(self, response, feed_url=None, offset=0):
         paginated = bool(getattr(self, "rss_pagination", None))
+        item_fields = self.discovery_config.get("item_fields")
+        inline_records = []
         try:
             channel = ElementTree.fromstring(response.body).find("channel")
             if channel is None:
@@ -984,15 +988,37 @@ class MediaSpider(scrapy.Spider):
                 article_url_pattern = self.discovery_config.get("article_url_pattern")
                 if article_url_pattern and not re.search(article_url_pattern, url):
                     continue
-                if not self._extract_source_record_id(url):
+                if item_fields:
+                    url = parsed._replace(query="", fragment="").geturl()
+                source_record_id = self._extract_source_record_id(url)
+                if not source_record_id:
                     self.discovery_service.mark_discovery_failure(
                         "INVALID_RSS_ARTICLE_URL", prevent_known_stop=paginated,
                     )
                     continue
 
+                if item_fields:
+                    try:
+                        node = scrapy.Selector(text=ElementTree.tostring(item, encoding="unicode"), type="xml")
+                        fields = self._extract_record(node, fields=item_fields, base_url=url)
+                    except (TypeError, ValueError) as exc:
+                        self.logger.warning("Invalid RSS article %s: %s", url, exc)
+                        self.discovery_service.mark_discovery_failure(
+                            "INVALID_RSS_ARTICLE_CONTENT", prevent_known_stop=paginated,
+                        )
+                        continue
+
                 request, should_stop = self._discover_detail(url)
                 if request is not None:
-                    if self.discovery_config.get("use_item_pub_date"):
+                    if item_fields:
+                        inline_records.append({
+                            "record_key": request.cb_kwargs["record_key"],
+                            "is_known": request.cb_kwargs["is_known"],
+                            "extracted": {
+                                **fields, "SourceURL": url, "SourceRecordId": source_record_id,
+                            },
+                        })
+                    elif self.discovery_config.get("use_item_pub_date"):
                         if published is None:
                             self.discovery_service.mark_discovery_failure(
                                 "INVALID_RSS_DATE", prevent_known_stop=paginated,
@@ -1002,11 +1028,14 @@ class MediaSpider(scrapy.Spider):
                                 **request.cb_kwargs.get("identity_fields", {}),
                                 "date.originalValue": published.date().isoformat(),
                             }
-                    yield request
-                if paginated and should_stop:
+                    if not item_fields:
+                        yield request
+                if (paginated or item_fields) and should_stop:
+                    yield from self._persist_rss_records(inline_records)
                     self.finish_rss_feed(reached_end=False)
                     return
 
+            yield from self._persist_rss_records(inline_records)
             if paginated:
                 yield scrapy.Request(
                     self._rss_page_url(feed_url, offset + len(items)),
@@ -1025,6 +1054,20 @@ class MediaSpider(scrapy.Spider):
         self.logger.warning("RSS download failed: %s", failure)
         self.discovery_service.mark_discovery_failure("RSS_FETCH_FAILED")
         self.finish_rss_feed()
+
+    def _persist_rss_records(self, records):
+        """Save each full-text item and queue the page before handing off its records."""
+        for record in records:
+            payload = json.dumps(record["extracted"], ensure_ascii=False, sort_keys=True).encode("utf-8")
+            digest = hashlib.sha256(payload).hexdigest()
+            record["detail_file_path"] = self.storage.save_detail_file(digest, payload, "json")
+        if self.persist_pending_work and records:
+            mediaTodoService.queue_items(
+                self.source_config["dataset_name"], [{**record, "kind": "process"} for record in records],
+            )
+        for record in records:
+            self.records.append(record)
+            yield record
 
     def finish_rss_feed(self, *, reached_end=True):
         self.pending_rss_feeds -= 1
@@ -1420,6 +1463,13 @@ class MediaSpider(scrapy.Spider):
             self.discovery_service.mark_source_end()
             return
 
+        page_selector = self.discovery_config.get("page_selector")
+        if page_selector and not response.css(page_selector):
+            failure = Failure(ValueError("Listing response is missing the configured page_selector"))
+            failure.request = response.request
+            yield from self.listing_failed(failure)
+            return
+
         article_config = self.discovery_config.get(
             "article",
             {},
@@ -1690,6 +1740,9 @@ class MediaSpider(scrapy.Spider):
         try:
             extracted_record = (self._extract_record(response) if extracted_record is None
                                 else dict(extracted_record))
+            if (source_record_id and extracted_record.get("SourceRecordId")
+                    and source_record_id != extracted_record["SourceRecordId"]):
+                raise ValueError("Detail response identity differs from the discovered publication")
 
         except Exception as error:
             self.logger.exception(
@@ -1740,6 +1793,8 @@ class MediaSpider(scrapy.Spider):
             "detail_file_path": detail_file_path,
             "extracted": extracted_record,
             "discovery_retry_key": discovery_retry_key,
+            "source_record_id": source_record_id,
+            "identity_fields": dict(identity_fields or {}),
         }
 
         if prepare_record is not None:
@@ -1805,12 +1860,15 @@ class MediaSpider(scrapy.Spider):
     def detail_item_kwargs(
         item: dict[str, Any],
     ) -> dict[str, Any]:
-        return {
+        kwargs = {
             "record_key": item["record_key"],
             "is_known": False,
             "source_record_id": item.get("source_record_id"),
             "identity_fields": item.get("identity_fields") or {},
         }
+        if item.get("discovery_retry_key") is not None:
+            kwargs["discovery_retry_key"] = item["discovery_retry_key"]
+        return kwargs
 
     def _extract_record(
         self,

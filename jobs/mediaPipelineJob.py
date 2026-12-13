@@ -12,6 +12,7 @@ import multiprocessing
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
 from functools import partial
 from pathlib import Path
 from types import SimpleNamespace
@@ -25,6 +26,7 @@ from config.loggingConfig import JobLog
 from infrastructure.database.jobLock import advisory_job_lock
 from pipelines.mediaPipeline import load_media_config
 from repositories import jobStateRepository
+from services.adverseMediaPipeline import mediaTodoService
 from services.job.jobRunner import SourceOutcome, run_sources
 
 
@@ -49,6 +51,7 @@ def _run_media_worker(
     name: str,
     mode: str,
     log_paths: tuple[str, str] | None = None,
+    pending_kind: str = _TODO_KIND,
 ) -> SourceOutcome:
     """Run one Media dataset inside a child Process (fresh Scrapy reactor)."""
 
@@ -60,10 +63,11 @@ def _run_media_worker(
     if log_paths:
         attach_child_job_logs(*log_paths, name)
 
-    result = run_media_pipeline(
-        dataset_name=name,
-        mode=mode,
-    )
+    with mediaTodoService.pending_scope(pending_kind):
+        result = run_media_pipeline(
+            dataset_name=name,
+            mode=mode,
+        )
 
     run_status = result["run_status"]
 
@@ -89,6 +93,7 @@ def _execute_media(
     name: str,
     mode: str,
     log_paths: tuple[str, str] | None = None,
+    pending_kind: str = _TODO_KIND,
 ) -> SourceOutcome:
     """Create one fresh OS Process for each dataset attempt."""
 
@@ -101,6 +106,7 @@ def _execute_media(
             name,
             mode,
             log_paths,
+            pending_kind,
         ).result()
 
 
@@ -125,6 +131,8 @@ def run_media_job(
     dataset_names: list[str] | None = None,
     retry_only: bool = False,
 ) -> dict:
+    if mode not in _JOB_MODES:
+        raise ValueError(f"Unsupported Media job mode: {mode}")
     enabled = _enabled_sources()
     sources = (
         enabled
@@ -135,7 +143,7 @@ def run_media_job(
     def todo_sources() -> dict:
         return {
             name: sources[name]
-            for name in jobStateRepository.list_state_names(_TODO_KIND)
+            for name in jobStateRepository.list_state_names(pending_kind)
             if name in sources
         }
 
@@ -146,21 +154,41 @@ def run_media_job(
     )
 
     log_paths = (str(log.full_path), str(log.error_path))
+    initial_run = mode == "INITIAL" and not retry_only
+    pending_kind = f"media_initial/{log.run_id}" if initial_run else _TODO_KIND
+
+    @contextmanager
+    def pending_lock():
+        with advisory_job_lock(_JOB_LOCK_ID) as acquired:
+            if not acquired:
+                yield False
+                return
+            if initial_run:
+                mediaTodoService.start_initial_run(log.run_id, list(sources))
+            else:
+                mediaTodoService.recover_initial_runs(list(sources))
+            try:
+                yield True
+            finally:
+                if initial_run:
+                    mediaTodoService.merge_initial_run(log.run_id, list(sources))
+
+    execute = partial(_execute_media, log_paths=log_paths, pending_kind=pending_kind)
 
     result = run_sources(
         sources={} if retry_only else sources,
         decision_fn=_always_due,
-        execute_fn=partial(_execute_media, mode=mode, log_paths=log_paths),
+        execute_fn=partial(execute, mode=mode),
         log=log,
-        lock=partial(advisory_job_lock, _JOB_LOCK_ID),
+        lock=pending_lock,
         max_attempts=3,
         retry_delay_seconds=5,
         pending_fn=todo_sources,
-        retry_fn=partial(_execute_media, mode="RETRY", log_paths=log_paths),
-        retry_before=not retry_only,
+        retry_fn=partial(execute, mode="RETRY"),
+        retry_before=mode == "INCREMENTAL" and not retry_only,
     )
 
-    if jobStateRepository.export_pending_csv(_TODO_KIND, log.pending_path):
+    if jobStateRepository.export_pending_csv(_TODO_KIND, log.pending_path, names=list(sources)):
         result["pending_csv_path"] = str(log.pending_path)
 
     return result

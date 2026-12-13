@@ -25,6 +25,54 @@ from ingestion.crawler.spiders.savedHtmlSpider import (
 pytestmark = pytest.mark.unit
 
 
+def _direct_task_with_legacy_browser_option(tmp_path):
+    config = {
+        "source_name": "EXAMPLE", "dataset_name": "EXAMPLE_NEWS",
+        "acquisition": {"spider": "media", "fetch_strategy": "direct",
+                        "detail_fetch_strategy": "browser"},
+        "discovery": {"strategy": "listing_groups", "groups": [
+            {"url": "https://example.test/news", "link_selector": "article a"},
+        ]},
+    }
+    return CrawlerTask(url="https://example.test/news", source_name="EXAMPLE",
+                       list_name="EXAMPLE_NEWS", source_config=config,
+                       download_dir=str(tmp_path))
+
+
+def test_legacy_browser_option_does_not_override_direct_media_strategy(tmp_path):
+    task = _direct_task_with_legacy_browser_option(tmp_path)
+    spider, _, result = _run_crawler_without_starting_scrapy(task, MagicMock())
+    assert spider is MediaSpider
+    assert result.source_file_path is None
+
+
+@pytest.mark.parametrize("discovery", [
+    {"strategy": "list_detail"},
+    {"strategy": "listing_groups", "groups": []},
+    {"strategy": "listing_groups", "parallel_groups": True,
+     "groups": [{"url": "https://example.test/news", "link_selector": "a"}]},
+    {"strategy": "listing_groups", "groups": [{"detail_urls": ["https://example.test/article"]}]},
+    {"strategy": "listing_groups", "groups": [
+        {"url": "https://example.test/news", "link_selector": "a", "include_page": True}]},
+])
+def test_direct_media_discovery_is_not_subject_to_browser_group_restrictions(tmp_path, discovery):
+    task = _direct_task_with_legacy_browser_option(tmp_path)
+    task.source_config["discovery"] = discovery
+    spider, process, result = _run_crawler_without_starting_scrapy(task, MagicMock())
+    assert spider is MediaSpider
+    process.crawl.assert_called_once()
+    assert result.source_file_path is None
+
+
+def test_saved_html_media_still_requires_saved_input_or_detail_retries(tmp_path):
+    task = _direct_task_with_legacy_browser_option(tmp_path)
+    task.source_config["acquisition"]["fetch_strategy"] = "saved_html"
+    with patch("ingestion.crawler.crawler.CrawlerProcess") as process:
+        with pytest.raises(ValueError, match="requires a saved listing or detail_items"):
+            crawl_source(task, discovery_service=MagicMock())
+        process.assert_not_called()
+
+
 def _run_crawler_without_starting_scrapy(
     task,
     discovery_service=None,

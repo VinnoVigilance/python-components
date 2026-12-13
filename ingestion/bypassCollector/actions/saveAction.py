@@ -13,7 +13,7 @@ from datetime import datetime
 from io import BytesIO
 from pathlib import Path
 from typing import Any, Dict
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 import pdfplumber
 
@@ -258,6 +258,9 @@ class SaveHtmlAction(BaseAction):
         actionConfig: Dict[str, Any],
         context: Dict[str, Any],
     ) -> bool:
+        import os
+        import tempfile
+
         filename = self._buildFilename(actionConfig, context)
 
         outputDir = actionConfig.get(
@@ -268,9 +271,17 @@ class SaveHtmlAction(BaseAction):
         filepath = Path(outputDir) / filename
         filepath.parent.mkdir(parents=True, exist_ok=True)
 
+        temporary_path = None
         try:
-            with open(filepath, "w", encoding="utf-8") as f:
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=filepath.parent,
+                prefix=f".{filepath.name}.", suffix=".tmp", delete=False,
+            ) as f:
+                temporary_path = Path(f.name)
                 f.write(text)
+                f.flush()
+                os.fsync(f.fileno())
+            temporary_path.replace(filepath)
 
             logger.info(f"HTML saved: {filepath}")
             context["savedFile"] = str(filepath)
@@ -281,6 +292,9 @@ class SaveHtmlAction(BaseAction):
                 f"Failed to save HTML: {type(e).__name__}: {e}"
             )
             return False
+        finally:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
 
 
 class SaveJsonAction(SaveHtmlAction):
@@ -330,7 +344,29 @@ class SaveJsonAction(SaveHtmlAction):
 
 
 class SavePaginatedHtmlAction(SaveHtmlAction):
-    """Fetch listing pages and combine their HTML bodies."""
+    """Collect listing pages into one HTML artifact.
+
+    The default ``pagination_type: query`` retains query-number pagination via
+    fetchText. ``next_link`` follows a single anchor's href through the existing
+    browser navigation/challenge handler, preserving its session across pages.
+
+    Next-link options: next_selector (CSS by default, or next_selector_type:
+    xpath), content_selector (CSS; one or more listing containers), wait_selector
+    (CSS), wait_timeout (seconds; default 120), delay_seconds (default 0), and
+    max_pages (default 50, including the first page). Optional item_link_selector
+    (CSS) validates article links and detects repeated listings independently of
+    changing ads or navigation markup. Relative links become absolute per page.
+    page_attempts (default 1) bounds navigation/listing-read attempts per URL;
+    page_retry_delay_seconds (default 5) delays retries in the same session.
+
+    Next-link mode supports same-origin HTTP(S) anchors with href attributes,
+    not JavaScript-only buttons or cross-origin pagination. Missing content,
+    ambiguous/invalid next links, repeated pages, navigation failures, and a
+    page limit reached before the last page fail without saving partial HTML.
+    When the collector opts into partial results, exhausted page-read attempts
+    save the validated prefix with a continuation URL and complete=false.
+    No next anchor on a valid listing means the archive has ended.
+    """
 
     def execute(
         self,
@@ -338,6 +374,13 @@ class SavePaginatedHtmlAction(SaveHtmlAction):
         context: Dict[str, Any],
         engine: Any,
     ) -> bool:
+        pagination_type = actionConfig.get("pagination_type", "query")
+        if pagination_type == "next_link":
+            return self._save_next_link_pages(actionConfig, context, engine)
+        if pagination_type != "query":
+            logger.error("Unsupported pagination_type: %s", pagination_type)
+            return False
+
         base_url = (
             actionConfig.get("url")
             or context.get("url")
@@ -404,6 +447,169 @@ class SavePaginatedHtmlAction(SaveHtmlAction):
             actionConfig,
             context,
         )
+
+    def _save_next_link_pages(self, actionConfig, context, engine) -> bool:
+        from html import escape
+        from uuid import uuid4
+
+        from lxml import html as lxml_html
+        from lxml.etree import ParserError
+        from parsel import Selector
+
+        context.pop("savedFile", None)
+        context.pop("paginationOutcome", None)
+        try:
+            next_selector = actionConfig["next_selector"]
+            selector_type = actionConfig.get("next_selector_type", "css")
+            content_selector = actionConfig["content_selector"]
+            item_selector = actionConfig.get("item_link_selector")
+            wait_selector = actionConfig["wait_selector"]
+            wait_timeout = int(actionConfig.get("wait_timeout", 120))
+            max_pages = int(actionConfig.get("max_pages", 50))
+            delay = float(actionConfig.get("delay_seconds", 0))
+            page_attempts = int(actionConfig.get("page_attempts", 1))
+            retry_delay = float(actionConfig.get("page_retry_delay_seconds", 5))
+            if selector_type not in {"css", "xpath"}:
+                raise ValueError("next_selector_type must be css or xpath")
+            if not all((next_selector, content_selector, wait_selector)):
+                raise ValueError("Next, content, and wait selectors must not be empty")
+            if max_pages < 1 or wait_timeout < 1 or delay < 0:
+                raise ValueError("Invalid pagination limit, wait timeout, or delay")
+            if page_attempts < 1 or not 0 <= retry_delay < float("inf"):
+                raise ValueError("Invalid page attempts or retry delay")
+
+            initial_url = engine.getCurrentUrl() or context.get("url")
+            origin = urlsplit(initial_url)
+            if origin.scheme not in {"http", "https"} or not origin.netloc:
+                raise ValueError("Next-link pagination requires an HTTP(S) page")
+
+            bodies, seen_urls, seen_hashes = [], set(), set()
+            destination_url = initial_url
+            continuation_url = None
+            failure_reason = None
+            while True:
+                for attempt in range(1, page_attempts + 1):
+                    try:
+                        logger.info("Reading listing %s, attempt %s/%s",
+                                    destination_url, attempt, page_attempts)
+                        if bodies or attempt > 1:
+                            if not engine.navigate(destination_url):
+                                raise RuntimeError("Listing navigation failed")
+                        if not engine.waitForElement(wait_selector, wait_timeout):
+                            raise RuntimeError("Listing did not become ready")
+                        page_url = engine.getCurrentUrl()
+                        if not page_url:
+                            raise RuntimeError("Listing URL is unavailable")
+                        page_origin = urlsplit(page_url)
+                        if (page_origin.scheme, page_origin.netloc) != (origin.scheme, origin.netloc):
+                            raise ValueError("Pagination navigation left the initial origin")
+                        if page_url in seen_urls:
+                            raise ValueError("Repeated listing URL: " + page_url)
+                        raw_html = engine.getHtml()
+                        if not raw_html:
+                            raise RuntimeError("No listing HTML")
+                        document = lxml_html.fromstring(raw_html)
+                        document.make_links_absolute(page_url, resolve_base_href=True)
+                        selector = Selector(root=document, type="html")
+                        containers = selector.css(content_selector)
+                        if not containers:
+                            raise RuntimeError("Missing listing content")
+                        if item_selector:
+                            items = selector.css(item_selector)
+                            hrefs = [item.attrib.get("href", "").strip() for item in items]
+                            if not hrefs or not all(hrefs):
+                                raise RuntimeError("Missing listing item links")
+                            signature = json.dumps(hrefs)
+                        else:
+                            signature = "".join(container.get() for container in containers)
+                        break
+                    except (RuntimeError, ParserError) as error:
+                        logger.warning("Listing %s failed attempt %s/%s; retaining %s pages: %s",
+                                       destination_url, attempt, page_attempts, len(bodies), error)
+                        if attempt == page_attempts:
+                            if not bodies or not context.get("allowPartial", False):
+                                raise
+                            continuation_url = destination_url
+                            failure_reason = f"{type(error).__name__}: {error}"
+                            break
+                        if retry_delay:
+                            time.sleep(retry_delay)
+                if continuation_url is not None:
+                    break
+                digest = self._hash(signature)
+                if digest in seen_hashes:
+                    raise ValueError("Repeated listing content: " + page_url)
+
+                page_callback = context.get("pageCallback")
+                keep_paging = page_callback(page_url, raw_html) if page_callback else True
+                if not isinstance(keep_paging, bool):
+                    raise ValueError("Page callback must return a boolean")
+                next_links = ((selector.xpath(next_selector) if selector_type == "xpath"
+                               else selector.css(next_selector)) if keep_paging else [])
+                if len(next_links) > 1:
+                    raise ValueError("Ambiguous next link: " + page_url)
+                next_url = None
+                if next_links:
+                    href = next_links[0].attrib.get("href", "").strip()
+                    if getattr(next_links[0].root, "tag", None) != "a" or not href:
+                        raise ValueError("Next selector must select an anchor with href")
+                    next_url = urljoin(page_url, href)
+                    target = urlsplit(next_url)
+                    if ((target.scheme, target.netloc) != (origin.scheme, origin.netloc)
+                            or target.username or target.password or target.fragment):
+                        raise ValueError("Invalid or cross-origin next URL: " + next_url)
+                    if next_url == page_url or next_url in seen_urls:
+                        raise ValueError("Repeated next URL: " + next_url)
+
+                content = []
+                for container in containers:
+                    # These containers are only serialized after next/item discovery.
+                    # Remove executable content before combining independent pages.
+                    node = container.root
+                    for unwanted in node.xpath('.//script | .//style | .//iframe | .//base'):
+                        unwanted.drop_tree()
+                    content.append(lxml_html.tostring(node, encoding="unicode", with_tail=False))
+                bodies.append('<section data-listing-url="' + escape(page_url, quote=True)
+                              + '">' + "".join(content) + '</section>')
+                seen_urls.add(page_url)
+                seen_hashes.add(digest)
+                logger.info("Collected listing page %s: %s", len(bodies), page_url)
+                if next_url is None:
+                    break
+                if len(bodies) >= max_pages:
+                    raise ValueError("Pagination limit reached before archive end: " + next_url)
+                if delay:
+                    time.sleep(delay)
+                destination_url = next_url
+
+            complete = continuation_url is None
+            combined = ('<!DOCTYPE html>\n<html><body><main '
+                        'data-bypass-pagination-complete="' + str(complete).lower()
+                        + '" data-listing-pages="'
+                        + str(len(bodies)) + '">\n' + "\n".join(bodies)
+                        + '\n</main></body></html>\n')
+            save_config = actionConfig
+            if not complete:
+                filename = Path(self._buildFilename(actionConfig, context))
+                save_config = {
+                    **actionConfig,
+                    "filename_pattern": str(filename.with_name(
+                        f"{filename.stem}_partial_{uuid4().hex}{filename.suffix}"
+                    )),
+                }
+            if not self._save_text(combined, save_config, context):
+                return False
+            context["paginationOutcome"] = {
+                "status": "complete" if complete else "partial",
+                "page_count": len(bodies),
+                "continuation_url": continuation_url,
+                "error": failure_reason,
+            }
+            logger.info("Combined %s browser listing pages; complete=%s", len(bodies), complete)
+            return True
+        except Exception:
+            logger.exception("Next-link listing collection failed; no partial artifact saved")
+            return False
 
     @staticmethod
     def _body_inner(html: str) -> str:

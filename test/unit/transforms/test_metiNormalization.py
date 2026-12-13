@@ -17,7 +17,7 @@ COUNTRY = "国名、地域名\nCountry or Region"
 ALIASES = "別名\nAlso Known As"
 WMD = "懸念区分\nType of WMD"
 CW = "通常兵器\nConventional Weapons"
-FIXTURE = json.loads((Path(__file__).resolve().parents[2] / "fixtures/meti_generic_rules.json").read_text())
+FIXTURE = json.loads((Path(__file__).resolve().parents[2] / "fixtures/meti_generic_rules.json").read_text(encoding="utf-8"))
 
 
 def prepare(**fields):

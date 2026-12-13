@@ -148,10 +148,11 @@ def input_fingerprint(source, calculation_version):
 
 
 class MediaMemberPostProcessingService:
-    def __init__(self, *, extra_columns, extractor_factory):
+    def __init__(self, *, extra_columns, extractor_factory, disabled_dataset_ids=frozenset()):
         self.extra_columns = extra_columns
         self._factory = extractor_factory
         self._extractor = None
+        self._disabled_dataset_ids = disabled_dataset_ids
 
     def __enter__(self):
         return self
@@ -167,7 +168,9 @@ class MediaMemberPostProcessingService:
 
     def read(self, vv_media_id):
         with get_db_connection() as db:
-            return repository.snapshot(db, vv_media_id)
+            return repository.snapshot(
+                db, vv_media_id, disabled_dataset_ids=self._disabled_dataset_ids,
+            )
 
     def _persist(self, snapshot, entities, manifest):
         with get_db_connection() as db:
@@ -186,10 +189,18 @@ class MediaMemberPostProcessingService:
         if not force:
             with get_db_connection() as db:
                 active = repository.current_members(db, snapshot['vv_media_id'])
-            if active and all(row['media_record_id'] == snapshot['core_id'] and
-                              row['media_version'] == snapshot['version'] and
-                              (row['processor_manifest'] or {}).get('inputKey') == fingerprint
-                              for row in active):
+            # Initial runs are resumable across an implementation-only
+            # deployment.  A changed extractor source changes the new
+            # calculationVersion, but must not force already-current members
+            # to be inferred again.  Explicit reprocess mode still bypasses
+            # this branch and recomputes everything requested.
+            def same_source(row):
+                manifest = row['processor_manifest'] or {}
+                return (row['media_record_id'] == snapshot['core_id'] and
+                        row['media_version'] == snapshot['version'] and
+                        bool(manifest.get('inputKey')))
+
+            if active and all(same_source(row) for row in active):
                 return 'ALREADY_PROCESSED', None
         return 'EXTRACT', {'snapshot':snapshot,'fingerprint':fingerprint}
 

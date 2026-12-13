@@ -48,12 +48,27 @@ class DesignationNamesHandler(BaseHandler):
                     return
             aliases.append({"type": kind, "value": name, "note": note})
 
-        # Only explicit AKA markers separate a base name at a comma.
-        parts = re.split(r",\s*(?:aka|a\.k\.a\.)\s+", base, flags=re.IGNORECASE)
+        # Source names use both comma-separated and inline AKA markers.
+        parts = re.split(
+            r"(?:,\s*|\s+)(?:a\.?\s*k\.?\s*a\.?|aka)\s+",
+            base,
+            flags=re.IGNORECASE,
+        )
         base = parts[0]
         inline_aliases = parts[1:]
+        parenthetical_or = re.fullmatch(
+            r"(.+?)\s*\(([^()]*)\)\s+or\s+(.+)",
+            base,
+            flags=re.IGNORECASE,
+        )
         parenthetical = re.fullmatch(r"(.+?)\s*\(([^()]*)\)\s*", base)
-        if parenthetical:
+        if parenthetical_or:
+            base, short_names, alternate_name = parenthetical_or.groups()
+            base = base.strip()
+            for name in re.split(r",\s*", short_names):
+                add_alias(name)
+            add_alias(alternate_name)
+        elif parenthetical:
             base, text = parenthetical.groups()
             base = base.strip()
             former = re.match(r"formerly\s+(.+)", text, re.IGNORECASE)
@@ -90,6 +105,38 @@ class DesignationNamesHandler(BaseHandler):
                     add_alias(name, note=note)
 
         return {"primary_name": base, "primary_note": " ".join(primary_notes), "aliases": aliases}
+
+
+def _merge_designation_aliases(normalized_value, normalized_json, source_path):
+    """Merge source aliases into a designation_names parsed value.
+
+    The source path is supplied by the workbook rule, keeping this behavior
+    generic and usable by any list without source-specific code.
+    """
+    if not isinstance(normalized_value, dict) or not source_path:
+        return normalized_value
+    existing_values = []
+    for _, _, existing in get_nested_values(normalized_json, source_path):
+        if isinstance(existing, list):
+            for item in existing:
+                if isinstance(item, dict):
+                    item = item.get("value", item.get("Alias", item.get("alias", "")))
+                if item:
+                    existing_values.append(str(item))
+        elif isinstance(existing, dict):
+            item = existing.get("value", existing.get("Alias", existing.get("alias", "")))
+            if item:
+                existing_values.append(str(item))
+        elif isinstance(existing, str):
+            existing_values.extend(x for x in re.split(r"\s*[/,]\s*", existing) if x.strip())
+    aliases = normalized_value.setdefault("aliases", [])
+    seen = {str(item.get("value", "")).casefold() for item in aliases if isinstance(item, dict)}
+    for value in existing_values:
+        value = value.strip()
+        if value and value.casefold() not in seen:
+            aliases.append({"type": "AKA", "value": value, "note": ""})
+            seen.add(value.casefold())
+    return normalized_value
 
 
 class HtmlUnescapeHandler(BaseHandler):
@@ -961,6 +1008,17 @@ class PreNormalizationEngine:
                     original_value,
                     normalization_rule,
                 )
+
+                if normalization_type == "designation_names" and isinstance(normalized_value, dict):
+                    merge_match = re.fullmatch(
+                        r"merge_aliases_from\s*=\s*(.+)", normalization_rule
+                    )
+                    if merge_match:
+                        normalized_value = _merge_designation_aliases(
+                            normalized_value,
+                            normalized_json,
+                            merge_match.group(1).strip(),
+                        )
 
                 if target_field:
 

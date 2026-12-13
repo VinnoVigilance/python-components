@@ -6,14 +6,12 @@ from pprint import pprint
 from time import perf_counter
 from typing import Any
 
-import yaml
-
-
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 
 
 from config.loggingConfig import configure_logging
+from config.mediaConfig import load_media_config
 
 from services.adverseMediaPipeline.mediaAcquisitionService import (
     MediaAcquisitionService,
@@ -42,13 +40,6 @@ from services.adverseMediaPipeline import (
 
 
 logger = logging.getLogger(__name__)
-
-
-MEDIA_CONFIG_PATH = (
-    ROOT_DIR
-    / "config"
-    / "mediaSources.yaml"
-)
 
 
 MEDIA_RUN_MODES = {
@@ -154,25 +145,6 @@ def media_pipeline_exit_code(
         if result.get("run_status") == "SUCCESS"
         else 2
     )
-
-
-def load_media_config() -> dict[str, Any]:
-    """
-    Load Media configuration.
-    """
-
-    with MEDIA_CONFIG_PATH.open(
-        "r",
-        encoding="utf-8",
-    ) as file:
-        config = yaml.safe_load(file)
-
-    if not isinstance(config, dict):
-        raise ValueError(
-            "Invalid mediaSources.yaml configuration."
-        )
-
-    return config
 
 
 def run_media_pipeline(

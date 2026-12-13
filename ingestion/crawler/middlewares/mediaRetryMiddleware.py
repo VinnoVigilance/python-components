@@ -79,10 +79,12 @@ class MediaRetryMiddleware(RetryMiddleware):
             + 1
         )
 
+        max_retry_times = request.meta.get("max_retry_times", self.max_retry_times)
+
         # Retry limit already reached
         if (
             retry_number
-            > self.max_retry_times
+            > max_retry_times
         ):
             return response
 
@@ -130,23 +132,25 @@ class MediaRetryMiddleware(RetryMiddleware):
                     response.status,
                     delay,
                     retry_number,
-                    self.max_retry_times,
+                    max_retry_times,
                     request.url,
                 )
 
-            if self.crawler is not None:
-                self.crawler.engine.pause()
+            engine = self.crawler.engine if self.crawler is not None else None
+            was_paused = engine.paused if engine is not None else False
+            if engine is not None and not was_paused:
+                engine.pause()
 
             try:
                 await asyncio.sleep(delay)
 
             finally:
-                if self.crawler is not None:
-                    self.crawler.engine.unpause()
+                if engine is not None and not was_paused:
+                    engine.unpause()
 
                 if spider is not None:
                     spider.logger.info(
-                        "Media crawler resumed "
+                        "Media retry cooldown ended "
                         "after %s seconds.",
                         delay,
                     )

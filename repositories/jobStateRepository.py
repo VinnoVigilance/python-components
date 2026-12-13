@@ -43,12 +43,14 @@ def delete_state(kind: str, name: str) -> None:
     _state_path(kind, name).unlink(missing_ok=True)
 
 
-def export_pending_csv(kind: str, path: Path) -> int:
-    """Write every pending item of one kind to a CSV; return the number of rows."""
+def export_pending_csv(kind: str, path: Path, names: list[str] | None = None) -> int:
+    """Export pending items, optionally restricted to selected source names."""
 
     rows = []
 
     for name in list_state_names(kind):
+        if names is not None and name not in names:
+            continue
         state = load_state(kind, name) or {}
         items = state.get("missing") or list(state.get("items", {}).values())
 

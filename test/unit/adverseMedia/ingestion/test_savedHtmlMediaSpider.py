@@ -26,6 +26,89 @@ from ingestion.crawler.storage import (
 pytestmark = pytest.mark.unit
 
 
+@pytest.mark.parametrize("has_articles", [False, True])
+def test_saved_selection_replays_without_database_rediscovery(tmp_path, monkeypatch, has_articles):
+    from services.adverseMediaPipeline.mediaDiscoveryService import MediaDiscoveryService
+
+    spider, _, records, _ = _build_spider(tmp_path)
+    discovery = MediaDiscoveryService(None, 1, 2, spider.source_config, False)
+    spider.discovery_service = discovery
+    spider.source_config["acquisition"]["detail_fetch_strategy"] = "direct"
+    path = spider.task.source_file_path
+    spider.task.saved_listing_files = [(spider.task.url, path), (spider.task.url, path)]
+    spider.task.listing_segment_keys = ["segment-a", "segment-b"]
+    selected = [{"detail_url": "https://example.test/article/1", "record_key": "article-1",
+                 "source_record_id": "1", "identity_fields": {}, "is_known": False}] if has_articles else []
+    spider.task.saved_listing_discovery = {path: {
+        "detail_items": selected,
+        "summary": {"discovered_count": 3, "known_count": 2, "new_count": 1,
+                    "stop_reason": "KNOWN_THRESHOLD_REACHED", "reached_source_end": False},
+    }}
+    def rediscover(*args):
+        raise AssertionError("Durable selections must not repeat identity lookups")
+    monkeypatch.setattr(spider, "_discover_from_saved_listing", rediscover)
+    async def collect():
+        return [result async for result in spider.start()]
+    results = asyncio.run(collect())
+    marker = results[0]
+    assert marker["listing_segment_complete"] == ["segment-a", "segment-b"]
+    assert marker["expected_detail_keys"] == (["article-1"] if has_articles else [])
+    assert records == [marker]
+    assert len(results) == (2 if has_articles else 1)
+    if has_articles:
+        assert results[1].cb_kwargs["record_key"] == "article-1"
+    assert discovery.selected_detail_count == (2 if has_articles else 1)
+
+
+@pytest.mark.parametrize("retry", [False, True])
+def test_saved_listing_and_article_retry_keep_browser_worker_and_identity(tmp_path, monkeypatch, retry):
+    spider, _, _, discovery = _build_spider(tmp_path)
+    spider.source_config["acquisition"]["fetch_strategy"] = "saved_html"
+    spider.source_config["detail_fetch_strategy"] = "browser"
+    spider.persist_pending_work = False
+    discovery.stop_after_known = False
+    pending = {"detail_url": "https://example.test/article", "record_key": "article-key",
+               "source_record_id": "article", "discovery_retry_key": "original-retry",
+               "identity_fields": {"SourceRecordId": "article"}, "is_known": False}
+    if retry:
+        spider.task.source_file_path = None
+        spider.task.detail_items = [pending]
+    else:
+        monkeypatch.setattr(spider, "_discover_from_saved_listing", lambda response: [pending])
+    batches = []
+    calling_thread = threading.get_ident()
+
+    def fetch(items):
+        assert threading.get_ident() != calling_thread
+        batches.append(items)
+        return iter([{"record_key": items[0]["record_key"]}])
+
+    monkeypatch.setattr(spider, "_fetch_and_parse_details", fetch)
+
+    async def collect():
+        return [result async for result in spider.start()]
+
+    assert asyncio.run(collect()) == [{"record_key": "article-key"}]
+    assert len(batches) == 1 and len(batches[0]) == 1
+    assert batches[0][0]["discovery_retry_key"] == "original-retry"
+    assert batches[0][0]["identity_fields"] == pending["identity_fields"]
+
+@pytest.mark.parametrize("invalid", ["parser", "failure_policy", "store_as_record_file"])
+def test_detail_manifest_rejects_incompatible_configuration(tmp_path, invalid):
+    spider, _, _, _ = _build_spider(tmp_path)
+    spider.source_config["parser"] = {"type": "json"}
+    spider.source_config["document_download"] = {
+        "manifest": True, "failure_policy": "retain_metadata", "url_fields": ["PdfUrls"]}
+    if invalid == "parser":
+        spider.source_config["parser"] = {"type": "html"}
+    elif invalid == "failure_policy":
+        spider.source_config["document_download"][invalid] = "fail"
+    else:
+        spider.source_config["document_download"][invalid] = True
+    with pytest.raises(ValueError, match="Document manifests require"):
+        spider._download_documents({"extracted": {"SourceURL": "https://example.test/article"}}, MagicMock())
+
+
 def _build_spider(
     tmp_path,
 ):
@@ -576,6 +659,8 @@ def test_media_details_are_saved_as_individual_files(
         "detail_file_path",
         "extracted",
         "discovery_retry_key",
+        "source_record_id",
+        "identity_fields",
     }
 
     assert results[0]["discovery_retry_key"] is None

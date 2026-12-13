@@ -60,10 +60,10 @@ class TestJob:
     def execute(self, monkeypatch, tmp_path):
         calls = []
 
-        def fake_execute(name, mode, log_paths=None):
+        def fake_execute(name, mode, log_paths=None, pending_kind="media"):
             calls.append((name, mode))
             if mode == "RETRY":
-                jobStateRepository.delete_state("media", name)
+                jobStateRepository.delete_state(pending_kind, name)
             return SourceOutcome(status="SUCCESS")
 
         monkeypatch.setattr(job, "_execute_media", fake_execute)
@@ -76,13 +76,43 @@ class TestJob:
 
         assert execute == [("ON", "INCREMENTAL"), ("ON2", "INCREMENTAL")]
 
-    def test_todo_is_retried_before_the_main_run(self, execute):
+    def test_initial_does_not_retry_existing_persistent_work(self, execute):
         jobStateRepository.save_state("media", "ON2", {"items": {"k": {"record_key": "k"}}})
 
         result = job.run_media_job(mode="INITIAL", dataset_names=["ON2"])
 
-        assert execute == [("ON2", "RETRY"), ("ON2", "INITIAL")]
-        assert result["retry"]["success"] == 1
+        assert execute == [("ON2", "INITIAL")]
+        assert jobStateRepository.load_state("media", "ON2")["items"]["k"]["record_key"] == "k"
+
+    def test_initial_retries_own_failures_only_at_end_and_merges_unresolved(self, monkeypatch, tmp_path):
+        calls = []
+        def execute(name, mode, log_paths=None, pending_kind="media"):
+            calls.append(mode)
+            assert pending_kind.startswith("media_initial/")
+            if mode == "INITIAL":
+                assert jobStateRepository.load_state(pending_kind, name) is None
+                jobStateRepository.save_state(pending_kind, name, {"items": {"new": {"record_key": "new"}}})
+            return SourceOutcome(status="SUCCESS")
+        monkeypatch.setattr(job, "_execute_media", execute)
+        monkeypatch.setattr(job, "advisory_job_lock", lambda lock_id: nullcontext(True))
+        monkeypatch.setattr(job, "PROJECT_ROOT", tmp_path)
+        jobStateRepository.save_state("media", "ON", {"items": {"old": {"record_key": "old"}}})
+        job.run_media_job(mode="INITIAL", dataset_names=["ON"])
+        assert calls == ["INITIAL", "RETRY"]
+        assert set(jobStateRepository.load_state("media", "ON")["items"]) == {"old", "new"}
+
+    def test_incremental_retries_selected_sources_before_and_after(self, monkeypatch, execute):
+        calls = []
+        def run(name, mode, log_paths=None, pending_kind="media"):
+            calls.append((name, mode))
+            assert pending_kind == "media"
+            return SourceOutcome(status="SUCCESS")
+        monkeypatch.setattr(job, "_execute_media", run)
+        for name in ("ON", "ON2"):
+            jobStateRepository.save_state("media", name, {"items": {"k": {"record_key": "k"}}})
+        job.run_media_job(mode="INCREMENTAL", dataset_names=["ON"])
+        assert calls == [("ON", "RETRY"), ("ON", "INCREMENTAL"), ("ON", "RETRY")]
+        assert jobStateRepository.load_state("media", "ON2") is not None
 
     def test_retry_only_skips_discovery(self, execute):
         jobStateRepository.save_state("media", "ON", {"items": {"k": {"record_key": "k"}}})

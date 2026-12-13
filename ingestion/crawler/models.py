@@ -39,7 +39,10 @@ class CrawlerTask:
     source_file_path: Optional[str] = None
     detail_items: Optional[list[dict[str, Any]]] = None
     discovery_items: Optional[list[dict[str, Any]]] = None
-    saved_listing_files: dict[str, str] = field(default_factory=dict)
+    saved_listing_files: dict[str, str] | list[tuple[str, str]] = field(default_factory=dict)
+    listing_segment_keys: list[str] = field(default_factory=list)
+    # File path -> durable, previously selected articles and discovery counters.
+    saved_listing_discovery: dict[str, dict[str, Any]] = field(default_factory=dict)
     spool_scope: str = "default"
 
 
@@ -66,6 +69,7 @@ class CrawlResult:
     reached_source_end: bool | None = None
     stop_reason: str | None = None
     completed_safely: bool | None = None
+    discovery_complete: bool | None = None
     missing_details: list[dict[str, Any]] = field(
         default_factory=list
     )
