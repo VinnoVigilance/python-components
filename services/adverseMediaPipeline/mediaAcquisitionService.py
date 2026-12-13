@@ -538,6 +538,8 @@ class MediaAcquisitionService:
         if full_acquisition:
             if source_result.discovery_complete is not None:
                 acquisition_complete = source_result.discovery_complete
+            elif source_result.stop_reason == "LISTING_CONTINUATION_PENDING":
+                acquisition_complete = False
             else:
                 acquisition_complete = bool(source_completed_safely or (
                     source_discovery_failed_count > 0

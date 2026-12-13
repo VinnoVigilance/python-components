@@ -12,6 +12,7 @@ from parsing.parserFactory import create_parser
 from parsing.tabularParser import TabularParser
 from parsing.xmlParser import XmlParser
 from parsing.jsonParser import JsonParser
+from parsing.textParser import TextParser
 
 pytestmark = pytest.mark.unit
 
@@ -40,3 +41,14 @@ def test_unknown_type_raises_with_helpful_message():
     message = str(exc.value)
     assert "docx" in message
     assert "Supported types" in message
+
+
+@pytest.mark.parametrize("file_type", ["txt", "  TXT  "])
+def test_creates_plain_text_parser(file_type, tmp_path):
+    parser = create_parser(file_type)
+    assert isinstance(parser, TextParser)
+    path = tmp_path / "order.txt"
+    path.write_bytes(b"Release No. 123\nFile Number: 3-21943")
+    assert parser.parse(path, {"parser": {"require_text": True}}) == [
+        {"BodyText": "Release No. 123\nFile Number: 3-21943"},
+    ]

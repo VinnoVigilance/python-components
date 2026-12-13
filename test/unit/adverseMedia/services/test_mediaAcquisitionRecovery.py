@@ -108,3 +108,34 @@ def test_api_pending_request_keeps_failure_metadata(monkeypatch):
     assert pending["error_stage"] == "DISCOVERY"
     assert result.discovery_complete is True
     assert result.completed_safely is False
+
+
+@pytest.mark.parametrize("discovery_complete,expected", [(None, False), (False, False), (True, True)])
+def test_listing_continuation_preserves_pending_until_discovery_is_complete(
+    service, monkeypatch, discovery_complete, expected,
+):
+    page = {"kind": "listing_page", "record_key": "listing:2", "url": source()["url"] + "?page=2"}
+    mediaTodoService.queue_items("DATA", [page])
+    failed = {"record_key": page["record_key"], "failed": True, "discovery_retry_item": page}
+    acquire = MagicMock(return_value=module.MediaSourceAcquisitionResult(
+        records=[failed], discovery_failed_count=1,
+        stop_reason="LISTING_CONTINUATION_PENDING", discovery_complete=discovery_complete,
+    ))
+    monkeypatch.setattr(service, "_acquire_source", acquire)
+
+    result = service.acquire(source(), "INITIAL")
+    assert result.acquisition_complete is expected
+    mediaTodoService.update_items("DATA", [], [], acquisition_complete=result.acquisition_complete)
+    pending = {item["record_key"]: item for item in mediaTodoService.load_items("DATA")}
+    assert page["record_key"] in pending
+    assert (mediaTodoService.ACQUISITION_KEY in pending) is (not expected)
+
+    if not expected:
+        acquire.return_value = module.MediaSourceAcquisitionResult(
+            completed_safely=True, discovery_complete=True)
+        monkeypatch.setattr(service, "_acquire_todo_items", lambda **kwargs:
+                            module.MediaSourceAcquisitionResult(completed_safely=True))
+        recovered = service.acquire(source(), "RETRY")
+        assert acquire.call_args.kwargs["mode"] == "INITIAL"
+        assert acquire.call_args.kwargs["discovery_policy"] == "full_scan"
+        assert recovered.acquisition_complete is True

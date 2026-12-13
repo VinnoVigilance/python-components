@@ -171,3 +171,103 @@ def test_attachment_processing_failures_preserve_metadata_and_leave_input_unchan
     assert processed["DocumentBodyText"] == ""
     assert extracted == original
     assert parser.parse.call_count == (1 if failure == "parse" else 0)
+
+
+def _mixed_config():
+    return {"parser": {"type": "json"}, "document_download": {
+        "types": ["pdf", "txt"], "parsers": {
+            "pdf": {"type": "pdf", "mode": "text", "require_text": True},
+            "txt": {"type": "txt", "require_text": True},
+        },
+    }}
+
+
+def test_mixed_attachments_use_real_parsers_and_keep_one_publication(tmp_path):
+    pdf = Path(__file__).resolve().parents[3] / "fixtures/parsing/sec_advisory_text.pdf"
+    text = tmp_path / "order.txt"
+    text.write_bytes("Respondent: Café".encode("windows-1252"))
+    config = _mixed_config()
+    record = {"Title": "Listed title", "FileNumber": "3-21943", "DocumentFiles": [
+        {"url": PDF, "file_type": "pdf", "local_path": str(pdf)},
+        {"url": URL + "order.txt", "file_type": "txt", "local_path": str(text),
+         "charset": "windows-1252"},
+    ]}
+    original = deepcopy(record)
+    original_config = deepcopy(config)
+
+    [processed] = MediaRawRecordService().extract_acquired_record(config, {"extracted": record})
+
+    assert processed["Title"] == "Listed title"
+    assert processed["FileNumber"] == "3-21943"
+    assert "EXNESS GLOBAL LIMITED" in processed["DocumentBodyText"]
+    assert "Respondent: Café" in processed["DocumentBodyText"]
+    assert len(processed["DocumentTexts"]) == 2
+    assert processed["DocumentErrors"] == []
+    assert record == original
+    assert config == original_config
+
+
+@pytest.mark.parametrize("encoding,charset,payload,expected", [
+    (None, None, "東京".encode("utf-8"), "東京"),
+    (None, "windows-1252", b"Caf\xe9", "Café"),
+    ("utf-8", "ascii", "Café".encode("utf-8"), "Café"),
+])
+def test_stored_txt_uses_correct_extension_and_encoding(
+    tmp_path, monkeypatch, encoding, charset, payload, expected,
+):
+    config = _mixed_config()
+    if encoding:
+        config["document_download"]["parsers"]["txt"]["encoding"] = encoding
+    destinations = []
+
+    def download(storage_path, destination_path):
+        assert storage_path == "durable/text"
+        destinations.append(Path(destination_path))
+        Path(destination_path).write_bytes(payload)
+        return str(destination_path)
+
+    monkeypatch.setattr(seaweedClient, "download_file", download)
+    document = {"url": URL + "order.txt", "file_type": "txt", "charset": charset,
+                "storage_path": "durable/text"}
+    [processed] = MediaRawRecordService().extract_acquired_record(config, {
+        "extracted": {"Title": "Order", "DocumentFiles": [document]},
+    })
+
+    assert processed["DocumentTexts"] == [{"url": document["url"], "BodyText": expected}]
+    assert processed["DocumentErrors"] == []
+    assert len(destinations) == 1
+    assert destinations[0].suffix == ".txt"
+    assert not destinations[0].exists()
+
+
+@pytest.mark.parametrize("failure", ["disallowed", "mismatch", "empty", "decoding", "extension"])
+def test_invalid_attachment_keeps_metadata_errors_and_processes_next_document(tmp_path, failure):
+    config = _mixed_config()
+    bad = tmp_path / "bad.txt"
+    bad.write_bytes(b"" if failure == "empty" else b"\xff")
+    document = {"url": URL + "bad.txt", "file_type": "txt", "local_path": str(bad)}
+    if failure == "disallowed":
+        document["file_type"] = "html"
+    elif failure == "mismatch":
+        config["document_download"]["parsers"]["txt"]["type"] = "pdf"
+    elif failure == "extension":
+        document["file_type"] = "../txt"
+        config["document_download"]["types"].append("../txt")
+        config["document_download"]["parsers"]["../txt"] = {"type": "../txt"}
+    good_document = {"url": PDF, "file_type": "pdf", "local_path": str(
+        Path(__file__).resolve().parents[3] / "fixtures/parsing/sec_advisory_text.pdf")}
+    existing_error = {"url": "older", "stage": "download", "error": "unavailable"}
+    record = {"Title": "Order", "DocumentFiles": [document, good_document],
+              "DocumentErrors": [existing_error]}
+    original = deepcopy(record)
+
+    [processed] = MediaRawRecordService().extract_acquired_record(config, {"extracted": record})
+
+    assert processed["Title"] == "Order"
+    assert processed["DocumentErrors"][0] == existing_error
+    assert processed["DocumentErrors"][1]["url"] == document["url"]
+    assert processed["DocumentErrors"][1]["stage"] == "parse"
+    assert len(processed["DocumentErrors"]) == 2
+    assert len(processed["DocumentTexts"]) == 1
+    assert "EXNESS GLOBAL LIMITED" in processed["DocumentBodyText"]
+    assert record == original
