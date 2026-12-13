@@ -252,20 +252,17 @@ class ModelAdapter:
             ]
 
         if self.key == "gliner21":
-            raw = self.model.predict_entities(
-                text,
-                ["person", "organization"],
-                threshold=0.2,
-            )
-
             return [
                 {
-                    "start": int(item["start"]),
-                    "end": int(item["end"]),
+                    "start": offset + int(item["start"]),
+                    "end": offset + int(item["end"]),
                     "type": LABEL_MAP[item["label"]],
                     "score": float(item["score"]),
                 }
-                for item in raw
+                for offset, window in self._gliner21_windows(text)
+                for item in self.model.predict_entities(
+                    window, ["person", "organization"], threshold=0.2
+                )
                 if item["label"] in LABEL_MAP
             ]
 
@@ -285,6 +282,26 @@ class ModelAdapter:
             for item in self.model(text)
             if item["entity_group"] in mapping
         ]
+
+    def _gliner21_windows(self, text):
+        processor = self.model.data_processor
+        # GLiNER caps word-splitter tokens, while the outer chunks use
+        # the transformer's tokenizer and may exceed this separate limit.
+        limit = processor.config.max_len
+        tokens = list(processor.words_splitter(text))
+        if len(tokens) <= limit:
+            yield 0, text
+            return
+
+        # Keep every span the model can predict inside at least one window.
+        step = limit - (processor.config.max_width - 1)
+        for index in range(0, len(tokens), step):
+            end_index = min(index + limit, len(tokens))
+            start = tokens[index][1] if index else 0
+            end = tokens[end_index - 1][2]
+            yield start, text[start:end]
+            if end_index == len(tokens):
+                break
 
     def close(self):
         self.model = None
