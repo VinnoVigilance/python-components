@@ -62,17 +62,127 @@ class NewsHighlightTests(unittest.TestCase):
         self.assertNotIn("Media Contact", result.summary)
         self.assertNotIn("<p>", result.summary)
 
+    def test_input_character_limit_accepts_boundary_and_reduces_one_over(self):
+        body = "The agency warned José about alleged fraud."
+        summarizer = Summarizer(max_input_chars=len(body))
+
+        accepted = summarizer.summarize(body)
+        self.assertEqual(accepted.summary, body)
+        self.assertNotIn("OVERSIZE_INPUT", accepted.flags)
+        self.check_source(body, accepted)
+
+        reduced = summarizer.summarize(body + " ")
+        self.assertEqual(reduced.status, "MANUAL_REVIEW")
+        self.assertIn("LONG_INPUT_CHUNKED", reduced.flags)
+        self.assertEqual(reduced.summary, body)
+        self.check_source(body, reduced)
+
+    def test_long_article_reduction_preserves_source_offsets_and_digest(self):
+        import hashlib
+        body = " ".join(
+            f"The agency investigated company {i} for alleged fraud involving investors in district {i}."
+            for i in range(80)
+        )
+        result = Summarizer(max_input_chars=900).summarize(body)
+        self.assertTrue(result.summary)
+        self.assertLessEqual(len(result.summary), 900)
+        self.assertEqual(result.status, "MANUAL_REVIEW")
+        self.assertEqual(result.source_sha256, hashlib.sha256(body.encode()).hexdigest())
+        self.check_source(body, result)
+        self.assertEqual(len(result.selected_sentences), len(result.source_spans))
+
+    def test_unbroken_oversized_sentence_is_flagged_without_inventing_text(self):
+        result = Summarizer(max_input_chars=80).summarize("x" * 81)
+        self.assertEqual(result.status, "MANUAL_REVIEW")
+        self.assertIn("LONG_SENTENCE_SKIPPED", result.flags)
+        self.assertIn("NO_LONG_INPUT_CANDIDATE", result.flags)
+        self.assertEqual(result.summary, "")
+
+    def test_default_limit_long_article_returns_review_candidate(self):
+        body = "The regulator warned investors that Alpha Company is not authorized to solicit investments. " * 1600
+        self.assertGreater(len(body), 140000)
+        result = Summarizer().summarize(body)
+        self.assertTrue(result.summary)
+        self.assertEqual(result.status, "MANUAL_REVIEW")
+        self.assertIn("LONG_INPUT_CHUNKED", result.flags)
+        self.check_source(body, result)
+
+    def test_no_progress_returns_bounded_flagged_candidate(self):
+        body = " ".join(f"The agency investigated company {i} for alleged fraud." for i in range(6))
+        result = Summarizer(sentences=10, max_input_chars=65).summarize(body)
+        self.assertTrue(result.summary)
+        self.assertLessEqual(len(result.summary), 65)
+        self.assertIn("CHUNK_REDUCTION_STOPPED", result.flags)
+        self.assertIn("CHUNK_OUTPUT_TRUNCATED", result.flags)
+        self.check_source(body, result)
+
+    def test_oversized_sentence_does_not_hide_other_usable_sentences(self):
+        body = "x" * 150 + ". The agency arrested John Smith for alleged fraud."
+        result = Summarizer(max_input_chars=100).summarize(body)
+        self.assertIn("arrested John Smith", result.summary)
+        self.assertIn("LONG_SENTENCE_SKIPPED", result.flags)
+        self.check_source(body, result)
+
     def test_requested_count_is_supported(self):
         body = "The agency investigated Alpha Company. The company allegedly misrepresented its financial statements. The court convicted the director. Investors received compensation."
         result = Summarizer(sentences=2).summarize(body)
         self.assertLessEqual(len(result.selected_sentences), 2)
         self.check_source(body, result)
 
+    def test_partial_grant_retains_complete_modified_award(self):
+        ruling = "WHEREFORE, the petition is partially GRANTED; the decision is hereby MODIFIED by deleting back wages and retaining separation pay."
+        body = "The Labor Arbiter awarded back wages and separation pay. " + ruling + " No costs. SO ORDERD."
+        result = Summarizer().summarize(body)
+        self.assertIn(ruling, result.selected_sentences)
+        self.assertEqual(result.status, "MANUAL_REVIEW")
+        self.assertIn("RULING_CLOSURE_SPELLING_VARIANT", result.flags)
+        self.check_source(body, result)
+
+    def test_modified_decision_with_standard_closure_is_recognized(self):
+        ruling = "WHEREFORE, the decision is hereby MODIFIED by deleting back wages and retaining separation pay."
+        result = Summarizer().summarize(ruling + " SO ORDERED.")
+        self.assertIn(ruling, result.selected_sentences)
+        self.assertNotIn("OPERATIVE_RULING_UNRECOGNIZED", result.flags)
+
+    def test_unrecognized_action_after_concluding_marker_requires_review(self):
+        body = "WHEREFORE, the application shall stand over pending further directions. SO ORDERED."
+        result = Summarizer().summarize(body)
+        self.assertIn("OPERATIVE_RULING_UNRECOGNIZED", result.flags)
+        self.assertEqual(result.status, "MANUAL_REVIEW")
+
+    def test_concluding_marker_without_action_or_closure_requires_review(self):
+        result = Summarizer().summarize("WHEREFORE, further directions will follow after the hearing.")
+        self.assertIn("OPERATIVE_RULING_UNRECOGNIZED", result.flags)
+        self.assertEqual(result.status, "MANUAL_REVIEW")
+
     def test_quotes_and_negation_preserved(self):
         body = 'The regulator said, “The company is not authorized to sell investments.” The court has not convicted any director. Investigations are ongoing.'
         result = Summarizer().summarize(body)
         self.check_source(body, result)
         self.assertIn("not authorized", result.summary)
+
+    def test_generic_advisory_transitions_do_not_imply_court_ruling(self):
+        bodies = [
+            "Accordingly, those who recruit investors may be held criminally liable in accordance with the Supreme Court decision in SEC vs. Santos.",
+            "In view of the foregoing, the public is hereby informed that Alpha Company is not authorized to solicit investments.",
+        ]
+        for body in bodies:
+            with self.subTest(body=body):
+                result = Summarizer().summarize(body)
+                self.assertNotIn("OPERATIVE_RULING_UNRECOGNIZED", result.flags)
+                self.check_source(body, result)
+
+    def test_generic_transition_with_local_decision_subject_requires_review(self):
+        for opening in ("Accordingly", "In view of the foregoing"):
+            body = opening + ", the petition shall stand over pending further directions."
+            result = Summarizer().summarize(body)
+            self.assertIn("OPERATIVE_RULING_UNRECOGNIZED", result.flags)
+            self.assertEqual(result.status, "MANUAL_REVIEW")
+
+    def test_closing_marker_without_supported_opening_requires_review(self):
+        result = Summarizer().summarize("Further directions will follow after the hearing. SO ORDERED.")
+        self.assertIn("OPERATIVE_RULING_UNRECOGNIZED", result.flags)
+        self.assertEqual(result.status, "MANUAL_REVIEW")
 
     def test_month_abbreviation_does_not_create_date_fragment(self):
         body = "The survey was conducted Sept. 15 to 23 and published on Oct. 20. The Senate scored 48 points."
