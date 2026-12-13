@@ -281,13 +281,20 @@ class BrowserDetailFetcher:
     def download_binary(self, url: str, *, page_url: str, timeout_seconds: int,
                         max_bytes: int) -> bytes:
         """Download a same-origin attachment through the currently cleared session."""
+        payload, _ = self.download_document(
+            url, page_url=page_url, timeout_seconds=timeout_seconds, max_bytes=max_bytes,
+        )
+        return payload
+
+    def download_document(self, url: str, *, page_url: str, timeout_seconds: int,
+                          max_bytes: int) -> tuple[bytes, dict]:
+        """Keep response metadata for document validation and parser selection."""
         from ingestion.bypassCollector.browserBinaryDownload import fetch_browser_binary
 
-        payload, _ = fetch_browser_binary(
+        return fetch_browser_binary(
             self._ensure_engine(), url, page_url=page_url,
             timeout_seconds=timeout_seconds, max_bytes=max_bytes,
         )
-        return payload
 
     def _ensure_engine(self):
         """Start the shared browser session on first use."""

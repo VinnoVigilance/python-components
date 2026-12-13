@@ -11,6 +11,39 @@ from ingestion.crawler.browserDetailFetcher import (
 pytestmark = pytest.mark.unit
 
 
+@pytest.mark.parametrize("payload,metadata", [
+    (b"%PDF-original", {"content_type": "application/pdf", "final_url": "https://court.example/order.pdf"}),
+    (b"Release No. 123", {"content_type": "text/plain; charset=utf-8", "size_bytes": 15}),
+])
+def test_document_download_preserves_response_metadata_and_reuses_browser(payload, metadata):
+    factory = MagicMock()
+    engine = MagicMock()
+    fetcher = BrowserDetailFetcher(browser_config={}, engine_factory=factory)
+    fetcher._engine = engine
+    with patch("ingestion.bypassCollector.browserBinaryDownload.fetch_browser_binary",
+               return_value=(payload, metadata)) as transport:
+        result = fetcher.download_document("https://court.example/document",
+                                          page_url="https://court.example/cases/",
+                                          timeout_seconds=90, max_bytes=1000)
+    assert result == (payload, metadata)
+    transport.assert_called_once_with(engine, "https://court.example/document",
+                                      page_url="https://court.example/cases/",
+                                      timeout_seconds=90, max_bytes=1000)
+    factory.assert_not_called()
+
+
+def test_document_transport_failure_is_left_to_callers_retry_policy():
+    fetcher = BrowserDetailFetcher(browser_config={})
+    fetcher._engine = MagicMock()
+    with patch("ingestion.bypassCollector.browserBinaryDownload.fetch_browser_binary",
+               side_effect=RuntimeError("unavailable")) as transport:
+        with pytest.raises(RuntimeError, match="unavailable"):
+            fetcher.download_document("https://court.example/order.pdf",
+                                      page_url="https://court.example/cases/",
+                                      timeout_seconds=90, max_bytes=1000)
+    transport.assert_called_once()
+
+
 def test_binary_download_reuses_open_browser_and_existing_transport():
     engine = MagicMock()
     fetcher = BrowserDetailFetcher(browser_config={})
