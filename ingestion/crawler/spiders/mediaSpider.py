@@ -1,3 +1,4 @@
+import codecs
 import hashlib
 import itertools
 import json
@@ -5,12 +6,14 @@ import re
 from collections.abc import Callable
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
-from pathlib import Path
+from email.message import Message
+from pathlib import Path, PurePosixPath
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlparse, urlsplit, urlunsplit
 from xml.etree import ElementTree
 
 import scrapy
+from scrapy.downloadermiddlewares.retry import get_retry_request
 from twisted.python.failure import Failure
 
 from scrapy.http import HtmlResponse
@@ -82,6 +85,11 @@ class MediaSpider(scrapy.Spider):
         # Prevent duplicate listing links from affecting
         # discovery counters or creating duplicate requests.
         self.seen_record_keys: set[str] = set()
+        self.reserved_row_retry_keys: set[str] = {
+            item["row_record_key"]
+            for item in (getattr(self.task, "discovery_items", None) or [])
+            if item.get("kind") == "listing_page" and item.get("row_record_key")
+        }
         self.form_publications: dict[str, dict[str, Any]] = {}
         self.form_document_references: dict[str, list[dict[str, Any]]] = {}
 
@@ -115,6 +123,20 @@ class MediaSpider(scrapy.Spider):
                     if (urlparse(item["index_file_url"]).scheme, urlparse(item["index_file_url"]).netloc) != (urlparse(start_url).scheme, urlparse(start_url).netloc):
                         raise ValueError("Pending listing page no longer matches the source origin")
                     end_status = self._pagination_end_status()
+                    if self.discovery_config.get("strategy") == "list_only":
+                        if item.get("row_file_path") and Path(item["row_file_path"]).is_file():
+                            request = scrapy.Request(item["index_file_url"], meta={"retry_listing_item": item})
+                            response = HtmlResponse(url=request.url, request=request,
+                                                    body=Path(item["row_file_path"]).read_bytes(), encoding="utf-8")
+                            async for record in self.parse_row_listing(response, item["page_number"]):
+                                yield record
+                        else:
+                            yield scrapy.Request(
+                                item["index_file_url"], callback=self.parse_row_listing,
+                                errback=self.listing_failed, cb_kwargs={"page_number": item["page_number"]},
+                                meta={"retry_listing_item": item}, dont_filter=True,
+                            )
+                        continue
                     yield scrapy.Request(
                         item["index_file_url"], callback=self.retry_listing_page,
                         errback=self.listing_failed, cb_kwargs={"retry_item": item},
@@ -226,7 +248,8 @@ class MediaSpider(scrapy.Spider):
 
         yield scrapy.Request(
             url=start_url,
-            callback=self.parse_listing,
+            callback=(self.parse_row_listing if self.discovery_config.get("strategy") == "list_only"
+                      else self.parse_listing),
             errback=self.listing_failed,
             cb_kwargs={
                 "page_number": start_page,
@@ -1392,14 +1415,26 @@ class MediaSpider(scrapy.Spider):
 
     def listing_failed(self, failure):
         request = failure.request
+        if self.discovery_config.get("strategy") == "list_only":
+            maximum = request.meta.get("max_retry_times", self.crawler.settings.getint("RETRY_TIMES"))
+            if request.meta.get("retry_times", 0) < maximum:
+                retried = get_retry_request(request, spider=self, reason=failure.getErrorMessage())
+                if retried is not None:
+                    yield retried
+                    return
         item = request.meta.get("retry_listing_item") or {
             "kind": "listing_page", "record_key": "listing:" + request.url,
             "index_file_url": request.url,
             "page_number": request.cb_kwargs["page_number"],
         }
+        error_response = getattr(getattr(failure, "value", None), "response", None)
+        if self.discovery_config.get("strategy") == "list_only" and error_response is not None:
+            content = (error_response.text if isinstance(error_response, HtmlResponse)
+                       else error_response.body.decode("utf-8", errors="replace"))
+            item = {**item, "listing_file_path": self.storage.save_listing_html(request.url, content)}
         max_failures = self.discovery_config.get("pagination", {}).get("max_consecutive_failures", 3)
-        if type(max_failures) is not int or max_failures < 1:
-            raise ValueError("pagination.max_consecutive_failures must be a positive integer")
+        if max_failures is not None and (type(max_failures) is not int or max_failures < 1):
+            raise ValueError("pagination.max_consecutive_failures must be a positive integer or null")
         next_url = (None if request.meta.get("retry_listing_item")
                     else self._build_next_page_url(current_page=item["page_number"]))
         if self.persist_pending_work:
@@ -1410,9 +1445,11 @@ class MediaSpider(scrapy.Spider):
         if request.meta.get("retry_listing_item"):
             return
         failures = request.meta.get("listing_failures", 0) + 1
-        if next_url and failures < max_failures:
+        if next_url and (max_failures is None or failures < max_failures):
             end_status = self._pagination_end_status()
-            yield scrapy.Request(next_url, callback=self.parse_listing, errback=self.listing_failed,
+            yield scrapy.Request(next_url, callback=(self.parse_row_listing
+                                 if self.discovery_config.get("strategy") == "list_only" else self.parse_listing),
+                                 errback=self.listing_failed,
                                  cb_kwargs={"page_number": item["page_number"] + 1},
                                  meta={"listing_failures": failures,
                                        **({"handle_httpstatus_list": [end_status]} if end_status else {})})
@@ -1580,13 +1617,330 @@ class MediaSpider(scrapy.Spider):
             ),
         )
 
+    async def parse_row_listing(self, response, page_number: int):
+        """Acquire one numbered listing before advancing; rows remain independent publications.
+
+        HTTP failures use listing_failed. Invalid HTML uses the same request retry
+        budget. Only an explicit empty result in a validated page ends discovery.
+        Row retries replay their saved HTML, so changing pagination cannot lose them.
+        """
+        retry_item = response.meta.get("retry_listing_item")
+        row_retry = bool(retry_item and retry_item.get("row_record_key"))
+        pagination = self.discovery_config.get("pagination", {})
+        page_item = {"kind": "listing_page", "record_key": "listing:" + response.request.url,
+                     "index_file_url": response.request.url, "page_number": page_number}
+        identity_failures = self.discovery_service.identity_failure_count
+        if not (row_retry and retry_item.get("row_file_path")
+                and Path(retry_item["row_file_path"]).is_file()):
+            content = response.text if isinstance(response, HtmlResponse) else response.body.decode("utf-8", errors="replace")
+            path = self.storage.save_listing_html(response.request.url, content)
+            page_item["listing_file_path"] = path
+            try:
+                expected = urlsplit(self.discovery_config.get("start_url", self.task.url))
+                actual = urlsplit(response.url)
+                if (actual.scheme, actual.netloc) != (expected.scheme, expected.netloc):
+                    raise ValueError("Listing redirected outside its configured origin")
+                if not isinstance(response, HtmlResponse):
+                    raise ValueError("Expected listing HTML")
+                page_selector = pagination.get("page_selector")
+                if not page_selector or not response.css(page_selector):
+                    raise ValueError("Expected listing page structure is missing")
+                pattern = pagination.get("page_pattern")
+                if pattern and not re.search(pattern, response.css(page_selector).get()):
+                    raise ValueError("Expected listing page identity is missing")
+                article = self.discovery_config["article"]
+                select = response.xpath if article.get("selector_type") == "xpath" else response.css
+                rows = select(article["row_selector"])
+                if not rows:
+                    empty_selector = pagination.get("empty_selector")
+                    empty_pattern = pagination.get("empty_pattern")
+                    page_text = " ".join(response.css(page_selector).xpath(".//text()").getall())
+                    explicitly_empty = ((empty_selector and response.css(empty_selector))
+                                        or (empty_pattern and re.search(empty_pattern, page_text)))
+                    if not explicitly_empty or row_retry:
+                        raise ValueError("Missing publication rows or explicit empty-list notice")
+                    if retry_item:
+                        marker = {"record_key": retry_item["record_key"], "discovery_retry_complete": True}
+                        self.discovery_service.record_detail_selected()
+                        self.records.append(marker)
+                        yield marker
+                    self.discovery_service.mark_source_end()
+                    return
+                signature = hashlib.sha256("".join(row.get() for row in rows).encode("utf-8")).hexdigest()
+                seen = getattr(self, "_row_page_signatures", {})
+                if signature in seen and seen[signature] != response.request.url:
+                    raise ValueError("Numbered listing repeated an earlier page")
+                seen[signature] = response.request.url
+                self._row_page_signatures = seen
+            except ValueError as error:
+                retried = get_retry_request(response.request, spider=self, reason=str(error))
+                if retried is not None:
+                    yield retried
+                else:
+                    failure = Failure(error)
+                    failure.request = response.request
+                    for item in self.listing_failed(failure):
+                        yield item
+                return
+            if self.persist_pending_work and not row_retry:
+                mediaTodoService.queue_items(self.source_config["dataset_name"], [page_item])
+
+        matched = False
+        for record in self.parse_list_rows(
+            response, mark_source_end=False, buffer_record=False,
+            record_key_filter=retry_item.get("row_record_key") if row_retry else None,
+        ):
+            matched = True
+            item = {"kind": "listing_page", "record_key": record["record_key"],
+                    "row_record_key": record["record_key"], "row_file_path": record.get("detail_file_path"),
+                    "index_file_url": response.url, "page_number": page_number}
+            record["discovery_retry_item"] = item
+            if self.persist_pending_work:
+                mediaTodoService.queue_items(self.source_config["dataset_name"], [item])
+            if not record.get("failed"):
+                await self._download_row_documents(record)
+            self.records.append(record)
+            yield record
+
+        if self.discovery_service.identity_failure_count > identity_failures or (row_retry and not matched):
+            self.discovery_service.mark_discovery_failure("LISTING_ROW_EXTRACTION_FAILED")
+            yield self._failed_json_entry_retry(retry_item or page_item, "Publication identity was missing or invalid")
+        elif not row_retry:
+            marker = {"record_key": (retry_item or page_item)["record_key"], "discovery_retry_complete": True}
+            self.discovery_service.record_detail_selected()
+            self.records.append(marker)
+            yield marker
+        if retry_item:
+            self.discovery_service.mark_source_end()
+            return
+        if self.discovery_service.stop_reason == "KNOWN_THRESHOLD_REACHED":
+            return
+        next_url = self._build_next_page_url(page_number)
+        if next_url:
+            yield scrapy.Request(next_url, callback=self.parse_row_listing, errback=self.listing_failed,
+                                 cb_kwargs={"page_number": page_number + 1})
+
+    def _prepare_document_download(self, result: dict) -> dict | None:
+        """Prepare the attachment contract shared by HTTP and browser acquisition.
+
+        Only configured URL fields are followed. Retained failures remain on the
+        publication, and manifests preserve its identity instead of replacing it
+        with an attachment. Transport-specific fetching and retries stay with
+        their existing callers.
+        """
+        config = self.source_config.get("document_download")
+        fields = result.get("extracted")
+        if not config or not fields:
+            return None
+        if config.get("manifest"):
+            if (config.get("failure_policy") != "retain_metadata"
+                    or config.get("store_as_record_file")
+                    or self.source_config.get("parser", {}).get("type") != "json"):
+                raise ValueError(
+                    "Document manifests require a JSON parser, retain_metadata, "
+                    "and cannot replace the publication with a document"
+                )
+            result["attachment_manifest"] = True
+        urls = []
+        for name in config.get("url_fields", []):
+            values = fields.get(name)
+            for value in values if isinstance(values, list) else [values]:
+                if value:
+                    url = urljoin(fields["SourceURL"], value)
+                    if url not in urls:
+                        urls.append(url)
+        fields.update(DocumentUrls=urls, DocumentFilePaths=[])
+        if config.get("failure_policy") == "retain_metadata":
+            fields["DocumentFiles"] = []
+            fields.setdefault("DocumentErrors", [])
+            original = fields.get(config.get("original_url_field"))
+            if original and not any(fields.get(name) for name in config.get("url_fields", [])):
+                error = {"url": original,
+                         "error": "Source document URL does not match the configured document format"}
+                if error not in fields["DocumentErrors"]:
+                    fields["DocumentErrors"].append(error)
+        if not urls and config.get("required", False):
+            self._mark_document_failure(result, "No document URL found on the publication.")
+        return config
+
+    @staticmethod
+    def _validate_document_types(config: dict, *, transport: str) -> list[str] | None:
+        """Resolve fixed/mixed PDF/TXT rules independently of the download mechanism.
+
+        Untyped legacy downloads return None and keep their existing file recipe.
+        Mixed formats require a portable manifest to select a parser per file.
+        """
+        allowed = config.get("types")
+        if allowed is None:
+            kind = config.get("type")
+            if kind is None:
+                return None
+            if kind not in {"pdf", "txt"}:
+                raise ValueError("Document attachments support PDF or TXT formats")
+            parser = config.get("parser")
+            if parser is not None and (not isinstance(parser, dict) or parser.get("type") != kind):
+                raise ValueError("The document parser must match its configured type")
+            return [kind]
+        if (not isinstance(allowed, list) or not allowed
+                or any(kind not in {"pdf", "txt"} for kind in allowed)):
+            raise ValueError("document_download.types must be a nonempty list of pdf/txt formats")
+        if config.get("type") or config.get("parser"):
+            raise ValueError("Use types/parsers or type/parser, not both")
+        if config.get("transport") != transport or not config.get("manifest"):
+            raise ValueError("Mixed documents require the selected transport and a document manifest")
+        parsers = config.get("parsers") or {}
+        if any(not isinstance(parsers.get(kind), dict)
+               or parsers[kind].get("type") != kind for kind in allowed):
+            raise ValueError("Each allowed document format requires a matching parser")
+        return allowed
+
+    def _record_document_attachment(
+        self, result: dict, url: str, metadata: dict, *,
+        payload: bytes | None = None, local_path: str | None = None,
+    ) -> str:
+        """Store downloaded bytes or register an existing file in one attachment contract.
+
+        Existing downloader/cache paths use local_path; byte-returning transports
+        use content-addressed crawler storage. Both produce the same parser input.
+        """
+        if local_path is None:
+            if payload is None:
+                raise ValueError("Attachment requires downloaded bytes or a local path")
+            local_path = self.storage.save_detail_file(
+                hashlib.sha256(payload).hexdigest(), payload, metadata.get("file_type", "pdf"))
+        fields = result["extracted"]
+        fields["DocumentFilePaths"].append(local_path)
+        if self.source_config["document_download"].get("failure_policy") == "retain_metadata":
+            fields["DocumentFiles"].append({"url": url, "local_path": local_path, **metadata})
+        if (self.source_config["document_download"].get("store_as_record_file")
+                and len(fields["DocumentFilePaths"]) == 1):
+            result.update(detail_file_path=local_path, file_url=url)
+        return local_path
+
+    def _mark_document_failure(self, result: dict, error: str, *, url: str | None = None) -> bool:
+        """Apply the shared attachment failure policy; return whether acquisition must stop.
+
+        Retained errors preserve the publication and let remaining attachments run.
+        The default policy fails the record for the existing pending retry path.
+        """
+        if self.source_config["document_download"].get("failure_policy") == "retain_metadata":
+            entry = {"stage": "download", "error": error}
+            if url is not None:
+                entry["url"] = url
+            errors = result["extracted"].setdefault("DocumentErrors", [])
+            if entry not in errors:
+                errors.append(entry)
+            return False
+        result.update(failed=True, error=error, error_stage="DOCUMENT_FETCH",
+                      error_type="DocumentFetchError")
+        return True
+
+    async def _download_row_documents(self, result: dict) -> None:
+        """Download configured row attachments through Scrapy's shared downloader.
+
+        Fixed PDF/TXT recipes and mixed-format manifests share validation, storage,
+        and failure policy with saved-HTML acquisition. HTTP retries stay in Scrapy.
+        """
+        config = self._prepare_document_download(result)
+        if not config:
+            return
+        if config.get("transport", "http") != "http":
+            raise ValueError("Direct documents require HTTP transport")
+        allowed = self._validate_document_types(config, transport="http")
+        if allowed is None:
+            allowed = ["pdf"]
+        fields = result["extracted"]
+        urls = fields["DocumentUrls"]
+        for url in urls:
+            try:
+                if urlsplit(url).scheme not in {"http", "https"}:
+                    raise ValueError("Document URL must use HTTP or HTTPS")
+                request = scrapy.Request(url, dont_filter=True, headers={"Referer": fields["SourceURL"]}, meta={
+                    "download_timeout": config.get("timeout_seconds", 120),
+                    "download_maxsize": config.get("max_size_bytes", 100_000_000),
+                })
+                while True:
+                    document = await self.crawler.engine.download_async(request)
+                    if document.status >= 400:
+                        raise ValueError(f"Document returned HTTP {document.status}")
+                    try:
+                        metadata = self._validate_mixed_document(document.body, {
+                            "content_type": document.headers.get(b"Content-Type", b"").decode("latin-1"),
+                            "final_url": document.url,
+                        }, allowed, url)
+                        break
+                    except ValueError as error:
+                        retried = get_retry_request(document.request, spider=self, reason=str(error))
+                        if retried is None:
+                            raise
+                        request = retried
+                self._record_document_attachment(result, url, metadata, payload=document.body)
+            except Exception as error:
+                self.logger.warning("Publication attachment failed: %s: %s", url, error)
+                if self._mark_document_failure(result, str(error), url=url):
+                    return
+
+    @staticmethod
+    def _validate_mixed_document(payload: bytes, metadata: dict, allowed_types: list[str],
+                                 requested_url: str) -> dict:
+        """Validate configured PDF/plain-text responses and reject recognized error formats.
+
+        PDF uses its signature. Text requires text/plain or an absent/octet-stream
+        MIME type with a .txt URL. Charset decoding stays in TextParser.
+        """
+        if not payload:
+            raise ValueError("Downloaded document is empty")
+        content_type = metadata.get("content_type", "")
+        headers = Message()
+        headers["content-type"] = content_type
+        mime_type = content_type.split(";", 1)[0].strip().lower()
+        final_url = metadata.get("final_url") or requested_url
+        extension = PurePosixPath(unquote(urlparse(final_url).path)).suffix.lower()
+        if payload.startswith(b"%PDF-"):
+            kind = "pdf"
+        elif mime_type == "text/plain" or (mime_type in {"", "application/octet-stream"}
+                                            and extension == ".txt"):
+            unicode_bom = payload.startswith((codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE,
+                                              codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE))
+            preview = payload[:4096]
+            if unicode_bom:
+                encoding = "utf-32" if payload.startswith((codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)) else "utf-16"
+                preview = payload.decode(encoding, errors="strict")[:4096].encode("utf-8")
+            else:
+                preview = preview.removeprefix(codecs.BOM_UTF8)
+            if (b"\x00" in preview
+                    or re.search(br"^\s*(?:<!doctype\s+html\b|<html\b|<head\b|<body\b)", preview, re.I)):
+                raise ValueError("Plain-text document returned HTML or binary content")
+            kind = "txt"
+        else:
+            raise ValueError(f"Unsupported document response: {content_type!r}")
+        if kind not in allowed_types:
+            raise ValueError(f"Document format {kind!r} is not allowed")
+        result = {**metadata, "final_url": final_url, "file_type": kind}
+        if kind == "txt" and headers.get_content_charset():
+            result["charset"] = headers.get_content_charset()
+        return result
+
     def parse_list_rows(
         self,
         response,
         *,
         prepare_record: Callable[[dict[str, Any]], None] | None = None,
+        mark_source_end: bool = True,
+        buffer_record: bool = True,
+        record_key_filter: str | None = None,
     ):
-        """Build one record per listing row for list_only sources (no detail pages)."""
+        """Build listing-row publications, counting known rows before skipping acquisition.
+
+        Explicit row/page retries bypass skipping and the known-record stopping
+        boundary so pending document work can still complete. Whole-page retries
+        leave separately queued publications to their targeted row retries.
+        """
+
+        pending_retry = record_key_filter is not None or bool(
+            response.request is not None
+            and response.request.meta.get("retry_listing_item")
+        )
 
         row_selector = self.discovery_config.get(
             "article",
@@ -1645,6 +1999,12 @@ class MediaSpider(scrapy.Spider):
                 )
                 continue
 
+            if record_key_filter is not None and record_key != record_key_filter:
+                continue
+            if (pending_retry and record_key_filter is None
+                    and record_key in self.reserved_row_retry_keys):
+                self.logger.info("Pending row owns publication; page retry skips it | key=%s", record_key)
+                continue
             if record_key in self.seen_record_keys:
                 continue
 
@@ -1673,6 +2033,15 @@ class MediaSpider(scrapy.Spider):
                 )
                 continue
 
+            if not pending_retry and is_known and (
+                self.discovery_policy != "full_scan"
+                or self.discovery_config.get("skip_known_details")
+            ):
+                self.logger.info("Known Media row acquisition skipped | key=%s", record_key)
+                if should_stop:
+                    return
+                continue
+
             self.discovery_service.record_detail_selected()
 
             content = row.get()
@@ -1695,12 +2064,14 @@ class MediaSpider(scrapy.Spider):
                 identity_fields=identity_fields,
                 extracted_record=fields if "fields" in article else None,
                 prepare_record=prepare_record,
+                buffer_record=buffer_record,
             )
 
-            if should_stop:
+            if should_stop and not pending_retry:
                 return
 
-        self.discovery_service.mark_source_end()
+        if mark_source_end:
+            self.discovery_service.mark_source_end()
 
     def parse_detail(
         self,
@@ -1712,6 +2083,7 @@ class MediaSpider(scrapy.Spider):
         discovery_retry_key: str | None = None,
         extracted_record: dict[str, Any] | None = None,
         prepare_record: Callable[[dict[str, Any]], None] | None = None,
+        buffer_record: bool = True,
     ):
         """
         Save original HTML first, then extract fields.
@@ -1764,9 +2136,8 @@ class MediaSpider(scrapy.Spider):
                 error_stage="DETAIL_EXTRACTION",
             )
 
-            self.records.append(
-                failed_record
-            )
+            if buffer_record:
+                self.records.append(failed_record)
 
             yield failed_record
             return
@@ -1800,9 +2171,8 @@ class MediaSpider(scrapy.Spider):
         if prepare_record is not None:
             prepare_record(result)
 
-        self.records.append(
-            result
-        )
+        if buffer_record:
+            self.records.append(result)
 
         yield result
 
@@ -2357,6 +2727,15 @@ class MediaSpider(scrapy.Spider):
                 "pagination.url_pattern is required "
                 "for page_number pagination."
             )
+
+        max_pages = pagination.get("max_pages")
+        if max_pages is not None:
+            if type(max_pages) is not int or max_pages < 1:
+                raise ValueError("pagination.max_pages must be a positive integer")
+            start_page = int(self.discovery_config.get("start_page", 1))
+            if current_page - start_page + 1 >= max_pages:
+                self.discovery_service.mark_discovery_failure("LISTING_PAGE_LIMIT_REACHED")
+                return None
 
         return url_pattern.format(
             page=current_page + 1
