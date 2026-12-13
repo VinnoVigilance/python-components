@@ -39,7 +39,8 @@ def main(argv=None):
     log_dir = Path(__file__).resolve().parents[1] / 'logs'
     with JobLog('media-member-post-process', log_dir) as job:
         job.event('JOB_STARTED', started_at=job.stamp(), sources='media-member',
-                  timezone='UTC', mode=args.mode)
+                  timezone='UTC', mode=args.mode, batch_size=args.batch_size,
+                  max_batch_chars=args.max_batch_chars, threads=args.threads)
         try:
             with advisory_job_lock(_JOB_LOCK_ID) as acquired:
                 if not acquired:

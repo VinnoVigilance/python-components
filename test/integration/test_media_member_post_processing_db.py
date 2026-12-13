@@ -5,6 +5,7 @@ The project's integration conftest refuses production-looking names, and all
 DDL/DML is rolled back. Never run in a populated production/test clone: this
 fixture refuses existing core/delivery schemas.
 """
+from contextlib import nullcontext
 from datetime import datetime, timezone
 
 import pytest
@@ -107,8 +108,15 @@ def test_full_history_version_change_and_hash(db_connection, reprocess_variant):
         assert [(r[2],r[4]) for r in _state(db_connection)]==[(1,False),(2,False),(3,True)]
 
 
-def test_negative_and_empty_expire_and_reappear(db_connection):
+def test_negative_and_empty_expire_and_reappear(db_connection, monkeypatch):
     from repositories.mediaPostProcess import mediaMemberPostProcessRepository as repo
+    from services.mediaPostProcess.mediaMemberPostProcessingService import MediaMemberPostProcessingService
+
+    monkeypatch.setattr(
+        'services.mediaPostProcess.mediaMemberPostProcessingService.get_db_connection',
+        lambda: nullcontext(db_connection),
+    )
+    service = MediaMemberPostProcessingService(extra_columns=False, extractor_factory=None)
     _make_empty_schema(db_connection)
     current=repo.snapshot(db_connection,410)
     assert _replace(db_connection,current,_member())=='INSERTED'
@@ -118,17 +126,27 @@ def test_negative_and_empty_expire_and_reappear(db_connection):
                        SET analysis_payload=jsonb_set(analysis_payload,
                          '{adversePrediction,modelPositive}','false'::jsonb),
                          post_process_hash='a2' WHERE id=7001''')
-    negative=repo.snapshot(db_connection,410)
+    negative = service.read(410)
     assert negative['positive'] is False
-    assert _replace(db_connection,negative,[])=='NON_ADVERSE'
+    assert negative['has_current_members'] is True
+    assert service.expire(negative) == 'NON_ADVERSE'
     assert _state(db_connection)[0][4] is False
-    assert _replace(db_connection,negative,[])=='EMPTY_UNCHANGED'
+
+    def unexpected_write(*args, **kwargs):
+        pytest.fail('An article without current members should skip the write path')
+
+    with monkeypatch.context() as patch:
+        patch.setattr(repo, 'save_members', unexpected_write)
+        negative = service.read(410)
+        assert negative['has_current_members'] is False
+        assert service.expire(negative) == 'EMPTY_UNCHANGED'
     with db_connection.cursor() as cur:
         cur.execute('''UPDATE core.media_record_post_process
                        SET analysis_payload=jsonb_set(analysis_payload,
                          '{adversePrediction,modelPositive}','true'::jsonb),
                          post_process_hash='a3' WHERE id=7001''')
-    positive=repo.snapshot(db_connection,410)
+    positive = service.read(410)
+    assert 'has_current_members' not in positive
     assert _replace(db_connection,positive,_member())=='INSERTED'
     assert [(r[2],r[4]) for r in _state(db_connection)] == [(1,False),(2,True)]
     assert _replace(db_connection,positive,[])=='CLEARED'

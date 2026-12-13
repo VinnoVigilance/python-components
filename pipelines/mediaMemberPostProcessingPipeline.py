@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 from collections import Counter
+from contextlib import contextmanager
 from datetime import date
 from time import perf_counter
 
@@ -70,8 +71,38 @@ def run_media_member_post_processing(
     counts = Counter()
     counts['skipped_disabled'] = 0
     errors = []
-    started = perf_counter()
-    with get_db_connection() as db:
+    started = scan_started = last_scan_log = perf_counter()
+    scan_seconds = Counter()
+    scan_count_start = Counter()
+
+    @contextmanager
+    def time_scan(stage):
+        stage_started = perf_counter()
+        try:
+            yield
+        finally:
+            scan_seconds[stage] += perf_counter() - stage_started
+
+    def log_scan(phase, *, batch_news=0, batch_chars=0):
+        nonlocal last_scan_log
+        last_scan_log = perf_counter()
+        elapsed = last_scan_log - scan_started
+        logger.info(
+            'Member scan timing: phase=%s elapsed_seconds=%.3f scanned=%d '
+            'already_processed=%d skipped_disabled=%d pending=%d '
+            'batch_news=%d batch_chars=%d preflight_seconds=%.3f '
+            'candidate_page_seconds=%.3f snapshot_seconds=%.3f prepare_seconds=%.3f '
+            'expire_seconds=%.3f other_seconds=%.3f',
+            phase, elapsed, counts['scanned'] - scan_count_start['scanned'],
+            counts['already_processed'] - scan_count_start['already_processed'],
+            counts['skipped_disabled'] - scan_count_start['skipped_disabled'],
+            counts['pending'] - scan_count_start['pending'], batch_news, batch_chars,
+            scan_seconds['preflight'], scan_seconds['candidate_page'],
+            scan_seconds['snapshot'], scan_seconds['prepare'], scan_seconds['expire'],
+            max(0.0, elapsed - sum(scan_seconds.values())),
+        )
+
+    with time_scan('preflight'), get_db_connection() as db:
         disabled_dataset_ids = repository.find_dataset_ids(db, disabled_datasets)
         extra_columns = repository.preflight(db)
         core_cap, delta_cap, analysis_cap = repository.scan_bounds(db)
@@ -90,7 +121,7 @@ def run_media_member_post_processing(
         elif mode == 'incremental':
             after_vv = 0
             while True:
-                with get_db_connection() as db:
+                with time_scan('candidate_page'), get_db_connection() as db:
                     page = repository.find_incremental_batch(
                         db, after_vv, delta_cap, analysis_cap,
                         effective_date, through_date, batch_size)
@@ -101,7 +132,7 @@ def run_media_member_post_processing(
         else:
             after_id = 0
             while True:
-                with get_db_connection() as db:
+                with time_scan('candidate_page'), get_db_connection() as db:
                     rows = repository.find_initial_batch(db, after_id, core_cap, batch_size)
                 if not rows:
                     return
@@ -112,9 +143,10 @@ def run_media_member_post_processing(
     pending_chars = 0
 
     def flush(service):
-        nonlocal pending, pending_chars
+        nonlocal pending, pending_chars, scan_started, last_scan_log, scan_count_start
         if not pending:
             return
+        log_scan('before_batch', batch_news=len(pending), batch_chars=pending_chars)
         batch = pending
         pending, pending_chars = [], 0
 
@@ -145,6 +177,9 @@ def run_media_member_post_processing(
                     logger.info('Member saved vv_media_id=%s result=%s', vv_media_id, status)
 
         run_subset(batch)
+        scan_started = last_scan_log = perf_counter()
+        scan_seconds.clear()
+        scan_count_start = counts.copy()
 
     with MediaMemberPostProcessingService(extra_columns=extra_columns,
                                           extractor_factory=extractor_creator,
@@ -153,7 +188,8 @@ def run_media_member_post_processing(
             for vv_media_id in page:
                 counts['scanned'] += 1
                 try:
-                    source = service.read(vv_media_id)
+                    with time_scan('snapshot'):
+                        source = service.read(vv_media_id)
                     if source['core_id'] > core_cap:
                         raise repository.PendingSource('Core changed after scan began; replay this date')
                     if source.get('disabled'):
@@ -165,13 +201,15 @@ def run_media_member_post_processing(
                         logger.warning('Carried-forward analysis vv_media_id=%s '
                                        'core_version=%s analysis_version=%s; ensure upstream finished',
                                        vv_media_id, source['version'], source['analysis_source_version'])
-                    status, task = service.prepare(source, force=(mode == 'reprocess'))
+                    with time_scan('prepare'):
+                        status, task = service.prepare(source, force=(mode == 'reprocess'))
                     if task is None:
                         if status == 'ALREADY_PROCESSED':
                             counts['already_processed'] += 1
                         else:
                             # Never close current rows based on unknown adverse status.
-                            outcome = service.expire(source)
+                            with time_scan('expire'):
+                                outcome = service.expire(source)
                             counts[outcome.lower()] += 1
                     else:
                         size = len(source['title']) + len(source['body'])
@@ -190,7 +228,11 @@ def run_media_member_post_processing(
                     counts['failed'] += 1
                     logger.exception('Member processing failed vv_media_id=%s', vv_media_id)
                     errors.append({'vv_media_id':vv_media_id,'error':str(error)})
+            if perf_counter() - last_scan_log >= 60:
+                log_scan('progress', batch_news=len(pending), batch_chars=pending_chars)
         flush(service)
+        if scan_seconds:
+            log_scan('end_of_scan')
 
     if mode == 'incremental' and counts['scanned'] == 0:
         logger.warning('No core delta or analysis updates in the selected date range; '

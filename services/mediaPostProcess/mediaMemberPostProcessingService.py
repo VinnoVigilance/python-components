@@ -170,6 +170,7 @@ class MediaMemberPostProcessingService:
         with get_db_connection() as db:
             return repository.snapshot(
                 db, vv_media_id, disabled_dataset_ids=self._disabled_dataset_ids,
+                check_non_adverse_members=True,
             )
 
     def _persist(self, snapshot, entities, manifest):
@@ -205,7 +206,13 @@ class MediaMemberPostProcessingService:
         return 'EXTRACT', {'snapshot':snapshot,'fingerprint':fingerprint}
 
     def expire(self, snapshot):
-        return self._persist(snapshot, [], {'reason':'DELETED' if snapshot['deleted'] else 'NOT_ADVERSE'})
+        if snapshot.get('has_current_members') is False:
+            return 'EMPTY_UNCHANGED'
+
+        # Member presence is a hint from the initial read. The write path
+        # compares the article and analysis against a fresh locked snapshot.
+        expected = {key: value for key, value in snapshot.items() if key != 'has_current_members'}
+        return self._persist(expected, [], {'reason':'DELETED' if snapshot['deleted'] else 'NOT_ADVERSE'})
 
     def extract_and_save_batch(self, pending):
         """Batch inference, then one independent transaction per article."""
