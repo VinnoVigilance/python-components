@@ -15,17 +15,47 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 
-VERSION = "5.1.0"
+VERSION = "5.2.10"
 RE_SPACE = re.compile(r"\s+")
 RE_TOKEN = re.compile(r"[^\W_]+(?:['’\-][^\W_]+)*", re.UNICODE)
 RE_HTML_META = re.compile(r"<(script|style)\b[^>]*>.*?</\1\s*>", re.I | re.S)
 RE_TAG = re.compile(r"<[^<>]{1,500}>")
 RE_CSS = re.compile(r"(?:\.[A-Za-z][\w-]*|#[\w-]+)\s*\{[^{}]{0,1000}\}", re.S)
 RE_URL = re.compile(r"(?:https?://|www\.)[^\s<>]+|\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", re.I)
-RE_ABBR = re.compile(r"(?<!\w)(?:a\.k\.a\.|e\.g\.|i\.e\.|Ph\.D\.|U\.S\.|U\.K\.|R\.A\.|G\.R\.|D\.O\.J\.|P\.O\.|a\.m\.|p\.m\.|Mr\.|Mrs\.|Ms\.|Dr\.|Prof\.|Atty\.|Engr\.|Hon\.|Sen\.|Rep\.|Gov\.|Pres\.|Sec\.|Rev\.|Fr\.|Ma\.|No\.|Nos\.|Art\.|Ret\.|Jr\.|Sr\.|Inc\.|Ltd\.|Corp\.|Co\.|approx\.|vs\.|Jan\.|Feb\.|Mar\.|Apr\.|Jun\.|Jul\.|Aug\.|Sep\.|Sept\.|Oct\.|Nov\.|Dec\.|St\.|Gen\.|Dept\.|Reg\.|Brgy\.)", re.I)
+RE_ABBR = re.compile(r"(?<!\w)(?:a\.k\.a\.|e\.g\.|i\.e\.|Ph\.D\.|U\.S\.|U\.K\.|R\.A\.|G\.R\.|D\.O\.J\.|P\.O\.|a\.m\.|p\.m\.|Mr\.|Mrs\.|Ms\.|Dr\.|Prof\.|Atty\.|Engr\.|Hon\.|Sen\.|Rep\.|Gov\.|Pres\.|Sec\.|Usec\.|Asec\.|Rev\.|Fr\.|Ma\.|No\.|Nos\.|Art\.|Ret\.|Jr\.|Sr\.|Inc\.|Ltd\.|Corp\.|Co\.|approx\.|vs\.|Jan\.|Feb\.|Mar\.|Apr\.|Jun\.|Jul\.|Aug\.|Sep\.|Sept\.|Oct\.|Nov\.|Dec\.|St\.|Gen\.|Dept\.|Reg\.|Brgy\.)", re.I)
 RE_EVENT = re.compile(r"\b(?:arrest\w*|apprehend\w*|charg(?:e|ed|es)|indict\w*|convict\w*|sentenc\w*|acquit\w*|debar\w*|rescu\w*|seiz\w*|confiscat\w*|warn\w*|sanction\w*|suspend\w*|revok\w*|recall\w*|appoint\w*|announc\w*|launch\w*|introduc\w*|approv\w*|investigat\w*|recover\w*|repatriat\w*|extradit\w*|issued|ordered|filed|signed|opened|released|received|found|raided|settled|fined)\b", re.I)
 RE_CRIME = re.compile(r"\b(?:fraud\w*|corrupt\w*|brib\w*|launder\w*|terroris\w*|traffick\w*|smuggl\w*|counterfeit\w*|forger\w*|falsif\w*|cybercrime|theft|robbery|murder|kidnap\w*|extort\w*|violat\w*|illicit|illegal|alleg\w*|victim\w*|exploitat\w*|underage|minors|unsafe|unlicensed)\b", re.I)
 RE_DISPOSITION = re.compile(r"\b(?:sentenced|convicted|acquitted|debarred|found\s+(?:not\s+)?guilty|cleared\s+of|exonerated|dismissed\s+(?:the\s+)?(?:case|charges|complaint)|(?:case|charges|complaint)\s+(?:against\b.{0,80}?)?(?:was|were|has\s+been|have\s+been)\s+(?:dismissed|dropped)|pleaded\s+guilty)\b", re.I)
+# These are textual qualifications, not adjudicated outcomes. In particular,
+# recommending dismissal must never be rewritten as a completed dismissal.
+RE_QUALIFICATION = re.compile(r"\b(?:recommend(?:ed|ation)?\b.{0,100}\bdismissal|(?:however|nevertheless|but)\b.{0,160}\b(?:acquitted|exonerated|cleared\s+of|dismissed|not\s+guilty))\b", re.I)
+# A reported improvement can coexist with a continuing condition. Keep the
+# complete attributed sentence; do not infer resolution from the improvement.
+# This deliberately recognizes only explicit, bounded concessive wording.
+RE_PROGRESS_QUALIFICATION = re.compile(r"\b(?:while|although)\b.{0,220}\b(?:decreased|declined|fell|fallen|reduced|improved)\b.{0,220}\b(?:remain(?:s|ed)?|still)\s+(?:\w+\s+){0,2}(?:high|severe|significant)\b", re.I)
+# Local eligibility extensions can change the scope of a selected rule. Match
+# explicit wording only; shared content terms below establish the local link.
+RE_CONDITIONAL_ELIGIBILITY = re.compile(r"\b(?:allow(?:s|ed)?|permit(?:s|ted)?|eligible)\b.{0,160}\b(?:only|when|if|provided)\b", re.I)
+RE_ADDITIONAL_ELIGIBILITY = re.compile(r"\balso\s+(?:allowed|permitted|eligible)\b", re.I)
+RE_REFERENTIAL_RESTRICTION = re.compile(r"^(?:However|Nevertheless|But)\b.{0,160}\bnot\s+(?:be\s+)?(?:allowed|permitted|eligible)\b.{0,80}\b(?:such|these|those)\s+(?:instances|cases|circumstances)\b", re.I)
+# Explicit later audit reports can qualify an earlier finding without resolving
+# it. Recognition alone does not establish a link: require an adjacent shared
+# topic or a shared acronym, retaining the complete attributed source wording.
+RE_AUDIT_UPDATE = re.compile(r"\b(?:subsequent|succeeding|follow[ -]up)\s+(?:audit|report)\b", re.I)
+RE_AUDITOR = re.compile(r"\b(?:COA|audit(?:or)?s?)\b", re.I)
+RE_AUDIT_FINDING = re.compile(r"\b(?:absence|without|failure|failed|inadequate|wastage|deterioration)\b", re.I)
+RE_AUDIT_OBSERVATION = re.compile(r"\b(?:found|flagged|noted|taken\s+issue)\b", re.I)
+RE_ACRONYM = re.compile(r"\b[A-Z][A-Z0-9]{1,9}\b")
+AUDIT_CONTEXT_DISTANCE = 32
+AUDIT_LINK_STOP = frozenset({"coa", "audit", "audits", "auditor", "auditors", "report", "reports"})
+RE_IDENTIFICATION = re.compile(r"\b(?:identified|named)\s+(?:(?:the|those|these)\s+)?(?:subjects?|suspects?|accused|individuals?|persons?|arrested|victims?)\s+as\b|\b(?:those\s+arrested|the\s+(?:subjects|suspects|victims))\s+(?:were|are)\s+(?:identified|named)\s+as\b|\boperated\s+by\b", re.I)
+# Only explicit backward references, not every possessive in ordinary prose.
+RE_BACK_REFERENCE = re.compile(r"\b(?:from\s+(?:their|his|her)\s+possession|(?:the\s+)?(?:above.named|aforementioned|said)\s+(?:subjects?|suspects?|individuals?|persons?|companies|entities))\b", re.I)
+RE_SCHEME_FINDING = re.compile(r"\b(?:scheme|operation|arrangement)\b.{0,180}\b(?:characteristics|features|hallmarks)\s+of\s+(?:a\s+)?[\"“]?Ponzi\b", re.I)
+RE_LEGAL_DEFINITION = re.compile(r"\b(?:defined\s+under\s+the\s+law|otherwise\s+known\s+as|(?:law|act|code)\b.{0,80}\b(?:defines|prohibits))\b", re.I)
+RE_GENERIC_ADVICE = re.compile(r"\b(?:issues?\s+advisories|(?:always\s+)?remind\s+the\s+public|for\s+the\s+information\s+and\s+guidance)\b", re.I)
+CONTEXT_SENTENCE_ALLOWANCE = 2
+MAX_HIGHLIGHT_SENTENCES = 10
 RE_REGISTRATION = re.compile(r"\b(?:not\s+(?:a\s+)?(?:duly\s+)?registered|unregistered|no\s+(?:valid\s+)?registration)\b", re.I)
 RE_AUTHORIZATION = re.compile(r"\b(?:not\s+(?:duly\s+)?(?:authori[sz]ed|licensed)|not\s+licensed|without\s+(?:a\s+|the\s+|proper\s+)?(?:license|authority)|no\s+(?:secondary\s+)?licen[cs]e|has\s+not\s+(?:secured|obtained)\b.{0,60}\blicen[cs]e)\b", re.I)
 RE_WARNING = re.compile(r"\b(?:not\s+to\s+invest|not\s+invest|stop\s+investing|avoid\s+investing|advised\s+not|warned\s+(?:the\s+)?public)\b", re.I)
@@ -34,6 +64,19 @@ RE_EVIDENCE = re.compile(r"\b(?:forensic|tested\s+positive|investigation\s+(?:fo
 RE_LEGAL_PROCESS = re.compile(r"\b(?:presented\b.{0,80}\binquest|charges?\s+(?:were\s+|was\s+|have\s+been\s+)?filed|filed\s+(?:criminal\s+)?charges|warrants?\s+of\s+arrest|plea.bargain|prosecutor\b.{0,70}\binquest)\b", re.I)
 RE_PLEA = re.compile(r"\b(?:initially|previously|pleaded\s+not\s+guilty|plea.bargain)\b", re.I)
 RE_SAFETY = re.compile(r"\b(?:should\s+not\s+stop\s+taking|no.one\s+should\s+stop\s+taking|without\s+(?:first\s+)?consulting\s+(?:a|their)\s+doctor)\b", re.I)
+# Explicit consumption restrictions and conditional exceptions, not every use
+# of 'safe'. Keep the whole source sentence, including any locations/conditions.
+RE_CONSUMPTION_SAFETY = re.compile(r"\b(?:(?:not\s+safe|unsafe|unfit)\s+for\s+(?:human\s+)?consumption|(?:do\s+not|should\s+not|must\s+not)\s+(?:eat|consume)|safe\s+for\s+(?:human\s+)?consumption\s+(?:provided\s+that|only\s+if))\b", re.I)
+RE_RULING_START = re.compile(r"^(?:\[\d+\]\s*)*(?:WHEREFORE|ACCORDINGLY|IN\s+VIEW\s+OF\s+THE\s+FOREGOING)\s*,\s*", re.I)
+# Generic transitions need a local decision subject, not a later case citation.
+RE_RULING_SUBJECT = re.compile(r"^(?:(?:the|this|our|assailed|impugned|challenged)\s+)*(?:petition|appeal|motion|case|application|complaint|judgment|decision|resolution|court)\b", re.I)
+RE_RULING_ACTION = re.compile(r"\b(?:petition|appeal|motion|case|application|complaint|judgment|decision|resolution)\b.{0,220}?\b(?:is|are)\s+(?:hereby\s+)?(?:partially\s+)?(?:granted|denied|dismissed|affirmed|reversed|modified|set\s+aside)\b|\bCourt\s+(?:hereby\s+)?(?:partially\s+)?(?:grants|denies|dismisses|affirms|reverses|modifies|sets\s+aside)\s+(?:the\s+)?(?:petition|appeal|motion|case|application|complaint|judgment|decision|resolution)\b", re.I)
+# Recognize the narrow source spelling variant without rewriting source text.
+RE_RULING_CLOSE = re.compile(r"^SO\s+ORDER(?:ED|D)\s*(?:[.!]|:\s*.*)?$", re.I)
+RULING_CLOSURE_DISTANCE = 4
+RE_ALLEGATION_LIST = re.compile(r"\b(?:alleg(?:es?|ed)|contends?|argues?|claims?|assigns?)\b.{0,350}\b(?:following\s+errors|errors\s+assigned|assignments?\s+of\s+error)\s*:\s*(?:1\.)?\s*$", re.I)
+RE_ALLEGATION_REPLY = re.compile(r"^(?:The\s+)?(?:petitioner[’']s|respondent[’']s|appellant[’']s|appellee[’']s|Their|These|The)\s+(?:contentions?|arguments?|claims?|assignments?)\b.{0,80}\b(?:no\s+merit|unmeritorious|without\s+merit|cannot\s+be\s+sustained)\b", re.I)
+ALLEGATION_CONTEXT_DISTANCE = 32
 RE_PROMO = re.compile(r"\b(?:look\s+forward|proud\s+of|commended|congratulat\w*|thanked|reaffirmed\s+(?:the\s+)?commitment|unwavering\s+commitment|we\s+are\s+committed|relentless\s+in\s+pursuing|sends\s+a\s+clear\s+message|remains\s+unyielding)\b", re.I)
 RE_CONTACT = re.compile(r"\b(?:media\s+contact|media\s+enquiries|press\s+enquiries|contact\s+(?:us|details|information)|follow\s+(?:us|the\s+\w+)\s+on|like\s+this|all\s+rights\s+reserved|share\s+this|subscribe\s+to|telephone|fax)\b|\[email\s+protected\]", re.I)
 RE_BOILER = re.compile(r"\b(?:may\s+be\s+held\s+(?:criminally\s+)?liable|shall\s+be\s+(?:punished|penalized)|for\s+the\s+guidance\s+of\s+the\s+public|maximum\s+(?:fine|penalty)\s+of)\b", re.I)
@@ -45,7 +88,9 @@ STOP = frozenset("the a an and or but in on at to of with for by from after befo
 FACT_PATTERNS = {"DISPOSITION": RE_DISPOSITION, "REGISTRATION": RE_REGISTRATION,
     "AUTHORIZATION": RE_AUTHORIZATION, "WARNING": RE_WARNING, "RESCUE": RE_RESCUE,
     "EVIDENCE": RE_EVIDENCE, "LEGAL_PROCESS": RE_LEGAL_PROCESS,
-    "SAFETY": RE_SAFETY, "EVENT": RE_EVENT, "CRIME": RE_CRIME, "IMPORTANT": RE_IMPORTANT}
+    "SAFETY": RE_SAFETY, "EVENT": RE_EVENT, "CRIME": RE_CRIME, "IMPORTANT": RE_IMPORTANT,
+    "QUALIFICATION": RE_QUALIFICATION, "IDENTIFICATION": RE_IDENTIFICATION,
+    "SCHEME_FINDING": RE_SCHEME_FINDING}
 
 
 def normalize(text: str) -> str:
@@ -66,7 +111,7 @@ def clean_text(body: str) -> tuple[str, list[str]]:
     text = RE_TAG.sub(" ", text)
     text, n = re.subn(r"^\s*(?:Share on (?:Facebook|X|LinkedIn) \(Opens in new window\)\s*(?:Facebook|X|LinkedIn)?\s*)+", "", text, flags=re.I)
     text, m = re.subn(r"^\s*By [A-Z][A-Za-z .'-]{2,65}/Philippine News Agency\s*", "", text)
-    text, k = re.subn(r"^\s*(?:ENFORCEMENT AND INVESTOR PROTECTION DEPARTMENT\s*)?(?:S\s*E\s*C\s+ADVISORY|A\s+D\s+V\s+I\s+S\s+O\s+R\s+Y)\s*", "", text, flags=re.I)
+    text, k = re.subn(r"^\s*(?:ENFORCEMENT\s+(?:AND|&)\s+INVESTOR\s+PROTECTION\s+DEPARTMENT\s*)?(?:S\s*E\s*C\s+)?A\s*D\s*V\s*I\s*S\s*O\s*R\s*Y\b\s*", "", text, flags=re.I)
     if n or m or k:
         notes.append("WEBSITE_OR_ADVISORY_FRAMING_REMOVED")
     # Separate common website headers without touching the first narrative clause.
@@ -100,7 +145,7 @@ def sentence_spans(text: str) -> list[tuple[int, int]]:
         terminal = re.fullmatch(r"(?:Inc|Ltd|Corp|Co|Jr|Sr|U\.S|U\.K)\.", match.group(), re.I)
         if match.group() == "SEC.":
             terminal = True
-        if terminal and re.match(r"\s+[\"“‘]*(?:The|This|These|It|They|An|A|In|On|However|For)\b", text[match.end():]):
+        if terminal and re.match(r"\s+[\"“‘]*(?:The|This|These|It|They|An|A|In|On|However|For|Furthermore|Consequently|Nevertheless|Meanwhile|Additionally)\b", text[match.end():]):
             dots = dots[:-1]
         protected.update(dots)
     for match in re.finditer(r"\b[A-Z]\.(?=\s+(?:[A-Z][\w’'-]+|[A-Z]\.))", text):
@@ -148,12 +193,107 @@ def sentence_split(text: str) -> list[str]:
     return [normalize(text[a:b]) for a, b in sentence_spans(text)]
 
 
+def quotation_context(sentences: list[str]) -> tuple[dict[int, tuple[int, int]], set[int]]:
+    """Find complete multi-sentence double quotations without rewriting spans.
+
+    Overlapping quotations form one contiguous group. Unmatched marks are
+    reported separately: punctuation alone cannot repair a malformed source.
+    Single quotation marks/apostrophes and speaker attribution are not resolved.
+    """
+    curved = []
+    straight = None
+    intervals = []
+    unresolved = set()
+    for i, sentence in enumerate(sentences):
+        for char in sentence:
+            if char == '“':
+                curved.append(i)
+            elif char == '”':
+                if curved:
+                    start = curved.pop()
+                    if start != i:
+                        intervals.append((start, i))
+                else:
+                    unresolved.add(i)
+            elif char == '"':
+                if straight is None:
+                    straight = i
+                else:
+                    if straight != i:
+                        intervals.append((straight, i))
+                    straight = None
+    unmatched = curved + ([] if straight is None else [straight])
+    # An unclosed nickname/heading quote does not establish that the rest of
+    # the article is quoted. Warn on selected unmatched marks, not unrelated
+    # later sentences whose quotation scope cannot be inferred reliably.
+    unresolved.update(unmatched)
+    # Merge before expanding so long/nested quotations do not produce quadratic
+    # per-sentence dependency sets.
+    merged = []
+    for start, end in sorted(intervals):
+        if merged and start <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+        else:
+            merged.append((start, end))
+    groups = {i: (start, end) for start, end in merged for i in range(start, end+1)}
+    return groups, unresolved
+
+
 def words(text: str) -> list[str]:
     return [t for t in RE_TOKEN.findall(text.lower()) if len(t)>2 and t not in STOP]
 
 
 def features(text: str) -> set[str]:
-    return {key for key, pattern in FACT_PATTERNS.items() if pattern.search(text)}
+    found = {key for key, pattern in FACT_PATTERNS.items() if pattern.search(text)}
+    if RE_PROGRESS_QUALIFICATION.search(text):
+        found.add("QUALIFICATION")
+    if RE_CONSUMPTION_SAFETY.search(text):
+        found.add("SAFETY")
+    return found
+
+
+def operative_ruling_context(sentences: list[str]) -> tuple[set[int], bool]:
+    """Last bounded order block, with ambiguity exposed rather than adjudicated.
+
+    Supports explicit concluding openings with a completed action and SO ORDERED
+    within four following sentences, including a colon/signature closure. Earlier quoted rulings can
+    share that structure: multiple blocks require review. Missing/long/unusual
+    structures are not recognized; this is not a general court-decision parser.
+    """
+    blocks = []
+    for i, sentence in enumerate(sentences):
+        if not (RE_RULING_START.search(sentence) and RE_RULING_ACTION.search(sentence)):
+            continue
+        for end in range(i+1, min(len(sentences), i+RULING_CLOSURE_DISTANCE+1)):
+            if RE_RULING_CLOSE.fullmatch(sentences[end]):
+                # Costs-only boilerplate is not needed to understand the order;
+                # 'No costs.' is normally filtered as an unusable short fragment.
+                blocks.append({j for j in range(i, end)
+                               if not re.fullmatch(r"(?:No\s+costs|Costs\s+against\s+.+)\s*\.", sentences[j], re.I)})
+                break
+    return (blocks[-1] if blocks else set()), len(blocks) > 1
+
+
+def allegation_list_context(sentences: list[str]) -> tuple[dict[int, tuple[int, int]], set[int]]:
+    """Bound explicit error lists by their introduction and rebuttal.
+
+    This does not infer general allegation scope. A recognized list is atomic:
+    selecting an item requires its framing and intervening items, or review.
+    An absent rebuttal leaves the bounded possible scope unresolved.
+    """
+    groups, unresolved = {}, set()
+    for start, sentence in enumerate(sentences):
+        if not RE_ALLEGATION_LIST.search(sentence):
+            continue
+        stop = min(len(sentences), start+ALLEGATION_CONTEXT_DISTANCE+1)
+        end = next((i for i in range(start+1, stop)
+                    if RE_ALLEGATION_REPLY.search(sentences[i])), None)
+        if end is None:
+            unresolved.update(range(start, stop))
+        else:
+            for i in range(start, end):
+                groups[i] = (start, end-1)
+    return groups, unresolved
 
 
 def multi_event(text: str) -> bool:
@@ -266,8 +406,7 @@ class Summarizer:
             return result
         result.status = "MANUAL_REVIEW"
         if len(body) > self.max_input_chars:
-            result.flags.append("OVERSIZE_INPUT")
-            return result
+            return self._summarize_long(body, title=title, result=result)
         clean, result.removed_noise = clean_text(body)
         spans = sentence_spans(clean)
         sentences = [normalize(clean[a:b]) for a, b in spans]
@@ -275,6 +414,27 @@ class Summarizer:
         result.sentences_available = len(sentences)
         result.source_word_count = len(normalize(clean).split())
         fs = [features(s) for s in sentences]
+        ruling_group, multiple_rulings = operative_ruling_context(sentences)
+        for i in ruling_group:
+            fs[i].add("OPERATIVE_RULING")
+        if multiple_rulings:
+            result.flags.append("MULTIPLE_OPERATIVE_RULINGS")
+        # Visible order syntax without a supported final group is not evidence
+        # that the article has no final outcome. Also expose a later unmatched
+        # opening rather than silently treating an earlier quoted order as final.
+        ruling_starts = []
+        for i, sentence in enumerate(sentences):
+            opening = RE_RULING_START.search(sentence)
+            if opening and (re.search(r"\bWHEREFORE\b", opening.group(), re.I)
+                            or RE_RULING_ACTION.search(sentence)
+                            or RE_RULING_SUBJECT.search(sentence[opening.end():])):
+                ruling_starts.append(i)
+        ruling_closes = [i for i, s in enumerate(sentences) if RE_RULING_CLOSE.fullmatch(s)]
+        if any(re.search(r"\bORDERD\b", sentences[i], re.I) for i in ruling_closes):
+            result.flags.append("RULING_CLOSURE_SPELLING_VARIANT")
+        if (((ruling_starts or ruling_closes) and not ruling_group)
+                or (ruling_group and any(i > max(ruling_group) for i in ruling_starts))):
+            result.flags.append("OPERATIVE_RULING_UNRECOGNIZED")
         valid = []
         for i, sentence in enumerate(sentences):
             tokens = words(sentence)
@@ -300,7 +460,9 @@ class Summarizer:
         df = Counter(t for i in valid for t in token_counts[i])
         idf = {t: 1+math.log((len(valid)+1)/(count+1)) for t, count in df.items()}
         vectors = [normalized_vector(c, idf) for c in token_counts]
-        center_counts = sum((token_counts[i] for i in valid), Counter())
+        center_counts = Counter()
+        for i in valid:
+            center_counts.update(token_counts[i])
         center = normalized_vector(center_counts, idf)
         title_vec = normalized_vector(Counter(words(title)), idf) if title else {}
         # Anchor the first substantive sentence. Named narrative leads need not
@@ -313,7 +475,7 @@ class Summarizer:
         # A short report may still need two sentences: e.g. arrest followed by
         # acquittal, or company registration followed by no investment licence.
         if not self.sentences and target == 1 and len(valid) >= 2:
-            if any(key in all_features and key not in fs[lead] for key in ["DISPOSITION", "AUTHORIZATION", "SAFETY", "IMPORTANT"]):
+            if any(key in all_features and key not in fs[lead] for key in ["OPERATIVE_RULING", "DISPOSITION", "QUALIFICATION", "AUTHORIZATION", "SAFETY", "IMPORTANT"]):
                 target = result.target = 2
         scores = {}
         for position, i in enumerate(valid):
@@ -326,6 +488,9 @@ class Summarizer:
             score += 1.9*("RESCUE" in flags)+.9*("EVIDENCE" in flags)+2.0*("SAFETY" in flags)
             score += 1.0*("LEGAL_PROCESS" in flags)
             score += 1.6*("IMPORTANT" in flags)
+            score += 2.7*("QUALIFICATION" in flags)
+            score += 1.6*("SCHEME_FINDING" in flags)
+            score += 3.0*("OPERATIVE_RULING" in flags)
             if re.search(r"(?:[£$₱]|\b(?:Php|PhP|PHP|P)\s*\d|\d\s*%)", s):
                 score += .35
             if i == lead:
@@ -333,6 +498,10 @@ class Summarizer:
             if RE_PROMO.search(s) and not flags.intersection({"DISPOSITION", "AUTHORIZATION", "REGISTRATION", "RESCUE"}):
                 score -= 3.0
             if RE_BOILER.search(s):
+                score -= 2.0
+            if RE_LEGAL_DEFINITION.search(s) and "SCHEME_FINDING" not in flags:
+                score -= 2.0
+            if RE_GENERIC_ADVICE.search(s) and not flags.intersection({"QUALIFICATION", "AUTHORIZATION", "REGISTRATION", "SCHEME_FINDING"}):
                 score -= 2.0
             if i != lead and re.search(r"\b(?:said|told|stated|emphasized|underscored|lauded|welcomes|welcome|pleasing|great news)\b", s, re.I) and not flags.intersection({"DISPOSITION", "AUTHORIZATION", "REGISTRATION", "RESCUE", "IMPORTANT"}):
                 score -= 1.2
@@ -378,7 +547,7 @@ class Summarizer:
             return scores[i]-2.5*overlap(i)
         # Different legal findings are not interchangeable. Reserve a slot for
         # outcome before evidence, then distinct authorization/rescue findings.
-        for fact in ["DISPOSITION", "AUTHORIZATION", "REGISTRATION", "RESCUE", "WARNING", "SAFETY", "IMPORTANT", "LEGAL_PROCESS"]:
+        for fact in ["OPERATIVE_RULING", "QUALIFICATION", "DISPOSITION", "SAFETY", "AUTHORIZATION", "REGISTRATION", "RESCUE", "WARNING", "SCHEME_FINDING", "IMPORTANT", "LEGAL_PROCESS"]:
             if len(chosen) >= target:
                 break
             if any(fact in fs[i] for i in chosen):
@@ -386,7 +555,10 @@ class Summarizer:
             options = [i for i in valid if i not in chosen and fact in fs[i]
                        and not RE_BOILER.search(sentences[i]) and overlap(i) < .88]
             if options:
-                chosen.append(max(options, key=lambda i: (merit(i), -i)))
+                # Preserve the opening action (e.g. petition DENIED) before its
+                # linked affirmation/directions, especially under a fixed cap.
+                chosen.append(min(options) if fact == "OPERATIVE_RULING"
+                              else max(options, key=lambda i: (merit(i), -i)))
         while len(chosen) < target:
             options = [i for i in valid if i not in chosen and overlap(i) < .84]
             if not options:
@@ -396,27 +568,164 @@ class Summarizer:
                 break
             chosen.append(best)
         chosen.sort()
-        # Keep nearby antecedents intact instead of changing pronouns or names.
+        # Expand only for explicit qualifications and local dependencies. This
+        # is bounded textual context, not entity linking or coreference resolution.
+        # Fixed-count callers keep their hard cap and receive review flags instead.
         context_added = []
-        for i in chosen[:]:
-            previous = next((j for j in reversed(valid) if j < i), None)
-            if previous is None or previous in chosen or i-previous > 2:
+        qualifications_added = []
+        limit = min(MAX_HIGHLIGHT_SENTENCES, target+CONTEXT_SENTENCE_ALLOWANCE) if not self.sentences else target
+        required = [i for i in valid if "QUALIFICATION" in fs[i]]
+        for i in required:
+            if i in chosen or any(sentences[i] == sentences[j] for j in chosen):
                 continue
-            needs_context = bool(RE_PRONOUN.search(sentences[i]) and not any(0 < i-j <= 2 for j in chosen))
-            needs_context |= bool(re.search(r"\breplaces it\b", sentences[i], re.I))
-            needs_context |= bool(re.match(r"^The (?:anti.graft )?court\b.*\b(?:case|charges)\b", sentences[i], re.I)
-                                  and RE_EVENT.search(sentences[previous]))
-            if needs_context:
-                limit = min(10, target+2) if not self.sentences else target
-                if len(chosen) < limit:
-                    chosen.append(previous)
-                    context_added.append(previous)
-                else:
-                    result.flags.append("ANTECEDENT_NOT_SELECTED")
+            if len(chosen) < limit:
+                chosen.append(i)
+                qualifications_added.append(i)
+            else:
+                result.flags.append("QUALIFICATION_NOT_SELECTED")
+        quote_groups, unresolved_quotes = quotation_context(sentences)
+        allegation_groups, unresolved_allegations = allegation_list_context(sentences)
+        # Keep a conditional rule and its immediately adjacent extension atomic.
+        # Bidirectional links preserve the framing when any member is selected;
+        # the existing queue handles overlap without expanding the sentence cap.
+        eligibility_groups = {}
+        for start in range(len(sentences)-1):
+            if not (RE_CONDITIONAL_ELIGIBILITY.search(sentences[start])
+                    and RE_ADDITIONAL_ELIGIBILITY.search(sentences[start+1])
+                    and len(token_counts[start].keys() & token_counts[start+1].keys()) >= 3):
+                continue
+            end = start+1
+            if start+2 < len(sentences) and RE_REFERENTIAL_RESTRICTION.search(sentences[start+2]):
+                end = start+2
+            group = set(range(start, end+1))
+            for member in group:
+                eligibility_groups.setdefault(member, set()).update(group)
+        valid_set = set(valid)
+        audit_updates = [i for i in valid if RE_AUDIT_UPDATE.search(sentences[i])
+                         and RE_AUDITOR.search(sentences[i])]
+        audit_groups = {}
+        unlinked_audit_updates = set()
+        for update in audit_updates:
+            topic = {t for t in token_counts[update]
+                     if t not in AUDIT_LINK_STOP and not t.isdigit()}
+            acronyms = set(RE_ACRONYM.findall(sentences[update]))-{"COA"}
+            links = []
+            for finding in range(max(0, update-AUDIT_CONTEXT_DISTANCE), update):
+                if finding not in valid_set:
+                    continue
+                if (not RE_AUDIT_FINDING.search(sentences[finding])
+                        or not RE_AUDITOR.search(sentences[finding])
+                        or not RE_AUDIT_OBSERVATION.search(sentences[finding])
+                        or RE_AUDIT_UPDATE.search(sentences[finding])
+                        or RE_BOILER.search(sentences[finding])
+                        or RE_LEGAL_DEFINITION.search(sentences[finding])):
+                    continue
+                adjacent_topic = (update-finding == 1
+                                  and topic.intersection(token_counts[finding]))
+                shared_acronym = acronyms.intersection(RE_ACRONYM.findall(sentences[finding]))
+                if adjacent_topic or shared_acronym:
+                    links.append(finding)
+            if not links:
+                unlinked_audit_updates.add(update)
+                continue
+            # Nearest supported finding, never the highest-ranked response.
+            # An unselected pair does not displace unrelated selected findings.
+            group = {max(links), update}
+            for member in group:
+                audit_groups.setdefault(member, set()).update(group)
+        previous_valid = {i: valid[pos-1] if pos else None for pos, i in enumerate(valid)}
+        next_valid = {i: valid[pos+1] if pos+1 < len(valid) else None for pos, i in enumerate(valid)}
+        # Dependencies are planned as a group before adding anything. A nearby
+        # selected sentence is not a substitute for the immediate antecedent.
+        # If a whole group cannot fit, keep the ranked candidate and flag it;
+        # do not silently discard a possibly material finding to balance prose.
+        pending = sorted(chosen)
+        for i in pending:
+            group, queue, group_flags = {i}, [i], set()
+            dependency_kinds = set()
+            for current in queue:
+                dependencies = set()
+                if current in ruling_group:
+                    dependencies.update(ruling_group)
+                    dependency_kinds.add("OPERATIVE_RULING_NOT_SELECTED")
+                if current in eligibility_groups:
+                    dependencies.update(eligibility_groups[current])
+                    dependency_kinds.add("ELIGIBILITY_CONTEXT_NOT_SELECTED")
+                if current in audit_groups:
+                    dependencies.update(audit_groups[current])
+                    dependency_kinds.add("AUDIT_UPDATE_NOT_SELECTED")
+                if current in unresolved_allegations:
+                    group_flags.add("ALLEGATION_SCOPE_UNRESOLVED")
+                if current in allegation_groups:
+                    start, end = allegation_groups[current]
+                    dependency_kinds.add("ALLEGATION_CONTEXT_NOT_SELECTED")
+                    # The complete list must fit; never label a detached item
+                    # safe merely because its introduction was nearby.
+                    if end-start+1 > limit:
+                        group_flags.add("ALLEGATION_CONTEXT_NOT_SELECTED")
+                    else:
+                        dependencies.update(range(start, end+1))
+                if current in unresolved_quotes:
+                    group_flags.add("UNRESOLVED_SOURCE_QUOTATION")
+                if current in quote_groups:
+                    start, end = quote_groups[current]
+                    dependency_kinds.add("QUOTATION_CONTEXT_NOT_SELECTED")
+                    # Check size before materializing a potentially long quote.
+                    if end-start+1 > limit:
+                        group_flags.add("QUOTATION_CONTEXT_NOT_SELECTED")
+                    else:
+                        dependencies.update(range(start, end+1))
+                following = next_valid[current]
+                if (following is not None and following-current <= 2
+                        and (("EVENT" in fs[current] and "IDENTIFICATION" in fs[following])
+                             or ("IDENTIFICATION" in fs[current] and RE_BACK_REFERENCE.search(sentences[following])))):
+                    dependencies.add(following)
+                    dependency_kinds.add("IDENTIFICATION_NOT_SELECTED")
+                previous = previous_valid[current]
+                backward_reference = bool(RE_BACK_REFERENCE.search(sentences[current]))
+                # First-sentence 'This report ...' has no dropped predecessor.
+                needs_context = bool(previous is not None and RE_PRONOUN.search(sentences[current]))
+                needs_context |= backward_reference or bool(re.search(r"\breplaces it\b", sentences[current], re.I))
+                needs_context |= bool(re.match(r"^The (?:anti.graft )?court\b.*\b(?:case|charges)\b", sentences[current], re.I)
+                                      and previous is not None and RE_EVENT.search(sentences[previous]))
+                if needs_context:
+                    dependency_kinds.add("ANTECEDENT_NOT_SELECTED")
+                    if previous is None or current-previous > 2:
+                        group_flags.add("ANTECEDENT_NOT_SELECTED")
+                    else:
+                        dependencies.add(previous)
+                if not dependencies.issubset(valid_set):
+                    # Never resurrect a filtered contact/layout sentence just
+                    # because quotation punctuation crossed its boundary.
+                    group_flags.add("ELIGIBILITY_CONTEXT_NOT_SELECTED" if current in eligibility_groups
+                                    else "ALLEGATION_CONTEXT_NOT_SELECTED" if current in allegation_groups
+                                    else "QUOTATION_CONTEXT_NOT_SELECTED")
+                additions = dependencies.intersection(valid_set)-group
+                group.update(additions)
+                if len(set(chosen).union(group)) > limit:
+                    group_flags.update(dependency_kinds)
+                    break
+                queue.extend(sorted(additions))
+            result.flags.extend(sorted(group_flags))
+            # A malformed source cannot be repaired through selection, but it
+            # must not suppress otherwise valid antecedent context. A matched
+            # quotation that cannot be included whole still blocks the group.
+            if not group_flags-{"UNRESOLVED_SOURCE_QUOTATION"}:
+                additions = sorted(group-set(chosen))
+                chosen.extend(additions)
+                pending.extend(additions)
+                context_added.extend(additions)
         chosen.sort()
-        if context_added:
+        if any(i not in chosen for i in audit_updates):
+            result.flags.append("AUDIT_UPDATE_NOT_SELECTED")
+        if unlinked_audit_updates:
+            result.flags.append("AUDIT_UPDATE_LINK_UNRESOLVED")
+        if context_added or qualifications_added:
             result.target = max(target, len(chosen))
+            result.removed_noise.append("CRITICAL_CONTEXT_INCLUDED")
+        if context_added:
             result.removed_noise.append("ANTECEDENT_CONTEXT_INCLUDED")
+        result.flags = list(dict.fromkeys(result.flags))
         selected = [sentences[i] for i in chosen]
         result.selected_indices = chosen
         result.selected_sentences = selected
@@ -436,8 +745,11 @@ class Summarizer:
             result.flags.append("MULTI_EVENT_NEEDS_REVIEW")
         if RE_NON_ENGLISH.search(clean):
             result.flags.append("LANGUAGE_RULES_LIMITED")
-        if "DISPOSITION" in all_features and "DISPOSITION" not in kept:
-            result.flags.append("DISPOSITION_NOT_SELECTED")
+        if ruling_group and not ruling_group.issubset(chosen):
+            result.flags.append("OPERATIVE_RULING_NOT_SELECTED")
+        for fact in ("DISPOSITION", "SAFETY"):
+            if fact in all_features and fact not in kept:
+                result.flags.append(fact+"_NOT_SELECTED")
         if "AUTHORIZATION" in all_features and "AUTHORIZATION" not in kept:
             result.flags.append("AUTHORIZATION_NOT_SELECTED")
         if any("\ufffd" in s or re.search(r"[\x00-\x08\x0b\x0e-\x1f]", s) for s in selected):
@@ -449,5 +761,95 @@ class Summarizer:
         # Informational counts are not completeness promises for a full abstract.
         if len(valid) != len(sentences):
             result.removed_noise.append("LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED")
+        result.flags = list(dict.fromkeys(result.flags))
         result.status = "MANUAL_REVIEW" if result.flags else "AUTO_CANDIDATE"
+        return result
+
+    def _summarize_long(self, body: str, *, title: str, result: Result) -> Result:
+        """Reduce bounded groups while retaining offsets into the cleaned source."""
+        clean, result.removed_noise = clean_text(body)
+        spans = sentence_spans(clean)
+        sentences = [normalize(clean[a:b]) for a, b in spans]
+        result.cleaned_text = clean
+        result.sentences_available = len(sentences)
+        result.source_word_count = len(normalize(clean).split())
+        result.flags.append("LONG_INPUT_CHUNKED")
+        candidates = []
+        for i, sentence in enumerate(sentences):
+            if len(sentence) > self.max_input_chars:
+                if "LONG_SENTENCE_SKIPPED" not in result.flags:
+                    result.flags.append("LONG_SENTENCE_SKIPPED")
+            elif sentence:
+                candidates.append(i)
+
+        def joined(indices):
+            return " ".join(sentences[i] for i in indices)
+
+        # Every successful reduction makes progress; the limit also bounds work
+        # for unusually large inputs and unusual sentence-selection behavior.
+        for pass_number in range(32):
+            if not candidates:
+                break
+            groups, group, size = [], [], 0
+            for i in candidates:
+                extra = len(sentences[i]) + (1 if group else 0)
+                if group and size + extra > self.max_input_chars:
+                    groups.append(group)
+                    group, size = [], 0
+                    extra = len(sentences[i])
+                group.append(i)
+                size += extra
+            if group:
+                groups.append(group)
+            selected = []
+            for group in groups:
+                part = self.summarize(joined(group), title=title)
+                if pass_number == 0:
+                    result.sentence_count_valid += part.sentence_count_valid
+                    result.facts_in_source = sorted(set(result.facts_in_source) | set(part.facts_in_source))
+                for flag in part.flags:
+                    if flag not in result.flags:
+                        result.flags.append(flag)
+                # Match in order; never attach an altered sentence to a source span.
+                position = 0
+                for text in part.selected_sentences:
+                    while position < len(group) and sentences[group[position]] != text:
+                        position += 1
+                    if position == len(group):
+                        if "CHUNK_PROVENANCE_MISMATCH" not in result.flags:
+                            result.flags.append("CHUNK_PROVENANCE_MISMATCH")
+                        break
+                    selected.append(group[position])
+                    position += 1
+            if len(groups) == 1:
+                candidates = selected
+                break
+            if not selected or len(joined(selected)) >= len(joined(candidates)):
+                result.flags.append("CHUNK_REDUCTION_STOPPED")
+                candidates = selected or candidates
+                break
+            candidates = selected
+        else:
+            result.flags.append("CHUNK_PASS_LIMIT")
+
+        # If reduction stalled, keep a bounded candidate and make the omission
+        # explicit. Never send an over-limit value back to the selector.
+        if len(joined(candidates)) > self.max_input_chars:
+            bounded, size = [], 0
+            for i in candidates:
+                extra = len(sentences[i]) + (1 if bounded else 0)
+                if size + extra > self.max_input_chars:
+                    break
+                bounded.append(i)
+                size += extra
+            candidates = bounded
+            result.flags.append("CHUNK_OUTPUT_TRUNCATED")
+        result.selected_indices = candidates
+        result.selected_sentences = [sentences[i] for i in candidates]
+        result.source_spans = [spans[i] for i in candidates]
+        result.summary = joined(candidates)
+        result.target = len(candidates)
+        result.facts_in_summary = sorted(set().union(*(features(sentences[i]) for i in candidates)))
+        if not result.summary:
+            result.flags.append("NO_LONG_INPUT_CANDIDATE")
         return result
