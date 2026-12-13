@@ -54,9 +54,8 @@ jobs:
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
 
-      # Run everything EXCEPT tests that need a real database, live internet,
-      # or a full end-to-end pipeline. Those tiers require infrastructure that
-      # is not wired into CI yet (see test/README.md).
+      # Keep unit shards independent of databases and live internet.
+      # The database job below runs the bounded article pipeline acceptance.
       - name: Run tests (shard ${{ matrix.group }} of 8)
         run: pytest -n auto -m "not db and not network and not e2e" --splits 8 --group ${{ matrix.group }}
 
@@ -118,7 +117,7 @@ jobs:
       - name: Run database integration tests
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/vinno_vigilance_test
-        run: pytest -m db --ignore=test/integration/test_media_member_post_processing_db.py
+        run: pytest -m db --ignore=test/integration/test_media_member_post_processing_db.py --ignore=test/integration/test_media_article_post_processing_db.py
 
       - name: Create empty media post-processing test database
         env:
@@ -129,3 +128,26 @@ jobs:
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/vinno_vigilance_media_empty_test
         run: pytest -m db test/integration/test_media_member_post_processing_db.py
+
+      - name: Fetch only the adverse-news model for article acceptance
+        run: |
+          git lfs install --local
+          git lfs pull --include="intelligence/adverseStatus/models/adverse-news-word-char-lsa200-rbf-svm-v1/model.joblib" --exclude=""
+
+      - name: Create empty article acceptance database
+        env:
+          PGPASSWORD: postgres
+        run: createdb -h localhost -U postgres vinno_vigilance_article_acceptance_test
+
+      - name: Run bounded article pipeline acceptance (batch size 3)
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/vinno_vigilance_article_acceptance_test
+        run: pytest -m db test/integration/test_media_article_post_processing_db.py -q --junitxml=article-acceptance.xml
+
+      - name: Upload article acceptance results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: article-acceptance-results
+          path: article-acceptance.xml
+          if-no-files-found: ignore

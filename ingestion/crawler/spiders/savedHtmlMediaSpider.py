@@ -1,8 +1,7 @@
 import asyncio
-import hashlib
 from itertools import islice
 from pathlib import Path, PurePosixPath
-from urllib.parse import unquote, urljoin, urlparse
+from urllib.parse import unquote, urlparse
 
 import scrapy
 
@@ -420,10 +419,6 @@ class SavedHtmlMediaSpider(MediaSpider):
 
     def _collect_listing_rows(self, response: HtmlResponse) -> None:
         """Complete optional attachments before the normal row flow buffers a record."""
-        config = self.source_config["document_download"]
-        if config.get("manifest") and (
-                config.get("failure_policy") != "retain_metadata" or config.get("store_as_record_file")):
-            raise ValueError("Listing manifests require retain_metadata and cannot replace the row with a document")
         fetcher = BrowserDetailFetcher(
             browser_config=self.source_config.get("detail_browser", {}),
             storage_config={"reuse_saved_detail_pages": False},
@@ -435,7 +430,6 @@ class SavedHtmlMediaSpider(MediaSpider):
         def prepare(result):
             nonlocal pages, ready
             result["retry_listing"] = True
-            result["attachment_manifest"] = bool(config.get("manifest"))
             extracted = result["extracted"]
             self._download_documents(result=result, fetcher=fetcher, prepare_only=True)
             if not extracted["DocumentUrls"]:
@@ -445,10 +439,7 @@ class SavedHtmlMediaSpider(MediaSpider):
                 _, ready = next(pages)
             if ready is None:
                 error = "Document browser could not open the index"
-                if config.get("failure_policy") == "retain_metadata":
-                    extracted["DocumentErrors"].append({"stage": "download", "error": error})
-                else:
-                    self._mark_document_failure(result, error)
+                self._mark_document_failure(result, error)
                 return
             self._download_documents(result=result, fetcher=fetcher)
 
@@ -472,77 +463,20 @@ class SavedHtmlMediaSpider(MediaSpider):
         not start a browser. Both phases use the same URL and failure rules.
         """
 
-        document_config = self.source_config.get(
-            "document_download"
-        )
-
-        extracted = result.get("extracted")
-
-        if not document_config or not extracted:
+        document_config = self._prepare_document_download(result)
+        if not document_config:
             return
-
-        # Listing-only manifests are prepared and validated by
-        # _collect_listing_rows; extend the contract to detail records here.
-        if (document_config.get("manifest")
-                and self.discovery_config.get("strategy") != "list_only"):
-            if (document_config.get("failure_policy") != "retain_metadata"
-                    or document_config.get("store_as_record_file")
-                    or self.source_config.get("parser", {}).get("type") != "json"):
-                raise ValueError(
-                    "Document manifests require a JSON parser, retain_metadata, "
-                    "and cannot replace the publication with a document"
-                )
-            # Use the existing durable attachment registration and portable raw
-            # manifest for detail publications as well as listing-only rows.
-            result["attachment_manifest"] = True
-
-        document_urls = []
-
-        for field_name in document_config.get(
-            "url_fields",
-            [],
-        ):
-            values = extracted.get(field_name)
-
-            if not isinstance(values, list):
-                values = [values]
-
-            for value in values:
-                if not value:
-                    continue
-
-                document_url = urljoin(
-                    extracted["SourceURL"],
-                    value,
-                )
-
-                if document_url not in document_urls:
-                    document_urls.append(
-                        document_url
-                    )
-
-        extracted["DocumentUrls"] = document_urls
-        extracted["DocumentFilePaths"] = []
-        retain_metadata = document_config.get("failure_policy") == "retain_metadata"
-        if retain_metadata:
-            extracted["DocumentFiles"] = []
-            extracted.setdefault("DocumentErrors", [])
-            original = extracted.get(document_config.get("original_url_field"))
-            if original and not any(extracted.get(name) for name in document_config.get("url_fields", [])):
-                error = {"url": original, "error": "Source document URL does not match the configured document format"}
-                if error not in extracted["DocumentErrors"]:
-                    extracted["DocumentErrors"].append(error)
-
+        extracted = result["extracted"]
+        document_urls = extracted["DocumentUrls"]
         if not document_urls:
-            if document_config.get("required", False):
-                self._mark_document_failure(
-                    result,
-                    "No document URL found on the detail page.",
-                )
             return
 
         if prepare_only:
             return
+
+        allowed_types = self._validate_document_types(document_config, transport="browser")
+        if document_config.get("transport") == "browser" and allowed_types is None:
+            raise ValueError("Browser documents require configured PDF or TXT formats")
 
         file_name_id = self._build_file_name_id(
             record_key=result["record_key"],
@@ -556,32 +490,37 @@ class SavedHtmlMediaSpider(MediaSpider):
             ).suffix.lower()
 
             try:
+                document_metadata = {}
+                payload = None
+                document_path = None
                 if document_config.get("transport") == "browser":
                     cached = getattr(self, "_document_paths", {})
-                    document_path = cached.get(document_url)
+                    cache_entry = cached.get(document_url)
+                    document_path = (cache_entry.get("local_path") if isinstance(cache_entry, dict)
+                                     else cache_entry)
+                    if isinstance(cache_entry, dict):
+                        document_metadata = {key: value for key, value in cache_entry.items()
+                                             if key != "local_path"}
                     if not document_path:
                         attempts = document_config.get("retry", 3)
                         if type(attempts) is not int or attempts < 1:
                             raise ValueError("document_download.retry must be a positive integer")
                         for attempt in range(attempts):
                             try:
-                                payload = fetcher.download_binary(
-                                    document_url, page_url=extracted["SourceURL"],
-                                    timeout_seconds=document_config.get("timeout_seconds", 900),
-                                    max_bytes=document_config.get("max_size_bytes", 100_000_000),
-                                )
-                                if document_config.get("type") != "pdf" or not payload.startswith(b"%PDF-"):
-                                    raise ValueError("Configured PDF attachment did not return PDF bytes")
+                                options = {
+                                    "page_url": extracted["SourceURL"],
+                                    "timeout_seconds": document_config.get("timeout_seconds", 900),
+                                    "max_bytes": document_config.get("max_size_bytes", 100_000_000),
+                                }
+                                payload, response_metadata = fetcher.download_document(document_url, **options)
+                                document_metadata = self._validate_mixed_document(
+                                    payload, response_metadata, allowed_types, document_url)
                                 break
                             except Exception:
                                 if attempt == attempts - 1:
                                     raise
                                 self.logger.warning("Retrying attachment %s (%s/%s)",
                                                     document_url, attempt + 2, attempts)
-                        document_path = self.storage.save_detail_file(
-                            hashlib.sha256(payload).hexdigest(), payload, "pdf")
-                        cached[document_url] = document_path
-                        self._document_paths = cached
                 else:
                     document_path = download(
                         DownloadTask(
@@ -596,50 +535,21 @@ class SavedHtmlMediaSpider(MediaSpider):
                         )
                     )
 
+                document_path = self._record_document_attachment(
+                    result, document_url, document_metadata,
+                    payload=payload, local_path=document_path,
+                )
+                if document_config.get("transport") == "browser":
+                    cached[document_url] = {"local_path": document_path, **document_metadata}
+                    self._document_paths = cached
+
             except Exception as error:
                 self.logger.exception(
                     "Media document download failed. url=%s",
                     document_url,
                 )
-                if retain_metadata:
-                    extracted["DocumentErrors"].append({"url": document_url, "error": str(error)})
-                    continue
-                self._mark_document_failure(
-                    result,
-                    f"Document download failed: {document_url}",
-                )
-                return
-
-            extracted["DocumentFilePaths"].append(
-                document_path
-            )
-            if retain_metadata:
-                extracted["DocumentFiles"].append({"url": document_url, "local_path": document_path})
-
-        if extracted["DocumentFilePaths"] and document_config.get(
-            "store_as_record_file",
-            False,
-        ):
-            result["detail_file_path"] = (
-                extracted["DocumentFilePaths"][0]
-            )
-            result["file_url"] = document_urls[0]
-
-    @staticmethod
-    def _mark_document_failure(
-        result: dict,
-        error: str,
-    ) -> None:
-        """Fail the record so it is retried on the next run instead of stored."""
-
-        result.update(
-            {
-                "failed": True,
-                "error": error,
-                "error_stage": "DOCUMENT_FETCH",
-                "error_type": "DocumentFetchError",
-            }
-        )
+                if self._mark_document_failure(result, str(error), url=document_url):
+                    return
 
     def _build_detail_cache_path(
         self,

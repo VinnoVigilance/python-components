@@ -148,7 +148,8 @@ def find_incremental_batch(connection, after_vv, delta_cap, analysis_cap,
         return [row[0] for row in cur.fetchall()]
 
 
-def snapshot(connection, vv_media_id, *, lock=False, disabled_dataset_ids=frozenset()):
+def snapshot(connection, vv_media_id, *, lock=False, disabled_dataset_ids=frozenset(),
+             check_non_adverse_members=False):
     """Read current article & current analysis. Safe across prior version carry-forward.
 
     The first pipeline intentionally retains an older current analysis row if
@@ -182,10 +183,21 @@ def snapshot(connection, vv_media_id, *, lock=False, disabled_dataset_ids=frozen
         if (core['change_type'] or '').upper() == 'DELETED':
             return {'vv_media_id':vv_media_id, 'core_id':core['id'],
                     'version':core['version_no'], 'deleted':True}
-        cur.execute('''SELECT id, media_record_id, media_version, analysis_payload, post_process_hash
-                       FROM core.media_record_post_process
-                       WHERE vv_media_id=%s AND is_current=TRUE''' + lock_analysis,
-                    (vv_media_id,))
+        cur.execute('''
+            SELECT id, media_record_id, media_version, analysis_payload, post_process_hash,
+                   CASE WHEN %s
+                         AND analysis_payload #>> '{adversePrediction,status}' = 'SCORED'
+                         AND analysis_payload #> '{adversePrediction,modelPositive}' = 'false'::jsonb
+                        THEN EXISTS (
+                            SELECT 1
+                            FROM core.media_member_post_process AS member
+                            WHERE member.vv_media_id = analysis.vv_media_id
+                              AND member.is_current = TRUE
+                        )
+                   END AS has_current_members
+            FROM core.media_record_post_process AS analysis
+            WHERE vv_media_id=%s AND is_current=TRUE''' + lock_analysis,
+                    (check_non_adverse_members, vv_media_id))
         rows = cur.fetchall()
         if len(rows) != 1:
             raise PendingSource(f'Expected one current adverse analysis for {vv_media_id}, got {len(rows)}')
@@ -206,13 +218,16 @@ def snapshot(connection, vv_media_id, *, lock=False, disabled_dataset_ids=frozen
             raise PendingSource('Content.Title is not a string')
         if body is not None and not isinstance(body, str):
             raise PendingSource('Content.BodyText is not a string')
-        return {
+        result = {
             'vv_media_id': vv_media_id, 'core_id': core['id'], 'version': core['version_no'],
             'deleted': False, 'analysis_id':analysis['id'],
             'analysis_hash': analysis['post_process_hash'],
             'analysis_source_version':analysis['media_version'],
             'positive':prediction['modelPositive'], 'title': title or '', 'body':body or '',
         }
+        if analysis.get('has_current_members') is not None:
+            result['has_current_members'] = analysis['has_current_members']
+        return result
 
 
 def current_members(connection, vv_media_id):

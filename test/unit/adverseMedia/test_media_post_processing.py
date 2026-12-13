@@ -115,6 +115,47 @@ def test_prepared_payload_hash_excludes_score_and_review_metadata():
     predictor.predict_many.assert_called_with([{"title": "Headline", "body": "Article body."}])
 
 
+@pytest.mark.parametrize(("body", "expected_status", "expected_text", "expected_flag"), [
+    (
+        "The regulator warned investors about alleged fraud.",
+        "AUTO_CANDIDATE",
+        "The regulator warned investors about alleged fraud.",
+        None,
+    ),
+    (
+        "The regulator said, “Alpha Company is not authorized to solicit investments.",
+        "MANUAL_REVIEW",
+        "The regulator said, “Alpha Company is not authorized to solicit investments.",
+        "UNBALANCED_QUOTE_EXCERPT",
+    ),
+    (None, "MISSING_BODY", None, None),
+    ("x" * 140001, "MANUAL_REVIEW", None, "LONG_SENTENCE_SKIPPED"),
+], ids=["automatic-candidate", "manual-candidate", "missing-body", "oversize-body"])
+def test_prepare_batch_preserves_candidate_text_and_empty_results(
+    body, expected_status, expected_text, expected_flag,
+):
+    predictor = Mock()
+    predictor.predict_many.return_value = [
+        {"status": "SCORED", "model_positive": False, "score": -0.8, "review_required": False},
+    ]
+    processor = service.MediaPostProcessingService(predictor)
+    article = {
+        "id": 9008,
+        "vv_media_id": 410,
+        "version_no": 2,
+        "media_payload": {"Content": {"Title": "Headline", "BodyText": body}},
+    }
+
+    [prepared] = processor.prepare_batch([article])
+
+    assert prepared["analysis_payload"]["summary"] == {
+        "status": expected_status, "text": expected_text,
+    }
+    if expected_flag:
+        assert expected_flag in prepared["processor_manifest"]["summarizer"]["flags"]
+    assert prepared["post_process_hash"] == calculate_record_hash(prepared["analysis_payload"])
+
+
 @pytest.mark.parametrize(("existing_hash", "action"), [
     (None, "INSERTED"),
     ("same", "UNCHANGED"),

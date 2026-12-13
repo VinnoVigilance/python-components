@@ -22,7 +22,7 @@ sources:
   # The stage defaults to enabled. The dataset's top-level enabled: false takes precedence.
 
   SANDIGANBAYAN_FLOOD_CONTROL_AND_INFRASTRUCTURE_CASES:
-    enabled: true
+    enabled: false
     source_name: SANDIGANBAYAN
     dataset_name: SANDIGANBAYAN_FLOOD_CONTROL_AND_INFRASTRUCTURE_CASES
     dataset_category: Crime / Judicial Records
@@ -148,7 +148,7 @@ sources:
         fields: [source_name, dataset_name, CaseNumber, NextHearing, Pleadings, PDFURL]
 
   SANDIGANBAYAN_DECISIONS:
-    enabled: true
+    enabled: false
     source_name: SANDIGANBAYAN
     dataset_name: SANDIGANBAYAN_DECISIONS
     dataset_category: Crime / Judicial Records
@@ -258,7 +258,7 @@ sources:
         hash: true
 
   SANDIGANBAYAN_RESOLUTIONS:
-    enabled: true
+    enabled: false
     source_name: SANDIGANBAYAN
     dataset_name: SANDIGANBAYAN_RESOLUTIONS
     dataset_category: Crime / Judicial Records
@@ -2760,3 +2760,112 @@ sources:
       external_id: {field: SourceRecordId}
       record_key:
         fields: [source_name, dataset_name, SourceRecordId]
+
+  SEC_US_ADMINISTRATIVE_PROCEEDINGS:
+    enabled: true
+    source_name: SEC_US
+    dataset_name: SEC_US_ADMINISTRATIVE_PROCEEDINGS
+    dataset_category: Regulatory
+    schedule: daily
+    date_order: YMD
+    source_page_url: https://www.sec.gov/enforcement-litigation/administrative-proceedings
+    url: https://www.sec.gov/enforcement-litigation/administrative-proceedings
+
+    acquisition:
+      type: crawler
+      spider: media
+      fetch_strategy: direct
+      download_method: CRAWLER
+      crawler_settings:
+        concurrent_requests: 1
+        concurrent_requests_per_domain: 1
+        download_delay: 1
+        randomize_download_delay: true
+        download_timeout: 120
+        retry_times: 3
+        retry_http_codes: [403, 408, 429, 500, 502, 503, 504]
+        user_agent_env: SEC_HTTP_USER_AGENT
+
+    discovery:
+      strategy: list_only
+      policy: full_scan
+      start_page: 0
+      pagination:
+        type: page_number
+        url_pattern: 'https://www.sec.gov/enforcement-litigation/administrative-proceedings?page={page}'
+        max_consecutive_failures: 5
+        page_selector: main
+        page_pattern: '(?is)<h1\b[^>]*>\s*Administrative Proceedings\s*</h1>'
+        empty_selector: 'main td.views-empty .no-results-text'
+        empty_pattern: '(?i)\bno results match the chosen filters\b'
+      article:
+        row_selector: 'tr.pr-list-page-row'
+        fields:
+          SourceURL: {source: response_url}
+          PublicationURL:
+            selector: 'div.release-view__respondents > a[href]'
+            output: attribute
+            attribute: href
+            required: true
+          Title:
+            selector: 'div.release-view__respondents > a[href]'
+            required: true
+          date.originalValue:
+            selector: 'time[datetime]'
+            output: attribute
+            attribute: datetime
+            required: true
+          ReleaseNumbers:
+            selector: '.view-table_subfield_release_number .view-table_subfield_value'
+            multiple: true
+          FileNumbers:
+            selector: '.view-table_subfield_file_number .view-table_subfield_value'
+            multiple: true
+          SeeAlsoURLs:
+            selector: '.view-table_subfield_see_also a[href]'
+            output: attribute
+            attribute: href
+            multiple: true
+          ListingRowText: {selector_type: xpath, selector: .}
+          ListingRowHTML: {selector_type: xpath, selector: ., output: html}
+          CommentsDueText:
+            selector: '.view-table_subfield_comments_due .view-table_subfield_value'
+          SubmitCommentsURLs:
+            selector: '.view-table_subfield_submit_comments a[href]'
+            output: attribute
+            attribute: href
+            multiple: true
+          SubmitCommentsText:
+            selector: '.view-table_subfield_submit_comments .view-table_subfield_value'
+
+    document_download:
+      required: true
+      manifest: true
+      failure_policy: retain_metadata
+      transport: http
+      url_fields: [PublicationURL]
+      types: [pdf, txt]
+      timeout_seconds: 120
+      max_size_bytes: 100000000
+      parsers:
+        pdf:
+          type: pdf
+          mode: text
+          require_text: true
+          ocr_empty_pages: true
+          ocr_fallback: {}
+        txt:
+          type: txt
+          require_text: true
+    parser: {type: json}
+    identity:
+      external_id: {field: PublicationURL}
+      record_key:
+        fields: [source_name, dataset_name, PublicationURL]
+        hash: true
+
+    discovery_by_mode:
+      INITIAL: {policy: full_scan}
+      INCREMENTAL:
+        policy: stop_after_known
+        threshold: 5

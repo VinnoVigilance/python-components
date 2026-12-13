@@ -60,7 +60,7 @@ class MediaPostProcessingService:
             analysis = {
                 "summary": {
                     "status": status,
-                    "text": text if status == "AUTO_CANDIDATE" else None,
+                    "text": text if status in {"AUTO_CANDIDATE", "MANUAL_REVIEW"} and text else None,
                 },
                 "adversePrediction": {
                     "status": prediction["status"],

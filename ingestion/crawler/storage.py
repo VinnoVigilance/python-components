@@ -1,3 +1,4 @@
+import hashlib
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
@@ -87,6 +88,16 @@ class CrawlerStorage:
         )
 
         return str(file_path)
+
+    def save_listing_html(self, url: str, content: str) -> str:
+        """Retain every listing URL independently, without overwriting the source file."""
+        directory = self.base_path / "listings" / self.source_file_path.stem
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / f"{hashlib.sha256(url.encode('utf-8')).hexdigest()}.html"
+        temporary = path.with_suffix(".html.tmp")
+        temporary.write_text(content, encoding="utf-8")
+        temporary.replace(path)
+        return str(path.resolve())
 
     def save_detail_file(self, record_id: str, content: bytes, extension: str) -> str:
         """Save a binary publication atomically in the existing detail directory."""

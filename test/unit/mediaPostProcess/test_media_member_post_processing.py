@@ -267,6 +267,45 @@ def test_disabled_dataset_skips_analysis_and_member_writes(monkeypatch, mode, op
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize(('mode', 'options'), [
+    ('initial', {}),
+    ('incremental', {'effective_date': date(2026, 11, 20)}),
+    ('reprocess', {'all_current': True}),
+    ('reprocess', {'vv_media_ids': [410, 411]}),
+])
+def test_non_adverse_only_persists_when_members_are_active(monkeypatch, mode, options):
+    connection = object()
+    monkeypatch.setattr(pipeline, 'get_db_connection', lambda: nullcontext(connection))
+    monkeypatch.setattr(
+        'services.mediaPostProcess.mediaMemberPostProcessingService.get_db_connection',
+        lambda: nullcontext(connection),
+    )
+    monkeypatch.setattr(repo, 'find_dataset_ids', Mock(return_value=frozenset()))
+    monkeypatch.setattr(repo, 'preflight', Mock(return_value=False))
+    monkeypatch.setattr(repo, 'scan_bounds', Mock(return_value=(9999, 40, 70)))
+    monkeypatch.setattr(repo, 'validate_delta_references', Mock())
+    monkeypatch.setattr(repo, 'find_initial_batch', Mock(side_effect=[[(9001, 410), (9002, 411)], []]))
+    monkeypatch.setattr(repo, 'find_incremental_batch', Mock(side_effect=[[410, 411], []]))
+
+    inactive = source(positive=False)
+    active = {**source(core_id=9002, positive=False), 'vv_media_id': 411}
+    monkeypatch.setattr(repo, 'snapshot', Mock(side_effect=[
+        {**inactive, 'has_current_members': False},
+        {**active, 'has_current_members': True},
+    ]))
+    save = Mock(return_value='NON_ADVERSE')
+    monkeypatch.setattr(repo, 'save_members', save)
+    extractor_factory = Mock()
+
+    result = pipeline.run_media_member_post_processing(mode, extractor_factory=extractor_factory, **options)
+
+    assert result['run_status'] == 'SUCCESS'
+    assert result['counts']['empty_unchanged'] == result['counts']['non_adverse'] == 1
+    save.assert_called_once_with(connection, active, [], {'reason': 'NOT_ADVERSE'}, extra_columns=False)
+    extractor_factory.assert_not_called()
+
+
+@pytest.mark.unit
 def test_batch_log_counts_extracted_entities_even_when_one_save_fails(monkeypatch, caplog):
     metadata = {'calculationVersion': 'model-v1', 'models': {'gliner25_policy': {
         'repo': 'test', 'revision': '1', 'loadCount': 1,
@@ -292,30 +331,56 @@ def test_batch_log_counts_extracted_entities_even_when_one_save_fails(monkeypatc
 
 
 @pytest.mark.unit
-def test_batch_failure_isolates_one_bad_article(monkeypatch):
+def test_batch_failure_isolates_one_bad_article(monkeypatch, caplog):
+    clock = 0.0
+
+    def advance(seconds):
+        nonlocal clock
+        clock += seconds
+
+    pages = iter([[(9001, 410), (9002, 411)], []])
+
+    def find_initial_batch(*args):
+        advance(3)
+        return next(pages)
+
     connection = object()
+    monkeypatch.setattr(pipeline, 'perf_counter', lambda: clock)
     monkeypatch.setattr(pipeline,'get_db_connection',lambda:nullcontext(connection))
     monkeypatch.setattr(repo, 'find_dataset_ids', Mock(return_value=frozenset()))
     monkeypatch.setattr(repo,'preflight',lambda db:False)
     monkeypatch.setattr(repo,'scan_bounds',lambda db:(10000,10,10))
-    monkeypatch.setattr(repo,'find_initial_batch',Mock(side_effect=[[(9001,410),(9002,411)],[]]))
+    monkeypatch.setattr(repo, 'find_initial_batch', find_initial_batch)
     data={410:source(),411:{**source(core_id=9002), "vv_media_id":411}}
     class FakeService:
         def __init__(self, **kwargs):pass
         def __enter__(self):return self
         def __exit__(self,*_):pass
-        def read(self,vv):return data[vv]
-        def prepare(self,row,force=False):return 'EXTRACT',{'snapshot':row}
+        def read(self, vv):
+            advance(2)
+            return data[vv]
+        def prepare(self, row, force=False):
+            advance(0.5)
+            return 'EXTRACT', {'snapshot': row}
         def extract_and_save_batch(self,tasks):
+            advance(100)
             if any(task['snapshot']['vv_media_id']==411 for task in tasks):
                 raise ValueError('bad article')
             return [(410,'INSERTED',None)]
     monkeypatch.setattr(pipeline,'MediaMemberPostProcessingService',FakeService)
-    result=pipeline.run_media_member_post_processing('initial',batch_size=2)
+    with caplog.at_level('INFO', logger=pipeline.__name__):
+        result=pipeline.run_media_member_post_processing('initial',batch_size=2)
     assert result['run_status']=='PARTIAL'
     assert result['counts']['inserted']==1
     assert result['counts']['failed']==1
     assert result['errors'][0]['vv_media_id']==411
+    summaries = [r.getMessage() for r in caplog.records
+                 if r.message.startswith('Member scan timing:')]
+    assert len(summaries) == 2
+    assert 'phase=before_batch elapsed_seconds=8.000 scanned=2' in summaries[0]
+    assert 'candidate_page_seconds=3.000 snapshot_seconds=4.000 prepare_seconds=1.000' in summaries[0]
+    assert 'phase=end_of_scan elapsed_seconds=3.000 scanned=0' in summaries[1]
+    assert result['duration_seconds'] == 311
 
 
 @pytest.mark.unit
