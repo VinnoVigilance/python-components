@@ -70,8 +70,9 @@ class MediaRawRecordService:
         local paths. Parser or retrieval failures retain metadata and remain visible.
         """
         settings = source_config.get("document_download", {})
-        parser_settings = settings.get("parser")
-        if not parser_settings:
+        fixed_parser = settings.get("parser")
+        format_parsers = settings.get("parsers")
+        if not fixed_parser and not format_parsers:
             return
         text_parts = []
         parsed_documents = []
@@ -79,6 +80,20 @@ class MediaRawRecordService:
         with TemporaryDirectory(prefix="media_attachments_") as temporary:
             for index, document in enumerate(record.get("DocumentFiles") or []):
                 try:
+                    if format_parsers is not None:
+                        document_type = document.get("file_type")
+                        if document_type not in settings.get("types", []):
+                            raise ValueError("Stored document format is not allowed by configuration")
+                        parser_settings = dict(format_parsers.get(document_type) or {})
+                        if parser_settings.get("type") != document_type:
+                            raise ValueError("Stored document has no matching parser configuration")
+                        if document_type == "txt" and "encoding" not in parser_settings:
+                            parser_settings["encoding"] = document.get("charset") or "utf-8"
+                    else:
+                        parser_settings = fixed_parser
+                        document_type = parser_settings.get("type", "pdf")
+                    if not isinstance(document_type, str) or not document_type.isalnum():
+                        raise ValueError("Invalid stored document extension")
                     local_path = document.get("local_path")
                     if not local_path or not Path(local_path).is_file():
                         if not document.get("storage_path"):
@@ -86,7 +101,7 @@ class MediaRawRecordService:
                         from infrastructure.storage import seaweedClient
                         local_path = seaweedClient.download_file(
                             storage_path=document["storage_path"],
-                            destination_path=Path(temporary) / f"{index}.pdf",
+                            destination_path=Path(temporary) / f"{index}.{document_type}",
                         )
                     if (document.get("file_hash")
                             and calculate_file_hash(local_path) != document["file_hash"]):
