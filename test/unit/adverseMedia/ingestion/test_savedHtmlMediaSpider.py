@@ -61,19 +61,20 @@ def test_saved_selection_replays_without_database_rediscovery(tmp_path, monkeypa
 
 
 @pytest.mark.parametrize("retry", [False, True])
-def test_live_listing_start_and_browser_only_article_retry(tmp_path, monkeypatch, retry):
+def test_saved_listing_and_article_retry_keep_browser_worker_and_identity(tmp_path, monkeypatch, retry):
     spider, _, _, discovery = _build_spider(tmp_path)
-    spider.source_config["acquisition"].update(
-        fetch_strategy="direct", detail_fetch_strategy="browser")
-    spider.discovery_config.update(strategy="listing_groups", groups=[
-        {"url": "https://example.test/news", "link_selector": "article a"}])
-    spider.task.source_file_path = None
+    spider.source_config["acquisition"]["fetch_strategy"] = "saved_html"
+    spider.source_config["detail_fetch_strategy"] = "browser"
     spider.persist_pending_work = False
     discovery.stop_after_known = False
     pending = {"detail_url": "https://example.test/article", "record_key": "article-key",
                "source_record_id": "article", "discovery_retry_key": "original-retry",
-               "identity_fields": {"SourceRecordId": "article"}}
-    spider.task.detail_items = [pending] if retry else None
+               "identity_fields": {"SourceRecordId": "article"}, "is_known": False}
+    if retry:
+        spider.task.source_file_path = None
+        spider.task.detail_items = [pending]
+    else:
+        monkeypatch.setattr(spider, "_discover_from_saved_listing", lambda response: [pending])
     batches = []
     calling_thread = threading.get_ident()
 
@@ -87,16 +88,10 @@ def test_live_listing_start_and_browser_only_article_retry(tmp_path, monkeypatch
     async def collect():
         return [result async for result in spider.start()]
 
-    [result] = asyncio.run(collect())
-    if retry:
-        assert result == {"record_key": "article-key"}
-        assert batches[0][0]["discovery_retry_key"] == "original-retry"
-        assert batches[0][0]["identity_fields"] == pending["identity_fields"]
-    else:
-        assert result.url == "https://example.test/news"
-        assert result.callback == spider.parse_html_listing_group
-        assert not batches
-
+    assert asyncio.run(collect()) == [{"record_key": "article-key"}]
+    assert len(batches) == 1 and len(batches[0]) == 1
+    assert batches[0][0]["discovery_retry_key"] == "original-retry"
+    assert batches[0][0]["identity_fields"] == pending["identity_fields"]
 
 @pytest.mark.parametrize("invalid", ["parser", "failure_policy", "store_as_record_file"])
 def test_detail_manifest_rejects_incompatible_configuration(tmp_path, invalid):

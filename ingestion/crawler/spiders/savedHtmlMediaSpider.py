@@ -23,7 +23,7 @@ from ingestion.crawler.spiders.mediaSpider import (
 
 class SavedHtmlMediaSpider(MediaSpider):
     """
-    Media Spider for saved listings or live HTTP listings with browser details.
+    Media Spider for protected sources with saved listings.
 
     Flow:
 
@@ -46,30 +46,7 @@ class SavedHtmlMediaSpider(MediaSpider):
     name = "saved_html_media_spider"
 
     async def start(self):
-        """Start saved listings, live HTTP listings, or pending article retries.
-
-        Live listings delegate discovery to MediaSpider and route selected
-        article requests through the existing browser batch processor.
-        """
-
-        acquisition = self.source_config.get("acquisition", {})
-        if (acquisition.get("fetch_strategy", self.task.fetch_strategy) == "direct"
-                and acquisition.get("detail_fetch_strategy") == "browser"):
-            pending_details, listing_requests = [], []
-            async for request in super().start():
-                if isinstance(request, scrapy.Request) and "record_key" in request.cb_kwargs:
-                    pending_details.append({"detail_url": request.url, **request.cb_kwargs})
-                else:
-                    listing_requests.append(request)
-            if pending_details:
-                results = await asyncio.to_thread(
-                    lambda: list(self._fetch_and_parse_details(pending_details))
-                )
-                for result in results:
-                    yield result
-            for request in listing_requests:
-                yield request
-            return
+        """Start saved listings or pending article retries."""
 
         if self.task.detail_items and not self.task.saved_listing_files:
             pending_details = [
@@ -225,30 +202,6 @@ class SavedHtmlMediaSpider(MediaSpider):
 
         for result in detail_results:
             yield result
-
-    async def parse_html_listing_group(self, response, index):
-        """Keep HTTP pagination and fetch one page's selected articles in a browser.
-
-        The crawler selects this path only for sequential HTML groups. Finish
-        each batch in one worker before requesting the next listing, bounding
-        memory and browser lifetime to one page. Discovery, identity, record
-        storage and failed-item contracts remain owned by the existing paths.
-        """
-        pending_details = []
-        listing_requests = []
-        for output in super().parse_html_listing_group(response, index):
-            if isinstance(output, scrapy.Request) and "record_key" in output.cb_kwargs:
-                pending_details.append({"detail_url": output.url, **output.cb_kwargs})
-            else:
-                listing_requests.append(output)
-        if pending_details:
-            results = await asyncio.to_thread(
-                lambda: list(self._fetch_and_parse_details(pending_details))
-            )
-            for result in results:
-                yield result
-        for request in listing_requests:
-            yield request
 
     def _discover_from_saved_listing(
         self,
