@@ -576,18 +576,28 @@ class SavedHtmlSpider(GenericSpider):
 
         href = href.strip()
 
-        # Some sources accidentally prefix a valid absolute URL with broken
-        # text (ATC currently has ``http://: https://...``). Prefer the last
-        # valid embedded absolute URL before falling back to normal urljoin.
+        # Preserve valid absolute URLs, including encoded characters and URLs
+        # appearing inside their query strings. Some malformed links instead
+        # contain another absolute URL inside an invalid outer address.
+        try:
+            parts = urlsplit(href)
+            if (parts.scheme in {"http", "https"} and parts.hostname
+                    and not re.search(r"\s", href)):
+                return href
+        except ValueError:
+            pass
+
+        # Lookahead finds overlapping schemes, including after an encoded
+        # space in an invalid prefix, without decoding a valid path or query.
         for candidate in reversed(
-            re.findall(r"https?://[^\s\"']+", href)
+            re.findall(r"(?=(https?://[^\s\"']+))", href)
         ):
             try:
                 parts = urlsplit(candidate)
             except ValueError:
                 continue
 
-            if parts.scheme in {"http", "https"} and parts.netloc:
+            if parts.scheme in {"http", "https"} and parts.hostname:
                 return candidate
 
         return response.urljoin(href)

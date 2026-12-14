@@ -365,3 +365,29 @@ def test_existing_saved_detail_is_reused_without_browser(
             "url": detail_url,
         }
     ]
+
+
+@pytest.mark.parametrize(
+    ("href", "expected"),
+    [
+        ("http://:%20https://atc.gov.ph/solaiman-tudon/", "https://atc.gov.ph/solaiman-tudon/"),
+        ("http://: https://atc.gov.ph/solaiman-tudon/", "https://atc.gov.ph/solaiman-tudon/"),
+        ("https://example.test/a%20b?return=https://other.test/x", "https://example.test/a%20b?return=https://other.test/x"),
+        ("/profile/a%20b", "https://example.test/profile/a%20b"),
+    ],
+)
+def test_extract_saved_detail_url_repairs_malformed_prefix_without_changing_valid_urls(
+    tmp_path, href, expected,
+):
+    from html import escape
+    from scrapy.http import HtmlResponse
+
+    spider, _, _ = _build_spider(tmp_path, reuse_saved_pages=False)
+    spider.config["discovery"] = {"detail_link_selector": "a"}
+    response = HtmlResponse(
+        url="https://example.test/list",
+        body=f'<a href="{escape(href, quote=True)}">Profile</a>'.encode("utf-8"),
+        encoding="utf-8",
+    )
+
+    assert spider._extract_saved_detail_url(response, response) == expected
