@@ -1,0 +1,48 @@
+{
+  "id": "41",
+  "wall_seconds": 87.3250965999905,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 2.061737060546875,
+    "commit_available_gib": 17.656150817871094
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 3319,
+  "eval_count": 26,
+  "valid_schema_and_ids": true,
+  "selected_fields": {
+    "selected_ids": [
+      0,
+      2,
+      5,
+      10,
+      13,
+      17,
+      28,
+      36
+    ]
+  },
+  "selected_ids": [
+    0,
+    2,
+    5,
+    10,
+    13,
+    17,
+    28,
+    36
+  ],
+  "within_eight_id_budget": true,
+  "selected_words": 277,
+  "source_passages": [
+    "THREE OF THE SIX candidates for vice president have released copies of their respective Statement of Assets, Liabilities, and Net Worth (SALN) for 2015 within 24 hours upon receipt of PCIJ’s request.",
+    "As of last yearend, Robredo said her net worth was P 8,711,803; Trillanes, P5,984,089.77; and Escudero, P5,847,082.09.",
+    "The 2015 SALN of MARIA LEONOR ROBREDO MARIA LEONOR GERONA ROBREDO, widow of Interior and Local Government Secretary Jesse Robredo who died in a plane crash in 2012, reported a P400,000 uptick in her SALN for 2015 from only P8,302,123.70 in 2014.",
+    "What grew in value, however, are Robredo’s personal properties: P15,376,803 in 2015, including a P2-million increase in her “cash” assets to P10,273,803, from P8,049,123.70 in 2014.",
+    "These include loans she acquired from family members, notably: • Loans payable to the “Estate of Marcelina Robredo” and “Estate of Jose Robredo,” unchanged at P1 million and P2 million, respectively; • Loan from Jose Robredo, Jr., increased from P1.15 million to P1.65 million; • Loan from Jocelyn Austria, increased from P2 million to 2.5 million; and • Loan from her mother Salvacion Gerona, up from P750,000 to P1.25 million.",
+    "The 2015 SALN of FRANCIS JOSEPH ESCUDERO FRANCIS JOSEPH ESCUDERO declared a net worth of P5,847,082.09 in his SALN for 2015, nearly P200,000 less than that in his 2014 SALN of P6,049,082.09.",
+    "The actress also declared her cash at P44.31 million, investment in stocks at P15.37 million, motor vehicles acquired in various years at P3.98 million, and jewelry and other personal properties at P6.85 million.",
+    "The senator declared total real assets of P5.9 million, total personal properties of P6.61 million, and liabilities of P6.2 million, as of Dec. 31, 2015."
+  ],
+  "extract": "THREE OF THE SIX candidates for vice president have released copies of their respective Statement of Assets, Liabilities, and Net Worth (SALN) for 2015 within 24 hours upon receipt of PCIJ’s request. As of last yearend, Robredo said her net worth was P 8,711,803; Trillanes, P5,984,089.77; and Escudero, P5,847,082.09. The 2015 SALN of MARIA LEONOR ROBREDO MARIA LEONOR GERONA ROBREDO, widow of Interior and Local Government Secretary Jesse Robredo who died in a plane crash in 2012, reported a P400,000 uptick in her SALN for 2015 from only P8,302,123.70 in 2014. What grew in value, however, are Robredo’s personal properties: P15,376,803 in 2015, including a P2-million increase in her “cash” assets to P10,273,803, from P8,049,123.70 in 2014. These include loans she acquired from family members, notably: • Loans payable to the “Estate of Marcelina Robredo” and “Estate of Jose Robredo,” unchanged at P1 million and P2 million, respectively; • Loan from Jose Robredo, Jr., increased from P1.15 million to P1.65 million; • Loan from Jocelyn Austria, increased from P2 million to 2.5 million; and • Loan from her mother Salvacion Gerona, up from P750,000 to P1.25 million. The 2015 SALN of FRANCIS JOSEPH ESCUDERO FRANCIS JOSEPH ESCUDERO declared a net worth of P5,847,082.09 in his SALN for 2015, nearly P200,000 less than that in his 2014 SALN of P6,049,082.09. The actress also declared her cash at P44.31 million, investment in stocks at P15.37 million, motor vehicles acquired in various years at P3.98 million, and jewelry and other personal properties at P6.85 million. The senator declared total real assets of P5.9 million, total personal properties of P6.61 million, and liabilities of P6.2 million, as of Dec. 31, 2015."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "211420",
+  "summary": "The Supreme Court affirmed the National Labor Relations Commission's (NLRC) decision reversing a lower court ruling in favor of Reynaldo Rueda against Pantranco North Express, Inc., regarding his termination and separation pay. The central event involves Rueda, a former bus conductor promoted to Line Inspector, who was stabbed a co-employee in 1987. While the company initially recommended his dismissal for serious misconduct, management later approved his retirement due to tuberculosis without a required public health certification proving the disease was incurable within six months.\n\nThe NLRC had ordered Pantranco to pay Rueda P286,449.37, including backwages and separation pay calculated over 32 years of service (from 1956). The Supreme Court upheld the finding that Rueda's dismissal was illegal but modified the NLRC's ruling on separation pay. The Court held that Pantranco must compute Rueda's service for separation pay only from his rehire date in February 1981 until his sick leave ended in August 1989, deducting the two-year retrenchment gap he did not contest. Consequently, Pantranco is ordered to pay Rueda separation pay based on this corrected period rather than the continuous service claimed by the NLRC.",
+  "words": 185,
+  "wall_seconds": 174.09407059999648,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 4.023414611816406,
+    "commit_available_gib": 16.209396362304688
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 3819,
+  "eval_count": 272,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

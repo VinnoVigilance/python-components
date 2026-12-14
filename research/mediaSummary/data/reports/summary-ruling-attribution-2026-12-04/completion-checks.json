@@ -1,0 +1,11 @@
+{
+  "frozen_inputs_and_modules": true,
+  "current_code_matches_candidate": true,
+  "excel_preserved": true,
+  "query2_preserved": true,
+  "new_sql_frozen": true,
+  "review_81_sources_324_candidates": true,
+  "324_integrity_audits": true,
+  "only_3_expected_changes_per_setting": true,
+  "syntax": true
+}

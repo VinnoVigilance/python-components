@@ -1,0 +1,32 @@
+{
+  "309176": {
+    "assessment": "Usable limited overview",
+    "summary_note": "Main courtesy-resignation request and historical examples survive. This is not a full account of each historical official's final status. Embedded tweet is not selected.",
+    "acquisition_status": "API conversion reproduced; embedded tweet/caption boundaries need an explicit preparation policy, not another download."
+  },
+  "300159": {
+    "assessment": "Usable limited overview with list roughness",
+    "summary_note": "Awards, date, place, categories and committee survive. One arbitrary recipient is selected as a semicolon-ended list item. All ten names are not required for a general overview; uneven list selection is a readability limitation.",
+    "acquisition_status": "Footer contact information exists in supplied body. Live fetch HTTP 403; no independently confirmed extraction defect."
+  },
+  "211419": {
+    "assessment": "Needs review; limited case review only",
+    "summary_note": "Final denial, affirmation and bank reprimand absent. Earlier orders, allegations, and a broken legal quote are selected. Existing manual flags correctly expose unrecognized order/quotation problems. Full merits discussion was not manually reviewed.",
+    "acquisition_status": "Confirmed printer-link control in body and summary. Existing extraction exactly reproduces supplied body. Legal headings and footnotes require deliberate structural handling; they are not unrelated stories."
+  },
+  "32": {
+    "assessment": "Borderline useful management/procurement overview",
+    "summary_note": "Contains procurement criticism, defective cards, Abas' mismatch explanation and future forensic examination. Not a complete absence of official response. Omits Jimenez' replacement/no-compromise position and several attribution links. Has useful core material but not a clearly balanced standalone overview.",
+    "acquisition_status": "Existing extraction exactly reproduces current publisher container. Broken Other agencies passage is publisher-side. Trailing Like/Related widget is confirmed minor extraction noise; current summarizer removes it."
+  },
+  "309191": {
+    "assessment": "Needs review",
+    "summary_note": "Mostly introductory dispute language and a tweet excerpt. Main PET-authority explanation and opposing positions disappear; tweet author/date are absent from selected excerpt. Source preparation contributes the attribution hazard, but does not explain omission of substantive authority discussion.",
+    "acquisition_status": "API conversion reproduced exactly. Repeated Constitution paragraph already appears twice in publisher API/page. Tweets are editorial content, not unrelated widgets; preserve attribution or separate embedded content deliberately."
+  },
+  "222484": {
+    "assessment": "Needs review for balance",
+    "summary_note": "SC decline/measures survive, but COA's still-severe overcrowding qualification and BJMP's proposed-program response do not. Source itself uses inconsistent figures and percent wording; verbatim selection is not a statistical correction.",
+    "acquisition_status": "Two captions and see-also reference visible in export. HTTP 403 prevents DOM confirmation; no proven downloader/extractor bug."
+  }
+}

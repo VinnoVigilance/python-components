@@ -1,0 +1,12 @@
+{
+  "legacy_matches_supplied_body": true,
+  "only_verified_widget_removed": true,
+  "article_after_widget_retained": true,
+  "beijing_base_retained_in_body": true,
+  "widget_marker_absent": true,
+  "both_candidates_nonempty": true,
+  "output_spans": true,
+  "current_module_preserved": true,
+  "excel_preserved": true,
+  "query3_preserved": true
+}

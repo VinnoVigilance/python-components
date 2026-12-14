@@ -1,0 +1,17 @@
+{
+  "id": "309191",
+  "summary": "The Presidential Electoral Tribunal (PET) recently invalidated at least 5,000 ballots from the 2016 vice presidential election between Leni Robredo and Bongbong Marcos, ruling that they were shaded less than 50 percent of the oval next to a candidate's name. This decision has sparked intense scrutiny regarding the tribunal's authority and procedural standards.\n\nRobredo's supporters argue the threshold should be lowered to 25 percent, citing partial shading observed during manual audits in the presidential race. They are planning protests to accompany her motion for reconsideration. Conversely, Marcos supporters decry the PET's decision to stall the recount. The controversy highlights the PET's unique legal status; unlike other electoral bodies, it was created by special law (Republic Act 1793) rather than an express constitutional decree. While its validity was previously challenged in *Lopez v. Roxas* and *Macalintal v. PET*, the Supreme Court affirmed its jurisdiction as the sole judge of presidential and vice-presidential electoral contests under Section 4, Article VII of the 1987 Constitution.",
+  "words": 162,
+  "wall_seconds": 71.2212849999778,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 2.777332305908203,
+    "commit_available_gib": 15.91714096069336
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 1148,
+  "eval_count": 228,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

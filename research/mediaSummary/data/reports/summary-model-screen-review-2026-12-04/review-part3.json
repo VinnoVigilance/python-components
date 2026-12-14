@@ -1,0 +1,81 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "review_type": "contextual_method_masked_not_blind",
+  "cases": [
+    {
+      "review_id": "N04",
+      "article_id": "211420",
+      "candidate_id": "K04",
+      "decision": "needs_correction",
+      "reason": "The candidate gives the correct service interval for separation pay, from rehiring in 1981 to the end of sick leave in 1989. It presents the earlier labor commission’s total as the Supreme Court’s award and incorrectly includes reinstatement and damages. It also says the Supreme Court upheld the labor commission’s calculation when changing that calculation was the central modification.",
+      "intended_use": "Finding the case and the final service interval. Check the judgment before relying on its account of the award, the reason the dismissal was illegal or the differences between the two decisions.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "The PhP286,449.37 total comes from the earlier labor commission decision and includes back wages, separation pay and attorney’s fees. The Supreme Court retained back wages and separation pay in place of reinstatement and changed the separation-pay calculation. The candidate presents the original total as operative and lists reinstatement and damages as part of the award.",
+          "source_quotes": [
+            "Backwages for three (3) years P135,567.12",
+            "Separation pay computed at 35 days for every year of service (32 years less 2 years gap) per company policy P124,841.40",
+            "Attorney’s fees equivalent to 10% of the total amount awarded P 26,040.85",
+            "the payment of Rueda’s backwages and separation pay, in lieu of reinstatement.",
+            "is AFFIRMED with the modification that, petitioner is ordered to pay Rueda’s separation pay at the rate provided for in Article 284 of the Labor Code"
+          ],
+          "candidate_quotes": [
+            "must pay Reynaldo Rueda P286,449.37 for illegal dismissal, reinstatement, backwages, damages, and attorney's fees."
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The labor commission counted service beginning with original employment in 1956. The Supreme Court rejected that start date and ordered the shorter interval beginning in 1981. The candidate gives the right final interval while attributing it to the labor commission and saying the Supreme Court upheld its calculation.",
+          "source_quotes": [
+            "the payment of Rueda’s separation pay computed from his original employment on May 14, 1956, up to July 1, 1988,",
+            "We hold that public respondent gravely abused its discretion in reckoning the employment of Rueda from May 14, 1956, for the purpose of computing his separation pay.",
+            "with his length of service to be computed from the date he was rehired in 1981 until the expiration of his sick leave in August 1989."
+          ],
+          "candidate_quotes": [
+            "The court also upheld the NLRC's decision to calculate Rueda's separation pay from his rehiring date in 1981 until his sick leave ended in 1989, rather than from his original employment date in 1956."
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The candidate explains that the company chose medical retirement after considering misconduct, but leaves out why the retirement was illegal. The court found that the required public health certification was missing.",
+          "source_quotes": [
+            "The facts show that petitioner abandoned serious misconduct as a ground to dismiss Rueda when it opted to retire him due to illness.",
+            "In this case, petitioner did not submit the required certification by a competent public health authority to show that Rueda’s illness could not be cured within the period specified under the aforequoted rule.",
+            "In the absence of such certification, Rueda’s retirement due to illness has no leg to stand on."
+          ],
+          "candidate_quotes": [
+            "The court ruled that Rueda's retirement was due to illness and not serious misconduct, as Pantrans had initially claimed."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The candidate treats the dates of a disputed service calculation as the period for which Rueda sought back pay. The decision describes an action seeking back wages and a separate request to count service from original hiring through the end of sick leave in 1989.",
+          "source_quotes": [
+            "He pleaded that his service with petitioner be computed continuously from the original date of his employment on May 14, 1956, up to the last day of his sick leave on August 9, 1989.",
+            "Rueda commenced an action for \"illegal dismissal, reinstatement, backwages, damages and attorney’s fees\" against petitioner."
+          ],
+          "candidate_quotes": [
+            "sought reinstatement and back pay from 1956 to 1988."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The company name is misspelled.",
+          "source_quotes": [
+            "PANTRANCO NORTH EXPRESS, INC."
+          ],
+          "candidate_quotes": [
+            "Pantrans North Express, Inc."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The full details of the stabbing and the initial disciplinary investigation.",
+        "The exact day of rehiring, which the source reports inconsistently, and the details of financial distress that made reinstatement impractical.",
+        "The amounts in the lower rulings when giving an overview focused on the operative Supreme Court decision."
+      ]
+    }
+  ]
+}

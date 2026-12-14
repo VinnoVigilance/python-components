@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-12-04T16:03:21.929631+00:00",
+  "approved_model": "gpt-6.2-sol",
+  "approved_reasoning_effort": "high",
+  "execution": "One separate reviewer with no inherited conversation, only assigned packets and rubric. One-off authorized review, not a standing delegation workflow.",
+  "scope": "16 predefined pilot articles; same known evidence and locally assumed source fixes; not independent data or external fact verification.",
+  "blinding": "Review packets contain title, source, full body and candidate only. No routing status, flags, prior labels or expected outcome. Reviewer must not read identity map, prior reports or outputs outside packets.",
+  "rubric": {
+    "acceptable": "A useful limited overview with central event/purpose, material outcome, attribution and qualifications intact. Secondary detail omissions, minor awkwardness and incomplete lists allowed when the overview does not imply completeness.",
+    "borderline": "A useful core overview with a meaningful limitation; identify the constrained intended use. No materially misleading overall account.",
+    "needs_correction": "Missing or confusing central outcome, material response/qualification or attribution, misleading relationship/chronology, or coherence that prevents safe standalone interpretation."
+  },
+  "required_evidence": "Cite exact article substrings for every material issue, identify affected summary substrings where applicable. Judge against supplied source only. No unsupported guesses or present-day legal guidance.",
+  "decision_policy": "Compare GPT judgments to earlier assistant review only after reviewer results are frozen. Do not equate any reviewer label with human truth or population accuracy."
+}

@@ -1,0 +1,25 @@
+{
+  "version": "5.2.7",
+  "parameters": {
+    "engine": "hybrid",
+    "sentences": 0,
+    "max_input_chars": 140000
+  },
+  "ids": [
+    "309135",
+    "179158",
+    "35",
+    "237386",
+    "211348",
+    "31685",
+    "300058",
+    "300723"
+  ],
+  "input_hashes": {
+    "data\\reports\\summary-fresh-query6-2026-12-04\\articles-original.jsonl": "8ad690053d8910d3349b5901709373fdb970f87498189e3b2539eea0e1d2aaec",
+    "intelligence\\summary\\mediaSummarizer.py": "48bf2c8264768e9118577c9ba49ac33bf4ecbcfd0aebd89bd9a5e57d61d5913f",
+    "data\\rules\\mapping.xlsx": "bfb4d4743a06a02a0755d25678ded12512dba0114989fa88eb3e55e7fdfc7736",
+    "C:\\Users\\admin\\Desktop\\query 6.csv": "df50ca490d0640a110ae5a5ac522940e998ec38837b90ba18abb49550db9b7b9"
+  },
+  "scope": "Frozen baseline fresh assessment, unmodified exports, no tuning, no inference model. Acquisition issues reported separately. Practical overview rubric; central attribution/outcome errors material, omissions acceptable when meaning survives. GPT contextual review, not human or independent blind review."
+}

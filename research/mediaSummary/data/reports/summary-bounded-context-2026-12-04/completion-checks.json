@@ -1,0 +1,20 @@
+{
+  "artifact_audits_passed": 388,
+  "worker_comparisons_passed": 97,
+  "gpt_followup_quotes_passed": 19,
+  "gpt_followup_type": "contextual_not_blind",
+  "prior_raw_review_preserved": true,
+  "accepted_pilot_candidates_unchanged": 4,
+  "pilot_tracking": {
+    "borderline": 5,
+    "needs_correction": 7,
+    "acceptable": 4
+  },
+  "html_changed_cases_exact": 3,
+  "inputs_unchanged": true,
+  "workbook_sha256_unchanged": "bfb4d4743a06a02a0755d25678ded12512dba0114989fa88eb3e55e7fdfc7736",
+  "version526_sha256": "8b04abe3b7c71bbc8998058783f2238034e2d0732f06319c108fa0614d58b27c",
+  "all_budgets_unchanged": true,
+  "no_unit_integration_tests_or_db_writes": true,
+  "retained_change": "Bounded material outcome and risk-routing improvement, not complete response/legal understanding."
+}

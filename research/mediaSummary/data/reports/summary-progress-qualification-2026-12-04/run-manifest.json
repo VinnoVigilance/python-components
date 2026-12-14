@@ -1,0 +1,43 @@
+{
+  "decision": "Keep narrow local V5.2.5 improvement; not production acceptance",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "known_inputs": 97,
+  "output_count": 388,
+  "baseline_sha256": "64c5b01f686883e69f8469e912baaea9f39d58198aee6ea0e459e70b91da9195",
+  "candidate_sha256": "aa8f7338f8156d0a272c8392dfe706748793dbfedc04df739d6a945880bb08ac",
+  "settings": [
+    {
+      "engine": "hybrid",
+      "sentences": 0,
+      "max_input_chars": 140000
+    },
+    {
+      "engine": "hybrid",
+      "sentences": 3,
+      "max_input_chars": 140000
+    }
+  ],
+  "checks": {
+    "all_388_artifact_audits_pass": true,
+    "only_onenews_changed": true,
+    "core_event_and_progress_kept": true,
+    "qualifier_kept_both_settings": true,
+    "status_and_flags_unchanged": true,
+    "working_matches_frozen": true,
+    "excel_unchanged": true,
+    "query5_unchanged": true
+  },
+  "files": {
+    "articles.jsonl": "1d073781a1f22ba8c2e1643878095411c4722356d424424e89d9462209a3b1a2",
+    "artifact-audits.json": "5c6f4d692bebb7833cc2d94a5903c82e40fcf3e60cd12388eb2e11ca785fd5b6",
+    "changes.json": "56fc8bc39e2ee757f17d29e989f2443d68eb4e39f2b1e461126d4976e33ab1db",
+    "completion-checks.json": "5377c5a440a5adb17de37df1fc54a0d407fbc90406427b5d7fb051b9e27ca6d4",
+    "mediaSummarizer-v524.py": "64c5b01f686883e69f8469e912baaea9f39d58198aee6ea0e459e70b91da9195",
+    "mediaSummarizer-v525.py": "aa8f7338f8156d0a272c8392dfe706748793dbfedc04df739d6a945880bb08ac",
+    "outputs.json": "815bd76f8cac744ce0daa43745bf60108c9e09e36405394ed157af5ac1945c13",
+    "plan.json": "0ec75416b0b0dc1baf88866f45a58ea1ff877d67bd18f7452361a014f1a7b27b",
+    "review.html": "95bfe256f436e465698ac8d190c09245e52af4ed3780ad066cad7315360a61c7",
+    "review.json": "ce79fba29fff20d5ce891964ede80bbac3941cedebac8ceeb820082c3c32adb3",
+    "timings.json": "14be6a8324cd73eed6586d2ba66f6a3501e5092e96bc83b0e8cf006060fb3f9a"
+  }
+}

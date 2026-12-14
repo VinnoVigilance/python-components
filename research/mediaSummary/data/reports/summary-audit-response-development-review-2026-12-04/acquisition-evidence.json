@@ -1,0 +1,29 @@
+{
+  "court": {
+    "container": "#left .single_content",
+    "normalized_matches_export": true,
+    "printer_control_html": [
+      "<a href=\"https://elibrary.judiciary.gov.ph/thebookshelf/showdocsfriendly/1/33466\" target=\"_blank\">View printer friendly version</a>"
+    ],
+    "existing_textnode_join_matches_export": true,
+    "raw_string_comparison_note": "Raw XPath string(.) comparison differs at text-node boundaries; actual existing extraction joins text nodes with spaces and reproduces the export."
+  },
+  "pcij": {
+    "difference_from_live_container": "Whitespace separator only in trailing Like this: widget; narrative text matches. Broken Other agencies passage is already incomplete in publisher HTML.",
+    "existing_textnode_join_matches_export": true
+  },
+  "interaksyon": {
+    "current_path": "API -> content.rendered -> html_to_text -> PreparedBodyText -> Content.BodyText",
+    "two_exports_reproduced_exactly_after_whitespace_normalization": true,
+    "tweet_counts": {
+      "309176": 1,
+      "309191": 2
+    },
+    "duplicate_constitution_paragraph_in_api": 2,
+    "policy": "Preserve or separate tweet author/type boundaries. Do not blanket-delete editorial tweets or all blockquotes."
+  },
+  "blocked_live_checks": {
+    "222484": "HTTP 403",
+    "300159": "HTTP 403"
+  }
+}

@@ -1,0 +1,1813 @@
+{
+  "selected_at_utc": "2026-12-04T12:16:44Z",
+  "plan_sha256": "0024308600706da9d1f3d445508b99b92ae6b85caad2020498beef5f852e3112",
+  "database_read_only": true,
+  "pools": [
+    {
+      "source": "DTI_PH",
+      "candidates": [
+        {
+          "id": "1291",
+          "title": "DTI Memorandum Circular No. 22-03 Series of 2022, Entitled: Grant of Grace Period on the Filing of Applications for Renewal of Accreditation of Service and Repair Enterprises",
+          "words": 12,
+          "exclusion": "missing_or_short",
+          "selection_key": "5c1c80d9e85374c99621eee27d66b4f4bb858ae45ad9ef9eaa131a8708692e1d"
+        },
+        {
+          "id": "1290",
+          "title": "Suggested Retail Prices of Basic Necessities and Prime Commodities as of 12 August 2022",
+          "words": 9,
+          "exclusion": "missing_or_short",
+          "selection_key": "f15a9cd7e9d2495dd0f3e7917ac974cb2ac7aa7c2495ae0a47d731d52c2552a2"
+        },
+        {
+          "id": "1289",
+          "title": "Price Freeze of Basic Necessities in Muntinlupa City effective 30 October 2022",
+          "words": 8,
+          "exclusion": "missing_or_short",
+          "selection_key": "c678e71b4d7707d8172575ae133bb62e687ef57b773d06a150d70f8744f15382"
+        },
+        {
+          "id": "1288",
+          "title": "Noche Buena Products Price Guide as of 23 November 2022",
+          "words": 5,
+          "exclusion": "missing_or_short",
+          "selection_key": "82ea17174e370268a62226f73f5975122432d3ec9b3b567da1c1d3d966961b28"
+        },
+        {
+          "id": "1287",
+          "title": "Republic Act 11900 and its IRR",
+          "words": 26,
+          "exclusion": "missing_or_short",
+          "selection_key": "ba116313731078c3702111ead46854381387ba5710c573a0d47424bd3b6274dd"
+        },
+        {
+          "id": "1286",
+          "title": "Ikea Philippines&#8217; Product Recall Notification &#8211; 21 December 2022",
+          "words": 11,
+          "exclusion": "missing_or_short",
+          "selection_key": "06ef14d7781b32f82d972847e3a8f25556b52e44dfa4a2f6403bc4534a625e54"
+        },
+        {
+          "id": "1285",
+          "title": "Toyota Philippines&#8217; Special Service Campaign Fuel Tank Vent Tube Assembly Replacement on Multiple Models &#8211; 06 Dec 2022",
+          "words": 14,
+          "exclusion": "missing_or_short",
+          "selection_key": "81698d986bc39fa1845c0356d9c402db5d5e4ee33f2d2d623d7c8b548410cd3b"
+        },
+        {
+          "id": "1284",
+          "title": "Suggested Retail Prices of Basic Necessities and Prime Commodities as of 08 February 2023",
+          "words": 9,
+          "exclusion": "missing_or_short",
+          "selection_key": "758afc05128cdcb4f8dc2a21b522b836e158d92b96b379e5272c286f08668fba"
+        },
+        {
+          "id": "1283",
+          "title": "Simultaneous Technical Regulation Enforcement, Price and Supply Monitoring, and Ikot Palengke in Mandaluyong City",
+          "words": 143,
+          "exclusion": null,
+          "selection_key": "cd35e893773db9c914e47e4d66706320cf002c40d17901c7efce93879f4e2083"
+        },
+        {
+          "id": "1282",
+          "title": "FTEB seized prohibited vape products in Taguig",
+          "words": 162,
+          "exclusion": null,
+          "selection_key": "028b3e353232d292c0628e4de0f4abcd0ee516cc360ef6a371ffe5ba72a15f5d"
+        },
+        {
+          "id": "1281",
+          "title": "FTEB sealed uncertified products in Sta. Cruz, Manila",
+          "words": 123,
+          "exclusion": null,
+          "selection_key": "cc37685e6fb11e1dbf5fd60347291abc538cad3d6634528b2c07dffa78db52f3"
+        },
+        {
+          "id": "1280",
+          "title": "DTI-FTEB clamps down on over P200K non-conforming products in Manila",
+          "words": 159,
+          "exclusion": null,
+          "selection_key": "20807bc6a940fa6b78e4fa14f825a1e2e16ac0a3b8cfc63764263aaf081941c5"
+        },
+        {
+          "id": "1211",
+          "title": "DTI acts on non-compliant supermarkets; clamps down on P270K uncertified items in Makati",
+          "words": 552,
+          "exclusion": null,
+          "selection_key": "66acd9fb35968e216664f25414562f8fe56d53a8579543bdd51051bb5e3ea279"
+        },
+        {
+          "id": "1210",
+          "title": "DTI launches a two-day crackdown vs uncertified products in Region 4A",
+          "words": 423,
+          "exclusion": null,
+          "selection_key": "bc6c46453adc267c93ea0ab588cb9d8fb14594960678551df057cbaebdc701eb"
+        },
+        {
+          "id": "1209",
+          "title": "DTI tracks prices and supply of BNPC, sugar in Manila",
+          "words": 471,
+          "exclusion": null,
+          "selection_key": "17d425fe6904f44b0dc6654080daffe81dd1cf0379bd68ab30ba005ff30438ef"
+        },
+        {
+          "id": "1208",
+          "title": "DTI boosts September enforcement, wipes uncertified products in LuzViMin",
+          "words": 516,
+          "exclusion": null,
+          "selection_key": "162ba04adaf6714ce2770db5613bf3a9488075e4b9b46d991559b1ee726432c6"
+        },
+        {
+          "id": "1207",
+          "title": "DTI’s “Sweeptember” sifts violators of fair trade laws in NCR",
+          "words": 519,
+          "exclusion": "prior_title",
+          "selection_key": "21b471f049a5ff3e31002c95c4ef2d6ccb0e17da821ec2e0ff5c96adf44f3018"
+        },
+        {
+          "id": "1206",
+          "title": "DTI’s back-to-back enforcement nabs over P2M uncertified products in Pampanga",
+          "words": 508,
+          "exclusion": null,
+          "selection_key": "bd92f54f65505a9688766f78c6fc851bfa1eb156223ac6e8b6e717e87dd5b11f"
+        },
+        {
+          "id": "1205",
+          "title": "20 violators face raps after DTI’s week-long enforcement in Parañaque",
+          "words": 405,
+          "exclusion": null,
+          "selection_key": "4aeb446f28bdba10c72daa59b63698365049f41a499aea17f490001b3a8fc84f"
+        },
+        {
+          "id": "1204",
+          "title": "DTI seals over P.8M worth of uncertified products, monitors SRP compliance in Quezon City",
+          "words": 402,
+          "exclusion": null,
+          "selection_key": "631c36db7aa1a97f708f00c02daf37b971999b9fc08b3a4fff90c02d047fff24"
+        },
+        {
+          "id": "1203",
+          "title": "DTI busts almost P5M worth of uncertified products in NCR",
+          "words": 677,
+          "exclusion": null,
+          "selection_key": "4fb49ccc6d5bd0b58992ae711beb32ed0bf3a640e7c8bfa4acac5b19df9932f3"
+        },
+        {
+          "id": "1202",
+          "title": "DTI tightens price monitoring over basic necessities amidst price freeze in Rizal",
+          "words": 708,
+          "exclusion": null,
+          "selection_key": "40426a6ec00ee58fec2fdd69ca2266900b046a8e990434ad8a19d315ed5feaf0"
+        },
+        {
+          "id": "1201",
+          "title": "DTI ops in Manila obtains beyond P250K unauthorized car tires",
+          "words": 415,
+          "exclusion": null,
+          "selection_key": "6b9d0bb12e361194354e7f1c96f21d982fa278db250119534bf0a795675c349a"
+        },
+        {
+          "id": "1200",
+          "title": "DTI tracks almost P.5M nonconforming products, checks BNPC prices in Bulacan",
+          "words": 515,
+          "exclusion": null,
+          "selection_key": "1fe37cc5dbd066f9a38d1533205886fece14bf41ca7eb820ba1b02b9b2825d4f"
+        },
+        {
+          "id": "1199",
+          "title": "DTI seizes almost P 5M uncertified products in Manila; affirms stable BNPC prices and supply",
+          "words": 578,
+          "exclusion": null,
+          "selection_key": "0b30f67175f28678376d186d4975cacadf0872c5a281f97a0b0e13e15da46375"
+        },
+        {
+          "id": "1198",
+          "title": "DTI busted unlicensed fireworks in Sta. Maria, Bulacan",
+          "words": 566,
+          "exclusion": null,
+          "selection_key": "89f862913d8d0a2ff0b412c3d197fd0ce22e376dd3db4af19aa51f536e6634c5"
+        },
+        {
+          "id": "1197",
+          "title": "DTI calls firms to explain retail of over P1.2M uncertified car tires in QC",
+          "words": 369,
+          "exclusion": null,
+          "selection_key": "d61111406388a951d990fef98bac8259c98c344ed2d121a2896b3a85aa973f12"
+        },
+        {
+          "id": "1196",
+          "title": "DTI tightens noose on nearly P.5M uncertified consumer products in QC",
+          "words": 433,
+          "exclusion": null,
+          "selection_key": "0b2d7e1c8f90567e25d2b29e181f59ecdd9835fb49decfe920c0d14979a0b1bb"
+        },
+        {
+          "id": "1195",
+          "title": "DTI uncovers more than P350K uncertified products in Sta. Cruz, Manila",
+          "words": 396,
+          "exclusion": null,
+          "selection_key": "7b66e5edeff634e52a43a9df78ac4588d8aa9d3b9acf17eedb84ce831da8d652"
+        },
+        {
+          "id": "1194",
+          "title": "DTI sees enough supply of reasonably-priced BNPC; nets over P1M nonconforming items in Manila enforcement ops",
+          "words": 965,
+          "exclusion": null,
+          "selection_key": "ee2d7cfcdf23ee4b98f842843697c7b3bcf2d6e88222260f39e59ec9ca2abccf"
+        },
+        {
+          "id": "1193",
+          "title": "DTI, DA join efforts with MMC, MMDA to upscale San Juan market price watch",
+          "words": 752,
+          "exclusion": null,
+          "selection_key": "d5d5560eeccf2ec39be404b1c03ac3975e13d3c8d472304048c57eb782742d0e"
+        },
+        {
+          "id": "1192",
+          "title": "DTI-FTEB reports Trade and Industry law enforcement upswing in 2022",
+          "words": 798,
+          "exclusion": null,
+          "selection_key": "00658592063cb078eec4a1a247dfc8fe263e866328ab5b4ca5e63c51a47736d9"
+        },
+        {
+          "id": "1191",
+          "title": "DTI seizes almost P300K prohibited vape products in Valenzuela City ops",
+          "words": 1029,
+          "exclusion": null,
+          "selection_key": "6c61daaf63644bbf511d8ff483e448b69d5719a0614e67d9146a12bbc95af737"
+        },
+        {
+          "id": "1190",
+          "title": "DTI, QC LGU survey BNPC prices to gear up for typhoon season",
+          "words": 1009,
+          "exclusion": null,
+          "selection_key": "aab739ee9459600c3f08fbdbde85d6a00f17ac988916e0f715ca15844696f0a8"
+        },
+        {
+          "id": "1189",
+          "title": "DTI-FTEB launches online accreditation for Private Emission Testing Centers",
+          "words": 497,
+          "exclusion": null,
+          "selection_key": "f514cdea141f108497171294f3cf0387f3d2b19296be3627972c6b847078d60d"
+        },
+        {
+          "id": "1188",
+          "title": "DTI-BIR joint ops yield shop closure, seizure of non-compliant vape products in Manila",
+          "words": 1082,
+          "exclusion": null,
+          "selection_key": "e9e8e598b168e53ab59dd8fb70c27fc69a86d9d5254c763b7fc213bc543b0c7a"
+        },
+        {
+          "id": "1187",
+          "title": "DTI joins info campaign to ensure high-quality of steel pipes",
+          "words": 595,
+          "exclusion": null,
+          "selection_key": "29b513e76547568bfb5897020cea289a67ba471a950cc12ccca2621c20a74917"
+        },
+        {
+          "id": "1186",
+          "title": "DTI Sec. Pascual orders intensified enforcement on substandard or uncertified steel products",
+          "words": 773,
+          "exclusion": null,
+          "selection_key": "e3c619ff5c60b1bd4f40be7dd7948c9c07b5ab34451bea2235dfcd5a81dd9334"
+        },
+        {
+          "id": "1185",
+          "title": "DTI graces Valenzuela’s launch of new Timbangan ng Bayan",
+          "words": 698,
+          "exclusion": null,
+          "selection_key": "0208b176e86c84ebaf6303457392721e3a0e0f4318071699adc95e9b8bc84b74"
+        },
+        {
+          "id": "1184",
+          "title": "DTI halts sale of non-conforming ceramic tiles,  non-compliant vape units worth P1.6M in Marikina",
+          "words": 750,
+          "exclusion": null,
+          "selection_key": "82a8eef10eb1946db7547bde882108c209326c720ba62f01f5de050151ca7fdf"
+        }
+      ],
+      "selected_id": "1192"
+    },
+    {
+      "source": "SEC_PH",
+      "candidates": [
+        {
+          "id": "1103",
+          "title": "PDEA Compliance Service Advisory",
+          "words": 0,
+          "exclusion": "missing_or_short",
+          "selection_key": "9e434fcf8b76e612521f094e85d23bc0e0a1a0e149d0f9053586eaa6700fb533"
+        },
+        {
+          "id": "1102",
+          "title": "MONSPACE PHILIPPINES",
+          "words": 465,
+          "exclusion": null,
+          "selection_key": "079b529a86b6ac3d5742da4a23c38d9e40d67d169fd54db4f08d8ca0658e1827"
+        },
+        {
+          "id": "1101",
+          "title": "COIN-OPTION.COM",
+          "words": 637,
+          "exclusion": null,
+          "selection_key": "75cd4d5b91e5550c61be346aa1a5013c17f39ab22cbec0598efdc64ed036f7ed"
+        },
+        {
+          "id": "1100",
+          "title": "Extreme Hataw Enterprises",
+          "words": 544,
+          "exclusion": null,
+          "selection_key": "0726ac9500b2f3fbbb9b8ace313d827684bad70c904b8b2b975bd4f6ac5c1129"
+        },
+        {
+          "id": "1099",
+          "title": "ACT MACHINERIES ACT MACHINERIES is not registered as a corporation or a partnership with the SEC. Likewise, it does not have a Certificate of Authority to Operate as a Lending/Financing Company",
+          "words": 220,
+          "exclusion": null,
+          "selection_key": "5407df97b1acaeb831025bcefe535dc2d4d1713c8e3039595d30b670e0f5ccb4"
+        },
+        {
+          "id": "1098",
+          "title": "INVESTRADE MARKETING / INVESTRADE DIGITAL MARKETING SERVICES INVESTRADE MARKETING / INVESTRADE DIGITAL MARKETING SERVICES is NOT registered with the Commission either as a corporation or a partnership",
+          "words": 714,
+          "exclusion": null,
+          "selection_key": "eafa53fc893efff41d3e13c8b0a17fc4b7179068d8f35d749ff46bd0e469d4cf"
+        },
+        {
+          "id": "1097",
+          "title": "IGNITE VIRTUS INTERNATIONAL IGNITE VIRTUS INTERNATIONAL is NOT REGISTERED with the Commission and is NOT AUTHORIZED to solicit, accept or take investments/placements from the public",
+          "words": 412,
+          "exclusion": null,
+          "selection_key": "7a52bfaecb4c158a55f5774da0b8b52022505e331320d9c27b85204b5dbc3a5e"
+        },
+        {
+          "id": "1096",
+          "title": "FXD PHILIPPINES (“FXD”) FXD PHILIPPINES (“FXD”) is NOT REGISTERED with the Commission and is NOT AUTHORIZED to solicit, accept or take investments/placements from the public",
+          "words": 777,
+          "exclusion": null,
+          "selection_key": "30d191ebbe682799adb68d2626ccf3073c0d18527e02193f9e089f5126574e7c"
+        },
+        {
+          "id": "1095",
+          "title": "BF FOOTBALL/BF FOOTBALL INVESTMENT PLATFORM/BF FOOTBALL HEDGE FUND INVESTMENT PLATFORM (“BF FOOTBALL”) BF FOOTBALL/BF FOOTBALL INVESTMENT PLATFORM/BF FOOTBALL HEDGE FUND INVESTMENT PLATFORM (“BF FOOTBALL”) is NOT REGISTERED with the Commission and is NOT AUTHORIZED to solicit, accept or take investments/placements from the public",
+          "words": 795,
+          "exclusion": null,
+          "selection_key": "33ee09921ec9e8b824a9f9a8bd1c4702310de3bcc7e4acf364e42ae7a87896ff"
+        },
+        {
+          "id": "1094",
+          "title": "VIDEOSPAYS VIDEOSPAYS is NOT REGISTERED with the Commission and is NOT AUTHORIZED to solicit, accept or take investments/placements from the public",
+          "words": 664,
+          "exclusion": null,
+          "selection_key": "8e21ac1247d1b1ffa623427b674894966035b2c046c1c66f862f1c199c0eabdc"
+        },
+        {
+          "id": "1093",
+          "title": "SEYMOURE PAUL CONCEPTUALIZED PIGGERY FARMING/SPC PIGGERY FARMING/SEYMOURE PIGGERY FARM SEYMOURE PAUL CONCEPTUALIZED PIGGERY FARMING/SPC PIGGERY FARMING/SEYMOURE PIGGERY FARM is NOT REGISTERED with the Commission and is NOT AUTHORIZED to solicit, accept or take investments/placements from the public",
+          "words": 765,
+          "exclusion": null,
+          "selection_key": "8b1b7c7e1165599ac887400c4aebb810027325e3290e73af6fe2e3a48dfa8213"
+        },
+        {
+          "id": "1092",
+          "title": "FUTURE FARMING /FUTURE FARMING ICD/FUTURE FARMING FF STORE(“FUTURE FARMING”) FUTURE FARMING /FUTURE FARMING ICD/FUTURE FARMING FF STORE(“FUTURE FARMING”) is NOT REGISTERED with the Commission and is NOT AUTHORIZED to solicit, accept or take investments/placements from the public",
+          "words": 752,
+          "exclusion": null,
+          "selection_key": "539c420f500c3a278ca7cfe819c7b6573097456a7dc9956ade7b598904087e61"
+        },
+        {
+          "id": "1091",
+          "title": "ADSCITY NATION/ADS CITY NATION/ADSCITYNATIONPH ADSCITY NATION/ADS CITY NATION/ADSCITYNATIONPH IS NOT AUTHORIZED to solicit, accept or take investments/placements from the public",
+          "words": 707,
+          "exclusion": null,
+          "selection_key": "38ceb9f48644779ad7cddb04870973f3bbb93dee4249a6d17b62e90e389ec5d9"
+        },
+        {
+          "id": "1090",
+          "title": "“DYMs” or Double Your Money Schemes “DYMs” or Double Your Money Schemes is NOT REGISTERED as a corporation or partnership",
+          "words": 569,
+          "exclusion": null,
+          "selection_key": "789ef27db56adca9f6972e7375ccaef4ee92a9ac795b7a2a204d119e3dcd90da"
+        },
+        {
+          "id": "1089",
+          "title": "Intime Import and Export (LLC) Corporation DO NOT INVEST or STOP INVESTING Intime Import and Export (LLC) Corporation",
+          "words": 382,
+          "exclusion": null,
+          "selection_key": "a44ce7fc62c79260a97a4556d25c68f6b5c24f9fcd6bf7342b2666dd0b8ccda2"
+        },
+        {
+          "id": "1088",
+          "title": "Autotrade International/Autotrade Computer Software Trading Autotrade International/Autotrade Computer Software Trading is NOT REGISTERED as a corporation or partnership",
+          "words": 665,
+          "exclusion": null,
+          "selection_key": "a3b28b8601788f9312fe89bd48c9c319c5f3ac8c31de614a1b41267def7d5219"
+        },
+        {
+          "id": "1087",
+          "title": "DELA ROSA TRADING COMPANY/DRB/DRT DELA ROSA TRADING COMPANY/DRB/DRT IS NOT AUTHORIZED to solicit, accept or take investments/placements from the public",
+          "words": 579,
+          "exclusion": null,
+          "selection_key": "c2666750c6d51ef47ef66c39ee62aaa961248988a688b2dd8a3dc34cae6a45f6"
+        },
+        {
+          "id": "1086",
+          "title": "YDYS TRADING OPC YDYS TRADING OPC is not authorized to solicit investments from the public",
+          "words": 754,
+          "exclusion": null,
+          "selection_key": "622998139e1f98b44d3851b68d68b78b04494d6ae20bbddcfdaeadf41b45225b"
+        },
+        {
+          "id": "1085",
+          "title": "SENGRE The public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by SENGRE",
+          "words": 1307,
+          "exclusion": null,
+          "selection_key": "b1dbdfe076ab56aba199db0997a50567d0b255c8c7ba006e11ab500f6a7ba5da"
+        },
+        {
+          "id": "1084",
+          "title": "CROWD1 ASIA PACIFIC, INC. The public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by CROWD1 ASIA PACIFIC, INC.",
+          "words": 190,
+          "exclusion": null,
+          "selection_key": "f3f62d00158d6dd66f5f1550ef74d2421c1ed3be702b0a682e921adbb92db1d3"
+        },
+        {
+          "id": "1083",
+          "title": "BORREGO SOLAR INC. The public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by BORREGO SOLAR INC.",
+          "words": 654,
+          "exclusion": null,
+          "selection_key": "4254cd14cf044f8435c161ceac2e181fc22fc0c1adb1fa5e6b96d72b5304ec23"
+        },
+        {
+          "id": "1082",
+          "title": "LEEFIRE/LEEFIRE LIMITED/LEEFIRE PH/LEEFIRE PHILIPPINES The public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by LEEFIRE/LEEFIRE LIMITED/LEEFIRE PH/LEEFIRE PHILIPPINES",
+          "words": 171,
+          "exclusion": null,
+          "selection_key": "7ef57666c373a02a0617c129b8f6535cd541c7e05f96126bb78c3fa0a01d82b5"
+        },
+        {
+          "id": "1081",
+          "title": "SOUTHPOLE FINANCE / SOUTHPOLE ADMINISTRATION OF FINANCIAL MARKETING The public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by SOUTHPOLE FINANCE / SOUTHPOLE ADMINISTRATION OF FINANCIAL MARKETING",
+          "words": 587,
+          "exclusion": null,
+          "selection_key": "a1cfc689a4b75fc9f1e1c318f28da61c60fa445f2db754b4bd3e9575e1ab5afe"
+        },
+        {
+          "id": "1080",
+          "title": "ACCURE WEALTH FINANCE The public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by ACCURE WEALTH FINANCE",
+          "words": 513,
+          "exclusion": null,
+          "selection_key": "33ad72808fa4cfcb26acd8ca2aba13d5d668b80e87b5b0a7275d58a1db87d396"
+        },
+        {
+          "id": "1079",
+          "title": "J SHOES FOOTWEAR TRADING The public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by J SHOES FOOTWEAR TRADING",
+          "words": 345,
+          "exclusion": null,
+          "selection_key": "ccaf120d084abb2e0b87082218ee8b495c99484be657ae8327d3bd178eb08a56"
+        },
+        {
+          "id": "1078",
+          "title": "PAYNANCE PAYNANCE / PAYNANCE FOREIGN EXCHANGE SERVICES is not registered with the Commission either as a corporation or as a partnership",
+          "words": 571,
+          "exclusion": null,
+          "selection_key": "c33c7cd56f64d94a2a9677d3deb0fb2ef6d4af360f2419497600c3e8be7019ac"
+        },
+        {
+          "id": "1077",
+          "title": "AA CASTRO CONSTRUCTION AND AGGREGATES TRADING / AA CASTRO HAULING CONSTRUCTION MANAGEMENT AND AGGREGATES TRADING OPC The public is advised to NOT TO INVEST or STOP INVESTING in any investment scheme offered by AA CASTRO CONSTRUCTION AND AGGREGATES TRADING/ AA CASTRO HAULING CONSTRUCTION MANAGEMENT AND AGGREGATES TRADING OPC",
+          "words": 641,
+          "exclusion": null,
+          "selection_key": "917fd7679dabbba9ab3d730eabb419c97c162542a8978c2128229f21804cecd3"
+        },
+        {
+          "id": "1076",
+          "title": "CARI BON STORE CARI BON STORE is not registered with the Commission and is not authorized to solicit investments from the public",
+          "words": 343,
+          "exclusion": null,
+          "selection_key": "84d1f30b719ea060f3eb4dc9695b2aa321f0a5991998281ffa9a70334b8ecedd"
+        },
+        {
+          "id": "1075",
+          "title": "PSE.TAVFAR.COM The public is advised NOT TO ENGAGE in any activity being offered at PSE.TAVFAR.COM",
+          "words": 497,
+          "exclusion": null,
+          "selection_key": "a82e27229eb737c2197317d5fc70c4e4579491a8a3af8d4f4adbc695c6d2b5e5"
+        },
+        {
+          "id": "1074",
+          "title": "UNIVERSAL BOT CORPORATION / UNIVERSAL CHATBOT ONLINE SHOP UNIVERSAL BOT CORPORATION / UNIVERSAL CHATBOT ONLINE SHOP is not registered as a corporation or partnership and is not authorized to solicit investments from the public",
+          "words": 573,
+          "exclusion": null,
+          "selection_key": "75bffcd821bb9719d99af118ea4f6292e3f551c2b7153259391de4a64ed7c364"
+        },
+        {
+          "id": "1073",
+          "title": "ASJ FOREX GLOBAL LIMITED The public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by ASJ FOREX GLOBAL LIMITED",
+          "words": 623,
+          "exclusion": null,
+          "selection_key": "da92a2f76c082f52f3ae435a44942f34e63d88c24f92ca90ad68651df4b10805"
+        },
+        {
+          "id": "1072",
+          "title": "THE PEAK FINANCE / THE PEAK FINANCE CONSULTANCY SERVICES The public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by THE PEAK FINANCE / THE PEAK FINANCE CONSULTANCY SERVICES",
+          "words": 493,
+          "exclusion": null,
+          "selection_key": "9f5a6afefa314011be86ce06cb729735a6a1db6b295893598272de175043d8ef"
+        },
+        {
+          "id": "1071",
+          "title": "MOVIE DADDY The public is advised NOT TO INVEST or to STOP INVESTING in the investment scheme of MOVIE DADDY",
+          "words": 764,
+          "exclusion": null,
+          "selection_key": "f449ff1e34927e3d3079b2a52430e338d6ebf6c0218b365c3da9716e74d2d0a5"
+        },
+        {
+          "id": "1070",
+          "title": "CRYPTO MARKETERS / CRYPTO MARKETERS WORLDWIDE CRYPTO MARKETERS / CRYPTO MARKETERS WORLDWIDE, is not authorized to solicit investments from the public",
+          "words": 927,
+          "exclusion": null,
+          "selection_key": "2fcd8f8bf3fb2d3c7cf277a0da9ed80ec497bd8b58bc24934d426bfeee22bf1d"
+        },
+        {
+          "id": "1069",
+          "title": "CRYPTOGIX CRYPTOGIX, is not registered as a corporation or partnership and is not authorized to solicit investments from the public",
+          "words": 596,
+          "exclusion": null,
+          "selection_key": "2b9b1e98c7256363dcf83c248018ababdf98cc666f54037a7b76f134f6a799ee"
+        },
+        {
+          "id": "1068",
+          "title": "TECKPH.COM TECK RESOURCES LIMITED of Canada and SUNLIFE MANAGEMENT COMPANY, INC. IS NOT IN ANYWAY CONNECTED WITH TECK MINING OR TO ANY INVESTMENT BEING OFFERED THROUGH TECKPH.COM",
+          "words": 580,
+          "exclusion": null,
+          "selection_key": "1e01a72ac533824bebee3965313b2b400f4efb46131e76f87c83318f9af89434"
+        },
+        {
+          "id": "1067",
+          "title": "BITBANKUPS.COM BITBANKUPS.COM is NOT registered with the Commission and operates without the necessary license and/or authority",
+          "words": 888,
+          "exclusion": null,
+          "selection_key": "66ca366b690a90407ecae27ffbcbd8f12aa76e7f02669879908f9ab062a69f29"
+        },
+        {
+          "id": "1066",
+          "title": "HEROMINING/HERO MINING/HERO MINING INTERNATIONAL GROUP HEROMINING/HERO MINING/HERO MINING INTERNATIONAL GROUP is NOT registered with the Commission and operates without the necessary license and/or authority",
+          "words": 604,
+          "exclusion": null,
+          "selection_key": "86e47f60eb50147b1a1ce975724f01d9194e17e8c9648df31b35b3d9b7a91f73"
+        },
+        {
+          "id": "1065",
+          "title": "SEC ADVISORY ON ADVANCE FEE LOAN SCAM",
+          "words": 310,
+          "exclusion": null,
+          "selection_key": "7d9ae240fdaa0c8117f6737a0bb61a4faba1831acdbdfc48503b3dbaa5a362eb"
+        },
+        {
+          "id": "1064",
+          "title": "CASHBAKA CASHBAKA, is not authorized to solicit investments from the public",
+          "words": 387,
+          "exclusion": null,
+          "selection_key": "ca85fc394189a23d62e2fe9866ae30ef03fd86c6775ac0fc43a862958213a699"
+        }
+      ],
+      "selected_id": "1100"
+    },
+    {
+      "source": "ADB",
+      "candidates": [
+        {
+          "id": "1110",
+          "title": "",
+          "words": 87,
+          "exclusion": "prior_body",
+          "selection_key": "156656a6006bf9f58c7e9a3b6c2b4b8c4317c8a2079b04bffcc3161e33293e77"
+        },
+        {
+          "id": "1109",
+          "title": "",
+          "words": 87,
+          "exclusion": "prior_body",
+          "selection_key": "cfe8c641d5866cb768c848ccfbd1db8f833337e3d31bfc634f90a03b0f69da55"
+        },
+        {
+          "id": "1108",
+          "title": "",
+          "words": 72,
+          "exclusion": "missing_or_short",
+          "selection_key": "1461d4efac85e4874a3c2b92786c4671ae51ddc2cf02be1a4f6fbcd2670958de"
+        },
+        {
+          "id": "1107",
+          "title": "",
+          "words": 146,
+          "exclusion": "prior_body",
+          "selection_key": "792fc167207f073cb5e91a2182f8b9ded2715fd4cac63632301feb0e8722d4b2"
+        },
+        {
+          "id": "1106",
+          "title": "",
+          "words": 134,
+          "exclusion": "prior_body",
+          "selection_key": "1476ed116731ff73512dfbcbc73b9aab2d4f1d471954ab2353ed25d714371c50"
+        },
+        {
+          "id": "1105",
+          "title": "",
+          "words": 69,
+          "exclusion": "missing_or_short",
+          "selection_key": "a24a201aa06f8eef36edba56b8831fc0cfa82bf5ca97cc5cda4db8480ae6c110"
+        },
+        {
+          "id": "1104",
+          "title": "",
+          "words": 69,
+          "exclusion": "missing_or_short",
+          "selection_key": "457109a91c4a8a5a083a3313e5d9c6f89cbbc578855edca5cd469f2452364a3c"
+        }
+      ],
+      "selected_id": null
+    },
+    {
+      "source": "PCIJ",
+      "candidates": [
+        {
+          "id": "1278",
+          "title": "Kamag-anak, Inc.: Power is family to 5 wannabe president",
+          "words": 1652,
+          "exclusion": null,
+          "selection_key": "04a0ea820a225d15c46ba57f10035772683d1e280a789114fd25fc63d3f6664c"
+        },
+        {
+          "id": "1277",
+          "title": "Votes by the pint: 17 provinces vote poor since 2004 elections",
+          "words": 569,
+          "exclusion": null,
+          "selection_key": "e63c2dbac4dc8cac3ea868e696a755b541a73e512251498a396d7b4c8ca252d3"
+        },
+        {
+          "id": "1276",
+          "title": "Top bets for prez, VP, senator spend P54M daily on pol ads",
+          "words": 2482,
+          "exclusion": null,
+          "selection_key": "5f48702a9d5f00ec15f3e304ed2883fc459002c289f17e9d1d3948f4d22a9af8"
+        },
+        {
+          "id": "1275",
+          "title": "The gender mix: More women voters, still more men in power",
+          "words": 617,
+          "exclusion": null,
+          "selection_key": "b02995f5b4702fc3a4d07945bdc6529864d1d9a900b959bb9e3ad01a33296b4c"
+        },
+        {
+          "id": "1274",
+          "title": "The ‘vulnerable’ amongst us",
+          "words": 624,
+          "exclusion": null,
+          "selection_key": "71cc085cad1f8335d3a7ade4765e6f8593dbe885b972291c0f6519cb623c1446"
+        },
+        {
+          "id": "1273",
+          "title": "A pandemic of TV ads: How, where, when 4 wannabe presidents did it",
+          "words": 283,
+          "exclusion": "prior_title",
+          "selection_key": "86d3bdb9ee4c00d0cb10a91fd1c18a761dc624815b7c98ace0d9305527e56ca6"
+        },
+        {
+          "id": "1272",
+          "title": "2 firms paid pol ads, defy SEC ruling vs. partisanship",
+          "words": 1495,
+          "exclusion": null,
+          "selection_key": "3bae6496d05a8398c630c980d80e91ea5dd21d5def8b79f562ba49ec6cd271a9"
+        },
+        {
+          "id": "1271",
+          "title": "Pol ads bill vs. net worth in SALN: Top bets in debt, deficit spending?",
+          "words": 887,
+          "exclusion": null,
+          "selection_key": "7e4be0b57ede71c8346038f0229d3befc334adebb9eeeac307598411fa781cf4"
+        },
+        {
+          "id": "1270",
+          "title": "Inside spin central: The good, the bad, the ugly about pol ads",
+          "words": 1018,
+          "exclusion": null,
+          "selection_key": "f62543c1ba3add730eebb124c3067bbb8efc54678c2fc47f39e76ce63607b298"
+        },
+        {
+          "id": "1269",
+          "title": "Wealth Check: JEJOMAR BINAY",
+          "words": 1929,
+          "exclusion": null,
+          "selection_key": "0ce6b2bff684a4f7c9a2beefdde905c63b76888a99fa064959091c1fb3ff62f4"
+        },
+        {
+          "id": "1268",
+          "title": "Wealth Check: MIRIAM DEFENSOR",
+          "words": 619,
+          "exclusion": null,
+          "selection_key": "8f699618e0966b830f9d1b080321e15f24edbde681c1ede9a8798369ba6dc81e"
+        },
+        {
+          "id": "1267",
+          "title": "Wealth Check: RODRIGO DUTERTE",
+          "words": 1758,
+          "exclusion": null,
+          "selection_key": "583c0d6aee66655363ebe5d8de36d1df4dbb3962fbedd0f1865b1abfd80f81ae"
+        },
+        {
+          "id": "1266",
+          "title": "Wealth Check: GRACE POE",
+          "words": 989,
+          "exclusion": null,
+          "selection_key": "b2834514b88d84afcbb6d04773e0c44456b7c7becc464309bbdd111b34ae4dbf"
+        },
+        {
+          "id": "1265",
+          "title": "Wealth Check: MAR ROXAS",
+          "words": 1122,
+          "exclusion": null,
+          "selection_key": "2e8fbbf494336916e2f5bfcd8bdd0db82ce4ac6a7a9f9edf435a60be0b324768"
+        },
+        {
+          "id": "1264",
+          "title": "Robredo, Escudero, Trillanes: What their 2015 SALN show",
+          "words": 1421,
+          "exclusion": "prior_title",
+          "selection_key": "d2e6265f66c9b69f3500d84ab9a1808caf8d71090ef0ad6a5e50d3787cc99a9f"
+        },
+        {
+          "id": "1263",
+          "title": "95 SOCE non-filers running again, despite ‘perpetual disqualification’",
+          "words": 2089,
+          "exclusion": null,
+          "selection_key": "a19cb2c3b000898a48b1facde0a8fa22e8decdf60f45bad96558467eaad8943a"
+        },
+        {
+          "id": "1262",
+          "title": "Poe’s 2015 SALN: P89-M net worth, P125-M assets, P36-M liabilities",
+          "words": 818,
+          "exclusion": null,
+          "selection_key": "3ab911031db9f117f246a52409030c53fe36eb5c45ddfa2a889ba5893abcc6fe"
+        },
+        {
+          "id": "1261",
+          "title": "Duterte’s 2015 SALN: P14.8-M cash in bank, tops rivals in wealth growth",
+          "words": 1367,
+          "exclusion": null,
+          "selection_key": "7d5bc41203bb7fe0353a8bd1eb0af1cdbf427d89a20179f7953cc2fd5c9caf16"
+        },
+        {
+          "id": "1260",
+          "title": "Top cities, top vectors of votes",
+          "words": 768,
+          "exclusion": null,
+          "selection_key": "971d9ee928f1e9e662d4415c6a9f1febb074f726debadbbf767859b16ef0a21c"
+        },
+        {
+          "id": "1259",
+          "title": "Big payout, bagful of treats for short-term CJs",
+          "words": 1789,
+          "exclusion": null,
+          "selection_key": "6aa9e36f9ae46526da7332b340f72589d62f4b013bea0acdfd361cbd0d0b7db3"
+        },
+        {
+          "id": "1258",
+          "title": "Shortlisted: The JBC interviews with the CJ nominees",
+          "words": 5015,
+          "exclusion": null,
+          "selection_key": "16ac6b328c41974479d3550bc17c824cfd97661eb45ea3787b31eee417233c76"
+        },
+        {
+          "id": "1257",
+          "title": "Comelec line change: 7 Duterte appointees to run 2022 elections",
+          "words": 3498,
+          "exclusion": null,
+          "selection_key": "8431ad54215247cc1f400d412804921953202216125f1c707c887dbc455bb650"
+        },
+        {
+          "id": "1256",
+          "title": "COA scores Comelec: PhP2.6-B contracts had no fund cover docs",
+          "words": 1600,
+          "exclusion": null,
+          "selection_key": "2120b847b3fba540bffa902a6e864c880fc65d23ffc0d72fe3de6f48dea070f8"
+        },
+        {
+          "id": "1255",
+          "title": "‘Lemons’ for machines, systems flaws = wasteful spending, vote gone awry",
+          "words": 2462,
+          "exclusion": null,
+          "selection_key": "f38bc484d97235a27cd05a824649a9068ec1e84059a38ab132faaa9a2745ad4e"
+        },
+        {
+          "id": "1254",
+          "title": "16M failed to vote for party-list, missed names on back of ballot",
+          "words": 2184,
+          "exclusion": null,
+          "selection_key": "521b5638f2dd240cd4473120d82c7b52ad7e1340a8cd062566ab2bc3939cd84c"
+        },
+        {
+          "id": "1253",
+          "title": "A billion-peso blunder: 6 in 10 machines to verify voters conked out, not used at all",
+          "words": 4044,
+          "exclusion": null,
+          "selection_key": "f7c5555f4cff042a8b89f0eaad1bd724d435eeb689e2c4e294e57338da9a3581"
+        },
+        {
+          "id": "1252",
+          "title": "In last 8 elections, 68 families victors in 6 vote-rich provinces",
+          "words": 3411,
+          "exclusion": null,
+          "selection_key": "474ce6b7fcd4353484f32959d681d958c1a3b12929d83b7b6627587ec07e8430"
+        },
+        {
+          "id": "1251",
+          "title": "101 political clans rule polls in top 20 vote-rich provinces",
+          "words": 2353,
+          "exclusion": null,
+          "selection_key": "83663dec3ee42bcfb161f937682e9c847d38811ba5ac8d58f52d8a0cd1c270d8"
+        },
+        {
+          "id": "1250",
+          "title": "SALN files of wannabe presidents writ in opaque, loose, curious parts",
+          "words": 1235,
+          "exclusion": null,
+          "selection_key": "375abac19c61ddebcfab2cccf7ec5e8b89dd8b46da54f6f638f51527d5555851"
+        },
+        {
+          "id": "1249",
+          "title": "UN body urges SE Asia to protect witnesses in anti-corruption cases",
+          "words": 445,
+          "exclusion": null,
+          "selection_key": "16a5b18387de2e86699087f1ee3fa35b2621c097a480d91fc8d8b87207165fb6"
+        },
+        {
+          "id": "1248",
+          "title": "Southeast Asian journalists launch new anti-corruption network",
+          "words": 402,
+          "exclusion": null,
+          "selection_key": "efff6d1800f503e022b83b792ce062ecfb406e418d6a5005904d362a8df83ac4"
+        },
+        {
+          "id": "1247",
+          "title": "Marcos as an anti-corruption crusader? Watchdog groups weigh in",
+          "words": 1280,
+          "exclusion": null,
+          "selection_key": "637cfd4b28681f344ae678994816eb88f80775077c5340e8e4e8e3c76abed6ed"
+        },
+        {
+          "id": "1246",
+          "title": "‘Love the Philippines’ ad firm won at least P187M worth of tourism promotion contracts",
+          "words": 1017,
+          "exclusion": null,
+          "selection_key": "48db771dfa71a3703cf6beff1df681defd04d617b2616ec48ea12cc3bf2d25cf"
+        },
+        {
+          "id": "1245",
+          "title": "Collusion, corruption allegations hound dam projects in last nature frontier of the Cordillera",
+          "words": 3438,
+          "exclusion": null,
+          "selection_key": "db2bb5d4226990af4756f60d0b5d7f1b5f1fa95dc321ea79689474ca638881cc"
+        },
+        {
+          "id": "1244",
+          "title": "Will the new Judicial Integrity Board root out corruption in PH courts?",
+          "words": 1332,
+          "exclusion": null,
+          "selection_key": "29ece518a307b71c7061eafa24d95256ed4c82dfb6e635bcae3135789ba99d61"
+        },
+        {
+          "id": "1243",
+          "title": "House secures one-third vote for ‘third mode’ to Impeach VP Sara Duterte",
+          "words": 398,
+          "exclusion": null,
+          "selection_key": "dce6731f36450fb477e9a874794ef8b0dafce807db12694cc237f13d7095bb7a"
+        },
+        {
+          "id": "1242",
+          "title": "Fighting corruption tops voter concerns but Senate bets hounded by scandals lead surveys",
+          "words": 1219,
+          "exclusion": null,
+          "selection_key": "3df1c6ab89454a9e25dd7b307beea782c901c38fd94aa03cc72eac055f9eb8a9"
+        },
+        {
+          "id": "1241",
+          "title": "[COPY] R.A. 12009: New Government Procurement Act",
+          "words": 27,
+          "exclusion": "missing_or_short",
+          "selection_key": "e63796d849e9ba2f3f0f07d688d603cf1dbb0c6e64483009aa8d93687bf607b5"
+        },
+        {
+          "id": "1240",
+          "title": "Vigilance urged as Philippines drafts implementing rules of new procurement law",
+          "words": 1822,
+          "exclusion": null,
+          "selection_key": "858c5486d1d874b998475ebf09783c1ed85392cd3c2564652561bed1e2559e10"
+        },
+        {
+          "id": "1239",
+          "title": "Probe into cost of new Senate building is reminder of senators’ problematic corruption record",
+          "words": 1209,
+          "exclusion": null,
+          "selection_key": "fd0d5bec7fbf99969ae580e24fc79d02b0b23d8fd054601f6764c068fc4d4788"
+        }
+      ],
+      "selected_id": "1278"
+    },
+    {
+      "source": "UK_GOV",
+      "candidates": [
+        {
+          "id": "1279",
+          "title": "Publication of working paper No. 86 The Department for Work and Pensions Social  Cost-Benefit Analysis framework: Methodologies for estimating and incorporating  the wider social and economic impacts of work in cost-benefit analysis of  employment program",
+          "words": 241,
+          "exclusion": null,
+          "selection_key": "9cf1dd3bbcd9418a0b5a484061eee15d4764f78fd65dd5c01fcacb1cb4270737"
+        }
+      ],
+      "selected_id": "1279"
+    },
+    {
+      "source": "PTV",
+      "candidates": [],
+      "selected_id": null
+    },
+    {
+      "source": "OMBUDSMAN_PH",
+      "candidates": [
+        {
+          "id": "9737",
+          "title": "OMB Memorandum Circular No. 1, series of 2020 is solely applicable to SALNs filed with the Office of the Ombudsman",
+          "words": 344,
+          "exclusion": null,
+          "selection_key": "34b1f6852421debf55fe952a0faa406e3dd54632c58213ca0a245c6e96ee077f"
+        },
+        {
+          "id": "9736",
+          "title": "STATEMENT OF OMBUDSMAN SAMUEL R. MARTIRES",
+          "words": 298,
+          "exclusion": null,
+          "selection_key": "d168ae4d72269945452f51ac3cb89c569d5bf66d11a29ca17aa25d9f2aa3eab4"
+        },
+        {
+          "id": "9735",
+          "title": "Ombudsman orders preventive suspension of MCIAA General Manager",
+          "words": 6,
+          "exclusion": "missing_or_short",
+          "selection_key": "adc644f4d3e86d63312977641c0c577aefd4aaa594570294253d946e37df7daa"
+        },
+        {
+          "id": "9734",
+          "title": "Ombudsman reiterates implementation of suspension order against MCIAA GM",
+          "words": 195,
+          "exclusion": null,
+          "selection_key": "5f4ee55a60c4c7edd80e1de19fcf7785ed335b7cba367fa26227eadf836ff9b6"
+        },
+        {
+          "id": "9733",
+          "title": "SC Rules that OSG Has No Control Over Ombudsman, Dismisses Petition",
+          "words": 12,
+          "exclusion": "missing_or_short",
+          "selection_key": "3174a448ea430476efd82f01ee27667770968c202281aa190d815077f3889e33"
+        },
+        {
+          "id": "9732",
+          "title": "OMB rolls out values education campaign in pilot areas",
+          "words": 431,
+          "exclusion": null,
+          "selection_key": "d975fe7864ab09dc616099dce6c7efa297ece29d767fd18b0d4410a7d0a96663"
+        },
+        {
+          "id": "9731",
+          "title": "Ombudsman will not appeal Senator Revilla’s acquittal of 16 PDAF graft charges",
+          "words": 219,
+          "exclusion": null,
+          "selection_key": "f8040f3fdc9d47ce76d6721341d656fbcbbad212a96f8d276b1d4c19a2f4e935"
+        },
+        {
+          "id": "9730",
+          "title": "STATEMENT OF OMBUDSMAN SAMUEL R. MARTIRES",
+          "words": 179,
+          "exclusion": null,
+          "selection_key": "0bc064c206193ef88a66436f58aa52555667d4d8a5a826577c2d854ecb5d3b55"
+        },
+        {
+          "id": "9729",
+          "title": "PRESS RELEASE/STATEMENT",
+          "words": 624,
+          "exclusion": null,
+          "selection_key": "dfdfdaf0de1a9255f09868cf2257cfd94ffc23f0beb844b7928cd7b71feddaa5"
+        },
+        {
+          "id": "9728",
+          "title": "OMB has full trust and confidence on nominees for DO Mindanao",
+          "words": 162,
+          "exclusion": null,
+          "selection_key": "87268eff4e1d79cf80aacb89a9a84f2470dbfb15df55243c737bed92fadde2fc"
+        },
+        {
+          "id": "9727",
+          "title": "INTERNATIONAL ANTI-CORRUPTION DAY",
+          "words": 295,
+          "exclusion": null,
+          "selection_key": "a2f56b5c086f059d62b7337167a133cf350b6f2ae62243bb8b04c1661c865123"
+        },
+        {
+          "id": "9726",
+          "title": "ON THE TURNOVER OF ₱53.6 MILLION IN GARCIA’S FORFEITED ASSETS TO THE BUREAU OF TREASURY",
+          "words": 575,
+          "exclusion": null,
+          "selection_key": "faee620737a78385df0aaa8860c83b0068b8dd0db8f92d170d16a860fd9eca60"
+        },
+        {
+          "id": "9725",
+          "title": "ABU DHABI DECLARATION PROGRAMME (ADDP) REGIONAL WORKSHOP: “ENHANCING COLLABORATION BETWEEN SUPREME AUDIT INSTITUTIONS AND ANTI-CORRUPTION BODIES IN PREVENTING AND FIGHTING CORRUPTION”",
+          "words": 20,
+          "exclusion": "missing_or_short",
+          "selection_key": "cb972e2da53e6e1fb19d1ebf8787b999014ebc035746cced63c0f4b7b44f4161"
+        },
+        {
+          "id": "9724",
+          "title": "STATEMENT RE: PREVENTIVE SUSPENSION OF MIAA ACTING GENERAL MANAGER CHIONG AND ACTING ASSISTANT GENERAL MANAGER MONTALBO",
+          "words": 280,
+          "exclusion": null,
+          "selection_key": "f7f6bb6971a3c4e43e606d8e1ac13470257eb37bfc21b9419b3fbf8791a402b4"
+        },
+        {
+          "id": "9723",
+          "title": "CLARIFICATORY STATEMENT OF OMBUDSMAN SAMUEL R. MARTIRES",
+          "words": 169,
+          "exclusion": null,
+          "selection_key": "1e4c1e27f3439285f951507e833a7a2f3c7107010a88e6baa8ed6feb0200669b"
+        },
+        {
+          "id": "9722",
+          "title": "OMBUDSMAN MARKS INTERNATIONAL ANTI-CORRUPTION DAY",
+          "words": 596,
+          "exclusion": null,
+          "selection_key": "b2cf6fa4553bce0bcaf90c9f2c3972f409a35a8d96bde087c9063ef9aacaad63"
+        },
+        {
+          "id": "9721",
+          "title": "Ombudsman opens assistance centers",
+          "words": 158,
+          "exclusion": null,
+          "selection_key": "721282394de78122228a0b5c170fbb10b97012adf9f48c62d29892d3a7fec644"
+        },
+        {
+          "id": "9720",
+          "title": "Office of the Ombudsman supports PCW’s “Serbisyo Para Kay Juana”",
+          "words": 117,
+          "exclusion": null,
+          "selection_key": "07c9e03ffd83c6208a76d7e15c345c5581422ee19406a3c9f59b22698790bb6b"
+        },
+        {
+          "id": "9719",
+          "title": "Ombudsman Assistance Center now open in Pasay City",
+          "words": 136,
+          "exclusion": null,
+          "selection_key": "60dfafd9feac41f6c0ec70415ca402e1156038c1815331a9255a7bad62afb847"
+        },
+        {
+          "id": "9718",
+          "title": "Ombudsman fetes student leaders as integrity champions",
+          "words": 240,
+          "exclusion": null,
+          "selection_key": "475a59dae781a26dd14ad4657090aaf4b3b36f0f0a1d0e46f8bae2320ebed04c"
+        },
+        {
+          "id": "9717",
+          "title": "Ombudsman welcomes newly-appointed Special Prosecutor",
+          "words": 172,
+          "exclusion": null,
+          "selection_key": "4a1273a39afb5e598e6b501c89bb35a3380c761ff48325e75eeaa75d6687485f"
+        },
+        {
+          "id": "9716",
+          "title": "Ombudsman congratulates 2024 Outstanding Government Workers",
+          "words": 347,
+          "exclusion": null,
+          "selection_key": "f4c845cdf5cebdd323be1e9fc6fb993c14b704ad603ad1d8c996bdf74698cfbc"
+        },
+        {
+          "id": "9715",
+          "title": "Ombudsman Opens Fourth Assistance Center in Tuguegarao City",
+          "words": 150,
+          "exclusion": null,
+          "selection_key": "f67db204e3fa0ca9a3cf3b0dc58d58d8390bc1ab5b6f610db950716cb0106c9c"
+        },
+        {
+          "id": "9714",
+          "title": "OMBUDSMAN MARKS INTERNATIONAL ANTI-CORRUPTION DAY",
+          "words": 583,
+          "exclusion": null,
+          "selection_key": "e1c0433b5c9d92080b15c84e04e27fa226d8d1086e3c6c15a1287fbe4c3ebb89"
+        },
+        {
+          "id": "9713",
+          "title": "Ombudsman Opens Assistance Center in Zamboanga City",
+          "words": 165,
+          "exclusion": null,
+          "selection_key": "5fd12d0f6b01a4b73702e215f265722d358e5a8df2168b7988762ebe611572dc"
+        },
+        {
+          "id": "9712",
+          "title": "Ombudsman opens assistance center in Calbayog City",
+          "words": 146,
+          "exclusion": null,
+          "selection_key": "fd54dc5fcc03327d3d9941cb74ff954c95ea713ebfa291572550df3d6771fb27"
+        },
+        {
+          "id": "9711",
+          "title": "Ombudsman issues preventive suspension against 16 DPWH personnel",
+          "words": 181,
+          "exclusion": null,
+          "selection_key": "22538571fe3912679f63d4dafbf2b91c3e9fa52b30991bc18bcdeef372bc8750"
+        },
+        {
+          "id": "9710",
+          "title": "Ombudsman Charts Reform Agenda at Strategic and Operational Planning Conference",
+          "words": 248,
+          "exclusion": null,
+          "selection_key": "a21ebfd9463c08518cf9cf2c53c7ca9d4531bbc0e4d7cc8c0f1cc9dca4b4b86a"
+        },
+        {
+          "id": "9709",
+          "title": "Ombudsman Personnel Participate in Regional Training on Intelligence-Based Investigation",
+          "words": 161,
+          "exclusion": null,
+          "selection_key": "08bc9713b532aa810a519116ea9dedb50f293663da38bbb4f16c3c2c0888cabc"
+        },
+        {
+          "id": "9708",
+          "title": "UNODC Conducts Advanced Training on Investigating and Prosecuting Financial Crimes",
+          "words": 87,
+          "exclusion": null,
+          "selection_key": "3fbba299f2121aedda46ee0124d892ab4ba40569fce0bd1b8b9fa26e40051fc1"
+        },
+        {
+          "id": "9707",
+          "title": "Ombudsman, UP Partner to Promote Anti-Corruption Values through “Aral at Asal” Initiative",
+          "words": 174,
+          "exclusion": null,
+          "selection_key": "39987ec862ccca3273cfb8bc74c6241e1eb33f527dba9751642cd428dbf94169"
+        },
+        {
+          "id": "9706",
+          "title": "3,500 apply for OMB positions; multi-disciplinary approach eyed vs. corruption",
+          "words": 222,
+          "exclusion": null,
+          "selection_key": "3a7ad1d8f8c85b2227b9bad37c66b5f2d2902c995bdaee9ad14b55634c95585a"
+        },
+        {
+          "id": "9705",
+          "title": "OMB Legal Internship Program attracts 400 applicants; nation-building through idealism",
+          "words": 307,
+          "exclusion": null,
+          "selection_key": "b52b39218d2dd3cb9348d6dcd3dff7128711a375cba3467c1893b5dc382c0cde"
+        },
+        {
+          "id": "9704",
+          "title": "Integrity Run, Palarong Ombudsman, kicks off OMB’s 38th Anniversary",
+          "words": 335,
+          "exclusion": null,
+          "selection_key": "238455beb3e7cdfb4483968ba349e4cdf4a0db06be845b5dbcb830e2e10b3728"
+        },
+        {
+          "id": "9703",
+          "title": "61 service awardees honored at OMB’s 38th Anniversary; longevity in service credited to common goal of fighting corruption",
+          "words": 392,
+          "exclusion": null,
+          "selection_key": "23238216ba6c7ed03f2c80678a0a7ce23d513ee79bc13e81ac810fdec71133ab"
+        },
+        {
+          "id": "9702",
+          "title": "OMB preventively suspends Acting Senate Sergeant-at-Arms Aplasca",
+          "words": 162,
+          "exclusion": null,
+          "selection_key": "ad9ce7fef1f590c04812f375a0e1829d1ac3062d5151a6d2fc49fa507a728a18"
+        },
+        {
+          "id": "9701",
+          "title": "205 benefit from OMB’s Community Pantry",
+          "words": 117,
+          "exclusion": null,
+          "selection_key": "60b924e411b7a78e5284a8eaec14cce954315499a3d654d3602b3be6915bd829"
+        },
+        {
+          "id": "9700",
+          "title": "OMB STRENGTHENS PARTNERSHIP WITH UNODC",
+          "words": 264,
+          "exclusion": null,
+          "selection_key": "4d96d299cff841a3ed223fe08de6e44bb4e1653507b597344c897ef0a0c6a39f"
+        },
+        {
+          "id": "9699",
+          "title": "OMB preventively suspends Catanduanes Vice Gov and 11 Sangguniang Panlalawigan members",
+          "words": 440,
+          "exclusion": null,
+          "selection_key": "9cb3ffab8a22568e6ab169faf36689a820defedcf001dd8cfba18eda74c8ab1f"
+        },
+        {
+          "id": "9698",
+          "title": "Ombudsman conducts Anti-Competitive Practices in Public Infrastructure Procurement workshop",
+          "words": 323,
+          "exclusion": null,
+          "selection_key": "9ca17f59e18b892105e527591165f1fb186633c0626a0469b392c543e175d49d"
+        }
+      ],
+      "selected_id": "9720"
+    },
+    {
+      "source": "US_TREASURY",
+      "candidates": [
+        {
+          "id": "19052",
+          "title": "New Report from Treasury, Education Departments: The Economic Case for Higher Education",
+          "words": 455,
+          "exclusion": null,
+          "selection_key": "3f35db160a14cc6aec1533eed56251c184a8bd93ae0bd198a9dd142cfb550d0b"
+        },
+        {
+          "id": "19051",
+          "title": "Treasury, Japan Agree to Pursue Framework for Cooperation for Implementing FATCA",
+          "words": 614,
+          "exclusion": null,
+          "selection_key": "79e85079caca82b1049cb7f6af0d0dc8a2bcc80ed1aeec9fa0e550cd10cf550f"
+        },
+        {
+          "id": "19050",
+          "title": "Treasury, Switzerland Agree to Pursue Framework for Cooperation for Implementing FATCA",
+          "words": 600,
+          "exclusion": null,
+          "selection_key": "76c37365366b685e5ef5a1731f729e92019323a387ff744de3b2a6ab0acbfb02"
+        },
+        {
+          "id": "19049",
+          "title": "Treasury Department Announces Intent To Sell Preferred Stock Positions In Public Dutch Auctions",
+          "words": 417,
+          "exclusion": null,
+          "selection_key": "93689d1c24087f372700f87b3b59223e2e145da1bdd63d86c094c8233c4d2322"
+        },
+        {
+          "id": "19048",
+          "title": "Treasury Sanctions Afghan Narcotics Trafficking Network",
+          "words": 501,
+          "exclusion": null,
+          "selection_key": "08f4aff34a8acbf20441f5bab7dd6bdccff02dfa3e0fe98d57de2a951befa4d2"
+        },
+        {
+          "id": "19047",
+          "title": "Statement by the Group of Seven Countries (G-7) on the Election in Greece",
+          "words": 76,
+          "exclusion": "missing_or_short",
+          "selection_key": "4cbd76ae07b46601c594d0660b9b90e1bc522d466cee8aa00809240529778de3"
+        },
+        {
+          "id": "19046",
+          "title": "Treasury International Capital Data For April",
+          "words": 1179,
+          "exclusion": null,
+          "selection_key": "9facab9ab6456134ad4fcdd03a2eaeb1512f75a7361d3e89764cef42adb47641"
+        },
+        {
+          "id": "19045",
+          "title": "Treasury Department Announces $245 Million in Proceeds from Pricing of Public Offerings of Preferred Stock in Seven Financial Institutions",
+          "words": 834,
+          "exclusion": null,
+          "selection_key": "eafebdc3984e0547bf459be2ebb146bca55823f7d90c4b9e6098f624b387438f"
+        },
+        {
+          "id": "19044",
+          "title": "U.S. Treasury Department Announces $619 Million Settlement with ING Bank, N.V.",
+          "words": 857,
+          "exclusion": null,
+          "selection_key": "5c4cd2ec0b7d9d442bae2fcfcac7bce7b5e9a86d7546353efe86b652efb1a6e0"
+        },
+        {
+          "id": "19043",
+          "title": "Treasury Department Announces Public Offering of Preferred Stock of Seven CPP Institutions",
+          "words": 521,
+          "exclusion": null,
+          "selection_key": "10c0672e7a300d7579526e901242d182c6b6af705eb2e74b3b33de9ea707e11d"
+        },
+        {
+          "id": "19042",
+          "title": "Statement by Secretary Tim Geithner on Spain",
+          "words": 51,
+          "exclusion": "missing_or_short",
+          "selection_key": "46224b830942da2a2faebcfb43356128fc96176f9940599c96f76c708fad73a6"
+        },
+        {
+          "id": "19041",
+          "title": "Remarks by Secretary Tim Geithner at the Development Impact Honors Award Ceremony",
+          "words": 544,
+          "exclusion": null,
+          "selection_key": "10342a1f4c3d86b98aa60ac65120857fcaf7eeb73378242adfe3bba6a58c99bb"
+        },
+        {
+          "id": "19040",
+          "title": "Treasury Recognizes Multilateral Development Banks at Inaugural Awards Ceremony",
+          "words": 794,
+          "exclusion": null,
+          "selection_key": "afb55b3e4a2da31224df3e56ab1ec77628cd076e3b0a1dd9720504128c287f2f"
+        },
+        {
+          "id": "19039",
+          "title": "Treasury Targets Operatives of Sinaloa Cartel",
+          "words": 406,
+          "exclusion": null,
+          "selection_key": "5234d7f22814d421ff405d63b0cd1cbdbe9166261b3319c237f5514db6246b37"
+        },
+        {
+          "id": "19038",
+          "title": "Geithner Urges ‘Maximum Financial Pressure’ On Assad Regime; Sees U.N. Action On Sanctions Coming Soon Absent Real Change",
+          "words": 812,
+          "exclusion": null,
+          "selection_key": "dee185e44ae8d6ff992dda73c891a120526e4da788b47bc235e4bb85c895b814"
+        },
+        {
+          "id": "19037",
+          "title": "Obama Administration Releases May Housing Scorecard",
+          "words": 1369,
+          "exclusion": null,
+          "selection_key": "d17323c9786cad8d9afa8ad90eee5f278fdfe4bf4c94c851a4e502e263443cfe"
+        },
+        {
+          "id": "19036",
+          "title": "Remarks by Secretary Tim Geithner before the Friends of the Syrian People, International Working Group on Sanctions",
+          "words": 637,
+          "exclusion": null,
+          "selection_key": "91e8c1d73a781afd74bf5e3f2091db2cb4eeb4e10a42c46811d3854835ed73cd"
+        },
+        {
+          "id": "19035",
+          "title": "Statement by the Friends of the Syrian People International Working Group on Sanctions",
+          "words": 898,
+          "exclusion": null,
+          "selection_key": "e459107175287b8800059dbed593875ad58ee57bbe1ac81198a41016d3ae0f3d"
+        },
+        {
+          "id": "19034",
+          "title": "Testimony by Deputy Secretary Neal Wolin before the Senate Committee on Banking, Housing, and Urban Affairs on “Implementing Wall Street Reform: Enhancing Bank Supervision and Reducing Systemic Risk”",
+          "words": 3473,
+          "exclusion": null,
+          "selection_key": "36246a0b07cab845f4af0eed8cb43fd078a04f327041bf331386d36694fc0ff7"
+        },
+        {
+          "id": "19033",
+          "title": "Treasury Designates Brothers' Circle Members",
+          "words": 826,
+          "exclusion": null,
+          "selection_key": "2e3815a3d5469849343cf354c3ea2a48c25951760c2c0dbae0c687e268369e5a"
+        },
+        {
+          "id": "19032",
+          "title": "Remarks by Under Secretary for International Affairs Lael Brainard before the Society for International Development",
+          "words": 2063,
+          "exclusion": null,
+          "selection_key": "13cc39701148c0e6f40d72375c58f43c942ee69baef2bff1e41e839f6dece458"
+        },
+        {
+          "id": "19031",
+          "title": "Treasury Department Announces Intent to Sell Preferred Stock Positions in Public Dutch Auctions",
+          "words": 421,
+          "exclusion": null,
+          "selection_key": "2dfbce0dc2d2f959f8b5f6d7030c6dac2197360a9c31b3092d10ebd281e084d7"
+        },
+        {
+          "id": "19030",
+          "title": "Remarks by Michael Stegman, Counselor to the Treasury Secretary for Housing Finance, at the 40th Annual Mid-Year Meeting of the American Real Estate & Urban Economics Association (AREUEA)",
+          "words": 2401,
+          "exclusion": null,
+          "selection_key": "7df2b3e8757e1be89a77fbbea4737b187fd5e255439d76a49aa745c80e42ad51"
+        },
+        {
+          "id": "19029",
+          "title": "Remarks by Assistant Secretary for International Markets and Development Marisa Lago at the Annual Meeting of the African Development Bank",
+          "words": 1151,
+          "exclusion": null,
+          "selection_key": "8d9af80c7bf683d81fa9bb86ccea5484b4ba7f27a398fbd7b8050167b1c5a249"
+        },
+        {
+          "id": "19028",
+          "title": "TREASURY SANCTIONS SYRIA INTERNATIONAL ISLAMIC BANK",
+          "words": 640,
+          "exclusion": null,
+          "selection_key": "bc2e543133fa0b7853a7ace2efd1412eb69146947cfeb19342be842de4c4e446"
+        },
+        {
+          "id": "19027",
+          "title": "Sara Margalit Aviel Confirmed as Alternate Executive Director at the World Bank",
+          "words": 220,
+          "exclusion": null,
+          "selection_key": "0db17df29f98babac221af08dc49ef661561e40ba131f0c45ceafd7c5e7da2bd"
+        },
+        {
+          "id": "19026",
+          "title": "Treasury Releases Semi-Annual Report to Congress on International Economic and Exchange Rate Policies",
+          "words": 252,
+          "exclusion": null,
+          "selection_key": "e1c0683b87e9d52c56e4cb0d0f92067a9a357e7c11a4062f8e30b234bcaed601"
+        },
+        {
+          "id": "19025",
+          "title": "Remarks by Secretary Tim Geithner at the Commencement Ceremony for the Johns Hopkins University Paul H. Nitze School of Advanced International Studies",
+          "words": 2362,
+          "exclusion": null,
+          "selection_key": "a3ab69fa3cb7f64e0c79ec2fe4f16a017747ac9983ab4f531f187325302977c3"
+        },
+        {
+          "id": "19024",
+          "title": "SIGTARP, CFPB, and Treasury Issue a Fraud Alert to the Armed Services Community to Combat HAMP Mortgage Modification Scams",
+          "words": 1150,
+          "exclusion": null,
+          "selection_key": "5d20ac40419034dd2028f487ecc12622a289fef99b981abc71af8358ceda44c4"
+        },
+        {
+          "id": "19023",
+          "title": "Treasury Identifies Belarusian JSC Credexbank as an Institution of “Primary Money Laundering Concern”",
+          "words": 922,
+          "exclusion": null,
+          "selection_key": "795abcad912206cb758a01e2d317eee5605d9206f4caef1a60cd8a81cfe9927d"
+        },
+        {
+          "id": "19022",
+          "title": "Deauville Partnership with Arab Countries in Transition Fact Sheet on Finance",
+          "words": 958,
+          "exclusion": null,
+          "selection_key": "a019921d0fbd7cdbcc9308df291759b2b5be460fec3676625eeb2cf29ea45f4a"
+        },
+        {
+          "id": "19021",
+          "title": "Remarks by Assistant Secretary for Economic Policy Jan Eberly before the Urban Institute",
+          "words": 4125,
+          "exclusion": null,
+          "selection_key": "27bfa04ada4e06343a6f51d769ca74150977deca974adf844fc43b01cb6d5b5f"
+        },
+        {
+          "id": "19020",
+          "title": "Remarks by Assistant Secretary for Economic Policy Jan Eberly before the American Institute of Certified Accountants (AICPA)",
+          "words": 1895,
+          "exclusion": null,
+          "selection_key": "90e1080bd1ca9de08cf78dceacf9a9c9d4868c407945f1171fa2e1508c3195f6"
+        },
+        {
+          "id": "19019",
+          "title": "Treasury Finalizes Regulations On Tax Credits To Help Make Health Insurance Affordable For Middle-Class Americans",
+          "words": 1059,
+          "exclusion": null,
+          "selection_key": "436a96a1f9a7f83fc8d7c6b93a61cfbc79b23807bd4b07c68fc43babc70d4fb9"
+        },
+        {
+          "id": "19018",
+          "title": "Remarks by Secretary Tim Geithner before the Greater Baltimore Committee",
+          "words": 1850,
+          "exclusion": null,
+          "selection_key": "bb04fd2d2b18ecba81a6157c6b2217c31ec9ee14c9c514cd302cdae5dceb25d8"
+        },
+        {
+          "id": "19017",
+          "title": "Testimony of Federal Insurance Office (FIO) Director Michael McRaith Before the House Financial Services Subcomittee on Insurance, Housing and Community Opportunity on \"U.S. Insurance Sector: International Competitiveness and Jobs\"",
+          "words": 2908,
+          "exclusion": null,
+          "selection_key": "8994479f70cfad40b0a76455c41bc5821c6aa712d437e89677d308a22db7003d"
+        },
+        {
+          "id": "19016",
+          "title": "Treasury Imposes Sanctions on Individuals Linked to the Taliban and Haqqani Network",
+          "words": 869,
+          "exclusion": null,
+          "selection_key": "ea96a7d21d7410a9b8e017a928ec10f40c5469731642a377d9708a8142f8f317"
+        },
+        {
+          "id": "19015",
+          "title": "Fact Sheet: New Executive Order Targeting Persons Threatening the Peace, Security, or Stability of Yemen",
+          "words": 337,
+          "exclusion": null,
+          "selection_key": "f06a2b6b45ba918851a643395bb876b4759e5a4f103492c02fc18e35e01650d3"
+        },
+        {
+          "id": "19014",
+          "title": "Testimony of Deputy Assistant Secretary Lance Auer before the House Financial Services Financial Institutions Subcommittee on Implementing Title I of the Dodd-Frank Act: Regulating Ssystemically Important Nonbank Financial Institutions",
+          "words": 3244,
+          "exclusion": null,
+          "selection_key": "dc4b7e69cf9440457b939f5df6c036ed65bf0321248de5bc7ece92eb1be19620"
+        },
+        {
+          "id": "19013",
+          "title": "Testimony of Under Secretary for International Affairs Lael Brainard before the House Financial Services Subcommittee on International Monetary Policy and Trade, “Increasing Market Access for U.S. Financial Firms in China: Update on Progress of the Strate",
+          "words": 1505,
+          "exclusion": null,
+          "selection_key": "c802e990db4625c4c5014dbd23eaeb7b21ae0ea2fb403e35426226eb11f6e0c0"
+        }
+      ],
+      "selected_id": "19048"
+    },
+    {
+      "source": "INTERAKSYON",
+      "candidates": [
+        {
+          "id": "9637",
+          "title": "Diokno’s ‘work hard, you won’t go hungry’ is unrealistic for Kuwait OFWs",
+          "words": 710,
+          "exclusion": null,
+          "selection_key": "d760fb3237ba93756f183a3a8d8817d4296ec00dcdd6eeec92ac9ecd6c937ecd"
+        },
+        {
+          "id": "9636",
+          "title": "Applicant walked out of interviewer after he felt disrespected",
+          "words": 881,
+          "exclusion": null,
+          "selection_key": "3b72b2def82a33b6d1d8d882c4e6eb140106d282c8d31fec7e2b66611ebf8611"
+        },
+        {
+          "id": "9635",
+          "title": "The pros and cons of telecommuting or the work-from-home arrangement in the Philippines",
+          "words": 658,
+          "exclusion": null,
+          "selection_key": "a4c7fec1795bb844db4421d501ab88e55f5e77002da2b34f4efe6ef34cc17d5a"
+        },
+        {
+          "id": "9634",
+          "title": "Patriotic 1953 election poster still relevant for Filipinos in 2019 elections",
+          "words": 486,
+          "exclusion": null,
+          "selection_key": "e645016d9a27af47b30aeaa064f40d2252f2e90739b6034b1608f7c0a7070489"
+        },
+        {
+          "id": "9633",
+          "title": "WHO keeps key lung cancer drugs off its essential medicines list",
+          "words": 665,
+          "exclusion": null,
+          "selection_key": "65d70d18c5bfc2a8b16f30ee1ce7876d2fcbed1f2f9931ca460fc2d72dca51d0"
+        },
+        {
+          "id": "9632",
+          "title": "Will warmer weather stop the spread of coronavirus?",
+          "words": 541,
+          "exclusion": null,
+          "selection_key": "c195caeb423b5bff38aff2ad3f970f39153fa5904c3ddbacd747ebcfe273c770"
+        },
+        {
+          "id": "9631",
+          "title": "How to flatten the curve of coronavirus, a mathematician explains",
+          "words": 1060,
+          "exclusion": null,
+          "selection_key": "5e058e9d2019816f352a0a85e4c043b2b1364d98bfc1c9ada0ec9a3281ce5ba6"
+        },
+        {
+          "id": "9630",
+          "title": "Coronavirus: The perils of our ‘just enough, just in time’ food system",
+          "words": 823,
+          "exclusion": null,
+          "selection_key": "1cd0c03bbd165f43713c320b59cae0ccb1310141ac071c7f827ffc22998b8164"
+        },
+        {
+          "id": "9629",
+          "title": "Coronavirus: what the 2009 swine flu pandemic can tell us about the weeks to come",
+          "words": 1801,
+          "exclusion": null,
+          "selection_key": "748ede6ac359f7d7abe916c89106cde2a8bbabccc14735a360f93dc48264d173"
+        },
+        {
+          "id": "9628",
+          "title": "The world before this coronavirus and after cannot be the same",
+          "words": 2494,
+          "exclusion": null,
+          "selection_key": "c25817b91c6b4bb7b398a62c9859ef47e596e81c092853e80c3bf76b344e50f0"
+        },
+        {
+          "id": "9627",
+          "title": "Coronavirus: what might more hand washing mean in countries with water shortages?",
+          "words": 739,
+          "exclusion": null,
+          "selection_key": "725ddd8c6f1ea824a96351f139e1b192220668f6607535e9f01c382f1cb8675a"
+        },
+        {
+          "id": "9626",
+          "title": "Overloaded morgues, mass graves and infectious remains: How forensic pathologists handle the coronavirus dead",
+          "words": 1362,
+          "exclusion": null,
+          "selection_key": "54a75eaf180d047b68c359c566db411059363739bfd0fd88903268cf4474ccd6"
+        },
+        {
+          "id": "9625",
+          "title": "Coronavirus may be increasing risk of stroke – doctors on the frontline witness new pattern",
+          "words": 1395,
+          "exclusion": null,
+          "selection_key": "3a4763de4cc7259a1823170962c21e9b5f39ee100e56bd19f17c0b7cd8dfec9e"
+        },
+        {
+          "id": "9624",
+          "title": "This Twitter feature helps stop gender-based violence amid COVID-19 lockdown",
+          "words": 667,
+          "exclusion": null,
+          "selection_key": "cf74d21a17697aa0f11c4697a1a2872011094c49d169ea937b3d028671524df1"
+        },
+        {
+          "id": "9623",
+          "title": "Contact tracing: how physicians used it 500 years ago to control the bubonic plague",
+          "words": 1010,
+          "exclusion": null,
+          "selection_key": "5719a9008105c562b30e1206f88cf3ffe3f53c35a38d7d667c6d85049aee7cfe"
+        },
+        {
+          "id": "9622",
+          "title": "The psychological trauma of nurses started long before COVID-19",
+          "words": 1057,
+          "exclusion": null,
+          "selection_key": "b3d0d30ce445ea83b9840934ea507131c7dd0aaad39ae24c746f06c8a0b3b043"
+        },
+        {
+          "id": "9621",
+          "title": "Does vitamin D ward off coronavirus? Don’t reach for the supplements yet",
+          "words": 757,
+          "exclusion": null,
+          "selection_key": "e9230c0b4b639cf399356ab7d1a66fd48c2628d783b48388315a37c02d47faf5"
+        },
+        {
+          "id": "9620",
+          "title": "How coronavirus affects the brain",
+          "words": 1128,
+          "exclusion": null,
+          "selection_key": "0d23fde067d41ccaa323641107f3f65b6d1ee4a7c231a8201bed59df405945dc"
+        },
+        {
+          "id": "9619",
+          "title": "One vaccine to beat COVID, Sars, Mers and common cold – possible?",
+          "words": 1018,
+          "exclusion": null,
+          "selection_key": "033c832a9988c1da94d4a8b991cb64f60347e14d4b736dd99b3baa5211f91e7d"
+        },
+        {
+          "id": "9618",
+          "title": "Here’s how scientists know the coronavirus came from bats and wasn’t made in a lab",
+          "words": 1043,
+          "exclusion": null,
+          "selection_key": "509465269aec4facbc93385d09d8af498e1214403ec2adb4a33a0ebc9f08a388"
+        },
+        {
+          "id": "9617",
+          "title": "Air pollution exposure linked to higher COVID-19 cases and deaths – new study",
+          "words": 814,
+          "exclusion": null,
+          "selection_key": "1e35d35eb2c385b9555f65c142bb6614ad02485de8cf013f6be55370ccd6943f"
+        },
+        {
+          "id": "9616",
+          "title": "Coronavirus: why are some people experiencing long-term fatigue?",
+          "words": 834,
+          "exclusion": null,
+          "selection_key": "30405306b5c2fb194f4532b7f76f041545f278248adbd655a610e1db13bc8210"
+        },
+        {
+          "id": "9615",
+          "title": "Yes, kids can get COVID-19 —3 pediatricians explain what’s known about coronavirus and children",
+          "words": 1074,
+          "exclusion": null,
+          "selection_key": "decafc5ba1dda6a88dbe67484d920e97a2cb566f69325950d2929af8e1280672"
+        },
+        {
+          "id": "9614",
+          "title": "Pivot to coronavirus: how meme factories are crafting public health messaging",
+          "words": 883,
+          "exclusion": null,
+          "selection_key": "c89238814cd2f3715a7322b06529dcd931b4c06ce46ada5c5fa38b7818f976a4"
+        },
+        {
+          "id": "9613",
+          "title": "COVID-19 has exposed the limits of philanthropy",
+          "words": 942,
+          "exclusion": null,
+          "selection_key": "ee6b16f0163950b0497a78a606a914a8dbfaf72fafe68202c02dcf0f54ef3074"
+        },
+        {
+          "id": "9612",
+          "title": "‘What do you mean, it was a false positive?’ Making sense of COVID-19 tests and terminology",
+          "words": 992,
+          "exclusion": null,
+          "selection_key": "e5c9e982159d749f7702af37754db6cc66cbc0f9b72bb94a8d1a9733c057c0f6"
+        },
+        {
+          "id": "9611",
+          "title": "Earth may temporarily pass dangerous 1.5℃ warming limit by 2024, major new report says",
+          "words": 1042,
+          "exclusion": null,
+          "selection_key": "dc569d8209bf0482d2de56fed4f8cd26b69cfffe98117066b77b6b66d69291c9"
+        },
+        {
+          "id": "9610",
+          "title": "5 types of misinformation to watch out for while ballots are being counted – and after",
+          "words": 1437,
+          "exclusion": null,
+          "selection_key": "1ee6b6cf57b4fcc01418d5a1a3b96f455fd74b21794a11d40a0d68d86ecc7354"
+        },
+        {
+          "id": "9609",
+          "title": "People with disabilities at risk of being wrongly deemed ‘incompetent’ by health system",
+          "words": 1156,
+          "exclusion": null,
+          "selection_key": "6a8341b80dc380cdb559526e96fcf9e03dad50f3ab263fcb8e87107b7cecd96f"
+        },
+        {
+          "id": "9608",
+          "title": "Coronavirus is spreading rapidly through workplaces – here’s what is needed to make them safer",
+          "words": 787,
+          "exclusion": null,
+          "selection_key": "113a7fb43305a98e69824ea01ab5f206f4da7d1867aa83fbe9f0ee7058293868"
+        },
+        {
+          "id": "9607",
+          "title": "Coronavirus mutation – not as scary as it sounds",
+          "words": 1072,
+          "exclusion": null,
+          "selection_key": "7e150c04b1b9ab9dc2ae20860fec9abda321886366bcb5bbd216ae3737a0d84b"
+        },
+        {
+          "id": "9606",
+          "title": "Coronavirus new variant – genomics researcher answers key questions",
+          "words": 1310,
+          "exclusion": null,
+          "selection_key": "b2b5807b22b8814227397337be5610183b0ff0ab0124c535b397a08fbb057660"
+        },
+        {
+          "id": "9605",
+          "title": "Why is it so offensive to say ‘all lives matter’?",
+          "words": 745,
+          "exclusion": null,
+          "selection_key": "9604b2ec7b25ac2a25428dbc6ece4e5508583a910d7b49cc1df994f9d44180c3"
+        },
+        {
+          "id": "9604",
+          "title": "These are the plastic items that most kill whales, dolphins, turtles and seabirds",
+          "words": 780,
+          "exclusion": null,
+          "selection_key": "ceeeb65a7e38d1345713380785b083c175cde0a96e278ba2cfa40326a7561146"
+        },
+        {
+          "id": "9603",
+          "title": "In 2010, a virus similar to SARS-CoV-2 was already present in Cambodia",
+          "words": 1154,
+          "exclusion": null,
+          "selection_key": "463751fecf22e968d9f775eb1a8dd6941c027b096054ad433d61ea9d40e562e3"
+        },
+        {
+          "id": "9602",
+          "title": "Myanmar: Memes and mantras of a new generation of democracy protesters",
+          "words": 1004,
+          "exclusion": null,
+          "selection_key": "4c704d9e6430ad63e4b90f3f2a9987186f18a2efe89f8e3f684a229a4c1f7409"
+        },
+        {
+          "id": "9601",
+          "title": "Ferdinand Magellan’s death 500 years ago is being remembered as an act of Indigenous resistance",
+          "words": 1227,
+          "exclusion": null,
+          "selection_key": "65244e7bed7575fd4aa702a23957ba4451ca751718e86e0ecda6a128c8c85eb3"
+        },
+        {
+          "id": "9600",
+          "title": "Is climate change to blame for extreme weather events? Attribution science says yes, for some – here’s how it works",
+          "words": 906,
+          "exclusion": null,
+          "selection_key": "932a1c29ced967245a6aa830310a5b3d0ea52762645a7c2897b56863b296b65b"
+        },
+        {
+          "id": "9599",
+          "title": "China is financing infrastructure projects around the world – many could harm nature and Indigenous communities",
+          "words": 1337,
+          "exclusion": null,
+          "selection_key": "101620ba2b1f15757b8752d7f1bc36747df942b5bc497e15c7a632e2b3425574"
+        },
+        {
+          "id": "9598",
+          "title": "TikTok is propagandists’ new tool to win elections in Southeast Asia",
+          "words": 823,
+          "exclusion": null,
+          "selection_key": "8ed265b8b4fc221b976b34e6c9878f2c48fe6b45f9846e3cde3d6db720f3007f"
+        }
+      ],
+      "selected_id": "9619"
+    }
+  ],
+  "gma_attempts": [
+    {
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1011699/sara-duterte-faces-scrutiny-over-discrepancies-in-bir-docs-and-saln-records/story/",
+      "exclusion": null
+    }
+  ],
+  "selected_ids": [
+    "1192",
+    "1100",
+    "1278",
+    "1279",
+    "9720",
+    "19048",
+    "9619",
+    "live-gma-1011699"
+  ],
+  "articles_sha256": "3eb9c585cf822d27fc601c7a08720cfc9666fee9f3fefcee4d14a4d56173f5a5"
+}

@@ -1,0 +1,14 @@
+{
+  "files_sha256": {
+    "articles.jsonl": "5508ba759de7a74e9ce6c61a44bfe8d4d1bdc241f514b9163c15d0d95ece5f90",
+    "mediaSummarizer-v523.py": "cfc6f9a270c721a251d534790e1421f5295a96eea9ddd140c1551b10d041f79a",
+    "mediaSummarizer-v524.py": "64c5b01f686883e69f8469e912baaea9f39d58198aee6ea0e459e70b91da9195",
+    "plan.json": "bce67387c43c460375d2b25e03c7f489ed483bc8217fec0bfe7ec7578f6080cc"
+  },
+  "timing_seconds": {
+    "5.2.3 adaptive": 0.7436461002798751,
+    "5.2.3 fixed3": 0.6789208000991493,
+    "5.2.4 adaptive": 0.748004799708724,
+    "5.2.4 fixed3": 0.6829839996062219
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "review_id": "P01",
+    "candidate_id": "C01-1",
+    "article_id": "179124",
+    "method": "baseline"
+  },
+  {
+    "review_id": "P01",
+    "candidate_id": "C01-2",
+    "article_id": "179124",
+    "method": "direct"
+  },
+  {
+    "review_id": "P02",
+    "candidate_id": "C02-1",
+    "article_id": "633",
+    "method": "direct"
+  },
+  {
+    "review_id": "P02",
+    "candidate_id": "C02-2",
+    "article_id": "633",
+    "method": "baseline"
+  },
+  {
+    "review_id": "P03",
+    "candidate_id": "C03-1",
+    "article_id": "222430",
+    "method": "direct"
+  },
+  {
+    "review_id": "P03",
+    "candidate_id": "C03-2",
+    "article_id": "222430",
+    "method": "baseline"
+  },
+  {
+    "review_id": "P04",
+    "candidate_id": "C04-1",
+    "article_id": "33",
+    "method": "baseline"
+  },
+  {
+    "review_id": "P04",
+    "candidate_id": "C04-2",
+    "article_id": "33",
+    "method": "direct"
+  },
+  {
+    "review_id": "P05",
+    "candidate_id": "C05-1",
+    "article_id": "211420",
+    "method": "baseline"
+  },
+  {
+    "review_id": "P05",
+    "candidate_id": "C05-2",
+    "article_id": "211420",
+    "method": "direct"
+  }
+]

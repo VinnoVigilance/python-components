@@ -1,0 +1,248 @@
+{
+  "decision": "Keep V5.2.3 as a bounded local improvement. No production acceptance or fresh-validation claim.",
+  "reviewer": "Assistant development review, not independent human review",
+  "scope": "64 previously reviewed inputs; adaptive and fixed-three comparison against frozen V5.2.2.",
+  "changed_adaptive": [
+    {
+      "id": "179191",
+      "finding": "The two-sentence adaptive candidate now preserves all four listed locations, unsafe-consumption warning and conditional exception. It drops the bulletin signatory sentence. More source text is necessary because these details share one long source sentence. Fixed-three includes nearly all text and remains manual for length."
+    },
+    {
+      "id": "211386",
+      "finding": "Adds the final grant, reversal and instruction to admit intervention, replacing a background PCGG restitution sentence. This fixes the identified outcome omission. The long, fragmented extract and unresolved quotations still require review; ownership is not finally awarded."
+    },
+    {
+      "id": "202803",
+      "finding": "Adds petition denied and lower decision affirmed, replacing introductory procedural text and an earlier reconsideration denial. The adaptive text still has quotation/context defects. Fixed-three is structurally automatic, but this is not factual approval."
+    },
+    {
+      "id": "193360",
+      "finding": "Adds final petition denied and appellate ruling affirmed, replacing a historical compromise waiver and a discussion of a different cited case. Multiple complete ruling blocks trigger manual review. Under fixed-three the linked affirmation cannot fit, so omission is flagged."
+    },
+    {
+      "id": "207077",
+      "finding": "Adds denial, affirmation and direction to proceed with hearing. Replaces introductory dates, distributorship term and some filing history. This improves disposition coverage but loses background detail; it does not establish a complete or balanced case account. Fixed-three cannot fit all linked directions and remains manual."
+    }
+  ],
+  "unchanged_limitations": [
+    "OneNews engagement conclusion remains omitted.",
+    "Interaksyon tweet contamination and Ombudsman quotation framing remain unresolved.",
+    "Last complete ruling block is a textual heuristic, not authoritative legal interpretation.",
+    "Sentence budgets can displace useful background; unsupported wording remains undetected."
+  ],
+  "changes": [
+    {
+      "id": "202803",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "prior-development",
+      "sentences": 0,
+      "text_changed": true,
+      "before_status": "MANUAL_REVIEW",
+      "after_status": "MANUAL_REVIEW",
+      "before_flags": [
+        "QUOTATION_CONTEXT_NOT_SELECTED",
+        "UNBALANCED_QUOTE_EXCERPT"
+      ],
+      "after_flags": [
+        "QUOTATION_CONTEXT_NOT_SELECTED",
+        "UNBALANCED_QUOTE_EXCERPT"
+      ],
+      "added_indices": [
+        74,
+        75
+      ],
+      "removed_indices": [
+        2,
+        24
+      ]
+    },
+    {
+      "id": "193360",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "prior-development",
+      "sentences": 0,
+      "text_changed": true,
+      "before_status": "AUTO_CANDIDATE",
+      "after_status": "MANUAL_REVIEW",
+      "before_flags": [],
+      "after_flags": [
+        "MULTIPLE_OPERATIVE_RULINGS"
+      ],
+      "added_indices": [
+        183,
+        184
+      ],
+      "removed_indices": [
+        39,
+        158
+      ]
+    },
+    {
+      "id": "207077",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "prior-development",
+      "sentences": 0,
+      "text_changed": true,
+      "before_status": "AUTO_CANDIDATE",
+      "after_status": "AUTO_CANDIDATE",
+      "before_flags": [],
+      "after_flags": [],
+      "added_indices": [
+        1,
+        64,
+        65,
+        66
+      ],
+      "removed_indices": [
+        3,
+        5,
+        11,
+        20
+      ]
+    },
+    {
+      "id": "179191",
+      "source": "GMA_NEWS",
+      "cohort": "reviewed-eight",
+      "sentences": 0,
+      "text_changed": true,
+      "before_status": "AUTO_CANDIDATE",
+      "after_status": "AUTO_CANDIDATE",
+      "before_flags": [],
+      "after_flags": [],
+      "added_indices": [
+        1
+      ],
+      "removed_indices": [
+        2
+      ]
+    },
+    {
+      "id": "211386",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "reviewed-eight",
+      "sentences": 0,
+      "text_changed": true,
+      "before_status": "MANUAL_REVIEW",
+      "after_status": "MANUAL_REVIEW",
+      "before_flags": [
+        "QUOTATION_CONTEXT_NOT_SELECTED",
+        "UNBALANCED_QUOTE_EXCERPT"
+      ],
+      "after_flags": [
+        "QUOTATION_CONTEXT_NOT_SELECTED",
+        "UNBALANCED_QUOTE_EXCERPT"
+      ],
+      "added_indices": [
+        108
+      ],
+      "removed_indices": [
+        12
+      ]
+    },
+    {
+      "id": "202803",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "prior-development",
+      "sentences": 3,
+      "text_changed": true,
+      "before_status": "MANUAL_REVIEW",
+      "after_status": "AUTO_CANDIDATE",
+      "before_flags": [
+        "ANTECEDENT_NOT_SELECTED"
+      ],
+      "after_flags": [],
+      "added_indices": [
+        74,
+        75
+      ],
+      "removed_indices": [
+        1,
+        11
+      ]
+    },
+    {
+      "id": "193360",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "prior-development",
+      "sentences": 3,
+      "text_changed": true,
+      "before_status": "AUTO_CANDIDATE",
+      "after_status": "MANUAL_REVIEW",
+      "before_flags": [],
+      "after_flags": [
+        "MULTIPLE_OPERATIVE_RULINGS",
+        "OPERATIVE_RULING_NOT_SELECTED"
+      ],
+      "added_indices": [
+        183
+      ],
+      "removed_indices": [
+        6
+      ]
+    },
+    {
+      "id": "207077",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "prior-development",
+      "sentences": 3,
+      "text_changed": true,
+      "before_status": "MANUAL_REVIEW",
+      "after_status": "MANUAL_REVIEW",
+      "before_flags": [
+        "ANTECEDENT_NOT_SELECTED"
+      ],
+      "after_flags": [
+        "OPERATIVE_RULING_NOT_SELECTED"
+      ],
+      "added_indices": [
+        64,
+        65
+      ],
+      "removed_indices": [
+        11,
+        15
+      ]
+    },
+    {
+      "id": "179191",
+      "source": "GMA_NEWS",
+      "cohort": "reviewed-eight",
+      "sentences": 3,
+      "text_changed": true,
+      "before_status": "AUTO_CANDIDATE",
+      "after_status": "MANUAL_REVIEW",
+      "before_flags": [],
+      "after_flags": [
+        "HIGHLIGHTS_TOO_LONG"
+      ],
+      "added_indices": [
+        1
+      ],
+      "removed_indices": [
+        3
+      ]
+    },
+    {
+      "id": "211386",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "reviewed-eight",
+      "sentences": 3,
+      "text_changed": true,
+      "before_status": "MANUAL_REVIEW",
+      "after_status": "MANUAL_REVIEW",
+      "before_flags": [
+        "ANTECEDENT_NOT_SELECTED"
+      ],
+      "after_flags": [
+        "ANTECEDENT_NOT_SELECTED"
+      ],
+      "added_indices": [
+        108
+      ],
+      "removed_indices": [
+        1
+      ]
+    }
+  ]
+}

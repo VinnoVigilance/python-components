@@ -1,0 +1,32 @@
+{
+  "completed_utc": "2026-12-04T16:11:20.092226+00:00",
+  "selected_model": "gpt-6.2-sol",
+  "selected_effort": "high",
+  "reviewer_results_sha256": "bc256640a80349d20c262ca8668ed439b9325a6d5c7f28b11b2a93ccee901923",
+  "reviewer_results_preserved_after_submission": true,
+  "articles": 16,
+  "full_source_read_attested_by_reviewer": 16,
+  "exact_evidence_quotes_checked": 84,
+  "invalid_quotes": 0,
+  "labels": {
+    "borderline": 4,
+    "needs_correction": 8,
+    "acceptable": 4
+  },
+  "routing_by_gpt_label": {
+    "AUTO_CANDIDATE": {
+      "borderline": 3,
+      "needs_correction": 5,
+      "acceptable": 4
+    },
+    "MANUAL_REVIEW": {
+      "borderline": 1,
+      "needs_correction": 3
+    }
+  },
+  "prior_labels_withheld_until_freeze": true,
+  "html_candidates_exact": 16,
+  "summarizer_unchanged": true,
+  "workbook_unchanged": true,
+  "no_unit_integration_tests_or_db_writes": true
+}

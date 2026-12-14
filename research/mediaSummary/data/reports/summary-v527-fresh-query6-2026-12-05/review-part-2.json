@@ -1,0 +1,88 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "review_type": "contextual_gpt_review_not_blind",
+  "cases": [
+    {
+      "review_id": "F03",
+      "article_id": "35",
+      "candidate_id": "C03",
+      "decision": "needs_correction",
+      "reason": "The lead captures the interviews’ glimpses of the nominees’ personalities. The rest gives disconnected answers from different justices without speakers or enough context, and leaves out the selection that the interviews informed. That makes the summary unreliable as a standalone overview of the article’s account of the shortlist.",
+      "intended_use": "A source-linked preview of the interview format. Correct the account of the selection and distinguish speakers before using it to describe the nominees or their proposals.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "The summary introduces interviews for chief justice, but omits their central outcome: the council narrowed four interviewees to three candidates for the president to choose from.",
+          "source_quotes": [
+            "Four associate justices of the Supreme Court were interviewed by the JBC last Oct. 2 as possible successor to Chief Justice Lucas P. Bersamin. Thirteen days later, the JBC shortlisted three of the four for President Rodrigo Duterte to choose from."
+          ],
+          "candidate_quotes": [
+            "At the very least, the interviews conducted by the Judicial and Bar Council provided glimpses, though very brief, of the personality of each nominee for the post of Supreme Court chief justice."
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The extract switches from Perlas-Bernabe’s proposals to Peralta’s answers on oversight, family and leadership, then back to Perlas-Bernabe’s answer on stenographers’ pay. The speaker and question labels are lost, so readers cannot tell where one nominee’s positions end and the other’s begin.",
+          "source_quotes": [
+            "PERLAS-BERNABE: On the decongestion of dockets, I will prioritize the implementing rules on the judge-at-large act as well as the family court act.",
+            "PERLAS-BERNABE: We have a budget already for infrastructure and we are really moving toward establishing courts. Ask congress to approve budget for infrastructure.",
+            "DIOSDADO M. PERALTA Q: How do you monitor that judges and lawyers misbehave?",
+            "ESTELA M. PERLAS-BERNABE: Q: What is your most devastating failure?",
+            "Q: That will require legislation, how about immediate remedy? A: They are covered by insurance. We can adjust pay through steno notes charges."
+          ],
+          "candidate_quotes": [
+            "Ask congress to approve budget for infrastructure.",
+            "A: Problems of lack of personnel in OCA (11 Judicial Officers conducting audit)",
+            "We can adjust pay through steno notes charges."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "Most distinct interview questions and detailed proposals, including the individual legal precedents.",
+        "Names of candidates whose positions the summary does not describe, and the precise interview dates."
+      ]
+    },
+    {
+      "review_id": "F04",
+      "article_id": "237386",
+      "candidate_id": "C04",
+      "decision": "borderline",
+      "reason": "The overview conveys the Treasury announcement, which agencies took action, the grounds, and the bank’s admission in the FinCEN resolution. It gives the announced lower bound and agency amounts without establishing how they relate, and its $5 billion heading omits the timeliness qualification used in the body.",
+      "intended_use": "Brief description of the enforcement announcement and the agencies’ findings. The figures as presented do not establish a combined amount the bank must pay or the share of suspicious activity that was ever reported.",
+      "issues": [
+        {
+          "severity": "secondary",
+          "explanation": "The announcement gives a combined amount of more than $1.21 billion alongside separate agency figures. It does not explain offsets or provide a reconciliation. The summary repeats those amounts and makes no explicit claim that all three should be added, so the relationship is unresolved from the supplied source itself.",
+          "source_quotes": [
+            "announced enforcement actions imposing more than $1.21 billion in penalties against Bank of America",
+            "The Financial Crimes Enforcement Network (FinCEN) assessed a $1.2 billion penalty",
+            "The OCC assessed a $750 million civil money penalty",
+            "The Office of Foreign Assets Control (OFAC) announced an $11.6 million settlement agreement"
+          ],
+          "candidate_quotes": [
+            "announced enforcement actions imposing more than $1.21 billion in penalties against Bank of America",
+            "The Financial Crimes Enforcement Network (FinCEN) assessed a $1.2 billion penalty",
+            "The OCC assessed a $750 million civil money penalty",
+            "The Office of Foreign Assets Control (OFAC) announced an $11.6 million settlement agreement"
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The copied $5 billion heading alone can sound like all of that activity went unreported. The body defines the figure by a failure to report on time and describes instances of late reporting. The summary leaves out this elaboration on the heading.",
+          "source_quotes": [
+            "Bank of America failed to timely report to FinCEN over $5 billion dollars in suspicious transactions",
+            "resulting in late reporting of limited utility to law enforcement."
+          ],
+          "candidate_quotes": [
+            "FAILURE TO REPORT OVER $5 BILLION IN SUSPICIOUS ACTIVITY TO FINCEN"
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The specific consent order reviews and lookback, and the earlier order and continuing deficiencies.",
+        "The individual sanctions programs beyond the examples given, apparent violation count, and whistleblower instructions."
+      ]
+    }
+  ]
+}

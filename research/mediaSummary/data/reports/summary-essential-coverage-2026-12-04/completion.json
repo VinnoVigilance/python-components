@@ -1,0 +1,10 @@
+{
+  "frozen_artifacts_match": true,
+  "current_module_matches_snapshot": true,
+  "all_256_integrity_audits_pass": true,
+  "all_manual_candidate_text_retained": true,
+  "report_complete": true,
+  "excel_unchanged": true,
+  "user_csv_unchanged": true,
+  "syntax_parse": true
+}

@@ -1,0 +1,17 @@
+{
+  "baseline_sha256": "cfc6f9a270c721a251d534790e1421f5295a96eea9ddd140c1551b10d041f79a",
+  "settings": [
+    {
+      "engine": "hybrid",
+      "sentences": 0,
+      "max_input_chars": 140000
+    },
+    {
+      "engine": "hybrid",
+      "sentences": 3,
+      "max_input_chars": 140000
+    }
+  ],
+  "scope": "Development comparison on existing 81 known inputs; no fresh validation claim. No source replacements, fetching or cleaning. No tests. Preserve exact spans, caps and nonempty manual text.",
+  "intended": "Support explicit final-order variants, expose unrecognized order cues, and retain or flag explicitly attributed enumerated-error context."
+}

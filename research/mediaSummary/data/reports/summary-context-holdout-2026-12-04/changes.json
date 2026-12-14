@@ -1,0 +1,61 @@
+[
+  {
+    "id": "309185",
+    "source": "INTERAKSYON",
+    "text_changed": false,
+    "before_status": "AUTO_CANDIDATE",
+    "after_status": "MANUAL_REVIEW",
+    "before_flags": [],
+    "after_flags": [
+      "QUOTATION_CONTEXT_NOT_SELECTED"
+    ],
+    "added_indices": [],
+    "removed_indices": []
+  },
+  {
+    "id": "300059",
+    "source": "PANAY_NEWS",
+    "text_changed": true,
+    "before_status": "MANUAL_REVIEW",
+    "after_status": "AUTO_CANDIDATE",
+    "before_flags": [
+      "UNBALANCED_QUOTE_EXCERPT"
+    ],
+    "after_flags": [],
+    "added_indices": [
+      17
+    ],
+    "removed_indices": []
+  },
+  {
+    "id": "211386",
+    "source": "SUPREME_COURT_PH",
+    "text_changed": false,
+    "before_status": "MANUAL_REVIEW",
+    "after_status": "MANUAL_REVIEW",
+    "before_flags": [
+      "UNBALANCED_QUOTE_EXCERPT"
+    ],
+    "after_flags": [
+      "QUOTATION_CONTEXT_NOT_SELECTED",
+      "UNBALANCED_QUOTE_EXCERPT"
+    ],
+    "added_indices": [],
+    "removed_indices": []
+  },
+  {
+    "id": "300124",
+    "source": "OMBUDSMAN_PH",
+    "text_changed": true,
+    "before_status": "AUTO_CANDIDATE",
+    "after_status": "MANUAL_REVIEW",
+    "before_flags": [],
+    "after_flags": [
+      "QUOTATION_CONTEXT_NOT_SELECTED"
+    ],
+    "added_indices": [],
+    "removed_indices": [
+      10
+    ]
+  }
+]

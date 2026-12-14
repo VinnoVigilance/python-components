@@ -1,0 +1,11 @@
+{
+  "config_sha256": "e17c8866cce9cd2c6f07f7949eb5d7062cb64eb9f03aa2a4341600fc5ff013e0",
+  "extractor_sha256": "fa0a7f961319a490c4e809065429e2b9cf57e3fe94c77305786fe637008d7876",
+  "module_sha256": "64c5b01f686883e69f8469e912baaea9f39d58198aee6ea0e459e70b91da9195",
+  "source_html_sha256": "51bba363535372b437b471c1e061a3dec931af9367d2c4a6befae18df7119c6c",
+  "scope": "One live article extraction through existing MediaSpider._extract_field; no spider startup, crawling, database access or code edits. Same V5.2.4 summarizer on supplied and re-extracted inputs.",
+  "body_words_before": 205,
+  "body_words_after": 174,
+  "selected_sentences_before": 3,
+  "selected_sentences_after": 2
+}

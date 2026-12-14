@@ -1,0 +1,82 @@
+[
+  {
+    "id": "211416",
+    "cohort": "court_cue",
+    "ruling_indices": [],
+    "multiple_blocks": false,
+    "group_selected": null,
+    "consumption_safety_cue_detected": false
+  },
+  {
+    "id": "211433",
+    "cohort": "court_cue",
+    "ruling_indices": [],
+    "multiple_blocks": false,
+    "group_selected": null,
+    "consumption_safety_cue_detected": false
+  },
+  {
+    "id": "211409",
+    "cohort": "general",
+    "ruling_indices": [],
+    "multiple_blocks": false,
+    "group_selected": null,
+    "consumption_safety_cue_detected": false
+  },
+  {
+    "id": "222457",
+    "cohort": "general",
+    "ruling_indices": [],
+    "multiple_blocks": false,
+    "group_selected": null,
+    "consumption_safety_cue_detected": false
+  },
+  {
+    "id": "300803",
+    "cohort": "general",
+    "ruling_indices": [],
+    "multiple_blocks": false,
+    "group_selected": null,
+    "consumption_safety_cue_detected": false
+  },
+  {
+    "id": "178245",
+    "cohort": "general",
+    "ruling_indices": [],
+    "multiple_blocks": false,
+    "group_selected": null,
+    "consumption_safety_cue_detected": false
+  },
+  {
+    "id": "31649",
+    "cohort": "general",
+    "ruling_indices": [],
+    "multiple_blocks": false,
+    "group_selected": null,
+    "consumption_safety_cue_detected": false
+  },
+  {
+    "id": "179189",
+    "cohort": "general",
+    "ruling_indices": [],
+    "multiple_blocks": false,
+    "group_selected": null,
+    "consumption_safety_cue_detected": false
+  },
+  {
+    "id": "300122",
+    "cohort": "general",
+    "ruling_indices": [],
+    "multiple_blocks": false,
+    "group_selected": null,
+    "consumption_safety_cue_detected": false
+  },
+  {
+    "id": "300006",
+    "cohort": "general",
+    "ruling_indices": [],
+    "multiple_blocks": false,
+    "group_selected": null,
+    "consumption_safety_cue_detected": false
+  }
+]

@@ -1,0 +1,147 @@
+{
+  "scope": "One reviewer’s qualitative judgments on eight fixed, previously unreviewed articles; no population accuracy estimate. No algorithm tuning within this evaluation.",
+  "reviews": [
+    {
+      "id": "1192",
+      "source": "DTI_PH",
+      "judgment": "NEEDS_REVIEW",
+      "reason": "Two selected percentage-change sentences begin with “This” but omit the preceding totals (40,855 permits and 27,947 complaints). A reader cannot tell what increased/decreased. The enforcement orders and 19,680 firms are retained, but do not repair those references. This is a context failure, not a demand to include every annual statistic.",
+      "automatic_status": "AUTO_CANDIDATE",
+      "automatic_flags": [],
+      "summary_words": 141
+    },
+    {
+      "id": "1100",
+      "source": "SEC_PH",
+      "judgment": "NEEDS_REVIEW",
+      "reason": "Keeps the entity-specific Ponzi characterization and SEC nonregistration/no investment authority, enough to convey the principal regulatory concern. However, an isolated recruitment-plan line, “1 slot … Php 3,500.00 pay out”, loses the preceding attribution/compensation-plan framing. Public precaution is also omitted. The defect is the unsupported presentation of a promotional fragment, not merely failure to copy every warning sentence.",
+      "automatic_status": "AUTO_CANDIDATE",
+      "automatic_flags": [],
+      "summary_words": 156
+    },
+    {
+      "id": "1278",
+      "source": "PCIJ",
+      "judgment": "NEEDS_REVIEW",
+      "reason": "Keeps the family-power framing, Binay children and a named Roxas relative, without an observed cross-person misassignment in these selected statements. It never names all five candidates and provides no comparable Santiago, Duterte or Poe coverage. Too skewed to stand alone as an overview of this five-profile article; minor relatives need not all be included.",
+      "automatic_status": "AUTO_CANDIDATE",
+      "automatic_flags": [],
+      "summary_words": 186
+    },
+    {
+      "id": "1279",
+      "source": "UK_GOV",
+      "judgment": "USABLE_LIMITED_OVERVIEW",
+      "reason": "Correctly identifies recommendations for DWP employment-programme cost-benefit analysis and the evidence-review basis; does not claim policy implementation. It omits the substantive findings (income/output, health, crime), social costs and evidence gaps. Acceptable as a short description of the paper, but weak if readers expect its findings.",
+      "automatic_status": "AUTO_CANDIDATE",
+      "automatic_flags": [],
+      "summary_words": 78
+    },
+    {
+      "id": "9720",
+      "source": "OMBUDSMAN_PH",
+      "judgment": "NEEDS_REVIEW",
+      "reason": "Retains the March 7 first-100 female/male walk-in offer correctly, but omits the distinct March 8 first-100 female offer and the Women’s Month 2024 framing. For a service announcement, the additional date/eligibility is part of the central practical information; the promotional closing selected instead is less useful.",
+      "automatic_status": "AUTO_CANDIDATE",
+      "automatic_flags": [],
+      "summary_words": 59
+    },
+    {
+      "id": "19048",
+      "source": "US_TREASURY",
+      "judgment": "USABLE_LIMITED_OVERVIEW",
+      "reason": "Preserves the current Treasury designation, principal people, prior Afghan conviction as a separate past event, and three named associates/roles. Usable for the main designation event. It omits both exchange houses and the asset-freeze/transaction-prohibition consequences; it is not a complete sanctions-entity or compliance extract. Those omissions would be material for those more demanding uses.",
+      "automatic_status": "AUTO_CANDIDATE",
+      "automatic_flags": [],
+      "summary_words": 182
+    },
+    {
+      "id": "9619",
+      "source": "INTERAKSYON",
+      "judgment": "NEEDS_REVIEW",
+      "reason": "Preserves a tentative, weak, not-peer-reviewed cross-reactivity finding, but omits the central answer that a broadly protective vaccine seemed unlikely in the near future, and the limitations/safety discussion. It does not assert established vaccine harm; the problem is failure to answer the article’s question and give its conclusion. Treat as a historical-source comparison, not current medical advice.",
+      "automatic_status": "AUTO_CANDIDATE",
+      "automatic_flags": [],
+      "summary_words": 119
+    },
+    {
+      "id": "live-gma-1011699",
+      "source": "GMA_NEWS",
+      "judgment": "NEEDS_REVIEW_ALREADY_FLAGGED",
+      "reason": "Correctly preserves the attributed discrepancy and 2023 figures, but ends midway through Duterte’s quoted explanation. Omits her explanation about bank information and later corrected entries/unbundling. The automatic unbalanced-quote flag catches one defect. Keep candidate text visible beside MANUAL_REVIEW; do not present this as a completed or verified finding of guilt.",
+      "automatic_status": "MANUAL_REVIEW",
+      "automatic_flags": [
+        "UNBALANCED_QUOTE_EXCERPT"
+      ],
+      "summary_words": 111
+    }
+  ],
+  "artifact_checks": [
+    {
+      "id": "1192",
+      "body_hash_matches": true,
+      "source_spans_match_selected_sentences": true,
+      "summary_matches_selected_sentence_join": true,
+      "nonempty_candidate": true
+    },
+    {
+      "id": "1100",
+      "body_hash_matches": true,
+      "source_spans_match_selected_sentences": true,
+      "summary_matches_selected_sentence_join": true,
+      "nonempty_candidate": true
+    },
+    {
+      "id": "1278",
+      "body_hash_matches": true,
+      "source_spans_match_selected_sentences": true,
+      "summary_matches_selected_sentence_join": true,
+      "nonempty_candidate": true
+    },
+    {
+      "id": "1279",
+      "body_hash_matches": true,
+      "source_spans_match_selected_sentences": true,
+      "summary_matches_selected_sentence_join": true,
+      "nonempty_candidate": true
+    },
+    {
+      "id": "9720",
+      "body_hash_matches": true,
+      "source_spans_match_selected_sentences": true,
+      "summary_matches_selected_sentence_join": true,
+      "nonempty_candidate": true
+    },
+    {
+      "id": "19048",
+      "body_hash_matches": true,
+      "source_spans_match_selected_sentences": true,
+      "summary_matches_selected_sentence_join": true,
+      "nonempty_candidate": true
+    },
+    {
+      "id": "9619",
+      "body_hash_matches": true,
+      "source_spans_match_selected_sentences": true,
+      "summary_matches_selected_sentence_join": true,
+      "nonempty_candidate": true
+    },
+    {
+      "id": "live-gma-1011699",
+      "body_hash_matches": true,
+      "source_spans_match_selected_sentences": true,
+      "summary_matches_selected_sentence_join": true,
+      "nonempty_candidate": true
+    }
+  ],
+  "gma_extraction_audit": {
+    "related_widgets_found": 1,
+    "exact_widget_texts_removed": [
+      "Other Stories Escudero: VP Sara filed amended SALN after marking of evidence in impeachment trial Sara Duterte decries 'pattern of persecution' vs. some senators to secure her conviction Sara Duterte, itinangging may kaugnayan siya sa Cale88 at iba pang firm na may kinalaman sa kaniyang asawa"
+    ],
+    "old_body_without_widgets_equals_new_body": true,
+    "old_words": 337,
+    "new_words": 291
+  },
+  "total_summarization_seconds": 0.06508219987154007
+}

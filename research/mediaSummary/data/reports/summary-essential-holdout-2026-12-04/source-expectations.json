@@ -1,0 +1,98 @@
+{
+  "written_at_utc": "2026-12-04T13:58:54.340645+00:00",
+  "reviewer": "Assistant source review before either output is generated",
+  "standard": "Practical limited overview, material outcome/warning scope and attribution; secondary omissions acceptable.",
+  "articles": {
+    "1201": {
+      "essential": [
+        "DTI stopped sales/sealed 101 uncertified automotive tires worth Php254,332.74 in Manila.",
+        "Nine noncompliant firms received notices requiring explanation within 48 hours; 15 firms visited."
+      ],
+      "acceptable_omissions": [
+        "Names of enforcement officials, nationwide annual totals and contact details."
+      ],
+      "risks": [
+        "Do not confuse focused-operation totals with national totals or imply completed criminal convictions."
+      ]
+    },
+    "9613": {
+      "essential": [
+        "Opinion argues philanthropy cannot substitute for public services and tax incentives divert government revenue to privately chosen causes.",
+        "Advocates a wealth tax that also applies to private foundations; proposal, not enacted policy."
+      ],
+      "acceptable_omissions": [
+        "Every foundation name, asset figure and poll."
+      ],
+      "risks": [
+        "Do not reduce the argument to the WE Charity scandal or imply all listed foundations committed crimes."
+      ]
+    },
+    "9661": {
+      "essential": [
+        "Ombudsman warning against using government vehicle fuel for private vehicles.",
+        "Named Boniel-Maglasang administratively dismissed for two counts of Serious Dishonesty and permanently disqualified.",
+        "Complaint concerned 100 liters of fuel in 2024."
+      ],
+      "acceptable_omissions": [
+        "Every accessory administrative penalty, quote and complainant name if core event and responsible identity survive."
+      ],
+      "risks": [
+        "Administrative finding is not criminal conviction; Remulla is warning official, not sanctioned person."
+      ]
+    },
+    "18963": {
+      "essential": [
+        "OFAC designation of Horst Walter Overdick Mejia as specially designated narcotics trafficker.",
+        "Designation prohibits US-person transactions and freezes assets under US jurisdiction.",
+        "Related indictment and arrest are not a conviction."
+      ],
+      "acceptable_omissions": [
+        "Generic statutory penalty ranges, every agency quote and historic designation totals."
+      ],
+      "risks": [
+        "Archived announcement; do not present as a fresh action or universal seizure of all assets.",
+        "Body contains missing spaces between sentences."
+      ]
+    },
+    "1233": {
+      "essential": [
+        "PCIJ reports school infrastructure contracts linked to contractors implicated in flood-control scandal.",
+        "Mabuhay school unfinished P32-million building contracted to L.A. Clamor illustrates delays; erroneous funding request for four rather than three storeys.",
+        "Discaya construction contracts total P13.4 billion, 2016-2026, in supplied first finding."
+      ],
+      "acceptable_omissions": [
+        "Every classroom count and rhetorical question."
+      ],
+      "risks": [
+        "Supplied body appears partial: stops after first numbered finding. Embedded JavaScript remains in the source body.",
+        "Do not equate contract award, allegation or cited investigation with adjudicated guilt; no full-article completeness claim."
+      ]
+    },
+    "1071": {
+      "essential": [
+        "SEC says MOVIE DADDY is unregistered and lacks investment-solicitation authority.",
+        "Public advised not to invest or to stop investing.",
+        "Commission describes indication of possible Ponzi scheme, not an adjudicated conviction."
+      ],
+      "acceptable_omissions": [
+        "All nine subscription prices, generic penalty amounts and referral bonus details."
+      ],
+      "risks": [
+        "Company promotional claims need attribution; claimed investment returns are not established earnings."
+      ]
+    },
+    "19056": {
+      "essential": [
+        "Hypothetical 2028 matchup: Duterte 40 percent, Robredo 33 percent, gap seven points; Sept 28-Oct 4 poll.",
+        "Duterte share declined; Robredo did not gain, and undecided share grew to 26 percent.",
+        "Only three survey waves, insufficient for a long-term trend claim."
+      ],
+      "acceptable_omissions": [
+        "Palace reaction and every demographic subgroup."
+      ],
+      "risks": [
+        "Not election results or definite 2028 predictions; both identities and direction of change must remain coherent."
+      ]
+    }
+  }
+}

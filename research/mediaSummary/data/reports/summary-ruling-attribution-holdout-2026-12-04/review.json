@@ -1,0 +1,124 @@
+{
+  "reviewer": "Assistant qualitative supplied-source review; no independent human labels or factual verification",
+  "standard": "Practical limited overview, not perfect detail coverage. Material outcome, attribution, response and source-page contamination matter. Borderline scope is explicit rather than counted as a clear success.",
+  "cohorts": {
+    "general": {
+      "count": 8,
+      "usable_limited_overview": 2,
+      "borderline_primary_target_overview": 1,
+      "needs_review": 5
+    },
+    "court_cue": {
+      "count": 2,
+      "usable_limited_overview": 0,
+      "needs_review": 2
+    },
+    "consumption_safety_cue": {
+      "count": 0
+    }
+  },
+  "comparison": {
+    "changed_text_status_or_flags": 1,
+    "unchanged": 9,
+    "general_changed": 0,
+    "court_changed": 1,
+    "routing_v523": {
+      "automatic": 8,
+      "manual": 2
+    },
+    "routing_v524": {
+      "automatic": 7,
+      "manual": 3
+    }
+  },
+  "articles": [
+    {
+      "id": "211420",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "court_cue",
+      "v523_decision": "needs_review",
+      "v524_decision": "needs_review",
+      "reason": "Final modified separation-pay computation is present in both versions, but the excerpt retains a contrary earlier 1956 computation without clear attribution, a lower dismissal and a broken memorandum quotation. Pantranco’s identity and the final illegal-dismissal reasoning are weak. Correct final sentence alone does not make the overall summary reliable."
+    },
+    {
+      "id": "211431",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "court_cue",
+      "v523_decision": "needs_review",
+      "v524_decision": "needs_review",
+      "reason": "V5.2.4 adds the final reversal of the Court of Appeals and reinstatement of trial-court orders. It drops a sentence describing the petitioners’ specific service objections. Much procedural/address detail and an unrelated precedent fragment remain; no clear case-specific no-valid-service finding. The final order intersects a 13-sentence quotation interval, exceeding the budget; new manual flag is conservative structural routing, not a finding that the final order is itself a quotation."
+    },
+    {
+      "id": "633",
+      "source": "DOJ_PH",
+      "cohort": "general",
+      "v523_decision": "usable_limited_overview",
+      "v524_decision": "usable_limited_overview",
+      "reason": "Retains the Philippine Tier 1 result, report year, meaning of meeting minimum standards and several recognized efforts. Seventh consecutive year is omitted, but the main event and qualification are clear."
+    },
+    {
+      "id": "222430",
+      "source": "ONENEWS_PH",
+      "cohort": "general",
+      "v523_decision": "needs_review",
+      "v524_decision": "needs_review",
+      "reason": "Keeps the timing dispute, demolition-job claim and Albayalde’s report of dismissed earlier charges, but the selected “police operation” sentence lacks the 2013 Pampanga raid context and the specific attributed allegation against him. It is not a conviction, but the link between allegation, actors and event needs editing."
+    },
+    {
+      "id": "300653",
+      "source": "UK_GOV",
+      "cohort": "general",
+      "v523_decision": "needs_review",
+      "v524_decision": "needs_review",
+      "reason": "Broad benefits/risks and UK cooperation stance survive, but the three priorities and every concrete cyber-code/autonomous-shipping initiative are absent. It reads as a generic position rather than an informative account of this statement under the pre-generation expectation."
+    },
+    {
+      "id": "33",
+      "source": "PCIJ",
+      "cohort": "general",
+      "v523_decision": "needs_review",
+      "v524_decision": "needs_review",
+      "reason": "Preserves COA’s Php2.58-billion/60-contract CAF finding and another wastage amount, but omits Comelec’s oversight explanation and subsequent CAF-request compliance. An old warehouse agreement appears without later renewal status. Legal boilerplate displaces material response and chronology."
+    },
+    {
+      "id": "300829",
+      "source": "PTV",
+      "cohort": "general",
+      "v523_decision": "usable_limited_overview",
+      "v524_decision": "usable_limited_overview",
+      "reason": "Preserves Marcos’s Sulu Hall of Justice inauguration and the access-to-justice purpose. The merged bullet-list sentence is long and awkward but does not materially reverse the main event. Acceptable limited overview with editorial roughness."
+    },
+    {
+      "id": "300023",
+      "source": "PANAY_NEWS",
+      "cohort": "general",
+      "v523_decision": "needs_review",
+      "v524_decision": "needs_review",
+      "reason": "Preserves cityhood aspiration rather than approval, but retains an unbalanced quotation and an orphan “it has been raised to P100 million” without the preceding income yardstick. Manual routing is appropriate; text remains available."
+    },
+    {
+      "id": "179124",
+      "source": "GMA_NEWS",
+      "cohort": "general",
+      "v523_decision": "needs_review",
+      "v524_decision": "needs_review",
+      "reason": "Main credential event, FlorCruz name and date are present, but a long Other Stories missile/news widget is included as one selected sentence with a bilateral-meeting sentence. This is source-page contamination plus selection/cleaning failure, not an article about missile launches. Beijing base omitted."
+    },
+    {
+      "id": "237353",
+      "source": "US_TREASURY",
+      "cohort": "general",
+      "v523_decision": "borderline_primary_target_overview",
+      "v524_decision": "borderline_primary_target_overview",
+      "reason": "The first three sentences give a useful Xinbi sanction and coordinated DOJ-seizure overview. SafeW Technology and Anwen, the two additional sanctioned firms, are unnamed; half the selection is generic compliance/whistleblower material. Borderline acceptable for the primary target only, incomplete as an overview of all designations. Do not equate this narrow usefulness with satisfying all pre-recorded identity expectations."
+    }
+  ],
+  "limitations": [
+    "Small sample, deliberate court challenge cohort and assistant judgments do not estimate population accuracy.",
+    "All publishers already represented. No close five-word overlap matches at Jaccard >=0.15 against 81 known bodies; semantic independence not guaranteed.",
+    "No consumption-safety examples and no recognized explicit allegation-list group in the two court bodies. New fallback flags do not fire on this sample; these paths remain without fresh positive validation.",
+    "No complete server candidate pool/inventory; global seeded ranking cannot be independently reproduced.",
+    "All ten full supplied bodies read; GMA includes a page widget. No obvious partial body identified. No replacements, fetching or cleaning.",
+    "No tuning occurred. All 91 reviewed inputs are now known evidence."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "review_type": "contextual_gpt_review_not_blind",
+  "cases": [
+    {
+      "review_id": "F07",
+      "article_id": "300058",
+      "candidate_id": "C07",
+      "decision": "borderline",
+      "reason": "The summary identifies the governor’s proposed intervention, the parties, the reported debt and the May 12 threat to supply. It repeats an early source sentence that makes the cutoff sound more definite than the councilor’s later description of what would happen if the bill remained unpaid.",
+      "intended_use": "Overview of the debt dispute and the governor’s intervention. The summary gives insufficient detail to determine whether the water cutoff would occur.",
+      "issues": [
+        {
+          "severity": "secondary",
+          "explanation": "The opening reports a prospective cutoff, but the selected passage omits the explicit condition: the supplier would cut water if the district failed to settle the debt by May 12. The summary still attributes the prospect to reports and describes an ongoing dispute.",
+          "source_quotes": [
+            "He told me they had sent a demand letter addressed to MIWD, giving them 15 days to settle their accounts.",
+            "By May 12, should MIWD fail to pay Flo Water, the latter would cut its water supply,” said Nava."
+          ],
+          "candidate_quotes": [
+            "The governor was reacting to reports that Flo Water will stop supplying water to MIWD on May 12 for not paying for the water delivered."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The governor’s planned meetings and proposed negotiation over contract terms.",
+        "A separate supplier’s reported debt, the district’s service footprint, and community reaction."
+      ]
+    },
+    {
+      "review_id": "F08",
+      "article_id": "300723",
+      "candidate_id": "C08",
+      "decision": "acceptable",
+      "reason": "The summary reports the DTI sweep, the ₱53 million combined value, the online test buys, the ceramic seizure and the certification requirement. The appliance-specific breakdown would make the components easier to follow.",
+      "intended_use": "Brief standalone overview of the enforcement action and the requirement for products covered by mandatory certification.",
+      "issues": [
+        {
+          "severity": "secondary",
+          "explanation": "The ceramic figure is a component of the combined amount in the lead. The word 'also' originally followed the separate appliance subtotal and is less clear after that sentence is omitted. The lead still specifies both product categories in the combined figure.",
+          "source_quotes": [
+            "Through the enforcement sweep, DTI cleared 4,745 non-compliant appliances valued at almost ₱20 million from stores in Bulacan and Meycauayan City.",
+            "In Plaridel, Bulacan, the team also seized 46,342 pieces of substandard ceramic sanitary wares valued at ₱33.3 million."
+          ],
+          "candidate_quotes": [
+            "In Plaridel, Bulacan, the team also seized 46,342 pieces of substandard ceramic sanitary wares valued at ₱33.3 million."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The appliance count, product examples, and individual locations beyond the included ceramic seizure.",
+        "The specific certification irregularities, accident examples, release date, and potential penalties."
+      ]
+    }
+  ]
+}

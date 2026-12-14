@@ -1,0 +1,82 @@
+[
+  {
+    "id": "179124",
+    "body_hash_matches": true,
+    "complete_body_at_end_of_prompt": true,
+    "prompt_hash_matches": true,
+    "response_matches_candidate": true,
+    "completed_stop": true,
+    "no_reported_context_pressure": true,
+    "within_requested_word_ceiling": true
+  },
+  {
+    "id": "633",
+    "body_hash_matches": true,
+    "complete_body_at_end_of_prompt": true,
+    "prompt_hash_matches": true,
+    "response_matches_candidate": true,
+    "completed_stop": true,
+    "no_reported_context_pressure": true,
+    "within_requested_word_ceiling": true
+  },
+  {
+    "id": "222430",
+    "body_hash_matches": true,
+    "complete_body_at_end_of_prompt": true,
+    "prompt_hash_matches": true,
+    "response_matches_candidate": true,
+    "completed_stop": true,
+    "no_reported_context_pressure": true,
+    "within_requested_word_ceiling": true
+  },
+  {
+    "id": "33",
+    "body_hash_matches": true,
+    "complete_body_at_end_of_prompt": true,
+    "prompt_hash_matches": true,
+    "response_matches_candidate": true,
+    "completed_stop": true,
+    "no_reported_context_pressure": true,
+    "within_requested_word_ceiling": true
+  },
+  {
+    "id": "211420",
+    "body_hash_matches": true,
+    "complete_body_at_end_of_prompt": true,
+    "prompt_hash_matches": true,
+    "response_matches_candidate": true,
+    "completed_stop": true,
+    "no_reported_context_pressure": true,
+    "within_requested_word_ceiling": true
+  },
+  {
+    "id": "32",
+    "body_hash_matches": true,
+    "complete_body_at_end_of_prompt": true,
+    "prompt_hash_matches": true,
+    "response_matches_candidate": true,
+    "completed_stop": true,
+    "no_reported_context_pressure": true,
+    "within_requested_word_ceiling": true
+  },
+  {
+    "id": "309191",
+    "body_hash_matches": true,
+    "complete_body_at_end_of_prompt": true,
+    "prompt_hash_matches": true,
+    "response_matches_candidate": true,
+    "completed_stop": true,
+    "no_reported_context_pressure": true,
+    "within_requested_word_ceiling": true
+  },
+  {
+    "id": "31076",
+    "body_hash_matches": true,
+    "complete_body_at_end_of_prompt": true,
+    "prompt_hash_matches": true,
+    "response_matches_candidate": true,
+    "completed_stop": true,
+    "no_reported_context_pressure": true,
+    "within_requested_word_ceiling": true
+  }
+]

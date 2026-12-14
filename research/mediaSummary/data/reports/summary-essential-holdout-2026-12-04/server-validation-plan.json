@@ -1,0 +1,11 @@
+{
+  "frozen_at_utc": "2026-12-04T14:00:15.759249+00:00",
+  "seed": "2026-12-04-v523-server-1",
+  "sql_sha256": "215dfdc55303f264228952fd6cd5de966b17c3257cec03f38be762fdf67254cb",
+  "exclusion_scope": "All original historic exclusions plus 64 development articles and seven fresh local articles, now 71 reviewed inputs.",
+  "reason": "Local configured database supplies no eligible additional court/safety rows and is not confirmed identical to expanded user server.",
+  "source_scope": "All lookup sources on user server; newest 100 eligible-frame current records per source.",
+  "maximum_rows": 12,
+  "protocol": "Same eligibility, separate general/cue reporting, source expectations before outputs, frozen V5.2.2/V5.2.3 and no tuning as validation-plan.json.",
+  "availability": "Return whatever query selects; no manual replacement. If no supported cue articles are present, targeted validation remains unavailable."
+}

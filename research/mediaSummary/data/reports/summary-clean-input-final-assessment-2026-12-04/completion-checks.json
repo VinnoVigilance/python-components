@@ -1,0 +1,26 @@
+{
+  "total_summary_outputs": 293,
+  "checked_outputs": 293,
+  "worker_comparisons_passed": 194,
+  "manual_candidates_nonempty": 18,
+  "routing_counts_not_quality_counts": true,
+  "html_articles": 97,
+  "html_primary_texts_exact": true,
+  "qualitative_counts": {
+    "usable_limited_overview": 6,
+    "borderline": 2,
+    "needs_review": 8
+  },
+  "automatic_needs_review_in_detailed_sample": [
+    "222430",
+    "300653",
+    "33",
+    "309191"
+  ],
+  "model_hash_unchanged": true,
+  "workbook_hash_unchanged": true,
+  "original_corpus_copy_sha256": "1d073781a1f22ba8c2e1643878095411c4722356d424424e89d9462209a3b1a2",
+  "baseline_corpus_sha256": "1d073781a1f22ba8c2e1643878095411c4722356d424424e89d9462209a3b1a2",
+  "report_whitespace_check": true,
+  "scope": "Model evaluation/artifact integrity only; no unit/integration suite, DB write or deployment."
+}

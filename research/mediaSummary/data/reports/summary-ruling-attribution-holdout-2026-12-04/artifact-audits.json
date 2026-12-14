@@ -1,0 +1,202 @@
+[
+  {
+    "id": "211420",
+    "version": "5.2.3",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "211431",
+    "version": "5.2.3",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "633",
+    "version": "5.2.3",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "222430",
+    "version": "5.2.3",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300653",
+    "version": "5.2.3",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "33",
+    "version": "5.2.3",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300829",
+    "version": "5.2.3",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300023",
+    "version": "5.2.3",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "179124",
+    "version": "5.2.3",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "237353",
+    "version": "5.2.3",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "211420",
+    "version": "5.2.4",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "211431",
+    "version": "5.2.4",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "633",
+    "version": "5.2.4",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "222430",
+    "version": "5.2.4",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300653",
+    "version": "5.2.4",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "33",
+    "version": "5.2.4",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300829",
+    "version": "5.2.4",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300023",
+    "version": "5.2.4",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "179124",
+    "version": "5.2.4",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "237353",
+    "version": "5.2.4",
+    "body_hash": true,
+    "spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  }
+]

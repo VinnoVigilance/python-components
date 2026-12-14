@@ -1,0 +1,17 @@
+{
+  "id": "222430",
+  "summary": "Baguio City Mayor Benjamin Magalong is questioning Philippine National Police (PNP) Chief Gen. Oscar Albayalde's timing regarding allegations of drug trafficking links, accusing him of protecting \"ninja cops\" who allegedly pilfered drugs and released a suspect after paying P50 million in 2013. Maglong claimed Albayalde coddled officers involved in recycling shabu, despite internal probes indicating over 200 kilos were seized while only 38 were declared. Albayalde denied receiving illicit gifts like sport utility vehicles, insisting he used only a pick-up truck.\n\nMagalong's accusations stem from a Senate Blue Ribbon Committee hearing investigating prisoner releases based on good conduct time allowances. While Magalong led the probe, Albayalde argues that CIDG Chief Benjamin Magalong had the power to clear drug issues but did not act for six years. President Duterte has ordered a separate Department of Interior and Local Government probe into Albayalde after the Senate concludes its inquiry.\n\nAlbayalde faces retirement on November 8, lamenting that Magalong lacked authority to address \"scalawags in uniform.\" Conversely, PNP sources suggest Albayalde is facing a \"demolition job\" due to plans to extend his term, linking him with former President Gloria Macapagal-Arroyo and Senator Panfilo Lacson. Albayalde remains ready to be relieved of his post, viewing himself as expendable while hoping his tenure marks a turning point for public trust in the police force.",
+  "words": 219,
+  "wall_seconds": 99.67344679997768,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 1.6914901733398438,
+    "commit_available_gib": 13.17374038696289
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 1499,
+  "eval_count": 310,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

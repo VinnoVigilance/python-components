@@ -1,0 +1,39 @@
+{
+  "id": "32493",
+  "wall_seconds": 24.979970199987292,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 2.6151351928710938,
+    "commit_available_gib": 18.24074935913086
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 782,
+  "eval_count": 15,
+  "valid_schema_and_ids": true,
+  "selected_fields": {
+    "selected_ids": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ]
+  },
+  "selected_ids": [
+    0,
+    2,
+    3,
+    5,
+    7
+  ],
+  "within_eight_id_budget": true,
+  "selected_words": 178,
+  "source_passages": [
+    "The National Bureau of Investigation (NBI) today announced the arrest of three (3) individuals by the NBI- Western Mindanao Regional Office (NBI-WEMRO) in Zamboanga City for Large Scale Estafa.",
+    "Director Distor said that the operation was a product of an investigation and case build-up after a complaint was lodge before the NBI-WEMRO alleging that the above named subjects are using the name of NWORLD CORPORATION (NWORLD) and ALPHANETWORLD CORPORATION (ALPHANET) in their swindling activities.",
+    "The complaint alleged that NWORLD and ALPHANET are engaged in recruitment by convincing and promising their victims/applicants a return of 15 to 20 percent income, Php20,000.00 worth of beauty products and Php 100,000.00 worth of insurance in exchange of their Php 10,000.00 investment but in truth, no such thing exists.",
+    "Verification from the Security and Exchange Commission disclosed that NWORLD and ALPHANET is registered in their system but is not authorized to engaged in pooling of investment.",
+    "Thus, on February 7, 2021, NBI-WEMRO operatives launched an entrapment operation, which led in the arrest of the subjects at Shell Gasoline Station, Governor Camins, Zamboanga City."
+  ],
+  "extract": "The National Bureau of Investigation (NBI) today announced the arrest of three (3) individuals by the NBI- Western Mindanao Regional Office (NBI-WEMRO) in Zamboanga City for Large Scale Estafa. Director Distor said that the operation was a product of an investigation and case build-up after a complaint was lodge before the NBI-WEMRO alleging that the above named subjects are using the name of NWORLD CORPORATION (NWORLD) and ALPHANETWORLD CORPORATION (ALPHANET) in their swindling activities. The complaint alleged that NWORLD and ALPHANET are engaged in recruitment by convincing and promising their victims/applicants a return of 15 to 20 percent income, Php20,000.00 worth of beauty products and Php 100,000.00 worth of insurance in exchange of their Php 10,000.00 investment but in truth, no such thing exists. Verification from the Security and Exchange Commission disclosed that NWORLD and ALPHANET is registered in their system but is not authorized to engaged in pooling of investment. Thus, on February 7, 2021, NBI-WEMRO operatives launched an entrapment operation, which led in the arrest of the subjects at Shell Gasoline Station, Governor Camins, Zamboanga City."
+}

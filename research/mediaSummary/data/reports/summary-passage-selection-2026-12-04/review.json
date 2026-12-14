@@ -1,0 +1,410 @@
+[
+  {
+    "id": "32493",
+    "verdict": "Usable; verbose",
+    "review": "Retains all three arrested suspects, complaint attribution, investment representations and authorization finding. Extra seizure inventory adds little. V5.2 already preserved the important content.",
+    "v52_status": "AUTO_CANDIDATE",
+    "v52_words": 174,
+    "selection": {
+      "id": "32493",
+      "wall_seconds": 37.570670099928975,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 1.8441009521484375,
+        "commit_available_gib": 17.78026580810547
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 952,
+      "eval_count": 62,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "identity_context_ids": [
+          1,
+          2,
+          3
+        ],
+        "main_event_ids": [
+          0,
+          7
+        ],
+        "latest_outcome_ids": [
+          0
+        ],
+        "material_qualification_ids": [
+          5,
+          8
+        ]
+      },
+      "selected_ids": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 241,
+      "source_passages": [
+        "The National Bureau of Investigation (NBI) today announced the arrest of three (3) individuals by the NBI- Western Mindanao Regional Office (NBI-WEMRO) in Zamboanga City for Large Scale Estafa.",
+        "NBI Officer-In-Charge (OIC) Director Eric B. Distor identified the subjects as FRANCIS ARTHUR DALGUNTAS, REHAN TAMORADA y SULAYMAN, and FARHA SALI y BILLY.",
+        "Director Distor said that the operation was a product of an investigation and case build-up after a complaint was lodge before the NBI-WEMRO alleging that the above named subjects are using the name of NWORLD CORPORATION (NWORLD) and ALPHANETWORLD CORPORATION (ALPHANET) in their swindling activities.",
+        "The complaint alleged that NWORLD and ALPHANET are engaged in recruitment by convincing and promising their victims/applicants a return of 15 to 20 percent income, Php20,000.00 worth of beauty products and Php 100,000.00 worth of insurance in exchange of their Php 10,000.00 investment but in truth, no such thing exists.",
+        "Verification from the Security and Exchange Commission disclosed that NWORLD and ALPHANET is registered in their system but is not authorized to engaged in pooling of investment.",
+        "Thus, on February 7, 2021, NBI-WEMRO operatives launched an entrapment operation, which led in the arrest of the subjects at Shell Gasoline Station, Governor Camins, Zamboanga City.",
+        "The operatives were able to seize from the subjects their identification cards, 2 pieces Php500.00 bills and 18 pieces Php 500.00 boodle money, one (1) cellular phone, various documents of quit-claim and Distributors Application Form, and one (1) Huawei tablet."
+      ],
+      "extract": "The National Bureau of Investigation (NBI) today announced the arrest of three (3) individuals by the NBI- Western Mindanao Regional Office (NBI-WEMRO) in Zamboanga City for Large Scale Estafa. NBI Officer-In-Charge (OIC) Director Eric B. Distor identified the subjects as FRANCIS ARTHUR DALGUNTAS, REHAN TAMORADA y SULAYMAN, and FARHA SALI y BILLY. Director Distor said that the operation was a product of an investigation and case build-up after a complaint was lodge before the NBI-WEMRO alleging that the above named subjects are using the name of NWORLD CORPORATION (NWORLD) and ALPHANETWORLD CORPORATION (ALPHANET) in their swindling activities. The complaint alleged that NWORLD and ALPHANET are engaged in recruitment by convincing and promising their victims/applicants a return of 15 to 20 percent income, Php20,000.00 worth of beauty products and Php 100,000.00 worth of insurance in exchange of their Php 10,000.00 investment but in truth, no such thing exists. Verification from the Security and Exchange Commission disclosed that NWORLD and ALPHANET is registered in their system but is not authorized to engaged in pooling of investment. Thus, on February 7, 2021, NBI-WEMRO operatives launched an entrapment operation, which led in the arrest of the subjects at Shell Gasoline Station, Governor Camins, Zamboanga City. The operatives were able to seize from the subjects their identification cards, 2 pieces Php500.00 bills and 18 pieces Php 500.00 boodle money, one (1) cellular phone, various documents of quit-claim and Distributors Application Form, and one (1) Huawei tablet."
+    },
+    "revision": null
+  },
+  {
+    "id": "28651",
+    "verdict": "Usable; improves identity",
+    "review": "Names Genesis Oquendo and distinguishes his death, attributed to the police account, from the four other people arrested. Weapon inventory omitted without changing the central outcome. V5.2 omitted the killed subject name.",
+    "v52_status": "AUTO_CANDIDATE",
+    "v52_words": 148,
+    "selection": {
+      "id": "28651",
+      "wall_seconds": 27.862537099979818,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 1.7278594970703125,
+        "commit_available_gib": 17.673187255859375
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 1010,
+      "eval_count": 34,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "identity_context_ids": [
+          2,
+          3,
+          4
+        ],
+        "main_event_ids": [
+          0,
+          5
+        ],
+        "latest_outcome_ids": [
+          5
+        ],
+        "material_qualification_ids": [
+          6
+        ]
+      },
+      "selected_ids": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 191,
+      "source_passages": [
+        "CAMP OLIVAS, Pampanga — The most wanted person in Samar was killed in a shootout with the police in Tarlac City on Monday.",
+        "Amador V. Corpus, director of the Police Regional Office 3 (PRO3), on Tuesday said that Genesis Oquendo, a native of Calbayog City, Samar and a resident of Barangay San Vicente, Tarlac City, was killed in a firefight with joint operatives of Tarlac City Police and Intelligence Branch and Samar Police Provincial Office.",
+        "The suspect was the leader of Oquedo Group that was engaged in gun-for-hire activities.",
+        "Corpus said that Oquendo opened fire on the operating team that was about to serve him the warrant of arrest for three counts of murder issued by Judge Ernesto L. Penaflor of Regional Trial Court Branch 32 in Calbayog City, Samar.",
+        "“A firefight ensued that resulted in the suspect’s death while his cohorts who were caught in the house adjacent to said apartment were arrested,” he said.",
+        "Those arrested were identified as William Remon, 53, of Barangay Paulog, Ligao, Albay; Gerome Vasquez, 43, and Victor Vasquez, 40, both of Barangay Banao; Henry Palmores, 48, of Barangay San Francisco, all in Guinobatan, Albay."
+      ],
+      "extract": "CAMP OLIVAS, Pampanga — The most wanted person in Samar was killed in a shootout with the police in Tarlac City on Monday. Amador V. Corpus, director of the Police Regional Office 3 (PRO3), on Tuesday said that Genesis Oquendo, a native of Calbayog City, Samar and a resident of Barangay San Vicente, Tarlac City, was killed in a firefight with joint operatives of Tarlac City Police and Intelligence Branch and Samar Police Provincial Office. The suspect was the leader of Oquedo Group that was engaged in gun-for-hire activities. Corpus said that Oquendo opened fire on the operating team that was about to serve him the warrant of arrest for three counts of murder issued by Judge Ernesto L. Penaflor of Regional Trial Court Branch 32 in Calbayog City, Samar. “A firefight ensued that resulted in the suspect’s death while his cohorts who were caught in the house adjacent to said apartment were arrested,” he said. Those arrested were identified as William Remon, 53, of Barangay Paulog, Ligao, Albay; Gerome Vasquez, 43, and Victor Vasquez, 40, both of Barangay Banao; Henry Palmores, 48, of Barangay San Francisco, all in Guinobatan, Albay."
+    },
+    "revision": null
+  },
+  {
+    "id": "31076",
+    "verdict": "Needs correction",
+    "review": "Despite selecting 12 passages and 464 words, omits the explicit do-not-invest/stop-investing warning and the separate finding of no corporate/partnership registration. Retains the Ponzi characterization. V5.2 retains these key findings and warning more directly.",
+    "v52_status": "AUTO_CANDIDATE",
+    "v52_words": 193,
+    "selection": {
+      "id": "31076",
+      "wall_seconds": 63.96731340000406,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 2.260467529296875,
+        "commit_available_gib": 17.530406951904297
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 2020,
+      "eval_count": 110,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "identity_context_ids": [
+          0,
+          1,
+          2
+        ],
+        "main_event_ids": [
+          4,
+          5,
+          6
+        ],
+        "latest_outcome_ids": [
+          8,
+          9,
+          13
+        ],
+        "material_qualification_ids": [
+          10,
+          11,
+          12
+        ]
+      },
+      "selected_ids": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "within_eight_id_budget": false,
+      "selected_words": 464,
+      "source_passages": [
+        "ENFORCEMENT AND INVESTOR PROTECTION DEPARTMENT SEC ADVISORY This is to inform the public that “MOCA FARM/MOCA FARM DAIRY INC.” is NOT AUTHORIZED TO SOLICIT INVESTMENTS FROM THE PUBLIC.",
+        "Based on reports and information gathered by the Commission, individuals or groups of persons claiming to represent and operating using the name “MOCA FARM/MOCA FARM DAIRY INC.”, are enticing the public, through social media to invest in “MOCA FARM/MOCA FARM DAIRY INC.”.",
+        "As posted in its website (https://mocafarm.co/about/) MOCA FARM/MOCA FARM DAIRY INC., claims that it specializes in producing high-quality dairy products from a family-owned and operated agricultural operations.",
+        "Interested investors will be asked to register through the link: https://mocafarm.shop/register/?m=604 after which they may then begin to choose from any of the following (7) products as shown below: The investor can earn Php100.00 after five (5) days or up to Php51,600.00 after One Hundred Twenty Days (120).",
+        "An investor can earn Php50.00 if they can recruit a first-generation user, 7% of product value and 7% of daily income, plus another 4% dividend of the daily income of two generations of users.",
+        "In this regard, the public is made aware that an “investment contract” which is a kind of security, exists when there is an investment or placement of money in a common enterprise with a reasonable expectation of profits to be derived from the efforts of others which is prominent in the scheme of MOCA FARM/MOCA FARM DAIRY INC. As such, the Securities Regulation Code (SRC) requires that said offer and/or sale of securities must be duly registered with the Commission and that the concerned entity and/or its agents should have the appropriate registration and/or license to sell such securities to the public.",
+        "The transactions entered by MOCA FARM/MOCA FARM DAIRY INC. through their online trading platform are considered “investment contracts” and must be registered with the Commission.",
+        "The elements are all present as there is an investment of money into the common enterprise known as MOCA FARM/MOCA FARM DAIRY INC. with the expectation of profits depending on the amount of money invested.",
+        "The profits are also realized without any action from the investor other than to invest their money in MOCA FARM/MOCA FARM DAIRY INC.",
+        "Furthermore, the investment scheme of MOCA FARM/MOCA FARM DAIRY INC. has the characteristics of a “Ponzi Scheme”, promising exorbitant rates of return with little to no risk at all to the investors as exemplified in the case People of the Philippines vs. Palmy Tibayan and Rico Z. Puerto (G.R. Nos. 209655-60, 14 January 2015).",
+        "The offering and selling of investment contracts using the “Ponzi Scheme”, which is fraudulent and unsustainable, is NOT a registerable security.",
+        "The Commission will not issue a License to offer or Sell Securities to the public, to persons or entities engaged in such business or scheme."
+      ],
+      "extract": "ENFORCEMENT AND INVESTOR PROTECTION DEPARTMENT SEC ADVISORY This is to inform the public that “MOCA FARM/MOCA FARM DAIRY INC.” is NOT AUTHORIZED TO SOLICIT INVESTMENTS FROM THE PUBLIC. Based on reports and information gathered by the Commission, individuals or groups of persons claiming to represent and operating using the name “MOCA FARM/MOCA FARM DAIRY INC.”, are enticing the public, through social media to invest in “MOCA FARM/MOCA FARM DAIRY INC.”. As posted in its website (https://mocafarm.co/about/) MOCA FARM/MOCA FARM DAIRY INC., claims that it specializes in producing high-quality dairy products from a family-owned and operated agricultural operations. Interested investors will be asked to register through the link: https://mocafarm.shop/register/?m=604 after which they may then begin to choose from any of the following (7) products as shown below: The investor can earn Php100.00 after five (5) days or up to Php51,600.00 after One Hundred Twenty Days (120). An investor can earn Php50.00 if they can recruit a first-generation user, 7% of product value and 7% of daily income, plus another 4% dividend of the daily income of two generations of users. In this regard, the public is made aware that an “investment contract” which is a kind of security, exists when there is an investment or placement of money in a common enterprise with a reasonable expectation of profits to be derived from the efforts of others which is prominent in the scheme of MOCA FARM/MOCA FARM DAIRY INC. As such, the Securities Regulation Code (SRC) requires that said offer and/or sale of securities must be duly registered with the Commission and that the concerned entity and/or its agents should have the appropriate registration and/or license to sell such securities to the public. The transactions entered by MOCA FARM/MOCA FARM DAIRY INC. through their online trading platform are considered “investment contracts” and must be registered with the Commission. The elements are all present as there is an investment of money into the common enterprise known as MOCA FARM/MOCA FARM DAIRY INC. with the expectation of profits depending on the amount of money invested. The profits are also realized without any action from the investor other than to invest their money in MOCA FARM/MOCA FARM DAIRY INC. Furthermore, the investment scheme of MOCA FARM/MOCA FARM DAIRY INC. has the characteristics of a “Ponzi Scheme”, promising exorbitant rates of return with little to no risk at all to the investors as exemplified in the case People of the Philippines vs. Palmy Tibayan and Rico Z. Puerto (G.R. Nos. 209655-60, 14 January 2015). The offering and selling of investment contracts using the “Ponzi Scheme”, which is fraudulent and unsustainable, is NOT a registerable security. The Commission will not issue a License to offer or Sell Securities to the public, to persons or entities engaged in such business or scheme."
+    },
+    "revision": {
+      "id": "31076",
+      "wall_seconds": 49.614474300062284,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 2.8455162048339844,
+        "commit_available_gib": 17.984203338623047
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 1736,
+      "eval_count": 19,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "selected_ids": [
+          0,
+          4,
+          6,
+          8,
+          15,
+          16
+        ]
+      },
+      "selected_ids": [
+        0,
+        4,
+        6,
+        8,
+        15,
+        16
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 296,
+      "source_passages": [
+        "ENFORCEMENT AND INVESTOR PROTECTION DEPARTMENT SEC ADVISORY This is to inform the public that “MOCA FARM/MOCA FARM DAIRY INC.” is NOT AUTHORIZED TO SOLICIT INVESTMENTS FROM THE PUBLIC.",
+        "Interested investors will be asked to register through the link: https://mocafarm.shop/register/?m=604 after which they may then begin to choose from any of the following (7) products as shown below: The investor can earn Php100.00 after five (5) days or up to Php51,600.00 after One Hundred Twenty Days (120).",
+        "In this regard, the public is made aware that an “investment contract” which is a kind of security, exists when there is an investment or placement of money in a common enterprise with a reasonable expectation of profits to be derived from the efforts of others which is prominent in the scheme of MOCA FARM/MOCA FARM DAIRY INC. As such, the Securities Regulation Code (SRC) requires that said offer and/or sale of securities must be duly registered with the Commission and that the concerned entity and/or its agents should have the appropriate registration and/or license to sell such securities to the public.",
+        "The transactions entered by MOCA FARM/MOCA FARM DAIRY INC. through their online trading platform are considered “investment contracts” and must be registered with the Commission.",
+        "Furthermore, MOCA FARM/MOCA FARM DAIRY INC. is NOT AUTHORIZED to solicit investments from the public since it has not secured prior registration and/or license from the Commission as prescribed under Sections 8 and 28 of the SRC.",
+        "Hence, the public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by any individual or group of persons allegedly for or on behalf of MOCA FARM/MOCA FARM DAIRY INC. and to exercise caution in dealing with any individuals or group of persons soliciting investments for and on behalf of it."
+      ],
+      "extract": "ENFORCEMENT AND INVESTOR PROTECTION DEPARTMENT SEC ADVISORY This is to inform the public that “MOCA FARM/MOCA FARM DAIRY INC.” is NOT AUTHORIZED TO SOLICIT INVESTMENTS FROM THE PUBLIC. Interested investors will be asked to register through the link: https://mocafarm.shop/register/?m=604 after which they may then begin to choose from any of the following (7) products as shown below: The investor can earn Php100.00 after five (5) days or up to Php51,600.00 after One Hundred Twenty Days (120). In this regard, the public is made aware that an “investment contract” which is a kind of security, exists when there is an investment or placement of money in a common enterprise with a reasonable expectation of profits to be derived from the efforts of others which is prominent in the scheme of MOCA FARM/MOCA FARM DAIRY INC. As such, the Securities Regulation Code (SRC) requires that said offer and/or sale of securities must be duly registered with the Commission and that the concerned entity and/or its agents should have the appropriate registration and/or license to sell such securities to the public. The transactions entered by MOCA FARM/MOCA FARM DAIRY INC. through their online trading platform are considered “investment contracts” and must be registered with the Commission. Furthermore, MOCA FARM/MOCA FARM DAIRY INC. is NOT AUTHORIZED to solicit investments from the public since it has not secured prior registration and/or license from the Commission as prescribed under Sections 8 and 28 of the SRC. Hence, the public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by any individual or group of persons allegedly for or on behalf of MOCA FARM/MOCA FARM DAIRY INC. and to exercise caution in dealing with any individuals or group of persons soliciting investments for and on behalf of it."
+    }
+  },
+  {
+    "id": "41",
+    "verdict": "Usable; improves main comparison",
+    "review": "Preserves all three principal 2015 net-worth figures, identifies the missing 2015 disclosures, and labels the other three figures as 2014. Detailed assets/spouse profiles are omitted; that is acceptable for an overview. V5.2 missed the central three-person figures. Opening temporal comparison is copied from the article, not independently reconciled.",
+    "v52_status": "AUTO_CANDIDATE",
+    "v52_words": 202,
+    "selection": {
+      "id": "41",
+      "wall_seconds": 105.60209770000074,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 2.1079177856445312,
+        "commit_available_gib": 17.34276580810547
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 3844,
+      "eval_count": 45,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "identity_context_ids": [
+          0,
+          1,
+          5
+        ],
+        "main_event_ids": [
+          0,
+          1,
+          2
+        ],
+        "latest_outcome_ids": [
+          0,
+          1,
+          2
+        ],
+        "material_qualification_ids": [
+          3,
+          4
+        ]
+      },
+      "selected_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 212,
+      "source_passages": [
+        "THREE OF THE SIX candidates for vice president have released copies of their respective Statement of Assets, Liabilities, and Net Worth (SALN) for 2015 within 24 hours upon receipt of PCIJ’s request.",
+        "The three – Senator Francis Escudero of Team Galing at Puso, independent candidate Senator Antonio Trillanes IV, and Representative Leni Robredo of the administration Liberal Party — separately declared slight upticks and downturns in their net worth from a year ago.",
+        "As of last yearend, Robredo said her net worth was P 8,711,803; Trillanes, P5,984,089.77; and Escudero, P5,847,082.09.",
+        "PCIJ has no copy as yet of the 2015 SALN of the three other candidates for vice president: Ferdinand Marcos Jr. of the Nacionalista Party, Gregorio Honasan II of the United Nationalist Alliance, and Allan Peter Cayetano, also of the Nacionalista Party.",
+        "As of their 2014 SALN on file with the PCIJ, Marcos is the richest of the six candidates for vice president with net worth of P200,598,008.22, Cayetano is a distant second with P23,314,540, and Honasan third with P21,225,615.91.",
+        "The 2015 SALN of MARIA LEONOR ROBREDO MARIA LEONOR GERONA ROBREDO, widow of Interior and Local Government Secretary Jesse Robredo who died in a plane crash in 2012, reported a P400,000 uptick in her SALN for 2015 from only P8,302,123.70 in 2014."
+      ],
+      "extract": "THREE OF THE SIX candidates for vice president have released copies of their respective Statement of Assets, Liabilities, and Net Worth (SALN) for 2015 within 24 hours upon receipt of PCIJ’s request. The three – Senator Francis Escudero of Team Galing at Puso, independent candidate Senator Antonio Trillanes IV, and Representative Leni Robredo of the administration Liberal Party — separately declared slight upticks and downturns in their net worth from a year ago. As of last yearend, Robredo said her net worth was P 8,711,803; Trillanes, P5,984,089.77; and Escudero, P5,847,082.09. PCIJ has no copy as yet of the 2015 SALN of the three other candidates for vice president: Ferdinand Marcos Jr. of the Nacionalista Party, Gregorio Honasan II of the United Nationalist Alliance, and Allan Peter Cayetano, also of the Nacionalista Party. As of their 2014 SALN on file with the PCIJ, Marcos is the richest of the six candidates for vice president with net worth of P200,598,008.22, Cayetano is a distant second with P23,314,540, and Honasan third with P21,225,615.91. The 2015 SALN of MARIA LEONOR ROBREDO MARIA LEONOR GERONA ROBREDO, widow of Interior and Local Government Secretary Jesse Robredo who died in a plane crash in 2012, reported a P400,000 uptick in her SALN for 2015 from only P8,302,123.70 in 2014."
+    },
+    "revision": null
+  },
+  {
+    "id": "179200",
+    "verdict": "Usable; improves named identity",
+    "review": "Preserves Lawrence Solis Teves, acquittal, failure of prosecution proof, bail/travel relief, amount and opposing positions. V5.2 kept acquittal but omitted the sentence giving his full name.",
+    "v52_status": "AUTO_CANDIDATE",
+    "v52_words": 124,
+    "selection": {
+      "id": "179200",
+      "wall_seconds": 41.72642650001217,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 1.9051284790039062,
+        "commit_available_gib": 17.12224578857422
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 1099,
+      "eval_count": 106,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "identity_context_ids": [
+          0,
+          1,
+          5
+        ],
+        "main_event_ids": [
+          0,
+          1,
+          2
+        ],
+        "latest_outcome_ids": [
+          0,
+          1,
+          2
+        ],
+        "material_qualification_ids": [
+          3,
+          4,
+          5
+        ]
+      },
+      "selected_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 162,
+      "source_passages": [
+        "The vice mayor of Tanjay City, Negros Oriental has been acquitted at the Sandiganbayan over the alleged anomalous purchase of construction materials while he was still the city mayor in 2011.",
+        "In its 30-page decision dated February 22, the court's First Division cleared Vice Mayor Lawrence Solis Teves due to the failure of the prosecution to prove his guilt to crime of graft.",
+        "The Sandiganbayan thus ordered the release of Teves' bail bond and the lifting of his holding departure order.",
+        "The case stemmed from the procurement of materials worth P280,876.34 from Megatrend Enterprises for the repair of the covered canals in Barangays 5 and 6 in Tanjay City.",
+        "The prosecution had said the contract was conducted without public bidding and without a resolution from the Bids and Awards Committee justifying and recommending the use of alternative mode of procurement.",
+        "However, the Sandiganbayan said the prosecution has no case against Teves aside from his signature on documents facilitating the payment to Megatrend."
+      ],
+      "extract": "The vice mayor of Tanjay City, Negros Oriental has been acquitted at the Sandiganbayan over the alleged anomalous purchase of construction materials while he was still the city mayor in 2011. In its 30-page decision dated February 22, the court's First Division cleared Vice Mayor Lawrence Solis Teves due to the failure of the prosecution to prove his guilt to crime of graft. The Sandiganbayan thus ordered the release of Teves' bail bond and the lifting of his holding departure order. The case stemmed from the procurement of materials worth P280,876.34 from Megatrend Enterprises for the repair of the covered canals in Barangays 5 and 6 in Tanjay City. The prosecution had said the contract was conducted without public bidding and without a resolution from the Bids and Awards Committee justifying and recommending the use of alternative mode of procurement. However, the Sandiganbayan said the prosecution has no case against Teves aside from his signature on documents facilitating the payment to Megatrend."
+    },
+    "revision": null
+  },
+  {
+    "id": "179116",
+    "verdict": "Needs correction",
+    "review": "Includes an unrelated Other Stories headline about dismissed corrupt personnel and a quote fragment starting Noreen. Main port directive and yard figures survive, but the contamination and broken context make this unsuitable as clean highlights. V5.2 also includes the unrelated headline.",
+    "v52_status": "AUTO_CANDIDATE",
+    "v52_words": 136,
+    "selection": {
+      "id": "179116",
+      "wall_seconds": 33.94692080002278,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 1.6159515380859375,
+        "commit_available_gib": 16.85622787475586
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 1179,
+      "eval_count": 51,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "identity_context_ids": [
+          0,
+          6
+        ],
+        "main_event_ids": [
+          0,
+          7
+        ],
+        "latest_outcome_ids": [],
+        "material_qualification_ids": [
+          11,
+          17
+        ]
+      },
+      "selected_ids": [
+        0,
+        6,
+        7,
+        11,
+        17
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 151,
+      "source_passages": [
+        "Transportation Secretary Vince Dizon on Wednesday ordered the Maritime Industry Authority (MARINA) and the Land Transportation Office (LTO) to help in addressing the congestion issues hounding at the Port of Manila.",
+        "Noreen,” the Transportation chief said, referring to newly-installed MARINA administrator Markus Lacanilao and LTO chief Noreen San Luis.",
+        "Other Stories Marcos appoints LTO's Lacanilao as MARINA administrator Vince Dizon vows no return for dismissed corrupt LTO personnel DOTr eyes barrier-less tollways pilot testing before end of 2026 (A lot of truckers are complaining to us.",
+        "Last month, a “ port holiday ” was conducted against long queues and logistics issues at the Manila port, with consumer groups raising alarm over its consequences which could end up hurt consumers more.",
+        "Latest data from the BOC showed that overall yard utilization at Manila’s South Harbor stood at 74%, as of November 25, while the utilization rate for refrigerated container yards reached 81%."
+      ],
+      "extract": "Transportation Secretary Vince Dizon on Wednesday ordered the Maritime Industry Authority (MARINA) and the Land Transportation Office (LTO) to help in addressing the congestion issues hounding at the Port of Manila. Noreen,” the Transportation chief said, referring to newly-installed MARINA administrator Markus Lacanilao and LTO chief Noreen San Luis. Other Stories Marcos appoints LTO's Lacanilao as MARINA administrator Vince Dizon vows no return for dismissed corrupt LTO personnel DOTr eyes barrier-less tollways pilot testing before end of 2026 (A lot of truckers are complaining to us. Last month, a “ port holiday ” was conducted against long queues and logistics issues at the Manila port, with consumer groups raising alarm over its consequences which could end up hurt consumers more. Latest data from the BOC showed that overall yard utilization at Manila’s South Harbor stood at 74%, as of November 25, while the utilization rate for refrigerated container yards reached 81%."
+    },
+    "revision": null
+  }
+]

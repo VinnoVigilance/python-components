@@ -1,0 +1,17 @@
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "source_expectations_sha256": "19338fd94f94c748850f3b18c2ba9ab3d5b7d14d30e9dbb1ec421644de5f5a17",
+  "settings": {
+    "engine": "hybrid",
+    "sentences": 0,
+    "max_input_chars": 140000
+  },
+  "versions": [
+    "5.2.2",
+    "5.2.3"
+  ],
+  "timing_seconds": {
+    "5.2.2": 0.4479197998298332,
+    "5.2.3": 0.4821755999000743
+  }
+}

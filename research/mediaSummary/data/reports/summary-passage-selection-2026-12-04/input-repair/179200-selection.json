@@ -1,0 +1,42 @@
+{
+  "id": "179200",
+  "wall_seconds": 23.494998300098814,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 1.9219627380371094,
+    "commit_available_gib": 17.556045532226562
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 887,
+  "eval_count": 17,
+  "valid_schema_and_ids": true,
+  "selected_fields": {
+    "selected_ids": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6
+    ]
+  },
+  "selected_ids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+  ],
+  "within_eight_id_budget": true,
+  "selected_words": 178,
+  "source_passages": [
+    "The vice mayor of Tanjay City, Negros Oriental has been acquitted at the Sandiganbayan over the alleged anomalous purchase of construction materials while he was still the city mayor in 2011.",
+    "In its 30-page decision dated February 22, the court's First Division cleared Vice Mayor Lawrence Solis Teves due to the failure of the prosecution to prove his guilt to crime of graft.",
+    "The Sandiganbayan thus ordered the release of Teves' bail bond and the lifting of his holding departure order.",
+    "The case stemmed from the procurement of materials worth P280,876.34 from Megatrend Enterprises for the repair of the covered canals in Barangays 5 and 6 in Tanjay City.",
+    "However, the Sandiganbayan said the prosecution has no case against Teves aside from his signature on documents facilitating the payment to Megatrend.",
+    "\"It was not sufficiently established in the course of trial that the accused had a devious or illegal participation in the subject procurement except that he affixed his signature on the pertinent documents as the final approving authority,\" the decision penned by Associate Justice Edgardo Caldona read."
+  ],
+  "extract": "The vice mayor of Tanjay City, Negros Oriental has been acquitted at the Sandiganbayan over the alleged anomalous purchase of construction materials while he was still the city mayor in 2011. In its 30-page decision dated February 22, the court's First Division cleared Vice Mayor Lawrence Solis Teves due to the failure of the prosecution to prove his guilt to crime of graft. The Sandiganbayan thus ordered the release of Teves' bail bond and the lifting of his holding departure order. The case stemmed from the procurement of materials worth P280,876.34 from Megatrend Enterprises for the repair of the covered canals in Barangays 5 and 6 in Tanjay City. However, the Sandiganbayan said the prosecution has no case against Teves aside from his signature on documents facilitating the payment to Megatrend. \"It was not sufficiently established in the course of trial that the accused had a devious or illegal participation in the subject procurement except that he affixed his signature on the pertinent documents as the final approving authority,\" the decision penned by Associate Justice Edgardo Caldona read."
+}

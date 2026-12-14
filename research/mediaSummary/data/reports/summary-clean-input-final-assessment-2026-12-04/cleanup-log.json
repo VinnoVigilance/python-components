@@ -1,0 +1,69 @@
+[
+  {
+    "id": "179124",
+    "classification": "saved-source-verified-furniture-removal",
+    "source_file": "data\\reports\\summary-widget-separation-2026-12-04\\gma-1010678.html",
+    "source_file_sha256": "51bba363535372b437b471c1e061a3dec931af9367d2c4a6befae18df7119c6c",
+    "original_matches_saved_container_normalized": true,
+    "container_xpath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" story_main \")]",
+    "exclusion_xpath": "ancestor::*[contains(concat(\" \",normalize-space(@class),\" \"),\" story_related_content_holder \")]",
+    "removed_text": "Other Stories North Korea's Kim calls for 'military revolution' as he urges stronger army units North Korea test-fired tactical ballistic missile —report North Korea says it conducted intermediate-range strategic missile drill",
+    "before_sha256": "d2496ecc8ce57636ab943b479143f74549fe750ebf2ffc166115a953a4954aa7",
+    "after_sha256": "4ef8233bc82f4f2c79d8c78b096e81513fb792c3ff1fa7262068dc971ab68c6d",
+    "before_words": 205,
+    "after_words": 174,
+    "note": "All other text nodes retained in document order; whitespace normalized, no factual rewriting."
+  },
+  {
+    "id": "179125",
+    "classification": "saved-source-verified-furniture-removal",
+    "source_file": "data\\reports\\summary-passage-selection-2026-12-04\\input-repair\\gma-1010682-live.html",
+    "source_file_sha256": "3fa637577a472a454e29fb31cfb7a97c8d84a1a97f0dd9ce3d58394b8bfcbced",
+    "original_matches_saved_container_normalized": true,
+    "container_xpath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" story_main \")]",
+    "exclusion_xpath": "ancestor::*[contains(concat(\" \",normalize-space(@class),\" \"),\" story_related_content_holder \")]",
+    "removed_text": "Other Stories NPC cautions public against sharing photos online amid deepfake threats FBI's criminal information database hacked —report NPC confirms data breaches in DOJ, DICT, 8 other gov't agencies",
+    "before_sha256": "c1bc9e475e330c2a905689e0b501b11b45b9d0ce0147de2b169a621c2895e8b3",
+    "after_sha256": "edc4da0bfa63c78039808a9b20350bb942d75efa9216bdcfdbd7a2ca47cd7ff9",
+    "before_words": 252,
+    "after_words": 223,
+    "note": "All other text nodes retained in document order; whitespace normalized, no factual rewriting."
+  },
+  {
+    "id": "32",
+    "classification": "saved-source-verified-furniture-removal",
+    "source_file": "data\\reports\\summary-audit-response-development-review-2026-12-04\\32.html",
+    "source_file_sha256": "425e335af0d623edf323936c1dd9f84ab632f04af5a92c1bd80330abe0400adf",
+    "original_matches_saved_container_normalized": true,
+    "container_xpath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]",
+    "exclusion_xpath": "ancestor::*[contains(concat(\" \",normalize-space(@class),\" \"),\" sharedaddy \") or @id=\"jp-relatedposts\"]",
+    "removed_text": "Like this: Like Loading… Related",
+    "before_sha256": "d1b867b0d18f9cf386d633e117243f4ed6fb9d13d520022a3a47d1182cfe5196",
+    "after_sha256": "b39aae0719e700e76645ddb8a4156db4e1e78f3debca0d66e361df058f87884e",
+    "before_words": 2462,
+    "after_words": 2457,
+    "note": "All other text nodes retained in document order; whitespace normalized, no factual rewriting."
+  },
+  {
+    "id": "211419",
+    "classification": "saved-source-verified-furniture-removal",
+    "source_file": "data\\reports\\summary-audit-response-development-review-2026-12-04\\211419.html",
+    "source_file_sha256": "3e8d72ba16e359c2677408c664d909965e0a7f1dbcb07b03a44d6b463d2ee24e",
+    "original_matches_saved_container_normalized": true,
+    "container_xpath": "//*[@id=\"left\"]//*[contains(concat(\" \",normalize-space(@class),\" \"),\" single_content \")]",
+    "exclusion_xpath": "ancestor::a[contains(@href,\"/showdocsfriendly/\")]",
+    "removed_text": "View printer friendly version",
+    "before_sha256": "e37ada3a2b8b4509558b249f0e76571a60a17cb62262474091c7812da9f65129",
+    "after_sha256": "fa67e4dd2cb74ac3695b44ccaab5d50c0ebe6c2bef7885b5200387a6975454e0",
+    "before_words": 14665,
+    "after_words": 14661,
+    "note": "All other text nodes retained in document order; whitespace normalized, no factual rewriting."
+  },
+  {
+    "id": "179116",
+    "classification": "already-prepared-no-change",
+    "source_file": "data\\reports\\summary-passage-selection-2026-12-04\\input-repair\\gma-1010730-clean-body.txt",
+    "source_file_sha256": "2593f08a5951dc5464497001f745b03c81496ec99d266bdd40804568563cc684",
+    "note": "Existing 97-article corpus already uses the earlier verified widget-free copy."
+  }
+]

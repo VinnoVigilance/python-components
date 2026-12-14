@@ -1,0 +1,36 @@
+{
+  "input_hashes_unchanged": {
+    "data\\reports\\summary-fresh-query6-2026-12-04\\articles-original.jsonl": true,
+    "intelligence\\summary\\mediaSummarizer.py": true,
+    "data\\rules\\mapping.xlsx": true,
+    "C:\\Users\\admin\\Desktop\\query 6.csv": true
+  },
+  "artifacts_sha256": {
+    "assessment.json": "eecd064a1e8d636f55bb130d77fe5685cb82dcb7b65c7f2d71dd5321a4dd466b",
+    "evidence-audits.json": "3897143795134000dddbd2e9fa38ea9fa5e19d8202a554b4c8d39a766feb8e86",
+    "plan.json": "4dac5af354cb379ea5b535a58ae12c13a342f89eaa39cccf4ff85b277c3caf87",
+    "results.json": "338a33f52b243a735a216b6e86b06d0a57711eceaa6e4c094be64757f6046d02",
+    "review-packet-1.json": "bbccb64a307fc651ee8d54e7b96db7dbbd8ff7c95365da64fb5b977bc97312a2",
+    "review-packet-2.json": "c87b23528ad20e43a64c4be5925b62f524d73ee9942d37d610739279f14ab291",
+    "review-packet-3.json": "5b58ae387e5dcc910eb39b9551e6b9711b3b0906fbd7595498b6ab92960cd16c",
+    "review-packet-4.json": "ab23ca25002f03ef50f8770b596fbc1856d50a0f2cde4e046135eefc11be70f6",
+    "review-part-1-evidence-audit.json": "edb0b75dc7e77c948cb893c1821d9f055dce1dd37bfc5849b8a9caa1999edbb6",
+    "review-part-1.json": "1695b4d01b72f31c9731ae233bcdba4872313a1a331af25059f05a229a3d61d3",
+    "review-part-2.json": "778e1ccbed6ff7664f5726f4082d9fea6ce395337ba035efe226982a9da7d1e8",
+    "review-part-3.json": "69ddd6e2a01da2a0c22d50ea747619b68b66dc4381a016062dceb3915e9a9d3b",
+    "review-part-4-evidence-audit.json": "57bd1ea354aa1ae3688cb50b119624a8318b62b4534ad30f9fd584e37dbb2e02",
+    "review-part-4.json": "29238e1d21474b4846ea88f511ea530a62fcf476695e97becca946e2816d8620",
+    "review.html": "3a60d912dfdbb1ddcd02310715c80f5634ad79ebe6f66a3856eb366f3e2f1bea"
+  },
+  "review_counts": {
+    "needs_correction": 4,
+    "borderline": 2,
+    "acceptable": 2
+  },
+  "all_review_evidence_exact": true,
+  "quote_checks": 49,
+  "source_spans_exact": true,
+  "production_changes": false,
+  "tests_run": false,
+  "local_model_inference": false
+}

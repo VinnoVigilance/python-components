@@ -1,0 +1,602 @@
+{
+  "reviewer_model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "blind_to_prior_labels": true,
+  "source_only": true,
+  "articles": [
+    {
+      "review_id": "R001",
+      "decision": "borderline",
+      "full_source_read": true,
+      "central_story": "Justice Secretary Menardo Guevarra asked senior justice officials to tender courtesy resignations. The article sets the request in the context of earlier Duterte-era resignations and looks at what happened when higher education chief Patricia Licuanan resisted.",
+      "adequacy_reason": "The memo, the pattern and a concrete example come through. The summary can orient a reader to the Justice Department request, but the history it gives ends at Licuanan’s initial resistance and skips the scope of the earlier directive.",
+      "acceptable_omissions": [
+        "The full list of other resignations, the social media reaction and the comparison with a Marcos-era directive.",
+        "The exact timeline between the departure of Guevarra’s predecessor and the memo."
+      ],
+      "issues": [
+        {
+          "severity": "secondary",
+          "kind": "coverage",
+          "explanation": "It selects Licuanan’s resistance without giving the outcome of that example. The article says she continued to serve until Duterte removed her in January following accusations about travel.",
+          "source_quotes": [
+            "That came to halt when Duterte sacked her in January following accusations that she made several unnecessary trips abroad."
+          ],
+          "candidate_quotes": [
+            "One of those who resisted the initial order addressed to appointees of Duterte’s predecessor was former Committee on Higher Education chief Patricia Licuanan, a career public servant."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "kind": "coverage",
+          "explanation": "The account of the early directive skips its exemptions, including the career-official exemption relevant to the selected example.",
+          "source_quotes": [
+            "Career officials, appointees in the judiciary, military and police, and officials at constitutional commissions were the exempted from the order."
+          ],
+          "candidate_quotes": [
+            "In fact, one of Duterte’s first directives early in his incumbency was to call for the courtesy resignation of presidential appointees from the previous administration."
+          ]
+        }
+      ],
+      "source_limitations": [
+        "The source itself switches between 'Commission on Higher Education' and 'Committee on Higher Education'. The candidate inherits the latter wording."
+      ],
+      "confidence": "medium",
+      "confidence_reason": "The lead story is intact. The weight assigned to the history depends on how closely the overview is meant to follow the article’s extended treatment of Licuanan."
+    },
+    {
+      "review_id": "R002",
+      "decision": "borderline",
+      "full_source_read": true,
+      "central_story": "Pototan’s mayor said the municipality already earned enough to meet the old annual income threshold for cityhood and hoped industry and tourism would raise its income to meet the new threshold.",
+      "adequacy_reason": "The mayor’s goal, the new amount and his main strategies are recoverable from the summary. It works as a rough account of his cityhood ambition, with a meaningful gap in why the town had fallen short.",
+      "acceptable_omissions": [
+        "The specific proposed factory, resort and festival examples, the farming project and the university discussion.",
+        "The talk show’s complete panel and hosting details."
+      ],
+      "issues": [
+        {
+          "severity": "secondary",
+          "kind": "coherence",
+          "explanation": "The first line repeats a photo caption and the later clause about the increase has a dangling 'it' and closing quote. The text drops the old P75 million annual income requirement and the mayor’s claim the town already earned it, which explain the opening claim.",
+          "source_quotes": [
+            "“A municipal income of P75 million a year,” he said, “used to be the yardstick for a town to be elevated into a city. We earn that much now. But because of an amendment introduced by then senator Aquilino Pimentel, it has been raised to P100 million.”"
+          ],
+          "candidate_quotes": [
+            "Mayor Tomas Peñaflorida of Pototan, Iloilo ILOILO City",
+            "But because of an amendment introduced by then senator Aquilino Pimentel, it has been raised to P100 million.”"
+          ]
+        }
+      ],
+      "source_limitations": [
+        "The income figures and policy history are given as the mayor’s account in an interview."
+      ],
+      "confidence": "high",
+      "confidence_reason": "The income-threshold explanation is explicit in the article. The summary’s final sentence supplies enough context to recover the gist."
+    },
+    {
+      "review_id": "R003",
+      "decision": "needs_correction",
+      "full_source_read": true,
+      "central_story": "Auditors flagged 60 Commission on Elections contracts worth PhP2.58 billion for lack of the required funding certification. The article reports the agency’s explanation and later change to requesting the certificate before signing, alongside other audit findings about supplies and warehouse rental.",
+      "adequacy_reason": "The headline finding and amounts survive, but the summary omits the agency’s response to the central audit finding and presents a historical warehouse lease without the audit finding that made it relevant.",
+      "acceptable_omissions": [
+        "A full inventory of purchasing irregularities and each regulation cited.",
+        "The room-by-room warehouse description, names of staff and granular quantities of particular supplies."
+      ],
+      "issues": [
+        {
+          "severity": "material",
+          "kind": "coverage",
+          "explanation": "The account stops at the audit criticism. Management’s acceptance of the recommendations, its explanation that the omission was an oversight and the subsequent audit’s finding that certificates were being requested before signing materially qualify the status of the central problem.",
+          "source_quotes": [
+            "Comelec management concurred with the audit recommendations and would strictly comply with the various provisions to ensure that funds are sufficient to cover the expenditures.",
+            "was purely and simply an oversight brought about by various concerns faced by Comelec and FSD, in particular, after the conduct of a nationwide automated National and Local Elections in 2016.",
+            "In its succeeding audit covering the 2018 fiscal year, COA noted that the poll body’s Bids and Awards Committee is now requesting the CAF from the FSD prior to contract signing."
+          ],
+          "candidate_quotes": []
+        },
+        {
+          "severity": "material",
+          "kind": "chronology",
+          "explanation": "Giving only the old renewable lease terms implies an ordinary lease arrangement in the section on warehouse defects. The finding concerned payments made during a period when the agreement had yet to be renewed. The article separately reports later action on the agreement.",
+          "source_quotes": [
+            "Payments that were made to PhilPost in the amount of PhP10.95 million for the use of the warehouse from January to September 2016 were not supported with a copy of a contract.",
+            "COA found that agreement had yet to be renewed pending Comelec’s discussions with PhilPost",
+            "In COA’s subsequent report for funds spent in 2018, the MOA between Comelec and PhilPost has already been signed by PhilPost’s representative and transmitted to the Bids and Awards Committee on Jan. 21, 2019."
+          ],
+          "candidate_quotes": [
+            "The MOA showed that Comelec and PhilPost signed on to a lease agreement",
+            "for a period of six months, and renewable every six months thereafter."
+          ]
+        }
+      ],
+      "source_limitations": [],
+      "confidence": "high",
+      "confidence_reason": "The source expressly reports the central finding, management’s response, the follow-up audit and the relevant rental sequence."
+    },
+    {
+      "review_id": "R004",
+      "decision": "acceptable",
+      "full_source_read": true,
+      "central_story": "The Philippine anti-trafficking council announced that the country retained Tier 1 in the 2022 U.S. report and explained the standard and efforts recognized.",
+      "adequacy_reason": "It accurately gives the result, attributes it to the relevant report and council, explains the standard and cites the work recognized. The distinction between meeting the standard and ending trafficking is preserved.",
+      "acceptable_omissions": [
+        "The seven-year streak, comparison with Singapore, implications for assistance and the justice secretary’s reaction."
+      ],
+      "issues": [],
+      "source_limitations": [],
+      "confidence": "high",
+      "confidence_reason": "The summary directly preserves the announcement and qualifications in the supplied release."
+    },
+    {
+      "review_id": "R005",
+      "decision": "needs_correction",
+      "full_source_read": true,
+      "central_story": "The Philippine Supreme Court credited faster trials and plea bargaining in certain drug cases for reducing overcrowding. The national audit office still found jail congestion excessive, and the article explains different rules for plea bargaining and probation.",
+      "adequacy_reason": "The overview retains the fall in congestion and the audit office’s qualification. It selectively states legal thresholds in a way that can mislead readers about the scope of plea bargaining and reproduces an inconsistent description of the size of the drop.",
+      "acceptable_omissions": [
+        "The complete historical congestion series, the number of additional courts and the detailed causes of overcrowding.",
+        "The proposed remote-testimony and early-release initiatives."
+      ],
+      "issues": [
+        {
+          "severity": "material",
+          "kind": "coverage",
+          "explanation": "After describing the plea-bargaining rule, the summary gives only the quantities for which both plea bargaining and probation are allowed. A standalone reader can take this as the full plea-bargaining limit. The source expressly describes a higher range for possession that is eligible for plea bargaining without probation.",
+          "source_quotes": [
+            "Plea bargaining is also allowed when a defendant is charged with possession of five to 9.99 grams of shabu, or 300 to 499 grams of marijuana. However, probation of the defendant will not be allowed in such instances."
+          ],
+          "candidate_quotes": [
+            "The rule specifically allows plea bargaining and probation in drug cases, but only when the charges involve possession of illegal drugs with less than five grams of shabu or less than 300 grams of marijuana, and the sale of less than one gram of shabu or less than 10 grams of marijuana."
+          ]
+        },
+        {
+          "severity": "material",
+          "kind": "source_input",
+          "explanation": "The source and candidate both describe the move from 612 percent to 438 percent as a drop 'by 174 percent'. Subtracting these rates gives 174 percentage points. The misleading magnitude originates in the source.",
+          "source_quotes": [
+            "Jail congestion in 2018 went down to 438 percent from 612 percent in the previous year or by 174 percent"
+          ],
+          "candidate_quotes": [
+            "from 612 percent in the previous year or by 174 percent"
+          ]
+        },
+        {
+          "severity": "secondary",
+          "kind": "coherence",
+          "explanation": "‘These RTCs’ has no clear antecedent because the sentence introducing the additional regional trial courts was cut.",
+          "source_quotes": [
+            "The SC authorized 240 more regional trial courts to try, hear and decide newly filed drug cases in addition to a total of 715 RTCs nationwide already doing this."
+          ],
+          "candidate_quotes": [
+            "he also directed these RTCs to closely monitor all branches handling drug cases"
+          ]
+        }
+      ],
+      "source_limitations": [
+        "The body uses 'by 174 percent' where the stated rates differ by 174 percentage points. It also gives slightly different 2018 estimates attributed to the court administrator and the audit office."
+      ],
+      "confidence": "high",
+      "confidence_reason": "The eligibility distinction is explicit, and the difference between the stated rates can be checked directly from the source."
+    },
+    {
+      "review_id": "R006",
+      "decision": "acceptable",
+      "full_source_read": true,
+      "central_story": "Philippine envoy Jaime FlorCruz presented his credentials to Kim Jong Un in Pyongyang with nine other ambassadors. The Philippine Embassy called it the first personal receipt of foreign ambassadors’ credentials by a North Korean leader in over 30 years.",
+      "adequacy_reason": "The event, participant, place, date and attributed significance make a coherent standalone overview.",
+      "acceptable_omissions": [
+        "FlorCruz’s Beijing base, the officials’ remarks, his related diplomatic meetings and the date formal relations began."
+      ],
+      "issues": [],
+      "source_limitations": [
+        "The supplied article gives November 22 without specifying the year."
+      ],
+      "confidence": "high",
+      "confidence_reason": "The event and why it was notable are both stated and clearly attributed in the source and candidate."
+    },
+    {
+      "review_id": "R007",
+      "decision": "needs_correction",
+      "full_source_read": true,
+      "central_story": "The Supreme Court upheld the finding that Pantranco illegally dismissed Reynaldo Rueda by forcing him to retire without the required medical certification. It kept the remedy of back wages and separation pay in place of reinstatement but changed the separation-pay calculation to start at his 1981 rehiring.",
+      "adequacy_reason": "The final paragraph survives, but the excerpts omit the court’s central finding and juxtapose a rejected earlier calculation with the operative order as though both were the same court’s reasoning.",
+      "acceptable_omissions": [
+        "The exact amounts awarded by the earlier bodies, the members of the management committee and the string of citations.",
+        "The precise day of rehiring, especially given the source’s inconsistent references."
+      ],
+      "issues": [
+        {
+          "severity": "material",
+          "kind": "coverage",
+          "explanation": "The summary spends space on the misconduct recommendation and the labor arbiter’s dismissal, while leaving out the Supreme Court’s finding that the company chose medical retirement and failed to establish valid grounds for it. The final order alone does not supply that reason or tell the reader that the dismissal was illegal.",
+          "source_quotes": [
+            "The facts show that petitioner abandoned serious misconduct as a ground to dismiss Rueda when it opted to retire him due to illness.",
+            "In this case, petitioner did not submit the required certification by a competent public health authority to show that Rueda’s illness could not be cured within the period specified under the aforequoted rule.",
+            "We now come to the consequences that should visit the petitioner for illegally dismissing Rueda."
+          ],
+          "candidate_quotes": [
+            "Labor Arbiter Pablo C. Espiritu, Jr., dismissed the complaint for lack of merit.",
+            "Mr. Reynaldo Rueda was recommended for dismissal by our Legal Department for inflicting bodily injury to one of our drivers, Mr. Bartolome."
+          ]
+        },
+        {
+          "severity": "material",
+          "kind": "attribution",
+          "explanation": "The unexplained 'gap' and 1956 start date come from the labor commission’s calculation. The Supreme Court expressly rejected that calculation. The summary gives both calculations without identifying which one was rejected.",
+          "source_quotes": [
+            "Be that as it may, we cannot sustain the ruling of public respondent in the computation of Rueda’s separation pay",
+            "We hold that public respondent gravely abused its discretion in reckoning the employment of Rueda from May 14, 1956, for the purpose of computing his separation pay.",
+            "with his length of service to be computed from the date he was rehired in 1981 until the expiration of his sick leave in August 1989."
+          ],
+          "candidate_quotes": [
+            "This gap should, however, be deducted from his total years of service which is hereby computed from the time he was hired on May 14, 1956 up to July 1, 1988 when he was constructively dismissed.",
+            "with his length of service to be computed from the date he was rehired in 1981 until the expiration of his sick leave in August 1989."
+          ]
+        }
+      ],
+      "source_limitations": [
+        "The narrative dates rehiring February 9, 1981, while a later paragraph dates it February 7, 1981. The final order uses the 1981 rehiring date without specifying the day."
+      ],
+      "confidence": "high",
+      "confidence_reason": "The court expressly distinguishes the grounds for termination, the labor commission’s ruling and its own modification."
+    },
+    {
+      "review_id": "R008",
+      "decision": "needs_correction",
+      "full_source_read": true,
+      "central_story": "The Supreme Court upheld an enforceable PhP5.5 million sale of six parcels in Sta. Rosa, Laguna. The bank had led buyers to reasonably believe its manager could act for it, and its conservator could not undo the binding sale. The Court reprimanded the bank for pursuing the same objective in separate proceedings.",
+      "adequacy_reason": "The summary contains useful facts about the dispute and the quoted price, but leaves out the operative judgment and places opposing passages side by side without enough attribution to distinguish the Court’s holdings from the bank’s arguments.",
+      "acceptable_omissions": [
+        "The full correspondence, amounts of the parties’ preliminary offers, witness testimony, land title numbers and appellate review standards.",
+        "The complete sequence of motions, names of counsel and lower-court fee adjustments."
+      ],
+      "issues": [
+        {
+          "severity": "material",
+          "kind": "coverage",
+          "explanation": "The summary never says the court found a binding and enforceable sale or that the conservator could not cancel it. Stating what the plaintiffs claimed and that officials confirmed a price stops short of what the decision held.",
+          "source_quotes": [
+            "the inevitable conclusion is simply that there was a perfected contract of sale.",
+            "We agree that, taken together, these letters constitute sufficient memoranda",
+            "What the said board cannot do - such as repudiating a contract validly entered into under the doctrine of implied authority - the conservator cannot do either."
+          ],
+          "candidate_quotes": [
+            "The basis of the suit was that the transaction had with the bank resulted in a perfected contract of sale."
+          ]
+        },
+        {
+          "severity": "material",
+          "kind": "attribution",
+          "explanation": "The final sentence presents the conservator’s claim that Rivera had no power to make the counteroffer as if it were the Court’s conclusion. The decision instead found that Rivera appeared authorized by the bank to handle such a sale and treated internal evidence of restricted authority as immaterial in these circumstances.",
+          "source_quotes": [
+            "Said letter dated May 12, 1988 is reproduced hereunder:",
+            "From the evidence found by respondent Court, it is obvious that petitioner Rivera has apparent or implied authority to act for the Bank in the matter of selling its acquired assets.",
+            "In any event, since the issue is apparent authority, the existence of which is borne out by the respondent Court’s findings, the evidence of actual authority is immaterial insofar as the liability of a corporation is concerned."
+          ],
+          "candidate_quotes": [
+            "Manager Mr. Mercurio Rivera or any of his subordinates has no authority, power or right to make any alleged counter-offer."
+          ]
+        },
+        {
+          "severity": "material",
+          "kind": "coverage",
+          "explanation": "The summary quotes the discussion of dismissal of both cases with prejudice but omits the operative judgment. That order denies the petition, affirms the appellate decision and reprimands and warns the bank. The quoted discussion cannot stand in for the actual disposition.",
+          "source_quotes": [
+            "WHEREFORE, finding no reversible error in the questioned Decision and Resolution, the Court hereby DENIES the petition. The assailed Decision is AFFIRMED. Moreover, petitioner Bank is REPRIMANDED for engaging in forum-shopping and WARNED that a repetition of the same or similar acts will be dealt with more severely."
+          ],
+          "candidate_quotes": [
+            "the only sanction possible now is the dismissal of both cases with prejudice"
+          ]
+        },
+        {
+          "severity": "secondary",
+          "kind": "coherence",
+          "explanation": "The price finding ends in a cut-off transcript citation, leaving the quote and parentheses open.",
+          "source_quotes": [
+            "confirmed that the P5.5 million price has been passed upon by the Committee and could no longer be lowered (TSN of April 27, 1990, pp. 34-35)."
+          ],
+          "candidate_quotes": [
+            "could no longer be lowered (TSN of April 27, 1990, pp."
+          ]
+        }
+      ],
+      "source_limitations": [
+        "The body discusses dismissal of both cases with prejudice, but the operative order expressly denies the petition, affirms the appealed decision and reprimands the bank. The source’s discussion and its operative wording should be distinguished.",
+        "The source refers to both August 20 and August 30 for the initial written offer. The exact date is immaterial to the summary."
+      ],
+      "confidence": "high",
+      "confidence_reason": "The apparent-authority analysis, enforceability finding and final order are explicit. The competing language can be traced to its specific place in the decision."
+    },
+    {
+      "review_id": "R009",
+      "decision": "borderline",
+      "full_source_read": true,
+      "central_story": "The United Kingdom told the UN Security Council that new maritime technologies can improve safety and create risks. It set out priorities on international law, secure adoption and cooperation among countries and industry.",
+      "adequacy_reason": "The summary accurately conveys the broad opportunity, risks and offer of cooperation. It works as a short account of the UK’s position, but it says little about what the speech asks countries to do.",
+      "acceptable_omissions": [
+        "The full examples of supply-chain impacts, emerging threats and the membership and location of relevant bodies.",
+        "The specific international framework for autonomous commercial ships and the name of the UK-led cyber project."
+      ],
+      "issues": [
+        {
+          "severity": "secondary",
+          "kind": "coverage",
+          "explanation": "It leaves out the speech’s legal and operational priorities, particularly upholding international maritime law, protecting seafarers and applying practical safeguards to new technology. This flattens a specific policy statement into a general call for safe innovation and cooperation.",
+          "source_quotes": [
+            "First, as ever, states must uphold international law.",
+            "States must also protect those at the heart of global shipping: seafarers.",
+            "That means rigorous testing and assurance, giving governments the information they need to assess emerging risks, stronger cyber defences, and resilient critical infrastructure."
+          ],
+          "candidate_quotes": [
+            "we have a collective responsibility to ensure that they are developed and used safely."
+          ]
+        }
+      ],
+      "source_limitations": [],
+      "confidence": "medium",
+      "confidence_reason": "The speech’s core position is retained. The adequacy boundary turns on whether the summary is expected to describe the priorities or only identify the broad position."
+    },
+    {
+      "review_id": "R010",
+      "decision": "needs_correction",
+      "full_source_read": true,
+      "central_story": "In a lawsuit to divide property and account for rentals, the Supreme Court held that serving papers on Lourdes Valmonte’s husband at his Manila law office did not validly notify her as a nonresident. It overturned the ruling that declared her in default and reinstated the trial court’s orders.",
+      "adequacy_reason": "It states the question, identifies the applicable rule and reproduces the operative order, but it omits what the restored orders actually did and inserts an unexplained sentence from a precedent. The result remains hard to interpret without the article.",
+      "acceptable_omissions": [
+        "The exact addresses, the full procedural rule, and the details of cases cited by the litigants.",
+        "The specific dates of each application and the court’s treatment of every proposed method of service."
+      ],
+      "issues": [
+        {
+          "severity": "material",
+          "kind": "coverage",
+          "explanation": "The summary gives the rule number and says two orders were reinstated. It leaves out the decisive finding of invalid service and never states that the reinstated orders declined to declare Lourdes in default, so it leaves the practical result implicit.",
+          "source_quotes": [
+            "The Regional Trial Court of Manila, Branch 48, said no and refused to declare Lourdes A. Valmonte in default, but the Court of Appeals said yes.",
+            "For the foregoing reasons, we hold that there was no valid service on petitioner Lourdes A. Valmonte in this case."
+          ],
+          "candidate_quotes": [
+            "As petitioner Lourdes A. Valmonte is a nonresident who is not found in the Philippines, service of summons on her must be in accordance with Rule 14, § 17.",
+            "the orders dated July 3, 1992 and September 23, 1992 of the Regional Trial Court of Manila, Branch 48 are REINSTATED."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "kind": "attribution",
+          "explanation": "The sentence about Gemperle’s damages claim belongs to a different case discussed for comparison. Without that relationship, it reads like a stray claim about the lawsuit involving Valmonte.",
+          "source_quotes": [
+            "On the other hand, in the case of Gemperle v. Schenker,",
+            "In contrast, in the case at bar, petitioner Lourdes A. Valmonte did not appoint her husband as her attorney-in-fact."
+          ],
+          "candidate_quotes": [
+            "In fact Gemperle’s action was for damages arising from allegedly derogatory statements contained in the complaint filed in the first case."
+          ]
+        }
+      ],
+      "source_limitations": [],
+      "confidence": "high",
+      "confidence_reason": "The article plainly identifies which court declared her in default, what the trial court ruled, and why the Supreme Court reinstated the trial court’s orders."
+    },
+    {
+      "review_id": "R011",
+      "decision": "needs_correction",
+      "full_source_read": true,
+      "central_story": "The contested 2016 vice-presidential recount renewed scrutiny of the Philippines’ Presidential Electoral Tribunal when it applied a 50 percent ballot-shading threshold. The article explains why the full Supreme Court has final authority over these electoral contests.",
+      "adequacy_reason": "The introductory context and Robredo’s request survive, but the summary omits the decision that prompted the request and the account of the tribunal’s authority that the headline promises.",
+      "acceptable_omissions": [
+        "The protest logistics, political blog post and individual supporters’ reactions.",
+        "The full case histories and dates of every prior challenge to the tribunal’s power."
+      ],
+      "issues": [
+        {
+          "severity": "material",
+          "kind": "coverage",
+          "explanation": "The summary quotes the appeal for 25 percent without explaining that the tribunal had used a 50 percent shading threshold and that this had led to at least 5,000 ballots being invalidated. That omission hides what the appeal sought to change and why it mattered.",
+          "source_quotes": [
+            "The PET recently decided to invalidate at least 5,000 ballots for being shaded less than 50 percent of the oval next to the candidate’s name on the ballot."
+          ],
+          "candidate_quotes": [
+            "LOOK: Vice President VP Leni Robredo files appeal before the Presidential Electoral Tribunal (PET) to bring back vote threshold to 25%."
+          ]
+        },
+        {
+          "severity": "material",
+          "kind": "coverage",
+          "explanation": "Stating that the Supreme Court sits as the tribunal does not convey the article’s central explanation of its exclusive constitutional authority over presidential and vice-presidential election protests.",
+          "source_quotes": [
+            "The Supreme Court, sitting en banc, shall be the sole judge of all contests relating to the election, returns, and qualifications of the President or Vice-President, and may promulgate its rules for the purpose,",
+            "In other words, it is solely the high court that has the final say when it comes to presidential and vice-presidential electoral protests."
+          ],
+          "candidate_quotes": [
+            "Much of what the Supreme Court has done while sitting as the Presidential Electoral Tribunal then has been subject to intense scrutiny."
+          ]
+        }
+      ],
+      "source_limitations": [
+        "The article repeats one sentence about the 1987 Constitution. The body discusses the recount at the time of writing and does not provide an ultimate recount result."
+      ],
+      "confidence": "high",
+      "confidence_reason": "The immediate dispute and the separate section explaining the Court’s power are both clearly identified in the supplied text."
+    },
+    {
+      "review_id": "R012",
+      "decision": "acceptable",
+      "full_source_read": true,
+      "central_story": "President Ferdinand Marcos Jr. inaugurated and turned over the Sulu Hall of Justice in Jolo to improve local access to courts. The article links the opening to broader judicial service and technology initiatives.",
+      "adequacy_reason": "The summary preserves the occasion, date, service-access rationale and wider reform context. The flattened list is awkward but understandable as supporting context.",
+      "acceptable_omissions": [
+        "The location within the Sulu Provincial Capitol and excerpts from Marcos’s speeches.",
+        "The digital notarization reference, wider health and education efforts, and the continuity assurance made at the ceremony."
+      ],
+      "issues": [
+        {
+          "severity": "secondary",
+          "kind": "coherence",
+          "explanation": "It runs four list items together with inline asterisks and no introductory line explaining that these are related initiatives. The context remains inferable from the surrounding sentences.",
+          "source_quotes": [
+            "Apart from the Sulu Hall of Justice, other justice-related initiatives were also brought in over the past few months to better serve the needs of the region, which include the following:"
+          ],
+          "candidate_quotes": [
+            "* Launch of Katarungan Office in Zamboanga City in July 2026 * Adoption of electronic and regionalized bar examinations as the standard for admission to the legal profession"
+          ]
+        }
+      ],
+      "source_limitations": [
+        "The claimed benefits of the Justice Zone are presented as the president’s account."
+      ],
+      "confidence": "high",
+      "confidence_reason": "The opening, public service rationale and named initiatives match the source, with the president identified as the source of the claim about benefits."
+    },
+    {
+      "review_id": "R013",
+      "decision": "needs_correction",
+      "full_source_read": true,
+      "central_story": "At a Senate inquiry, Benjamin Magalong accused police chief Oscar Albayalde of shielding officers implicated in a 2013 drug raid. Albayalde challenged the timing and pointed to the dismissal of earlier charges. Duterte announced a separate inquiry would follow the Senate’s work.",
+      "adequacy_reason": "The candidate retains the rivalry, the rumor of a campaign to discredit Albayalde and his claim about earlier charges. It skips both Magalong’s specific allegation against him and the announced fresh investigation, making the status of the controversy hard to understand.",
+      "acceptable_omissions": [
+        "The full list of potential successors, the police academy connections and Albayalde’s earlier remarks about police reform.",
+        "The quantities of drugs, all individual allegations and the details of disputed penalties for his subordinates."
+      ],
+      "issues": [
+        {
+          "severity": "material",
+          "kind": "attribution",
+          "explanation": "Magalong’s revelations are named but never stated. The article specifically attributes to him the allegation that Albayalde shielded officers accused of recycling drugs. The retained fragment about the raid alleges misconduct by arresting officers but does not explain the alleged connection to the police chief.",
+          "source_quotes": [
+            "Albayalde, when he was PNP commander in Pampanga, coddled so-called “ninja cops” involved in recycling illegal drugs.",
+            "The seventh hearing of the Blue Ribbon committee that is investigating the release of prisoners based on the good conduct time allowance law focused on a drug raid conducted in Mexico, Pampanga on Nov. 29, 2013 by Albayalde’s intelligence officer and subordinates."
+          ],
+          "candidate_quotes": [
+            "questioning the timing of Baguio City Mayor Benjamin Magalong’s revelations against him.",
+            "The police operation was investigated on allegations that drugs were pilfered"
+          ]
+        },
+        {
+          "severity": "material",
+          "kind": "coverage",
+          "explanation": "Closing on Albayalde’s assertion that earlier charges were dismissed omits the official response to the revived allegations. Duterte announced a separate Department of the Interior and Local Government investigation after the Senate inquiry, so the historical dismissal did not describe the current status.",
+          "source_quotes": [
+            "President Duterte announced on Tuesday before leaving for Russia that Albayalde would face a separate probe by the Department of the Interior and Local Government, but only after the Senate finishes its inquiry."
+          ],
+          "candidate_quotes": [
+            "Albayalde said he was relieved as Pampanga police director in 2014 but charges against him were dismissed."
+          ]
+        }
+      ],
+      "source_limitations": [
+        "The suggested campaign to discredit Albayalde is presented as talk within the police. The raid allegations and Albayalde’s statements are attributed to speakers, with no final finding on the new inquiry."
+      ],
+      "confidence": "high",
+      "confidence_reason": "The article identifies both the accusation and the announced next investigative step, and separates these from earlier proceedings."
+    },
+    {
+      "review_id": "R014",
+      "decision": "acceptable",
+      "full_source_read": true,
+      "central_story": "The U.S. Treasury announced sanctions on the Xinbi Guarantee marketplace and two supporting firms, coordinated with Department of Justice seizures, to disrupt cyber scams and financial crime targeting Americans.",
+      "adequacy_reason": "It gives the primary target, activity at issue, supporting designations and the companion seizure. The latter half is less useful for an overview because it prioritizes generic penalty and reporting language, but it does not erase the main action.",
+      "acceptable_omissions": [
+        "The amount of money Treasury says passed through the marketplace, past U.S. actions and the United Kingdom’s prior designation.",
+        "The complete set of licensing exceptions, enforcement mechanisms and reporting options."
+      ],
+      "issues": [
+        {
+          "severity": "secondary",
+          "kind": "coverage",
+          "explanation": "The supporting firms are left unnamed and the summary states possible sanctions penalties without saying that the designations block covered property. Readers can identify the main action but cannot use the summary to identify every target or understand the immediate effect.",
+          "source_quotes": [
+            "Anwen and SafeW Technology are being designated pursuant to E.O. 13581, as amended",
+            "all property and interests in property of the designated persons described above that are in the United States or in the possession or control of U.S. persons are blocked and must be reported to OFAC."
+          ],
+          "candidate_quotes": [
+            "OFAC also designated two entities that support Xinbi Guarantee ’s core operations via the provision of digital currency and other financial services.",
+            "Violations of U.S. sanctions may result in the imposition of civil or criminal penalties on U.S. and foreign persons."
+          ]
+        }
+      ],
+      "source_limitations": [
+        "The supplied body uses 'Today' without supplying a publication date. Its descriptions of the criminal network and coordinated action are Treasury’s account."
+      ],
+      "confidence": "high",
+      "confidence_reason": "The opening announcement and seizure are direct and match the candidate. The omitted names and blocking details concern specificity in a limited overview."
+    },
+    {
+      "review_id": "R015",
+      "decision": "borderline",
+      "full_source_read": true,
+      "central_story": "The Office of the Ombudsman marked the 2024 awards ceremony recognizing public workers and identified ten recipients of the Dangal ng Bayan Award, which it helps administer.",
+      "adequacy_reason": "The first two sentences work as a general ceremony overview and identify the Ombudsman’s role. The unexplained single name provides an incomplete account of the announcement’s specific focus, so the summary is useful for the event rather than for identifying the award cohort.",
+      "acceptable_omissions": [
+        "A complete list of all ten honorees and their job titles.",
+        "The full statutory basis and the event office’s contact details."
+      ],
+      "issues": [
+        {
+          "severity": "secondary",
+          "kind": "coherence",
+          "explanation": "The final line is an isolated list fragment. It neither labels Florentino Dela Cruz Jr. as one of ten Dangal ng Bayan recipients nor signals that he is included only as an example.",
+          "source_quotes": [
+            "This year’s recipients of the Dangal ng Bayan Award are the following:",
+            "5. Administrative Aide III (Utility Worker II) Florentino N. Dela Cruz Jr. of the Baguio City Public Library, City Government of Baguio in Baguio City;",
+            "10. Associate Professor IV Shirley M. Siozon"
+          ],
+          "candidate_quotes": [
+            "Administrative Aide III (Utility Worker II) Florentino N. Dela Cruz Jr. of the Baguio City Public Library, City Government of Baguio in Baguio City;"
+          ]
+        }
+      ],
+      "source_limitations": [
+        "The article specifically lists Dangal ng Bayan recipients. It mentions the other two award categories without giving their recipients."
+      ],
+      "confidence": "medium",
+      "confidence_reason": "The event itself is faithfully reported. The decision depends on how much the isolated name affects a general-purpose overview of a release centered on the awardees."
+    },
+    {
+      "review_id": "R016",
+      "decision": "needs_correction",
+      "full_source_read": true,
+      "central_story": "Election observers blamed procurement and project-management weaknesses for technical glitches in the May 2019 Philippine elections. The election commission defended the results’ credibility while acknowledging missteps and opening a fact-finding investigation to determine the causes.",
+      "adequacy_reason": "The summary keeps several valuable procurement facts and a reference to a forensic examination, but leaves out the commission’s central position on the election outcome and narrows a comparison of explanations to a single price example and a claim about mismatched supplies.",
+      "acceptable_omissions": [
+        "The full procurement ledger, detailed budget comparisons and the identity of every supplier.",
+        "The full history of bundling, all resource constraints and the exact makeup of the investigating committee."
+      ],
+      "issues": [
+        {
+          "severity": "material",
+          "kind": "coverage",
+          "explanation": "The lead suggests the election went awry, but the summary drops the commission spokesperson’s position that defective items were replaced and that the polls were still successful and generally credible. It does report the chair’s explanation of glitches, which does not supply the missing qualification about their effect on the election.",
+          "source_quotes": [
+            "Jimenez had also pointed out that the problematic units were replaced and that the elections weren’t compromised.",
+            "In general, said Jimenez, the results were considered credible.",
+            "Although Comelec Spokesperson Jimenez remains firm in saying that the 2019 polls were a success, he said that he is not blind to the reality of people dissatisfied with the elections because of the “many missteps” encountered along the way."
+          ],
+          "candidate_quotes": [
+            "IF IT is not fraud that turned the May 2019 election awry, then it must be bad – really bad – project management."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "kind": "coverage",
+          "explanation": "The candidate pairs apparent underbidding with a defective memory-card purchase but skips two other explanations offered for the price gaps: ordinary bidding strategy and inflated budget estimates. It also mentions the forensic examination without introducing the fact-finding inquiry or its root-cause purpose.",
+          "source_quotes": [
+            "The most obvious is that it is a procurement strategy because the lowest calculated and responsive bid is awarded the contract.",
+            "Another reason, however, is that the ABC is just too high and does not reflect market reality.",
+            "to determine the root cause of the various technical issues in relation to the May 13, 2019 National And Local Elections."
+          ],
+          "candidate_quotes": [
+            "Majority of the contracts undertaken by Comelec were awarded to suppliers who looked like they underbidded because they gave bids less than half of the ABC.",
+            "the investigation will include a forensic examination to be headed either by Comelec’s Technical Evaluation Committee or DOST."
+          ]
+        }
+      ],
+      "source_limitations": [
+        "The article reports an inquiry into causes, with no final forensic result. Its strongly worded opening is editorial framing, and the reported causes are views attributed to different officials and observers."
+      ],
+      "confidence": "high",
+      "confidence_reason": "The spokesperson’s explicit defense of the polling outcome and the pending investigation are both central to how the source frames the failures."
+    }
+  ]
+}

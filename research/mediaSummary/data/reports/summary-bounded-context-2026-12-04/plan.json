@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-12-04T16:22:59.245033+00:00",
+  "baseline": "5.2.5",
+  "candidate": "5.2.6",
+  "baseline_sha256": "aa8f7338f8156d0a272c8392dfe706748793dbfedc04df739d6a945880bb08ac",
+  "inputs": "97 known articles with prior verified cleanup and documented assumptions; no new source preparation.",
+  "settings": [
+    {
+      "engine": "hybrid",
+      "sentences": 0,
+      "max_input_chars": 140000
+    },
+    {
+      "engine": "hybrid",
+      "sentences": 3,
+      "max_input_chars": 140000
+    }
+  ],
+  "design": [
+    "Recognize active Court grants/denies/dismisses/affirms/reverses/sets-aside plus object only within existing concluding-opening and SO ORDERED block mechanism. No broader adjudication.",
+    "Use existing atomic dependency expansion for adjacent conditional eligibility rule, an also-allowed/permitted/eligible sentence sharing at least3 content terms, and optional immediately following referential restriction. Preserve whole source sentences; no rewriting.",
+    "Keep current context allowance2, adaptive hard cap10 and fixed3 hard cap. Flag ELIGIBILITY_CONTEXT_NOT_SELECTED when complete context cannot fit; never hide candidate text."
+  ],
+  "alternatives": "Unbounded expansion increases length and can overload excerpts. General response boosting previously displaced central findings and remains rejected. A new writing model adds resource cost and cannot recover evidence not selected.",
+  "acceptance": "Retain only demonstrated coverage/routing benefit without changed accepted pilot texts or unexplained regressions in other changed cases. Secondary omissions and minor awkwardness are acceptable.",
+  "review": "Same approved GPT-6.2 Sol high reviewer reassesses changed pilot outputs only as continuation of the pilot, with prior context available; not a new blind review or recurring workflow.",
+  "restrictions": "No tests, Excel/DB writes, deployment, learned training, new helper/engine, raised budgets or edits to original evidence."
+}

@@ -1,0 +1,27 @@
+{
+  "unload_response": {
+    "model": "qwen3.5:4b",
+    "created_at": "2026-12-04T17:07:35.9889741Z",
+    "response": "",
+    "done": true,
+    "done_reason": "unload"
+  },
+  "loaded_after": {
+    "models": []
+  },
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 7.2609710693359375,
+    "commit_available_gib": 22.306594848632812
+  },
+  "completed_ids": [
+    "179124",
+    "633",
+    "222430",
+    "33",
+    "211420",
+    "32",
+    "309191",
+    "31076"
+  ]
+}

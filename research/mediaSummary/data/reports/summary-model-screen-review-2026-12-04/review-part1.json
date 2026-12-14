@@ -1,0 +1,66 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "review_type": "contextual_method_masked_not_blind",
+  "cases": [
+    {
+      "review_id": "N01",
+      "article_id": "633",
+      "candidate_id": "K01",
+      "decision": "acceptable",
+      "reason": "It conveys that the Philippines retained Tier 1 in the 2022 U.S. report, what the ranking means, who announced it, and examples of the work the report recognized. The seven-year streak and relevance to U.S. assistance are supported. The stray reference to a link does not change the substance.",
+      "intended_use": "A standalone overview of the 2022 ranking, its basis and its significance.",
+      "issues": [
+        {
+          "severity": "secondary",
+          "explanation": "The article supplies the report link. The candidate refers to a provided link without including one.",
+          "source_quotes": [
+            "The 2022 Trafficking in Persons Report may be accessed at https://www.state.gov/reports/2022-trafficking-in-persons-report."
+          ],
+          "candidate_quotes": [
+            "The report can be accessed at the provided link."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The July 19 release date, named U.S. law, and the justice secretary’s remarks.",
+        "The comparison with Singapore and the detailed year-over-year and sentencing figures."
+      ]
+    },
+    {
+      "review_id": "N02",
+      "article_id": "222430",
+      "candidate_id": "K02",
+      "decision": "needs_correction",
+      "reason": "It identifies what Magalong alleged, preserves Albayalde’s challenge to the timing, and gives the announced investigation after the Senate inquiry. It assigns Magalong the wrong former office and changes the reason and attribution for the reported campaign to discredit Albayalde.",
+      "intended_use": "Finding the article’s allegation and the announced next investigative step. Check the source before relying on its account of the officials’ roles or the speculation about motive.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "Magalong was mayor of Baguio at the time and previously headed the police investigation group. The candidate calls him a former chief of the entire national police force, changing the role of the person who made the central allegation.",
+          "source_quotes": [
+            "is questioning the timing of Baguio City Mayor Benjamin Magalong’s revelations against him.",
+            "Magalong, a former chief of the PNP-Criminal Investigation and Detection Group told a Senate committee hearing"
+          ],
+          "candidate_quotes": [
+            "Magalong, a former PNP chief, accused Albayalde"
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The article identifies the campaign to discredit Albayalde as speculation within the police and links it specifically to reports that his term might be extended. The candidate changes the motive to his retirement and leaves the origin of the speculation unstated.",
+          "source_quotes": [
+            "But there are talks within the PNP that Albayalde is being subjected to a demolition job due to reported plans to extend his term."
+          ],
+          "candidate_quotes": [
+            "a potential demolition job due to his retirement."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The list of possible successors, political alignments, and exact details of the alleged raid payments.",
+        "The full account of the disciplinary cases and Albayalde’s comments on previous charges. The candidate keeps his challenge to the timing and the announced investigation."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "purpose": "Freeze next independent comparison sample before seeing summaries. No summary generation in export.",
+  "seed": "2026-12-04-v522-fresh-1",
+  "sources": [
+    "ADB",
+    "AMLC",
+    "DOJ_PH",
+    "DTI_PH",
+    "GMA_NEWS",
+    "INTERAKSYON",
+    "NBI",
+    "OMBUDSMAN_PH",
+    "ONENEWS_PH",
+    "PANAY_NEWS",
+    "PCIJ",
+    "PTV",
+    "SEC_PH",
+    "SUPREME_COURT_PH",
+    "UK_GOV",
+    "US_TREASURY"
+  ],
+  "maximum_rows": 8,
+  "per_source": 1,
+  "recent_current_records_per_source": 100,
+  "normalized_known_title_hashes": 52,
+  "normalized_known_body_hashes": 60,
+  "fingerprint_limits": "MD5 of whitespace-normalized bodies and lowercase whitespace-normalized titles; not semantic deduplication. PostgreSQL locale/encoding can differ from Python; recheck supplied export locally.",
+  "missing_body_and_oversize_cases": "Excluded from this evaluation frame; not claimed as successful cases.",
+  "sql_sha256": "13b793f2939700cb9cec360e96a15bba93aa4431b2415f5f0be30ce6d66897ac"
+}

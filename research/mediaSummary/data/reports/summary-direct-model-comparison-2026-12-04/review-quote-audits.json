@@ -1,0 +1,442 @@
+[
+  {
+    "candidate_id": "C01-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C01-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C01-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C01-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C02-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C02-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C03-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C04-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C05-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C06-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C07-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C07-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C07-1",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C07-1",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C07-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C07-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C07-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C08-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C08-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C08-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C08-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C08-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C08-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C08-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C08-2",
+    "kind": "source_quotes",
+    "exact": true
+  },
+  {
+    "candidate_id": "C08-2",
+    "kind": "candidate_quotes",
+    "exact": true
+  }
+]

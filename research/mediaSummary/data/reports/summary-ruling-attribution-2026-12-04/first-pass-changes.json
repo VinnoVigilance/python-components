@@ -1,0 +1,119 @@
+[
+  {
+    "id": "1100",
+    "source": "SEC_PH",
+    "setting": "adaptive",
+    "changed": [
+      "status",
+      "flags"
+    ],
+    "old_status": "AUTO_CANDIDATE",
+    "new_status": "MANUAL_REVIEW",
+    "old_flags": [],
+    "new_flags": [
+      "OPERATIVE_RULING_UNRECOGNIZED"
+    ]
+  },
+  {
+    "id": "211416",
+    "source": "SUPREME_COURT_PH",
+    "setting": "adaptive",
+    "changed": [
+      "summary"
+    ],
+    "old_status": "MANUAL_REVIEW",
+    "new_status": "MANUAL_REVIEW",
+    "old_flags": [
+      "QUOTATION_CONTEXT_NOT_SELECTED",
+      "UNBALANCED_QUOTE_EXCERPT"
+    ],
+    "new_flags": [
+      "QUOTATION_CONTEXT_NOT_SELECTED",
+      "UNBALANCED_QUOTE_EXCERPT"
+    ]
+  },
+  {
+    "id": "211433",
+    "source": "SUPREME_COURT_PH",
+    "setting": "adaptive",
+    "changed": [
+      "summary"
+    ],
+    "old_status": "AUTO_CANDIDATE",
+    "new_status": "AUTO_CANDIDATE",
+    "old_flags": [],
+    "new_flags": []
+  },
+  {
+    "id": "211409",
+    "source": "SUPREME_COURT_PH",
+    "setting": "adaptive",
+    "changed": [
+      "summary",
+      "status",
+      "flags"
+    ],
+    "old_status": "AUTO_CANDIDATE",
+    "new_status": "MANUAL_REVIEW",
+    "old_flags": [],
+    "new_flags": [
+      "ALLEGATION_CONTEXT_NOT_SELECTED"
+    ]
+  },
+  {
+    "id": "1100",
+    "source": "SEC_PH",
+    "setting": "fixed3",
+    "changed": [
+      "status",
+      "flags"
+    ],
+    "old_status": "AUTO_CANDIDATE",
+    "new_status": "MANUAL_REVIEW",
+    "old_flags": [],
+    "new_flags": [
+      "OPERATIVE_RULING_UNRECOGNIZED"
+    ]
+  },
+  {
+    "id": "211416",
+    "source": "SUPREME_COURT_PH",
+    "setting": "fixed3",
+    "changed": [
+      "summary",
+      "status",
+      "flags"
+    ],
+    "old_status": "AUTO_CANDIDATE",
+    "new_status": "MANUAL_REVIEW",
+    "old_flags": [],
+    "new_flags": [
+      "ANTECEDENT_NOT_SELECTED",
+      "QUOTATION_CONTEXT_NOT_SELECTED"
+    ]
+  },
+  {
+    "id": "211433",
+    "source": "SUPREME_COURT_PH",
+    "setting": "fixed3",
+    "changed": [
+      "summary"
+    ],
+    "old_status": "AUTO_CANDIDATE",
+    "new_status": "AUTO_CANDIDATE",
+    "old_flags": [],
+    "new_flags": []
+  },
+  {
+    "id": "211409",
+    "source": "SUPREME_COURT_PH",
+    "setting": "fixed3",
+    "changed": [
+      "summary"
+    ],
+    "old_status": "AUTO_CANDIDATE",
+    "new_status": "AUTO_CANDIDATE",
+    "old_flags": [],
+    "new_flags": []
+  }
+]

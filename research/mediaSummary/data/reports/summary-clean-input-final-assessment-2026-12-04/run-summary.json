@@ -1,0 +1,25 @@
+{
+  "version": "5.2.5",
+  "article_count": 97,
+  "primary_outputs": 194,
+  "sensitivity_outputs": 2,
+  "worker_comparisons": 97,
+  "artifact_checks_passed": 196,
+  "baseline_exact_reproduction": 97,
+  "cleaned_inputs_modified": 4,
+  "primary_changed_results": [
+    "179125",
+    "179124",
+    "211419"
+  ],
+  "routing_clean": {
+    "AUTO_CANDIDATE": 79,
+    "MANUAL_REVIEW": 18
+  },
+  "module_sha256_unchanged": "aa8f7338f8156d0a272c8392dfe706748793dbfedc04df739d6a945880bb08ac",
+  "workbook_sha256_unchanged": "bfb4d4743a06a02a0755d25678ded12512dba0114989fa88eb3e55e7fdfc7736",
+  "check_notes": [
+    "Source spans match after documented whitespace normalization; multiline bullet text is normalized in selected_sentences.",
+    "Worker comparisons use synthetic integer keys with explicit article IDs; includes nonnumeric research IDs. Not a DB persistence check."
+  ]
+}

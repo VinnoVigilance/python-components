@@ -1,0 +1,79 @@
+{
+  "requests": 8,
+  "total_seconds": 345.7615342999343,
+  "all_valid": true,
+  "all_within_eight": true,
+  "min_post_request_available_gib": 1.7683563232421875,
+  "reviews": [
+    {
+      "id": "32493",
+      "verdict": "Needs review",
+      "seconds": 25.0,
+      "words": 178,
+      "passages": 5,
+      "cue_categories_missing": [
+        "IDENTIFICATION"
+      ]
+    },
+    {
+      "id": "28651",
+      "verdict": "Usable overview; secondary names omitted",
+      "seconds": 20.4,
+      "words": 156,
+      "passages": 5,
+      "cue_categories_missing": [
+        "IDENTIFICATION"
+      ]
+    },
+    {
+      "id": "31076",
+      "verdict": "Usable warning-focused overview; reservations",
+      "seconds": 42.6,
+      "words": 335,
+      "passages": 8,
+      "cue_categories_missing": [
+        "SCHEME_FINDING"
+      ]
+    },
+    {
+      "id": "41",
+      "verdict": "Needs review",
+      "seconds": 87.3,
+      "words": 277,
+      "passages": 8,
+      "cue_categories_missing": []
+    },
+    {
+      "id": "179200",
+      "verdict": "Usable",
+      "seconds": 23.5,
+      "words": 178,
+      "passages": 6,
+      "cue_categories_missing": []
+    },
+    {
+      "id": "179116",
+      "verdict": "Usable main-event overview; quote context reservations",
+      "seconds": 22.8,
+      "words": 180,
+      "passages": 7,
+      "cue_categories_missing": []
+    },
+    {
+      "id": "540",
+      "verdict": "Usable",
+      "seconds": 22.9,
+      "words": 243,
+      "passages": 8,
+      "cue_categories_missing": []
+    },
+    {
+      "id": "202803",
+      "verdict": "Needs review",
+      "seconds": 101.3,
+      "words": 236,
+      "passages": 8,
+      "cue_categories_missing": []
+    }
+  ]
+}

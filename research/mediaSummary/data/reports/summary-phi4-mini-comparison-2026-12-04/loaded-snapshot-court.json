@@ -1,0 +1,24 @@
+{
+  "models": [
+    {
+      "name": "phi4-mini:3.8b",
+      "model": "phi4-mini:3.8b",
+      "size": 3738561412,
+      "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "phi3",
+        "families": [
+          "phi3"
+        ],
+        "parameter_size": "3.8B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-04T21:46:57.7950514+03:30",
+      "size_vram": 0,
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  ]
+}

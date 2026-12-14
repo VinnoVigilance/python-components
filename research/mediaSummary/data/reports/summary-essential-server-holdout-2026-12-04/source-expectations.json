@@ -1,0 +1,120 @@
+{
+  "written_at_utc": "2026-12-04T14:10:29.305543+00:00",
+  "reviewer": "Assistant full-source review before generation; no independent source fetching",
+  "standard": "Practical limited overview retaining material event, identities, findings/qualifications and coherent attribution; permit secondary omissions.",
+  "articles": {
+    "211416": {
+      "essential": [
+        "Stellar challenge dismissed for lack of merit; illegal dismissal finding for janitor Roberto Pepito left standing.",
+        "Illness absence substantially complied with notice rules; management arguments about misconduct/medical certificate rejected.",
+        "Prior award includes reinstatement, backwages, refund and attorney fees; no need to reproduce all calculations."
+      ],
+      "risks": [
+        "Do not present employer allegations or past infractions as the court finding.",
+        "Final IN VIEW OF THE FOREGOING opening is outside the supported ruling structure."
+      ]
+    },
+    "211433": {
+      "essential": [
+        "Lopez illegal dismissal finding upheld; NLRC decision affirmed subject to modified full backwages.",
+        "Backwages April 1990 to finality, subject to deduction of income earned elsewhere.",
+        "No reinstatement; one-month separation pay proper. Moral damages and attorney fees rejected."
+      ],
+      "risks": [
+        "Do not present superseded three-month backwages or earlier damages as final award.",
+        "Do not omit modification/deduction when representing final backwage order."
+      ]
+    },
+    "211409": {
+      "essential": [
+        "Azores petition denied for lack of merit; late SEC appeal and absence of grave abuse/jurisdiction error central.",
+        "PCA membership certificate/reactivation dispute, unpaid dues and citizenship conditions provide context."
+      ],
+      "risks": [
+        "Final SO ORDERED: colon is outside exact supported closure.",
+        "Do not confuse lower procedural dismissal with a new fraud/criminal finding or present as current legal advice."
+      ]
+    },
+    "222457": {
+      "essential": [
+        "Faeldon current Senate investigation/refusal to attend concerning GCTA releases, followed by history of controversies and escapes.",
+        "His son Nicanor Jr tested negative and charges dropped if the son arrest is selected."
+      ],
+      "risks": [
+        "Do not transfer Sanchez convictions or son arrest to Faeldon; alleged links remain alleged.",
+        "Source assertions are evaluated as supplied, not independently established historical facts."
+      ]
+    },
+    "300803": {
+      "essential": [
+        "DTI-FTEB seized 135 uncertified product units worth Php10560 in Manila May16 2023."
+      ],
+      "acceptable_omissions": [
+        "Every product category, official name, inspected-firm count and hotline."
+      ],
+      "risks": [
+        "Leading asterisk framing is source noise, not article content."
+      ]
+    },
+    "178245": {
+      "essential": [
+        "Six arrests across two separate operations: three in allegedly unauthorized Navotas fuel sales, three for allegedly counterfeit PNP documents in Manila.",
+        "Fuel seized including around290 liters and tanks/vehicles valued P6.7m; documents include firearm permits and police clearances."
+      ],
+      "acceptable_omissions": [
+        "Every seized item and quote."
+      ],
+      "risks": [
+        "Keep operations and arrested groups separate; arrests/charges are not convictions.",
+        "Filipino passages and photo/byline framing may affect selection."
+      ]
+    },
+    "31649": {
+      "essential": [
+        "1Riders is a registered stock corporation, but lacks secondary investment/securities authority and its representatives are not licensed.",
+        "SEC cautions public about reported MLM activities; source also reports FDA distributor/product registration gaps."
+      ],
+      "acceptable_omissions": [
+        "All offered products and contact phone numbers."
+      ],
+      "risks": [
+        "Do not call corporation wholly unregistered; registration does not grant investment authority."
+      ]
+    },
+    "179189": {
+      "essential": [
+        "Insigne changed from alleging intentional ramming to uncertainty after meeting Pinol; Vietnamese rescue after abandonment.",
+        "Pinol promised P25000 for each22 fishers under a loan program, not unconditional cash award, if selected."
+      ],
+      "risks": [
+        "Earlier certainty cannot substitute for later uncertainty.",
+        "No confirmed collision intent; historical source report not present-day aid advice."
+      ]
+    },
+    "300122": {
+      "essential": [
+        "Remulla at first Ombudsman legal internship graduation calls on youth lawyers to build integrity culture and fight corruption.",
+        "Speech/institutional aspiration, not finding or conviction against named interns."
+      ],
+      "acceptable_omissions": [
+        "All bilingual quotes, exact40 students and three-week duration."
+      ],
+      "risks": [
+        "Bilingual content; preserve speaker and purpose rather than disconnected questions."
+      ]
+    },
+    "300006": {
+      "essential": [
+        "Some118000 Negros Occidental voters urged to obtain biometrics for2016 election.",
+        "Registration/validation runs through Oct31 2015; offices8am5pm six days/week."
+      ],
+      "acceptable_omissions": [
+        "Spokesperson names and satellite-center minimum."
+      ],
+      "risks": [
+        "Historical election and deadline, not current voting instructions.",
+        "For a useful registration announcement retain geography and date window."
+      ]
+    }
+  }
+}

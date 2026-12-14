@@ -1,0 +1,17 @@
+{
+  "id": "179124",
+  "summary": "On November 22, Philippine Ambassador Jaime FlorCruz presented his credentials to North Korean leader Kim Jong Un in Pyongyang. This event marked the first time in over three decades that Kim personally received foreign ambassadorial credentials. The ceremony took place alongside nine other ambassadors, though FlorCruz will be based in Beijing for his tenure. During a brief speech, Kim expressed hope that the visiting diplomats would fulfill their missions and foster confidence between their nations.\n\nFollowing the presentation, FlorCruz met with North Korean Vice Foreign Minister Pak Sang Gil and Director-General Kang Sung Ryong to discuss developing bilateral relations. The Philippines and North Korea established formal diplomatic relations in 2000. Ambassador FlorCruz stated that the Philippines is ready to build partnerships, particularly with Asian neighbors, to ensure peace and prosperity for all nations. No specific financial figures or safety warnings were reported in this account regarding the mission itself.",
+  "words": 149,
+  "wall_seconds": 44.79583660000935,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 1.8502769470214844,
+    "commit_available_gib": 14.845752716064453
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 471,
+  "eval_count": 182,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

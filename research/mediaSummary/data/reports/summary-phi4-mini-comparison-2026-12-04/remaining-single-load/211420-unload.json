@@ -1,0 +1,17 @@
+{
+  "response": {
+    "model": "phi4-mini:3.8b",
+    "created_at": "2026-12-04T18:12:53.3736916Z",
+    "response": "",
+    "done": true,
+    "done_reason": "unload"
+  },
+  "loaded_after": {
+    "models": []
+  },
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 8.08566665649414,
+    "commit_available_gib": 26.493999481201172
+  }
+}

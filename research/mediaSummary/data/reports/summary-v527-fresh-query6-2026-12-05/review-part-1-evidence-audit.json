@@ -1,0 +1,107 @@
+{
+  "raw_review_sha256": "1695b4d01b72f31c9731ae233bcdba4872313a1a331af25059f05a229a3d61d3",
+  "checks": [
+    {
+      "id": "309135",
+      "field": "source_quotes",
+      "quote": "Communications Secretary Martin Andanar claimed there are destabilization plots against the president:",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "source_quotes",
+      "quote": "He added that the Palace has received information from “credible sources in the United States” but has refused to mention names.",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "source_quotes",
+      "quote": "Duterte accused the LP anew of conspiring with the Communist Party of the Philippines to oust him:",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "candidate_quotes",
+      "quote": "“We take any destabilization moves seriously, whether it’s a rumor or A1 information; it is against the law. It’s inciting to rebellion and this has happened in the past.”",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "candidate_quotes",
+      "quote": "He added that the Palace has received information from “credible sources in the United States” but has refused to mention names.",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "candidate_quotes",
+      "quote": "He eventually warned that he would form a “revolutionary government” if the attempts persist.",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "source_quotes",
+      "quote": "Defense Secretary Delfin Lorenzana, who has repeatedly been asked to confirm the supposed plots, clarified:",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "source_quotes",
+      "quote": "Criticism to the president is not destabilization. In the military, intelligence community there is none.",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "candidate_quotes",
+      "quote": "“On alleged destabilization, we don’t have that information in the Armed Forces, that’s zero actually.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "source_quotes",
+      "quote": "He attributed the donations to his senatorial campaign but treated them as his personal funds before the Comelec,",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "source_quotes",
+      "quote": "Marcoleta, in a television interview in November 2025, said that he received P75 million donation from his friends but he did not declare this as campaign expenditure because it was upon the request of the donors to become anonymous.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "candidate_quotes",
+      "quote": "The senator, however, said in his position paper submitted to the Commission on Elections (Comelec) that the donation was a personal fund of his, prompting the Comelec to stop the investigation.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "candidate_quotes",
+      "quote": "This inconsistency was cited by the anti-graft court in denying the bail petition filed by Marcoleta and his co-accused.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "source_quotes",
+      "quote": "Likewise, the anti-graft court said that the payment of donor’s taxes undermines Marcoleta’s assertion that the donations were electoral contributions because electoral contributions are exempt from donor’s tax.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "candidate_quotes",
+      "quote": "“On this basis, the donations can only be regarded as gifts received by Senator Marcoleta from Defensor, Espiritu, and Viray by reason of his office.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "source_quotes",
+      "quote": "Each receipt is a distinct act under the Plunder Law consummated upon receipt of the gift.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "candidate_quotes",
+      "quote": "“Senator Marcoleta received three separate donations from three donors on three separate occasions.",
+      "exact": true
+    }
+  ]
+}

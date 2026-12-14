@@ -1,0 +1,85 @@
+{
+  "purpose": "Post-run explanation only, not a repair or acceptance gate change.",
+  "facts": [
+    {
+      "index": 0,
+      "exact_after_removing_outer_quote": false,
+      "match_after_outer_quotes_and_typography_normalization": true,
+      "missing_fields": [
+        "status"
+      ]
+    },
+    {
+      "index": 1,
+      "exact_after_removing_outer_quote": false,
+      "match_after_outer_quotes_and_typography_normalization": false,
+      "missing_fields": [
+        "status"
+      ]
+    },
+    {
+      "index": 2,
+      "exact_after_removing_outer_quote": true,
+      "match_after_outer_quotes_and_typography_normalization": true,
+      "missing_fields": [
+        "status"
+      ]
+    },
+    {
+      "index": 3,
+      "exact_after_removing_outer_quote": false,
+      "match_after_outer_quotes_and_typography_normalization": true,
+      "missing_fields": [
+        "status"
+      ]
+    },
+    {
+      "index": 4,
+      "exact_after_removing_outer_quote": false,
+      "match_after_outer_quotes_and_typography_normalization": false,
+      "missing_fields": [
+        "status"
+      ]
+    },
+    {
+      "index": 5,
+      "exact_after_removing_outer_quote": true,
+      "match_after_outer_quotes_and_typography_normalization": true,
+      "missing_fields": [
+        "status"
+      ]
+    },
+    {
+      "index": 6,
+      "exact_after_removing_outer_quote": true,
+      "match_after_outer_quotes_and_typography_normalization": true,
+      "missing_fields": [
+        "status"
+      ]
+    },
+    {
+      "index": 7,
+      "exact_after_removing_outer_quote": false,
+      "match_after_outer_quotes_and_typography_normalization": true,
+      "missing_fields": [
+        "status"
+      ]
+    },
+    {
+      "index": 8,
+      "exact_after_removing_outer_quote": true,
+      "match_after_outer_quotes_and_typography_normalization": true,
+      "missing_fields": [
+        "status"
+      ]
+    },
+    {
+      "index": 9,
+      "exact_after_removing_outer_quote": true,
+      "match_after_outer_quotes_and_typography_normalization": true,
+      "missing_fields": [
+        "status"
+      ]
+    }
+  ]
+}

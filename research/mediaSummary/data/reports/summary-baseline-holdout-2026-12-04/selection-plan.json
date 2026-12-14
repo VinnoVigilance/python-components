@@ -1,0 +1,31 @@
+{
+  "frozen_at_utc": "2026-12-04T12:14:05Z",
+  "seed": "2026-12-04-v521-holdout-1",
+  "sources": [
+    "DTI_PH",
+    "SEC_PH",
+    "ADB",
+    "PCIJ",
+    "UK_GOV",
+    "PTV",
+    "OMBUDSMAN_PH",
+    "GMA_NEWS"
+  ],
+  "database_rule": "For each of seven sources, inspect newest 40 current nondeleted records with title and body; exclude prior record IDs, normalized titles and body fingerprints; select minimum SHA256(seed|source|record_id) among eligible records. No selection by generated summary quality.",
+  "gma_rule": "First RSS nation-feed article in published feed order with a new normalized title and body fingerprint, successful retrieval and nonempty configured extraction. Preserve feed and original HTML.",
+  "eligibility": "Nonempty title, at least 80 body words, no more than existing 140000-character summarizer limit. Record exclusions; this frame does not evaluate missing bodies or oversize input.",
+  "scope": "Eight previously unreviewed articles, one per source; source-diverse convenience sample, not population accuracy; frozen implementation V5.2.1; no tuning during this evaluation.",
+  "amendment_before_any_summary_generation": "Availability check found no eligible ADB article under the fixed rule and no current PTV records. Keep the eligibility and hash rule unchanged; choose the first seven eligible database sources from the original priority followed by US_TREASURY, INTERAKSYON, ONENEWS_PH. Record empty/excluded pools. GMA selection unchanged.",
+  "database_source_priority": [
+    "DTI_PH",
+    "SEC_PH",
+    "ADB",
+    "PCIJ",
+    "UK_GOV",
+    "PTV",
+    "OMBUDSMAN_PH",
+    "US_TREASURY",
+    "INTERAKSYON",
+    "ONENEWS_PH"
+  ]
+}

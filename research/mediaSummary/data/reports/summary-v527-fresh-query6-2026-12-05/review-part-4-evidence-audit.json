@@ -1,0 +1,41 @@
+{
+  "raw_review_sha256": "29238e1d21474b4846ea88f511ea530a62fcf476695e97becca946e2816d8620",
+  "checks": [
+    {
+      "id": "300058",
+      "field": "source_quotes",
+      "quote": "He told me they had sent a demand letter addressed to MIWD, giving them 15 days to settle their accounts.",
+      "exact": true
+    },
+    {
+      "id": "300058",
+      "field": "source_quotes",
+      "quote": "By May 12, should MIWD fail to pay Flo Water, the latter would cut its water supply,” said Nava.",
+      "exact": true
+    },
+    {
+      "id": "300058",
+      "field": "candidate_quotes",
+      "quote": "The governor was reacting to reports that Flo Water will stop supplying water to MIWD on May 12 for not paying for the water delivered.",
+      "exact": true
+    },
+    {
+      "id": "300723",
+      "field": "source_quotes",
+      "quote": "Through the enforcement sweep, DTI cleared 4,745 non-compliant appliances valued at almost ₱20 million from stores in Bulacan and Meycauayan City.",
+      "exact": true
+    },
+    {
+      "id": "300723",
+      "field": "source_quotes",
+      "quote": "In Plaridel, Bulacan, the team also seized 46,342 pieces of substandard ceramic sanitary wares valued at ₱33.3 million.",
+      "exact": true
+    },
+    {
+      "id": "300723",
+      "field": "candidate_quotes",
+      "quote": "In Plaridel, Bulacan, the team also seized 46,342 pieces of substandard ceramic sanitary wares valued at ₱33.3 million.",
+      "exact": true
+    }
+  ]
+}

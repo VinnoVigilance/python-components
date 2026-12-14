@@ -1,0 +1,86 @@
+[
+  {
+    "setting": "adaptive",
+    "kind": "source_quotes",
+    "quote": "Payments that were made to PhilPost in the amount of PhP10.95 million for the use of the warehouse from January to September 2016 were not supported with a copy of a contract.",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  },
+  {
+    "setting": "adaptive",
+    "kind": "source_quotes",
+    "quote": "These billing statements were in turn based on a Memorandum of Agreement (MOA) entered into by Comelec and PhilPost dated September 2, 2009.",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  },
+  {
+    "setting": "adaptive",
+    "kind": "source_quotes",
+    "quote": "It included a stipulation that it was renewable every six months, but COA found that agreement had yet to be renewed pending Comelec’s discussions with PhilPost",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  },
+  {
+    "setting": "adaptive",
+    "kind": "source_quotes",
+    "quote": "In COA’s subsequent report for funds spent in 2018, the MOA between Comelec and PhilPost has already been signed by PhilPost’s representative and transmitted to the Bids and Awards Committee on Jan. 21, 2019. The contract between the two agencies is automatically renewed, COA noted.",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  },
+  {
+    "setting": "adaptive",
+    "kind": "candidate_quotes",
+    "quote": "Repairs at the warehouse were supposedly undertaken, COA noted in its succeeding report. The MOA showed that Comelec and PhilPost signed on to a lease agreement",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  },
+  {
+    "setting": "adaptive",
+    "kind": "candidate_quotes",
+    "quote": "for a monthly rental of PhP1,216,437.60 for a period of six months, and renewable every six months thereafter.",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  },
+  {
+    "setting": "adaptive",
+    "kind": "source_quotes",
+    "quote": "Comelec management concurred with the audit recommendations and would strictly comply with the various provisions to ensure that funds are sufficient to cover the expenditures.",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  },
+  {
+    "setting": "adaptive",
+    "kind": "source_quotes",
+    "quote": "was purely and simply an oversight brought about by various concerns faced by Comelec and FSD",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  },
+  {
+    "setting": "fixed_three",
+    "kind": "source_quotes",
+    "quote": "The Commission on Audit (COA), in its 2018 management letter on Comelec’s audit ending Dec. 31, 2017, had also taken issue with the 60 contracts worth PhP2.58 billion that the poll body had procured, despite the absence of the Certificate of Availability of Funds (CAF).",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  },
+  {
+    "setting": "fixed_three",
+    "kind": "source_quotes",
+    "quote": "In its succeeding audit covering the 2018 fiscal year, COA noted that the poll body’s Bids and Awards Committee is now requesting the CAF from the FSD prior to contract signing.",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  },
+  {
+    "setting": "fixed_three",
+    "kind": "candidate_quotes",
+    "quote": "Entering into contracts without the CAF, according to COA, is contrary to various laws and guidelines such as Section 37, Chapter 2 of Government Accounting Manual (GAM), Volume I.",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  },
+  {
+    "setting": "fixed_three",
+    "kind": "source_quotes",
+    "quote": "Repairs at the warehouse were supposedly undertaken, COA noted in its succeeding report.",
+    "literal_match": true,
+    "whitespace_normalized_match": true
+  }
+]

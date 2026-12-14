@@ -1,0 +1,53 @@
+{
+  "id": "41",
+  "wall_seconds": 105.60209770000074,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 2.1079177856445312,
+    "commit_available_gib": 17.34276580810547
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 3844,
+  "eval_count": 45,
+  "valid_schema_and_ids": true,
+  "selected_fields": {
+    "identity_context_ids": [
+      0,
+      1,
+      5
+    ],
+    "main_event_ids": [
+      0,
+      1,
+      2
+    ],
+    "latest_outcome_ids": [
+      0,
+      1,
+      2
+    ],
+    "material_qualification_ids": [
+      3,
+      4
+    ]
+  },
+  "selected_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "within_eight_id_budget": true,
+  "selected_words": 212,
+  "source_passages": [
+    "THREE OF THE SIX candidates for vice president have released copies of their respective Statement of Assets, Liabilities, and Net Worth (SALN) for 2015 within 24 hours upon receipt of PCIJ’s request.",
+    "The three – Senator Francis Escudero of Team Galing at Puso, independent candidate Senator Antonio Trillanes IV, and Representative Leni Robredo of the administration Liberal Party — separately declared slight upticks and downturns in their net worth from a year ago.",
+    "As of last yearend, Robredo said her net worth was P 8,711,803; Trillanes, P5,984,089.77; and Escudero, P5,847,082.09.",
+    "PCIJ has no copy as yet of the 2015 SALN of the three other candidates for vice president: Ferdinand Marcos Jr. of the Nacionalista Party, Gregorio Honasan II of the United Nationalist Alliance, and Allan Peter Cayetano, also of the Nacionalista Party.",
+    "As of their 2014 SALN on file with the PCIJ, Marcos is the richest of the six candidates for vice president with net worth of P200,598,008.22, Cayetano is a distant second with P23,314,540, and Honasan third with P21,225,615.91.",
+    "The 2015 SALN of MARIA LEONOR ROBREDO MARIA LEONOR GERONA ROBREDO, widow of Interior and Local Government Secretary Jesse Robredo who died in a plane crash in 2012, reported a P400,000 uptick in her SALN for 2015 from only P8,302,123.70 in 2014."
+  ],
+  "extract": "THREE OF THE SIX candidates for vice president have released copies of their respective Statement of Assets, Liabilities, and Net Worth (SALN) for 2015 within 24 hours upon receipt of PCIJ’s request. The three – Senator Francis Escudero of Team Galing at Puso, independent candidate Senator Antonio Trillanes IV, and Representative Leni Robredo of the administration Liberal Party — separately declared slight upticks and downturns in their net worth from a year ago. As of last yearend, Robredo said her net worth was P 8,711,803; Trillanes, P5,984,089.77; and Escudero, P5,847,082.09. PCIJ has no copy as yet of the 2015 SALN of the three other candidates for vice president: Ferdinand Marcos Jr. of the Nacionalista Party, Gregorio Honasan II of the United Nationalist Alliance, and Allan Peter Cayetano, also of the Nacionalista Party. As of their 2014 SALN on file with the PCIJ, Marcos is the richest of the six candidates for vice president with net worth of P200,598,008.22, Cayetano is a distant second with P23,314,540, and Honasan third with P21,225,615.91. The 2015 SALN of MARIA LEONOR ROBREDO MARIA LEONOR GERONA ROBREDO, widow of Interior and Local Government Secretary Jesse Robredo who died in a plane crash in 2012, reported a P400,000 uptick in her SALN for 2015 from only P8,302,123.70 in 2014."
+}

@@ -1,0 +1,135 @@
+{
+  "counts": {
+    "borderline": 4,
+    "needs_correction": 8,
+    "acceptable": 4
+  },
+  "routing_by_gpt_label": {
+    "AUTO_CANDIDATE": {
+      "borderline": 3,
+      "needs_correction": 5,
+      "acceptable": 4
+    },
+    "MANUAL_REVIEW": {
+      "borderline": 1,
+      "needs_correction": 3
+    }
+  },
+  "agreement_count": 9,
+  "disagreement_count": 7,
+  "not_accuracy": "Agreement is consistency between two GPT-assisted assessments, not agreement with human truth or a population accuracy estimate.",
+  "comparisons": [
+    {
+      "id": "309176",
+      "review_id": "R001",
+      "previous": "acceptable",
+      "gpt": "borderline",
+      "agreement": false
+    },
+    {
+      "id": "300023",
+      "review_id": "R002",
+      "previous": "needs_correction",
+      "gpt": "borderline",
+      "agreement": false
+    },
+    {
+      "id": "33",
+      "review_id": "R003",
+      "previous": "needs_correction",
+      "gpt": "needs_correction",
+      "agreement": true
+    },
+    {
+      "id": "633",
+      "review_id": "R004",
+      "previous": "acceptable",
+      "gpt": "acceptable",
+      "agreement": true
+    },
+    {
+      "id": "222484",
+      "review_id": "R005",
+      "previous": "acceptable",
+      "gpt": "needs_correction",
+      "agreement": false
+    },
+    {
+      "id": "179124",
+      "review_id": "R006",
+      "previous": "acceptable",
+      "gpt": "acceptable",
+      "agreement": true
+    },
+    {
+      "id": "211420",
+      "review_id": "R007",
+      "previous": "needs_correction",
+      "gpt": "needs_correction",
+      "agreement": true
+    },
+    {
+      "id": "211419",
+      "review_id": "R008",
+      "previous": "needs_correction",
+      "gpt": "needs_correction",
+      "agreement": true
+    },
+    {
+      "id": "300653",
+      "review_id": "R009",
+      "previous": "needs_correction",
+      "gpt": "borderline",
+      "agreement": false
+    },
+    {
+      "id": "211431",
+      "review_id": "R010",
+      "previous": "needs_correction",
+      "gpt": "needs_correction",
+      "agreement": true
+    },
+    {
+      "id": "309191",
+      "review_id": "R011",
+      "previous": "needs_correction",
+      "gpt": "needs_correction",
+      "agreement": true
+    },
+    {
+      "id": "300829",
+      "review_id": "R012",
+      "previous": "acceptable",
+      "gpt": "acceptable",
+      "agreement": true
+    },
+    {
+      "id": "222430",
+      "review_id": "R013",
+      "previous": "needs_correction",
+      "gpt": "needs_correction",
+      "agreement": true
+    },
+    {
+      "id": "237353",
+      "review_id": "R014",
+      "previous": "borderline",
+      "gpt": "acceptable",
+      "agreement": false
+    },
+    {
+      "id": "300159",
+      "review_id": "R015",
+      "previous": "acceptable",
+      "gpt": "borderline",
+      "agreement": false
+    },
+    {
+      "id": "32",
+      "review_id": "R016",
+      "previous": "borderline",
+      "gpt": "needs_correction",
+      "agreement": false
+    }
+  ]
+}

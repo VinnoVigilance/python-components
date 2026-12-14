@@ -1,0 +1,7 @@
+{
+  "sql_sha256": "215dfdc55303f264228952fd6cd5de966b17c3257cec03f38be762fdf67254cb",
+  "transaction_read_only": "on",
+  "planning_succeeded": true,
+  "plan_lines": 58,
+  "validation": "EXPLAIN only, without ANALYZE. No article retrieval; validated against local configured schema, not user server."
+}

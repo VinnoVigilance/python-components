@@ -1,0 +1,138 @@
+{
+  "artifacts": [
+    {
+      "path": "comparison.json",
+      "bytes": 3077,
+      "sha256": "8a6b6d9aecb3975bf016fdd93e149c70a8395a590f654d56533e8147f1077676"
+    },
+    {
+      "path": "completion-checks.json",
+      "bytes": 925,
+      "sha256": "f001dcac2399982b1632b1e5ea92e576f2c969fbf4d4fd586420b892b032e0f2"
+    },
+    {
+      "path": "gpt-labeled-results.json",
+      "bytes": 75817,
+      "sha256": "97b22975eaf4573f5a08acbb6ffa9412e10ec6f6aa2ad0eb583b52ec81a88305"
+    },
+    {
+      "path": "identity-map.json",
+      "bytes": 3896,
+      "sha256": "f084ef973a1d50e7931d9ab76bc61413118275c1804f553ee738b174a5bc08ee"
+    },
+    {
+      "path": "packet-integrity.json",
+      "bytes": 5872,
+      "sha256": "4433ef15b370e04f4a674f10feca5e158f95cfcc78d5e3c3a2906773bb22cafa"
+    },
+    {
+      "path": "packets\\R001.json",
+      "bytes": 5008,
+      "sha256": "1fcefe54ead7b95340cb3ab4fd60705680dfa33eab6f37483d4463f1388e2c1f"
+    },
+    {
+      "path": "packets\\R002.json",
+      "bytes": 3374,
+      "sha256": "bfeb39462ede0727fc3c48f3e3e9c7b239d8c8a8e23aecb240b25f7cc186d6dd"
+    },
+    {
+      "path": "packets\\R003.json",
+      "bytes": 12211,
+      "sha256": "bf44ae82ce92da751b82dfdfd5e20367f0058a603a11c77b8ede1fbdb91aaa5f"
+    },
+    {
+      "path": "packets\\R004.json",
+      "bytes": 2847,
+      "sha256": "1057d606138f8242e3687d37cbec0a99ac2edf6e5f0b9cdf55dfdfc3df42e3a9"
+    },
+    {
+      "path": "packets\\R005.json",
+      "bytes": 7582,
+      "sha256": "42d10ad3049503ff82b69a7ae1b8235e9766a9e896deb6bff55dcacf75670c5c"
+    },
+    {
+      "path": "packets\\R006.json",
+      "bytes": 1714,
+      "sha256": "e56815f340c1c72ccff0e01aa8c2c0ccc9216d3022495660ba1783046ee5c8d8"
+    },
+    {
+      "path": "packets\\R007.json",
+      "bytes": 15365,
+      "sha256": "847d40964f7128dd6cb8f99a722a318b55e4d8a5a9787d13c37aeca17a6d6f69"
+    },
+    {
+      "path": "packets\\R008.json",
+      "bytes": 91636,
+      "sha256": "7553e6c01dca5592e429197bd4224050d9ec61b94d6f477a698b675d7889409d"
+    },
+    {
+      "path": "packets\\R009.json",
+      "bytes": 4271,
+      "sha256": "2dc797cb34f63967a5d0baf458bb456d6b82e6c2052bba92c75c3b079336b07a"
+    },
+    {
+      "path": "packets\\R010.json",
+      "bytes": 23758,
+      "sha256": "823d20ad29913ac144ac4ea124b0a338efde458615d9523292f5849ad8662ba4"
+    },
+    {
+      "path": "packets\\R011.json",
+      "bytes": 4838,
+      "sha256": "55ebd8e96e0f33704841ffedca48b65408fcf10f4122544d51d89babe5fa3e0d"
+    },
+    {
+      "path": "packets\\R012.json",
+      "bytes": 3939,
+      "sha256": "f4c55c10b5dd258871dadf95f808b1605222058bd27c17a549611ec7006f7d3d"
+    },
+    {
+      "path": "packets\\R013.json",
+      "bytes": 6578,
+      "sha256": "c5f45d5d1ef34698f7b62d6e33720fb1c0ed8118cbd80af19a8aa10aa89dea84"
+    },
+    {
+      "path": "packets\\R014.json",
+      "bytes": 9860,
+      "sha256": "a46c9b011b3e4b0dbac65ddb20eb1d30ff32e35103b4d84f27cf8c3b6067c87b"
+    },
+    {
+      "path": "packets\\R015.json",
+      "bytes": 3097,
+      "sha256": "1952a6db2616e04fdcc898acd5bd7b2d6282a6c60291850483354e84de6d80f6"
+    },
+    {
+      "path": "packets\\R016.json",
+      "bytes": 16757,
+      "sha256": "186f7ba3a0e0521ccbb7d3990a6dffbe79251b14a5cbbfb6ac9b28fadec8ff25"
+    },
+    {
+      "path": "plan.json",
+      "bytes": 1736,
+      "sha256": "b9cc5188dde491003e1144bc175af7801f02d5e0416b6186793c2bb2082097b2"
+    },
+    {
+      "path": "review.html",
+      "bytes": 267179,
+      "sha256": "e8a421685a2dc4c673badae3818fd9310bce70ddf3f2a814c20ee25161550975"
+    },
+    {
+      "path": "reviewer-results.json",
+      "bytes": 44917,
+      "sha256": "bc256640a80349d20c262ca8668ed439b9325a6d5c7f28b11b2a93ccee901923"
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/media-summary-gpt-pilot-review-2026-12-04.md",
+      "sha256": "14e8f5ef4ce514d46541646904537a8a4c7d46e624579730f6624261365407af"
+    },
+    {
+      "path": "docs/media-summary-clean-input-final-assessment-2026-12-04.md",
+      "sha256": "2df67f2fd25f57c5692d906eef8251f4b88445a350947ac0b11fb0ab92c334ce"
+    },
+    {
+      "path": "docs/media-summarizer-quality.md",
+      "sha256": "6475a899bbef09c13540116539cadc1dee0ec91ed530f4ec77d91a08633d0ae8"
+    }
+  ]
+}

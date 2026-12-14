@@ -1,0 +1,17 @@
+{
+  "id": "633",
+  "summary": "On July 19, 2022, the United States Department of State released its 2022 Trafficking in Persons Report, confirming that the Philippines retained its Tier 1 ranking for a seventh consecutive year. This status indicates that the Philippine Government fully met the minimum standards for eliminating trafficking under the US Trafficking Victims Protection Act of 2000 through serious and sustained efforts during the covered period.\n\nSecretary of Justice and IACAT Chairperson Jesus Crispin C. Remulla welcomed the recognition, stating it encourages continued cooperation with the U.S. Government to eradicate human trafficking. The report highlighted specific achievements, including rescuing more victims than in 2020, drafting standard operating procedures for monitoring corruption cases related to trafficking, sentencing nearly all indicted traffickers to significant prison terms, and establishing an executive-level Department of Migrant Workers.\n\nAmong Southeast Asian nations, only the Philippines and Singapore hold this Tier 1 status. Maintaining this ranking influences international relations and eligibility for economic and security assistance from the U.S. The report is available on the State Department's website.",
+  "words": 169,
+  "wall_seconds": 45.15536410000641,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 1.8888130187988281,
+    "commit_available_gib": 14.873390197753906
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 628,
+  "eval_count": 226,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

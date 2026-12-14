@@ -1,0 +1,119 @@
+{
+  "frozen_at_utc": "2026-12-04T14:09:05.878778+00:00",
+  "source_csv": "C:\\Users\\admin\\Desktop\\query 2.csv",
+  "source_csv_sha256": "ec1c21e7cb77d5cfe557bc42f484e707b69790615485064b2e7b90a9305ad5ce",
+  "checks": [
+    {
+      "id": "211416",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "211433",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "211409",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "222457",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "300803",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "178245",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "31649",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "179189",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "300122",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "300006",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    }
+  ],
+  "general_rows": 8,
+  "court_rows": 2,
+  "food_safety_rows": 0,
+  "unique_ids_and_exact_bodies": true,
+  "general_unique_sources": true,
+  "files_sha256": {
+    "articles.jsonl": "d3015097f045367153b89a26f3bc545ddc4ca712a70500c16d9182788bd55dc9",
+    "mediaSummarizer-v522.py": "f5ff2f1f0176259988412b92299943fb0cd3be0349c33f1af48453054a7cba34",
+    "mediaSummarizer-v523.py": "cfc6f9a270c721a251d534790e1421f5295a96eea9ddd140c1551b10d041f79a",
+    "export-server-articles.sql": "215dfdc55303f264228952fd6cd5de966b17c3257cec03f38be762fdf67254cb"
+  },
+  "limitations": "No full server candidate pool/inventory supplied; cannot independently reproduce global selection. Exact novelty is not semantic deduplication. No source fetching/cleaning or tuning."
+}

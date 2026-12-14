@@ -1,0 +1,19 @@
+{
+  "scope": "81 known articles; development comparison, not unseen validation",
+  "notes": {
+    "211416": "Final Stellar petition dismissal is recovered. Adaptive text still has unbalanced quotation and employer-argument context problems; remains manual. Fixed-three also requests missing antecedent/quotation context. Not a complete remedy summary.",
+    "211433": "Final affirmed-with-modification order and full-backwage income deduction are recovered, including fixed-three. Adaptive still retains earlier award and does not explicitly explain no reinstatement/separation pay or final damages rejection. Automatic status is not a completeness endorsement.",
+    "211409": "Final denial is recovered. Adaptive still selects a detached alleged SEC error, now correctly flagged ALLEGATION_CONTEXT_NOT_SELECTED. Fixed-three does not select that alleged error and therefore does not need the allegation flag."
+  },
+  "changed_articles_each_setting": 3,
+  "unchanged_result_records_each_setting": 78,
+  "audits_pass": 324,
+  "new_fallback_flag_observed_final": false,
+  "limitations": [
+    "Explicit error-list grammar only; not general attribution or coreference.",
+    "Unsupported order with neither recognized action nor formal closing can still escape detection.",
+    "Last complete block remains a heuristic; multiple complete blocks require review.",
+    "No fresh supported consumption-safety validation.",
+    "No new acceptance score assigned to known development examples."
+  ]
+}

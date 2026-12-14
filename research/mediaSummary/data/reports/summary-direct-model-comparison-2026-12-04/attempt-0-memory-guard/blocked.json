@@ -1,0 +1,8 @@
+{
+  "reason": "Below initial 4.5 GiB memory guard",
+  "memory": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 4.395206451416016,
+    "commit_available_gib": 19.56686782836914
+  }
+}

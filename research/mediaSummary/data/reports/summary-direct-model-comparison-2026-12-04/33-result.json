@@ -1,0 +1,17 @@
+{
+  "id": "33",
+  "summary": "The Commission on Audit (COA) found that the Commission on Elections (Comelec) engaged in significant procurement irregularities during its 2017 fiscal year, primarily centered around the lack of proper financial documentation and planning. COA identified 60 contracts totaling PhP2.58 billion as null and void because they were executed without a Certificate of Availability of Funds (CAF), which is legally required to confirm that cash allocation exists before expenditures are incurred. Comelec's Chief Accountant admitted this was a \"pure, simple oversight\" caused by operational concerns following the 2016 elections, though management concurred with COA's recommendations and promised strict compliance moving forward.\n\nBeyond missing CAFs, COA flagged gross overstocking of supplies, purchasing amounts exceeding the allowed three-month inventory limit. This resulted in significant wastage due to poor warehouse conditions at the Philippine Postal Corporation (PhilPost), where rainwater damaged paper, envelopes, wires, and metal seals, causing losses amounting to PhP918,869.40. Additionally, COA noted that Comelec paid PhP10.95 million in rent to PhilPost from January to September 2016 without a valid contract, relying instead on an expired Memorandum of Agreement. While COA observed that a new MOA was signed by PhilPost's representative and transmitted to the Bids and Awards Committee in early 2019, resolving the contractual status for the rental period, the earlier lapse remained uncorrected at the time of the audit. Comelec also faced criticism for failing to include certain purchases in its Annual Procurement Plan and for securing printing services through \"shopping\" rather than public bidding.",
+  "words": 244,
+  "wall_seconds": 132.73683269997127,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 1.2522773742675781,
+    "commit_available_gib": 12.996490478515625
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 2445,
+  "eval_count": 351,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

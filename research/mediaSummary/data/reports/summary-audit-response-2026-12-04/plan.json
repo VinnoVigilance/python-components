@@ -1,0 +1,17 @@
+{
+  "scope": "Development on 91 known supplied articles; GMA input cleanup assigned to crawler owner; original bodies retained unchanged. No fresh validation or tests.",
+  "settings": [
+    {
+      "engine": "hybrid",
+      "sentences": 0,
+      "max_input_chars": 140000
+    },
+    {
+      "engine": "hybrid",
+      "sentences": 3,
+      "max_input_chars": 140000
+    }
+  ],
+  "baseline_sha256": "64c5b01f686883e69f8469e912baaea9f39d58198aee6ea0e459e70b91da9195",
+  "intent": "Prioritize explicit response to audit recommendations and later reported corrective-practice updates using existing fact reservations and context allowance. Preserve uncertainty and original wording; no inference that past findings were cancelled."
+}

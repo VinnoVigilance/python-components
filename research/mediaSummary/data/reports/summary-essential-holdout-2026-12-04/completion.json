@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "frozen_plan_modules_query_unchanged": true,
+    "current_module_unchanged": true,
+    "local_csv_preserved": true,
+    "local_articles_preserved": true,
+    "pre_output_expectations_preserved": true,
+    "all_row_checks_pass": true,
+    "all_14_audits_pass": true,
+    "all_manual_text_present": true,
+    "complete_html": true,
+    "server_sql_frozen_and_planned": true,
+    "server_sql_one_statement": true,
+    "excel_preserved": true,
+    "previous_user_csv_preserved": true
+  },
+  "server_exclusion_counts": {
+    "known_title_hashes": 67,
+    "known_body_hashes": 75
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "ids": [
+    "222430",
+    "211420"
+  ],
+  "selection": "Two reviewed material failures spanning actor attribution and earlier/final court calculation; no claim about the untested audit case or controls.",
+  "model": "qwen3.5:4b",
+  "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "think": false,
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "num_thread": 4
+  },
+  "evidence_num_predict": 1536,
+  "extract_prompt_template": "Record the central event, actors, allegations and replies, earlier findings and latest outcome as at most 10 concise attributed facts. Separate each authority and period. Preserve payment direction and qualifications. Do not infer a remedy or combine incompatible calculations. Omit secondary details. Every fact must have one exact contiguous quotation from the article, including enough context to support its actor and status. Return JSON only with this schema: {\"facts\": [{\"actor\": \"named actor or authority\", \"statement\": \"one attributed fact\", \"status\": \"allegation, response, earlier finding, final outcome, or background\", \"period\": \"period if stated\", \"quote\": \"one exact contiguous supporting article quotation\"}]}\n\nTITLE: {title}\n\nARTICLE:\n{body}",
+  "writer_prompt_template": "Write a readable limited overview using only the supplied attributed facts and their quotations. Preserve who said or did what, allegation versus finding, payment direction, earlier versus final outcome, and relevant response. Do not infer missing links or a resolution. If facts cannot be reconciled, omit the uncertain secondary detail instead of inventing a connection. Aim for 120-220 words, at most 300. Return only plain summary paragraphs, no verdict.\n\nTITLE: {title}\n\nEVIDENCE:\n{evidence}",
+  "stop_policy": "One generic attempt per stage, no repair retries. Stop a case if evidence JSON, quote membership, truncation or context checks fail. Exact quotes do not certify statement meaning. Unload finally.",
+  "review": "Approved contextual GPT-6.2 Sol high; verify material relationships, not just quote membership."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "28651",
+  "wall_seconds": 20.4005685999291,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 2.5272789001464844,
+    "commit_available_gib": 18.117279052734375
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 816,
+  "eval_count": 15,
+  "valid_schema_and_ids": true,
+  "selected_fields": {
+    "selected_ids": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "selected_ids": [
+    0,
+    2,
+    3,
+    4,
+    5
+  ],
+  "within_eight_id_budget": true,
+  "selected_words": 156,
+  "source_passages": [
+    "CAMP OLIVAS, Pampanga — The most wanted person in Samar was killed in a shootout with the police in Tarlac City on Monday.",
+    "Amador V. Corpus, director of the Police Regional Office 3 (PRO3), on Tuesday said that Genesis Oquendo, a native of Calbayog City, Samar and a resident of Barangay San Vicente, Tarlac City, was killed in a firefight with joint operatives of Tarlac City Police and Intelligence Branch and Samar Police Provincial Office.",
+    "The suspect was the leader of Oquedo Group that was engaged in gun-for-hire activities.",
+    "Corpus said that Oquendo opened fire on the operating team that was about to serve him the warrant of arrest for three counts of murder issued by Judge Ernesto L. Penaflor of Regional Trial Court Branch 32 in Calbayog City, Samar.",
+    "“A firefight ensued that resulted in the suspect’s death while his cohorts who were caught in the house adjacent to said apartment were arrested,” he said."
+  ],
+  "extract": "CAMP OLIVAS, Pampanga — The most wanted person in Samar was killed in a shootout with the police in Tarlac City on Monday. Amador V. Corpus, director of the Police Regional Office 3 (PRO3), on Tuesday said that Genesis Oquendo, a native of Calbayog City, Samar and a resident of Barangay San Vicente, Tarlac City, was killed in a firefight with joint operatives of Tarlac City Police and Intelligence Branch and Samar Police Provincial Office. The suspect was the leader of Oquedo Group that was engaged in gun-for-hire activities. Corpus said that Oquendo opened fire on the operating team that was about to serve him the warrant of arrest for three counts of murder issued by Judge Ernesto L. Penaflor of Regional Trial Court Branch 32 in Calbayog City, Samar. “A firefight ensued that resulted in the suspect’s death while his cohorts who were caught in the house adjacent to said apartment were arrested,” he said."
+}

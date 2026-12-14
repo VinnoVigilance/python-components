@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "id": "633",
+      "phi_words": 91,
+      "phi_seconds": 27.80993590003345,
+      "qwen_words": 169,
+      "qwen_seconds": 45.15536410000641,
+      "prompt_tokens": 590,
+      "output_tokens": 124,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 2.720623016357422,
+        "commit_available_gib": 17.967464447021484
+      }
+    },
+    {
+      "id": "222430",
+      "phi_words": 173,
+      "phi_seconds": 61.72841099998914,
+      "qwen_words": 219,
+      "qwen_seconds": 99.67344679997768,
+      "prompt_tokens": 1425,
+      "output_tokens": 233,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 0.5906753540039062,
+        "commit_available_gib": 17.2371826171875
+      }
+    },
+    {
+      "id": "33",
+      "phi_words": 192,
+      "phi_seconds": 89.49291499995161,
+      "qwen_words": 244,
+      "qwen_seconds": 132.73683269997127,
+      "prompt_tokens": 2329,
+      "output_tokens": 248,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 4.324527740478516,
+        "commit_available_gib": 22.879135131835938
+      }
+    },
+    {
+      "id": "211420",
+      "phi_words": 175,
+      "phi_seconds": 134.65188649995252,
+      "qwen_words": 185,
+      "qwen_seconds": 174.09407059999648,
+      "prompt_tokens": 3544,
+      "output_tokens": 254,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 4.5629730224609375,
+        "commit_available_gib": 22.90428924560547
+      }
+    }
+  ],
+  "phi_total_seconds": 313.6831483999267,
+  "qwen_same_four_total_seconds": 451.65971419995185,
+  "scope": "Observed wall time under different host conditions; not a controlled throughput benchmark. Phi remaining two requests cold-load per article. Snapshots are not peak-memory measurements.",
+  "final": {
+    "unload_response": {
+      "model": "phi4-mini:3.8b",
+      "created_at": "2026-12-04T18:12:53.5429947Z",
+      "response": "",
+      "done": true,
+      "done_reason": "unload"
+    },
+    "loaded_after": {
+      "models": []
+    },
+    "memory_after": {
+      "total_gib": 15.68863296508789,
+      "available_gib": 8.08560562133789,
+      "commit_available_gib": 26.493999481201172
+    },
+    "completed_ids": [
+      "33",
+      "211420"
+    ]
+  }
+}

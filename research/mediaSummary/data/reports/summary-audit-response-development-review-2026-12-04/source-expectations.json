@@ -1,0 +1,32 @@
+{
+  "309176": {
+    "scope": "Full supplied body read",
+    "main": "Guevarra asks DOJ undersecretaries/assistant secretaries for courtesy resignations; historical examples and criticism explain context. Allegations involving Paolo Duterte remain allegations.",
+    "acquisition": "Tweets and caption present; verify API provenance/boundaries. Not unrelated GMA headlines."
+  },
+  "300159": {
+    "scope": "Full supplied body read",
+    "main": "Government workers honoured at Malacanan on 18 September 2024, award categories and ethical-service purpose. Listing all ten names is secondary for a general overview.",
+    "acquisition": "Footer contact block; no obvious missing narrative."
+  },
+  "211419": {
+    "scope": "Opening, facts introduction, issue headings, final reasoning/order and footnote tail inspected; full 14665-word merits discussion NOT manually reviewed",
+    "main": "Enforceable bank property sale; petition denied, appealed decision affirmed, bank reprimanded/warned for forum-shopping. Earlier quoted lower orders are not the final Supreme Court disposition.",
+    "acquisition": "Printer control, headings, quoted correspondence and footnotes occur in body; distinguish document structure from content contamination. Audit mention belongs to cited precedent, not a new audit-response story."
+  },
+  "32": {
+    "scope": "Full supplied body read",
+    "main": "Election procurement/project-management criticism, defective peripherals, Comelec view that replacements/election outcomes were adequate, pending fact-finding inquiry. Fraud is not established by opening conditional. Suppliers had not responded; inquiry is not a completed causal finding.",
+    "acquisition": "Broken-looking Other agencies passage and Like widget; verify publisher before assigning blame."
+  },
+  "309191": {
+    "scope": "Full supplied body read",
+    "main": "PET recount/shading dispute and tribunal authority; opposing viewpoints and historical court authority. Embedded protest calls must retain speaker attribution.",
+    "acquisition": "Duplicate Constitution paragraph and tweets need original/API comparison; avoid treating source-authored duplication as repeated download."
+  },
+  "222484": {
+    "scope": "Full supplied body read",
+    "main": "SC measures linked to reported fall in congestion, still severe overcrowding per COA; BJMP working with SC on proposed early-release program, not completed release. Reported 438/439.48 and percent-versus-percentage-point wording differ in source, do not silently repair.",
+    "acquisition": "Two photo captions and inline see-also reference; current source request blocked 403, cannot confirm DOM boundaries."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "unload_response": {
+    "model": "phi4-mini:3.8b",
+    "created_at": "2026-12-04T18:04:54.5420523Z",
+    "response": "",
+    "done": true,
+    "done_reason": "unload"
+  },
+  "loaded_after": {
+    "models": []
+  },
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 4.185554504394531,
+    "commit_available_gib": 20.90838623046875
+  },
+  "completed_ids": [
+    "633",
+    "222430"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "33",
+  "summary": "The Commission on Elections (Comelec) has been found to have procured goods and services for the May 2019 elections without proper fund cover documentation, according to the Commission on Audit (COA). The COA's 2018 audit revealed that Comelec had 60 contracts worth PhP2.58 billion without the Certificate of Availability of Funds (CAF), which is required to confirm that the agency has the necessary funds for its purchases. The COA also found that Comelec continued to pay a monthly rental for warehouse services without a valid contract and had purchased supplies in excess of the allowed three-month inventory. The COA's report also flagged Comelec for inadequate procurement planning, resulting in overstocking and potential wastage of goods due to the poor condition of the warehouse. In addition, Comelec had paid PhP1.96 million for spiral notebooks that were not used and had procured printing services for the Voter’s Information and Instruction Sheet (VIIS) used in the 2013 election through \"shopping\" instead of public bidding. COA advised Comelec to improve the implementation of procurement policies and require the Property Officer to ensure that all purchases are properly authorized and included in the updated Annual Procurement Plan.",
+  "words": 192,
+  "wall_seconds": 89.49291499995161,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 4.324527740478516,
+    "commit_available_gib": 22.879135131835938
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 2329,
+  "eval_count": 248,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

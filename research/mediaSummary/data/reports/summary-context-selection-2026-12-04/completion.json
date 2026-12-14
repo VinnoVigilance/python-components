@@ -1,0 +1,18 @@
+{
+  "elapsed_seconds_112_calls_and_audits": 1.0619207000127062,
+  "adaptive_changed_results": 8,
+  "adaptive_changed_texts": 4,
+  "fixed_changed_results": 5,
+  "fixed_changed_texts": 0,
+  "all_artifact_audits_pass": true,
+  "adaptive_status_before": {
+    "AUTO_CANDIDATE": 49,
+    "MANUAL_REVIEW": 7
+  },
+  "adaptive_status_after": {
+    "AUTO_CANDIDATE": 50,
+    "MANUAL_REVIEW": 6
+  },
+  "excel_unchanged": true,
+  "module_sha256": "f5ff2f1f0176259988412b92299943fb0cd3be0349c33f1af48453054a7cba34"
+}

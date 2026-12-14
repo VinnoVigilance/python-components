@@ -1,0 +1,215 @@
+[
+  {
+    "id": "202803",
+    "source": "SUPREME_COURT_PH",
+    "cohort": "prior-development",
+    "sentences": 0,
+    "text_changed": true,
+    "before_status": "MANUAL_REVIEW",
+    "after_status": "MANUAL_REVIEW",
+    "before_flags": [
+      "QUOTATION_CONTEXT_NOT_SELECTED",
+      "UNBALANCED_QUOTE_EXCERPT"
+    ],
+    "after_flags": [
+      "QUOTATION_CONTEXT_NOT_SELECTED",
+      "UNBALANCED_QUOTE_EXCERPT"
+    ],
+    "added_indices": [
+      74,
+      75
+    ],
+    "removed_indices": [
+      2,
+      24
+    ]
+  },
+  {
+    "id": "193360",
+    "source": "SUPREME_COURT_PH",
+    "cohort": "prior-development",
+    "sentences": 0,
+    "text_changed": true,
+    "before_status": "AUTO_CANDIDATE",
+    "after_status": "MANUAL_REVIEW",
+    "before_flags": [],
+    "after_flags": [
+      "MULTIPLE_OPERATIVE_RULINGS"
+    ],
+    "added_indices": [
+      183,
+      184
+    ],
+    "removed_indices": [
+      39,
+      158
+    ]
+  },
+  {
+    "id": "207077",
+    "source": "SUPREME_COURT_PH",
+    "cohort": "prior-development",
+    "sentences": 0,
+    "text_changed": true,
+    "before_status": "AUTO_CANDIDATE",
+    "after_status": "AUTO_CANDIDATE",
+    "before_flags": [],
+    "after_flags": [],
+    "added_indices": [
+      1,
+      64,
+      65,
+      66
+    ],
+    "removed_indices": [
+      3,
+      5,
+      11,
+      20
+    ]
+  },
+  {
+    "id": "179191",
+    "source": "GMA_NEWS",
+    "cohort": "reviewed-eight",
+    "sentences": 0,
+    "text_changed": true,
+    "before_status": "AUTO_CANDIDATE",
+    "after_status": "AUTO_CANDIDATE",
+    "before_flags": [],
+    "after_flags": [],
+    "added_indices": [
+      1
+    ],
+    "removed_indices": [
+      2
+    ]
+  },
+  {
+    "id": "211386",
+    "source": "SUPREME_COURT_PH",
+    "cohort": "reviewed-eight",
+    "sentences": 0,
+    "text_changed": true,
+    "before_status": "MANUAL_REVIEW",
+    "after_status": "MANUAL_REVIEW",
+    "before_flags": [
+      "QUOTATION_CONTEXT_NOT_SELECTED",
+      "UNBALANCED_QUOTE_EXCERPT"
+    ],
+    "after_flags": [
+      "QUOTATION_CONTEXT_NOT_SELECTED",
+      "UNBALANCED_QUOTE_EXCERPT"
+    ],
+    "added_indices": [
+      108
+    ],
+    "removed_indices": [
+      12
+    ]
+  },
+  {
+    "id": "202803",
+    "source": "SUPREME_COURT_PH",
+    "cohort": "prior-development",
+    "sentences": 3,
+    "text_changed": true,
+    "before_status": "MANUAL_REVIEW",
+    "after_status": "AUTO_CANDIDATE",
+    "before_flags": [
+      "ANTECEDENT_NOT_SELECTED"
+    ],
+    "after_flags": [],
+    "added_indices": [
+      74,
+      75
+    ],
+    "removed_indices": [
+      1,
+      11
+    ]
+  },
+  {
+    "id": "193360",
+    "source": "SUPREME_COURT_PH",
+    "cohort": "prior-development",
+    "sentences": 3,
+    "text_changed": true,
+    "before_status": "AUTO_CANDIDATE",
+    "after_status": "MANUAL_REVIEW",
+    "before_flags": [],
+    "after_flags": [
+      "MULTIPLE_OPERATIVE_RULINGS",
+      "OPERATIVE_RULING_NOT_SELECTED"
+    ],
+    "added_indices": [
+      183
+    ],
+    "removed_indices": [
+      6
+    ]
+  },
+  {
+    "id": "207077",
+    "source": "SUPREME_COURT_PH",
+    "cohort": "prior-development",
+    "sentences": 3,
+    "text_changed": true,
+    "before_status": "MANUAL_REVIEW",
+    "after_status": "MANUAL_REVIEW",
+    "before_flags": [
+      "ANTECEDENT_NOT_SELECTED"
+    ],
+    "after_flags": [
+      "OPERATIVE_RULING_NOT_SELECTED"
+    ],
+    "added_indices": [
+      64,
+      65
+    ],
+    "removed_indices": [
+      11,
+      15
+    ]
+  },
+  {
+    "id": "179191",
+    "source": "GMA_NEWS",
+    "cohort": "reviewed-eight",
+    "sentences": 3,
+    "text_changed": true,
+    "before_status": "AUTO_CANDIDATE",
+    "after_status": "MANUAL_REVIEW",
+    "before_flags": [],
+    "after_flags": [
+      "HIGHLIGHTS_TOO_LONG"
+    ],
+    "added_indices": [
+      1
+    ],
+    "removed_indices": [
+      3
+    ]
+  },
+  {
+    "id": "211386",
+    "source": "SUPREME_COURT_PH",
+    "cohort": "reviewed-eight",
+    "sentences": 3,
+    "text_changed": true,
+    "before_status": "MANUAL_REVIEW",
+    "after_status": "MANUAL_REVIEW",
+    "before_flags": [
+      "ANTECEDENT_NOT_SELECTED"
+    ],
+    "after_flags": [
+      "ANTECEDENT_NOT_SELECTED"
+    ],
+    "added_indices": [
+      108
+    ],
+    "removed_indices": [
+      1
+    ]
+  }
+]

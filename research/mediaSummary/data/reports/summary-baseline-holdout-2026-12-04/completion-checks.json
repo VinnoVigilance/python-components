@@ -1,0 +1,15 @@
+{
+  "frozen_files_unchanged": {
+    "intelligence/summary/mediaSummarizer.py": true,
+    "config/mediaSources.yaml": true,
+    "ingestion/crawler/spiders/mediaSpider.py": true,
+    "services/adverseMediaPostProcessPipeline/mediaPostProcessingService.py": true,
+    "data/rules/mapping.xlsx": true
+  },
+  "excel_matches_pretransfer": true,
+  "article_report_sections": 8,
+  "source_and_trace_details": 16,
+  "all_artifact_checks_pass": true,
+  "articles_hash_unchanged": true,
+  "selection_plan_hash_matches": true
+}

@@ -1,0 +1,17 @@
+{
+  "id": "32",
+  "summary": "Observers and election watchdogs argue that systemic flaws in project management and procurement caused wasteful spending and operational failures during the May 2019 Philippine elections, rather than fraud. National Citizens' Movement for Free Elections (NAMFREL) leaders Eric Alvia and Lito Averia contend that poor coordination led to a \"domino effect,\" resulting in defective voting machines, bleeding pens, thin ballot paper, and memory card issues. Legal Network for Truthful Elections (LENTE) lawyer Ona Caritos rejects Comelec's explanation of \"lemons\" as excuses, noting these glitches are unacceptable for the fourth time automated polls have been held.\n\nComelec Executive Director Jose M. Tolentino Jr., who led the Project Management Office, defended the election as a success based on timely conduct and zero failures across 85,000 polling places, citing only two burned machines in Jones, Isabela as an exception. However, critics highlight significant financial mismanagement, including excessive approved budget caps (ABCs) compared to actual contract awards and the use of recycled bid documents from previous years.\n\nIn response to these allegations, Comelec Chairperson Sheriff Abas attributed technical mishaps to mismatched peripherals procured separately after unbundling contracts from Smartmatic. To address the root causes, the Commission En Banc approved a Fact-Finding Investigation on May 29, 2019, led by Commissioner Marlon S. Casquejo, which includes forensic examinations of defective equipment and errors in the Voter Registration Verification Machine.",
+  "words": 222,
+  "wall_seconds": 161.03133909997996,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 3.0819931030273438,
+    "commit_available_gib": 16.130008697509766
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 3497,
+  "eval_count": 311,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

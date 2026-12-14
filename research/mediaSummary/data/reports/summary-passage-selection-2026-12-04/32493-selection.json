@@ -1,0 +1,52 @@
+{
+  "id": "32493",
+  "wall_seconds": 37.570670099928975,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 1.8441009521484375,
+    "commit_available_gib": 17.78026580810547
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 952,
+  "eval_count": 62,
+  "valid_schema_and_ids": true,
+  "selected_fields": {
+    "identity_context_ids": [
+      1,
+      2,
+      3
+    ],
+    "main_event_ids": [
+      0,
+      7
+    ],
+    "latest_outcome_ids": [
+      0
+    ],
+    "material_qualification_ids": [
+      5,
+      8
+    ]
+  },
+  "selected_ids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    7,
+    8
+  ],
+  "within_eight_id_budget": true,
+  "selected_words": 241,
+  "source_passages": [
+    "The National Bureau of Investigation (NBI) today announced the arrest of three (3) individuals by the NBI- Western Mindanao Regional Office (NBI-WEMRO) in Zamboanga City for Large Scale Estafa.",
+    "NBI Officer-In-Charge (OIC) Director Eric B. Distor identified the subjects as FRANCIS ARTHUR DALGUNTAS, REHAN TAMORADA y SULAYMAN, and FARHA SALI y BILLY.",
+    "Director Distor said that the operation was a product of an investigation and case build-up after a complaint was lodge before the NBI-WEMRO alleging that the above named subjects are using the name of NWORLD CORPORATION (NWORLD) and ALPHANETWORLD CORPORATION (ALPHANET) in their swindling activities.",
+    "The complaint alleged that NWORLD and ALPHANET are engaged in recruitment by convincing and promising their victims/applicants a return of 15 to 20 percent income, Php20,000.00 worth of beauty products and Php 100,000.00 worth of insurance in exchange of their Php 10,000.00 investment but in truth, no such thing exists.",
+    "Verification from the Security and Exchange Commission disclosed that NWORLD and ALPHANET is registered in their system but is not authorized to engaged in pooling of investment.",
+    "Thus, on February 7, 2021, NBI-WEMRO operatives launched an entrapment operation, which led in the arrest of the subjects at Shell Gasoline Station, Governor Camins, Zamboanga City.",
+    "The operatives were able to seize from the subjects their identification cards, 2 pieces Php500.00 bills and 18 pieces Php 500.00 boodle money, one (1) cellular phone, various documents of quit-claim and Distributors Application Form, and one (1) Huawei tablet."
+  ],
+  "extract": "The National Bureau of Investigation (NBI) today announced the arrest of three (3) individuals by the NBI- Western Mindanao Regional Office (NBI-WEMRO) in Zamboanga City for Large Scale Estafa. NBI Officer-In-Charge (OIC) Director Eric B. Distor identified the subjects as FRANCIS ARTHUR DALGUNTAS, REHAN TAMORADA y SULAYMAN, and FARHA SALI y BILLY. Director Distor said that the operation was a product of an investigation and case build-up after a complaint was lodge before the NBI-WEMRO alleging that the above named subjects are using the name of NWORLD CORPORATION (NWORLD) and ALPHANETWORLD CORPORATION (ALPHANET) in their swindling activities. The complaint alleged that NWORLD and ALPHANET are engaged in recruitment by convincing and promising their victims/applicants a return of 15 to 20 percent income, Php20,000.00 worth of beauty products and Php 100,000.00 worth of insurance in exchange of their Php 10,000.00 investment but in truth, no such thing exists. Verification from the Security and Exchange Commission disclosed that NWORLD and ALPHANET is registered in their system but is not authorized to engaged in pooling of investment. Thus, on February 7, 2021, NBI-WEMRO operatives launched an entrapment operation, which led in the arrest of the subjects at Shell Gasoline Station, Governor Camins, Zamboanga City. The operatives were able to seize from the subjects their identification cards, 2 pieces Php500.00 bills and 18 pieces Php 500.00 boodle money, one (1) cellular phone, various documents of quit-claim and Distributors Application Form, and one (1) Huawei tablet."
+}

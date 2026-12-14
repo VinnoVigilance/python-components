@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "id": "179124",
+      "source": "GMA_NEWS",
+      "source_words": 174,
+      "baseline_words": 58,
+      "direct_words": 149,
+      "seconds": 44.79583660000935,
+      "prompt_tokens": 471
+    },
+    {
+      "id": "633",
+      "source": "DOJ_PH",
+      "source_words": 245,
+      "baseline_words": 121,
+      "direct_words": 169,
+      "seconds": 45.15536410000641,
+      "prompt_tokens": 628
+    },
+    {
+      "id": "222430",
+      "source": "ONENEWS_PH",
+      "source_words": 882,
+      "baseline_words": 130,
+      "direct_words": 219,
+      "seconds": 99.67344679997768,
+      "prompt_tokens": 1499
+    },
+    {
+      "id": "33",
+      "source": "PCIJ",
+      "source_words": 1600,
+      "baseline_words": 318,
+      "direct_words": 244,
+      "seconds": 132.73683269997127,
+      "prompt_tokens": 2445
+    },
+    {
+      "id": "211420",
+      "source": "SUPREME_COURT_PH",
+      "source_words": 2173,
+      "baseline_words": 273,
+      "direct_words": 185,
+      "seconds": 174.09407059999648,
+      "prompt_tokens": 3819
+    },
+    {
+      "id": "32",
+      "source": "PCIJ",
+      "source_words": 2457,
+      "baseline_words": 240,
+      "direct_words": 222,
+      "seconds": 161.03133909997996,
+      "prompt_tokens": 3497
+    },
+    {
+      "id": "309191",
+      "source": "INTERAKSYON",
+      "source_words": 623,
+      "baseline_words": 97,
+      "direct_words": 162,
+      "seconds": 71.2212849999778,
+      "prompt_tokens": 1148
+    },
+    {
+      "id": "31076",
+      "source": "SEC_PH",
+      "source_words": 895,
+      "baseline_words": 193,
+      "direct_words": 255,
+      "seconds": 88.4963851000648,
+      "prompt_tokens": 1542
+    }
+  ],
+  "total_seconds": 817.2045599999838,
+  "baseline_unchanged": true,
+  "current_baseline_sha256": "48bf2c8264768e9118577c9ba49ac33bf4ecbcfd0aebd89bd9a5e57d61d5913f",
+  "workbook_sha256": "bfb4d4743a06a02a0755d25678ded12512dba0114989fa88eb3e55e7fdfc7736",
+  "scope": "Generation integrity only; meaning review pending."
+}

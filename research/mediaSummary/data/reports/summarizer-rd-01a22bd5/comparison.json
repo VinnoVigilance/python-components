@@ -1,0 +1,24 @@
+{
+  "version": "5.2.0",
+  "source_sha256": "6c015ddf90f2de26ec4042f723e8acf363bb8d357a02ea4a4dd6d0acc7db5598",
+  "implementation_sha256": "278d3a9596a8a73615e836b4ee371f7e4c50c17c95774b3f8f454dc5ab2e39af",
+  "articles": 48,
+  "changed_summary_ids": [
+    "540",
+    "32493",
+    "28651",
+    "30876",
+    "31684",
+    "31076",
+    "202803"
+  ],
+  "baseline_statuses": {
+    "AUTO_CANDIDATE": 42,
+    "MANUAL_REVIEW": 6
+  },
+  "candidate_statuses": {
+    "AUTO_CANDIDATE": 42,
+    "MANUAL_REVIEW": 6
+  },
+  "changed_flag_ids": []
+}

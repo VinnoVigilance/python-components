@@ -1,0 +1,32 @@
+{
+  "recovered_on": "2026-12-04",
+  "source_thread": "01a22bd5-a73f-7c91-8342-55605ddd0fe6",
+  "backup_root": "D:\\Codex-account-migration\\2026-12-04_12-05-56",
+  "article_count": 48,
+  "review_html_sha256": "50e5aaaebfd972b94d742e6d5eaf5535b78dc041232e94246a6e64ae8b98e8b9",
+  "original_csv_available": false,
+  "original_csv_recreated": false,
+  "historical_experiment_body_comparisons": [
+    {
+      "record": "540",
+      "task": "extraction",
+      "exact_body_hash_match": true
+    },
+    {
+      "record": "202803",
+      "task": "extraction",
+      "exact_body_hash_match": true
+    },
+    {
+      "record": "540",
+      "task": "evidence_selection",
+      "exact_body_hash_match": true
+    },
+    {
+      "record": "202803",
+      "task": "evidence_selection",
+      "exact_body_hash_match": true
+    }
+  ],
+  "note": "Historical experiment was not rerun. HTML bodies are recovered inputs, not assumed byte-identical to the missing CSV. Compare each available original body fingerprint before reuse."
+}

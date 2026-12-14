@@ -1,0 +1,103 @@
+{
+  "written_at_utc": "2026-12-04T14:32:04.456142+00:00",
+  "reviewer": "Assistant full-source review before generation; no external fetching or independent factual verification",
+  "standard": "Practical limited overview; preserve main event, material outcome, attribution and qualifications. Secondary omissions allowed. Usable overview does not mean every essential expectation is satisfied.",
+  "articles": {
+    "211420": {
+      "essential": [
+        "Pantranco’s forced retirement of Rueda remains illegal: the serious-misconduct rationale was abandoned and required illness certification was absent.",
+        "The final NLRC decision is affirmed with modification: separation pay under Article 284, service from rehiring in 1981 through sick-leave expiry in August 1989, rather than original hiring in 1956.",
+        "Backwages and separation pay in lieu of reinstatement remain. The main final modification must not be replaced by earlier superseded awards."
+      ],
+      "risks": [
+        "The source inconsistently gives February 7/9 for rehiring; the final order uses the year 1981.",
+        "Earlier quoted awards are not the final Supreme Court order."
+      ]
+    },
+    "211431": {
+      "essential": [
+        "Nonresident Lourdes Valmonte was not validly served through attempted service on her lawyer husband in Manila.",
+        "The Court of Appeals decision is reversed and trial-court orders refusing default are reinstated."
+      ],
+      "risks": [
+        "Earlier appellate reasoning favors valid service/default; it must not read as the Supreme Court’s final position.",
+        "Quoted footnote rules must not replace the case-specific outcome."
+      ]
+    },
+    "633": {
+      "essential": [
+        "The Philippines retained Tier 1 in the US 2022 Trafficking in Persons report for its seventh consecutive year.",
+        "Tier 1 means minimum elimination standards met, not that trafficking has ceased."
+      ],
+      "risks": []
+    },
+    "222430": {
+      "essential": [
+        "Magalong alleges Albayalde protected police involved in 2013 Pampanga drug irregularities; Albayalde disputes timing and motives.",
+        "Drug links remain alleged and attributed. Retain the denial if selecting the SUV accusation; Aquino did not confirm lobbying if the call is selected.",
+        "If recounting case status, Albayalde says earlier charges were dismissed; a new DILG investigation was announced after the Senate inquiry, not a conviction."
+      ],
+      "risks": [
+        "Do not turn alleged wrongdoing by subordinates into proven personal guilt of Albayalde."
+      ]
+    },
+    "300653": {
+      "essential": [
+        "The UK statement describes opportunities and security risks from emerging maritime technology.",
+        "Priorities are international law, secure technology/cyber defence and international cooperation.",
+        "An informative limited overview should retain a concrete initiative or risk, beyond introductory welcomes."
+      ],
+      "risks": [
+        "Speech proposals and positions are not proof that threats have been eliminated."
+      ]
+    },
+    "33": {
+      "essential": [
+        "COA flags 60 Comelec contracts worth Php2.58 billion without Certificates of Availability of Funds, alongside other procurement/storage problems.",
+        "Comelec’s oversight explanation and subsequent CAF-request compliance materially qualify the headline finding."
+      ],
+      "risks": [
+        "Missing CAF documentation is not independently proven absence of all funds or theft.",
+        "Distinguish audit observations from convictions and historical remediation from current status."
+      ]
+    },
+    "300829": {
+      "essential": [
+        "Marcos inaugurated the Sulu Hall of Justice in Jolo, aiming to improve access to judicial services."
+      ],
+      "risks": [
+        "An announced goal is not independently measured improvement."
+      ]
+    },
+    "300023": {
+      "essential": [
+        "Pototan Mayor Tomas Peñaflorida aims for cityhood; it has not already been approved.",
+        "The reported income hurdle rose from P75 million to P100 million; industrialization and tourism are planned routes to qualification."
+      ],
+      "risks": [
+        "A proposed industrial zone/factory is not a completed operating facility. The quoted income criterion is historical reporting, not current legal advice."
+      ]
+    },
+    "179124": {
+      "essential": [
+        "Ambassador Jaime FlorCruz presented credentials to Kim Jong Un in Pyongyang on November 22 and will be based in Beijing.",
+        "The embassy reports the first personal credential receipt by the North Korean leader in over 30 years."
+      ],
+      "risks": [
+        "The Other Stories missile widget is separate from this event."
+      ]
+    },
+    "237353": {
+      "essential": [
+        "OFAC sanctioned Xinbi Guarantee and enabling firms SafeW Technology in Singapore and Anwen Technology in Cambodia.",
+        "The source links the marketplace to cyber scams and money laundering; DOJ seized infrastructure and wallets in coordinated action.",
+        "If selected, over $24 billion is processed transactions, not the amount stolen from Americans."
+      ],
+      "risks": [
+        "Sanctions are distinct from criminal convictions. Preserve which entity performs each activity.",
+        "This reviews the supplied article; sanctions status is not independently verified."
+      ]
+    }
+  },
+  "acceptable_secondary_omissions": "Every official, precedent, secondary amount, subsidiary initiative and quotation need not appear. Main event and material outcome/qualification remain the priority."
+}

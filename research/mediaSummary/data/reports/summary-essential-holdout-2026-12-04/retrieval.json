@@ -1,0 +1,13 @@
+{
+  "retrieved_at_utc": "2026-12-04T13:57:17.086570+00:00",
+  "origin": "Project-configured database; not independently confirmed identical to user export server.",
+  "transaction_read_only": "on",
+  "query_sha256": "44bc38cf4d846d929e671c00e4d12e0d5f1548b4a90b8c04ed8f287042129703",
+  "planning_succeeded": true,
+  "plan_lines": 58,
+  "lookup_sources": 12,
+  "export_rows": 7,
+  "unique_record_ids": 7,
+  "csv_sha256": "a426f2f699615b283f6bf3f6c39bfa6d0cc36ff83542609a2a5f28ca637c97b4",
+  "normalized_sql_text_sha256": "c41d1a9f700861ad8ee8000e7a2a536d5070bc312bce90c86c37662f18ea98d2"
+}

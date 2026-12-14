@@ -1,0 +1,23 @@
+{
+  "prepared_at_utc": "2026-12-04T12:04:41Z",
+  "pages": [
+    {
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1010730/dizon-orders-marina-lto-to-help-in-easing-port-of-manila-congestion/story/",
+      "html_sha256": "10ff500150ba6891c5f9898a218d9811a0ece79936c3e6958e10e40915153ce3",
+      "review_record": "179116",
+      "normalized_remaining_narrative_matches_recovered_body_minus_widget": true
+    },
+    {
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1010682/npc-11-gov-t-agencies-yet-to-fully-explain-data-breaches/story/",
+      "html_sha256": "3fa637577a472a454e29fb31cfb7a97c8d84a1a97f0dd9ce3d58394b8bfcbced",
+      "review_record": "179125",
+      "remaining_text_matches_dom_except_verified_widgets": true
+    }
+  ],
+  "implementation_sha256": {
+    "config/mediaSources.yaml": "e17c8866cce9cd2c6f07f7949eb5d7062cb64eb9f03aa2a4341600fc5ff013e0",
+    "ingestion/crawler/spiders/mediaSpider.py": "fa0a7f961319a490c4e809065429e2b9cf57e3fe94c77305786fe637008d7876",
+    "intelligence/summary/mediaSummarizer.py": "c787416ada17f33c1f5205186bbad75d20eebd6c3c96aebc741f1baa698395c8"
+  },
+  "comparison_scope": "48 existing development articles for splitter comparison; 8 known cases for model comparison; 2 live HTML snapshots for extraction inspection; no test suite executed"
+}

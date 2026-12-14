@@ -1,0 +1,550 @@
+{
+  "scope": "Four known development cases, not a population success rate. Prior V527/Qwen paired contextual judgments are reused; new candidate-only contextual GPT judgments are method-masked. No independent joint three-way blind review.",
+  "new_reviewer_model": "gpt-6.2-sol",
+  "effort": "high",
+  "new_quote_checks": 37,
+  "counts": {
+    "baseline": {
+      "acceptable": 1,
+      "needs_correction": 3
+    },
+    "direct": {
+      "acceptable": 1,
+      "needs_correction": 3
+    },
+    "phi4_mini": {
+      "acceptable": 1,
+      "needs_correction": 3
+    }
+  },
+  "advance_to_fresh": false,
+  "decision": "Phi control acceptable, all three difficult candidates need correction. Does not meet the predeclared two-of-three difficult-case criterion. No fresh-model generation or prompt tuning. V527 remains a fallback, not an established quality winner.",
+  "candidates": [
+    {
+      "review_id": "P02",
+      "candidate_id": "C02-1",
+      "article_id": "633",
+      "method": "direct",
+      "decision": "acceptable",
+      "reason": "It gives the 2022 Tier 1 result, defines the minimum standard that the ranking reflects, and keeps attribution for both the U.S. report and the Philippine justice secretary’s response. The run of seven years and the regional context are supported.",
+      "intended_use": "A standalone overview of the ranking, why it mattered, and the response from the Philippine government.",
+      "issues": [
+        {
+          "severity": "secondary",
+          "explanation": "The comparison with Singapore uses the present tense without repeating the year. The surrounding discussion anchors it to the 2022 report, although the source dates the comparison explicitly.",
+          "source_quotes": [
+            "Among the Southeast Asian countries, only the Philippines and Singapore are included in this year’s Tier 1 ranking."
+          ],
+          "candidate_quotes": [
+            "Among Southeast Asian nations, only the Philippines and Singapore hold this Tier 1 status."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The full statement about cooperation with all stakeholders, the exact report link, and the distinction between identification and monitoring in the named procedures."
+      ],
+      "preferred_candidate_id": "tie",
+      "comparative_reason": "Both explain the ranking and its basis faithfully. C02-1 provides supported context on the duration and relevance of Tier 1. C02-2 already contains what a reader needs for a short account of the announcement."
+    },
+    {
+      "review_id": "P02",
+      "candidate_id": "C02-2",
+      "article_id": "633",
+      "method": "baseline",
+      "decision": "acceptable",
+      "reason": "It keeps the council’s announcement, the date and source of the ranking, its meaning, and the main examples the report recognized. The remaining context does not change the result.",
+      "intended_use": "A concise standalone brief on the 2022 ranking and its basis.",
+      "issues": [],
+      "acceptable_omissions": [
+        "The seven-year streak, Singapore comparison, details about eligibility for U.S. assistance, and the justice secretary’s remarks."
+      ],
+      "preferred_candidate_id": "tie",
+      "comparative_reason": "Both explain the ranking and its basis faithfully. C02-1 provides supported context on the duration and relevance of Tier 1. C02-2 already contains what a reader needs for a short account of the announcement."
+    },
+    {
+      "review_id": "P03",
+      "candidate_id": "C03-1",
+      "article_id": "222430",
+      "method": "direct",
+      "decision": "needs_correction",
+      "reason": "It captures Magalong’s central accusation and the announced follow-up investigation. It reverses who questioned the timing, contradicts itself on what Albayalde said about Magalong’s authority, and misstates which political figures sources associated with each man.",
+      "intended_use": "Article triage for the allegation and the announced investigations. Requires correction before summarizing either man’s position.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "The opening reverses the people involved in the timing dispute. Albayalde questioned when Magalong raised the allegations.",
+          "source_quotes": [
+            "Embattled Philippine National Police chief Gen. Oscar Albayalde, who is is retiring on Nov. 8, is questioning the timing of Baguio City Mayor Benjamin Magalong’s revelations against him."
+          ],
+          "candidate_quotes": [
+            "Baguio City Mayor Benjamin Magalong is questioning Philippine National Police (PNP) Chief Gen. Oscar Albayalde's timing regarding allegations of drug trafficking links"
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The construction attaches the P50 million payment to the officers’ release of the suspect and fails to state the main direction of the alleged payment. The article says the suspect paid the arresting officers.",
+          "source_quotes": [
+            "the Chinese drug trafficking suspect was set free after paying P50 million to the arresting officers."
+          ],
+          "candidate_quotes": [
+            "released a suspect after paying P50 million in 2013"
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The source says Albayalde argued that Magalong had the authority and opportunity to act earlier. The candidate later reverses that claim even though it represents it correctly in the previous paragraph.",
+          "source_quotes": [
+            "Albayalde lamented that Magalong, as CIDG chief, had “all the chance and time” as well as the “power and authority” to clear all the drug issues but did not do so."
+          ],
+          "candidate_quotes": [
+            "Albayalde faces retirement on November 8, lamenting that Magalong lacked authority to address \"scalawags in uniform.\""
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The source connects Albayalde with Arroyo and Magalong with Lacson. The candidate links both political figures to Albayalde, changing the article’s account of the reported alignments.",
+          "source_quotes": [
+            "PNP sources also identify Albayalde with former president Gloria Macapagal-Arroyo and Magalong with Sen. Panfilo Lacson."
+          ],
+          "candidate_quotes": [
+            "linking him with former President Gloria Macapagal-Arroyo and Senator Panfilo Lacson."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The source dates Duterte’s announcement of a future inquiry after the Senate finishes. Saying it 'has ordered' suggests a formal order that the source does not describe, although the planned sequence is preserved.",
+          "source_quotes": [
+            "President Duterte announced on Tuesday before leaving for Russia that Albayalde would face a separate probe by the Department of the Interior and Local Government, but only after the Senate finishes its inquiry."
+          ],
+          "candidate_quotes": [
+            "President Duterte has ordered a separate Department of Interior and Local Government probe into Albayalde after the Senate concludes its inquiry."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The full list of possible police chiefs, career histories, and the exact schedule of other hearings.",
+        "The details of individual officers’ punishment and the statements about internal reform."
+      ],
+      "preferred_candidate_id": "mixed",
+      "comparative_reason": "C03-1 supplies the core allegation and the planned investigation, which C03-2 leaves out. C03-2 is more faithful on the timing dispute and what Albayalde said. Neither gives a reliable standalone account of the current controversy."
+    },
+    {
+      "review_id": "P03",
+      "candidate_id": "C03-2",
+      "article_id": "222430",
+      "method": "baseline",
+      "decision": "needs_correction",
+      "reason": "It faithfully conveys who questioned the timing, the talk of a campaign to discredit Albayalde, and his account of earlier charges. It omits the direct allegation against him and the planned new investigation, leaving an incomplete and potentially misleading picture of why the controversy was active.",
+      "intended_use": "Article triage for the timing dispute and historical raid. The allegation against the police chief and the investigation status require the source.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "The candidate states the alleged misconduct in the raid without explaining what Magalong alleged Albayalde himself did. This leaves the central link between the raid and the police chief unexplained.",
+          "source_quotes": [
+            "Albayalde, when he was PNP commander in Pampanga, coddled so-called “ninja cops” involved in recycling illegal drugs."
+          ],
+          "candidate_quotes": [
+            "Baguio City Mayor Benjamin Magalong’s revelations against him.",
+            "The police operation was investigated on allegations that drugs were pilfered"
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The closing claim that earlier charges were dismissed is correctly attributed, but the omission of Duterte’s announcement can leave the reader with the impression that the matter was already closed.",
+          "source_quotes": [
+            "President Duterte announced on Tuesday before leaving for Russia that Albayalde would face a separate probe by the Department of the Interior and Local Government, but only after the Senate finishes its inquiry."
+          ],
+          "candidate_quotes": [
+            "Albayalde said he was relieved as Pampanga police director in 2014 but charges against him were dismissed."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The list of successors, background on rival political figures, drug quantities and earlier police reform measures."
+      ],
+      "preferred_candidate_id": "mixed",
+      "comparative_reason": "C03-1 supplies the core allegation and the planned investigation, which C03-2 leaves out. C03-2 is more faithful on the timing dispute and what Albayalde said. Neither gives a reliable standalone account of the current controversy."
+    },
+    {
+      "review_id": "P04",
+      "candidate_id": "C04-1",
+      "article_id": "33",
+      "method": "baseline",
+      "decision": "needs_correction",
+      "reason": "It faithfully reports the 60 contracts worth PhP2.58 billion and the later observation that the committee began requesting funding certificates before signing. It also preserves uncertainty about warehouse repairs. The final rental passage gives historical lease terms without the lapse that prompted the audit finding or the distinct later rental development.",
+      "intended_use": "Useful to locate the funding-certificate finding and its later procedural response. The rental passage needs correction before reuse.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "The closing passage describes a renewable historical agreement without telling readers that the later rental payments lacked a current contract. Its placement after a subsequent audit update can suggest the quoted terms were in effect. The source distinguishes the unsupported 2016 payments from the later postal-service signature, submission to the committee and statement about automatic renewal.",
+          "source_quotes": [
+            "Payments that were made to PhilPost in the amount of PhP10.95 million for the use of the warehouse from January to September 2016 were not supported with a copy of a contract.",
+            "These billing statements were in turn based on a Memorandum of Agreement (MOA) entered into by Comelec and PhilPost dated September 2, 2009.",
+            "COA found that agreement had yet to be renewed pending Comelec’s discussions with PhilPost",
+            "the MOA between Comelec and PhilPost has already been signed by PhilPost’s representative and transmitted to the Bids and Awards Committee on Jan. 21, 2019. The contract between the two agencies is automatically renewed, COA noted."
+          ],
+          "candidate_quotes": [
+            "Repairs at the warehouse were supposedly undertaken, COA noted in its succeeding report. The MOA showed that Comelec and PhilPost signed on to a lease agreement",
+            "for a monthly rental of PhP1,216,437.60 for a period of six months, and renewable every six months thereafter."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The full set of accounting provisions and detailed examples of inventory and printing issues.",
+        "Management’s full explanation for the missing funding certificates, given that the summary retains the actual later procedural change."
+      ],
+      "preferred_candidate_id": "C04-1",
+      "comparative_reason": "C04-1 is more reliable for the headline finding because it preserves the difference between the absence of funding certificates and a declaration of voidness, and gives the observed procedural response. C04-2 surfaces the unsupported rental payments, but goes beyond the source in describing the later agreement’s effect. Both still need correction."
+    },
+    {
+      "review_id": "P04",
+      "candidate_id": "C04-2",
+      "article_id": "33",
+      "method": "direct",
+      "decision": "needs_correction",
+      "reason": "It identifies the main funding finding, management’s response and the fact that the rental payments lacked a valid contract. It overstates the legal status of the 60 contracts, attributes the oversight explanation to the wrong person, and suggests that a later rental development resolved the contractual status of the earlier payments.",
+      "intended_use": "Article triage for the main audit topics and amounts. The legal outcome, response attribution and rental chronology need the source.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "The article argues that the unsupported contracts should be deemed void. The candidate presents voidness as a determination COA made about the 60 contracts. The supplied article does not establish that COA made that determination.",
+          "source_quotes": [
+            "In addition, without the required CAF, the PhP2.58-billion contracts should be deemed null and void, and the Comelec’s disbursements, illegal or contrary to law."
+          ],
+          "candidate_quotes": [
+            "COA identified 60 contracts totaling PhP2.58 billion as null and void"
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The Chief Accountant said the division had not issued a certificate. The oversight explanation appears in the report after the account of the Finance Services Department director’s response. The candidate turns that explanation into a personal admission by the Chief Accountant.",
+          "source_quotes": [
+            "In COA’s inquiry, Comelec’s Chief Accountant claimed that for the contested contracts, the Accounting Division had not issued a CAF.",
+            "The report said that what happened “was purely and simply an oversight brought about by various concerns faced by Comelec and FSD"
+          ],
+          "candidate_quotes": [
+            "Comelec's Chief Accountant admitted this was a \"pure, simple oversight\""
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The source reports a later signature, transmission and observation of automatic renewal. It does not say this later action resolved whether the disputed January–September 2016 payments were supported by a valid contract. Because the candidate says 'resolving the contractual status for the rental period' immediately after naming those months, it implies a remedy with a scope the source does not establish.",
+          "source_quotes": [
+            "Payments that were made to PhilPost in the amount of PhP10.95 million for the use of the warehouse from January to September 2016 were not supported with a copy of a contract.",
+            "In COA’s subsequent report for funds spent in 2018, the MOA between Comelec and PhilPost has already been signed by PhilPost’s representative and transmitted to the Bids and Awards Committee on Jan. 21, 2019. The contract between the two agencies is automatically renewed, COA noted."
+          ],
+          "candidate_quotes": [
+            "resolving the contractual status for the rental period, the earlier lapse remained uncorrected at the time of the audit."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "It gives management’s promise to comply but leaves out the later audit observation that the committee began requesting the certificates before signing. The promise gives part of management’s response, while the subsequent audit supplies evidence of a concrete procedural change.",
+          "source_quotes": [
+            "In its succeeding audit covering the 2018 fiscal year, COA noted that the poll body’s Bids and Awards Committee is now requesting the CAF from the FSD prior to contract signing."
+          ],
+          "candidate_quotes": [
+            "management concurred with COA's recommendations and promised strict compliance moving forward."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The uncertain repair report, since the candidate describes the loss as historical.",
+        "The exact warehouse rental rate, room layout, and complete list of regulatory provisions."
+      ],
+      "preferred_candidate_id": "C04-1",
+      "comparative_reason": "C04-1 is more reliable for the headline finding because it preserves the difference between the absence of funding certificates and a declaration of voidness, and gives the observed procedural response. C04-2 surfaces the unsupported rental payments, but goes beyond the source in describing the later agreement’s effect. Both still need correction."
+    },
+    {
+      "review_id": "P05",
+      "candidate_id": "C05-1",
+      "article_id": "211420",
+      "method": "baseline",
+      "decision": "needs_correction",
+      "reason": "It reproduces the operative order with the correct service interval for separation pay. It also reproduces the earlier labor commission calculation without attributing it clearly and omits the Supreme Court’s finding that the forced medical retirement was illegal.",
+      "intended_use": "Locating the final order in the source. The candidate cannot stand alone as an account of the court’s ruling or calculation.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "It emphasizes a disciplinary recommendation and the labor arbiter’s dismissal of the complaint. It leaves out that the company chose medical retirement and that the Supreme Court found the dismissal illegal because the required health certification was missing.",
+          "source_quotes": [
+            "The facts show that petitioner abandoned serious misconduct as a ground to dismiss Rueda when it opted to retire him due to illness.",
+            "In this case, petitioner did not submit the required certification by a competent public health authority to show that Rueda’s illness could not be cured within the period specified under the aforequoted rule.",
+            "We now come to the consequences that should visit the petitioner for illegally dismissing Rueda."
+          ],
+          "candidate_quotes": [
+            "Labor Arbiter Pablo C. Espiritu, Jr., dismissed the complaint for lack of merit.",
+            "Mr. Reynaldo Rueda was recommended for dismissal by our Legal Department for inflicting bodily injury to one of our drivers, Mr. Bartolome."
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "It places the labor commission’s rejected calculation next to the Supreme Court’s final order. The different periods appear to be conflicting instructions from the same authority because the earlier one lacks attribution.",
+          "source_quotes": [
+            "We hold that public respondent gravely abused its discretion in reckoning the employment of Rueda from May 14, 1956, for the purpose of computing his separation pay.",
+            "with his length of service to be computed from the date he was rehired in 1981 until the expiration of his sick leave in August 1989."
+          ],
+          "candidate_quotes": [
+            "This gap should, however, be deducted from his total years of service which is hereby computed from the time he was hired on May 14, 1956 up to July 1, 1988 when he was constructively dismissed.",
+            "with his length of service to be computed from the date he was rehired in 1981 until the expiration of his sick leave in August 1989."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The precise amounts in the earlier rulings, names of other company officials, and citations to precedent.",
+        "The exact day of the 1981 rehiring, which appears inconsistently in the source."
+      ],
+      "preferred_candidate_id": "C05-2",
+      "comparative_reason": "C05-2 conveys the finding of illegal dismissal and the reason for it, which C05-1 omits. C05-1 quotes the correct final pay interval but puts it next to an incompatible, unattributed earlier calculation. C05-2 still needs correction because it attaches the wrong deduction to that interval."
+    },
+    {
+      "review_id": "P05",
+      "candidate_id": "C05-2",
+      "article_id": "211420",
+      "method": "direct",
+      "decision": "needs_correction",
+      "reason": "It gives the Supreme Court’s finding of illegal dismissal and explains the missing medical certification. It also identifies the correct start and end dates at month-and-year precision, but attaches the earlier labor commission’s deduction to the Supreme Court’s calculation. Its wording leaves the participants’ roles in the stabbing unclear.",
+      "intended_use": "Useful to identify the court’s holding on the forced retirement and locate the decision. Verify the procedural history and service calculation against the judgment before relying on them.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "The labor commission’s earlier separation-pay calculation subtracted the gap between retrenchment and rehiring from a period beginning in 1956. The Supreme Court replaced that period with a calculation beginning at rehiring in 1981. The candidate says the Supreme Court also deducted the gap from its shorter period and describes the commission’s own calculation as continuous service, giving two inaccurate accounts of the awards.",
+          "source_quotes": [
+            "Separation pay computed at 35 days for every year of service (32 years less 2 years gap) per company policy",
+            "We hold that public respondent gravely abused its discretion in reckoning the employment of Rueda from May 14, 1956, for the purpose of computing his separation pay.",
+            "with his length of service to be computed from the date he was rehired in 1981 until the expiration of his sick leave in August 1989."
+          ],
+          "candidate_quotes": [
+            "separation pay calculated over 32 years of service (from 1956).",
+            "until his sick leave ended in August 1989, deducting the two-year retrenchment gap he did not contest.",
+            "rather than the continuous service claimed by the NLRC."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The malformed sentence can momentarily make Rueda read as the victim. The decision states that Rueda stabbed his coworker, and the candidate’s next sentence supplies the context that the company considered disciplining Rueda.",
+          "source_quotes": [
+            "On June 29, 1987, Rueda got involved in a quarrel with a co-employee. He stabbed bus driver Bonifacio Bartolome."
+          ],
+          "candidate_quotes": [
+            "who was stabbed a co-employee in 1987."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The opening can be read as if the labor commission reversed a ruling that favored Rueda. The earlier adjudicator was a labor arbiter who dismissed Rueda’s complaint while awarding retirement pay. The candidate later gives the correct direction of the Supreme Court’s dismissal finding.",
+          "source_quotes": [
+            "Labor Arbiter Pablo C. Espiritu, Jr., dismissed the complaint for lack of merit.",
+            "The decision of the labor arbiter was reversed by public respondent."
+          ],
+          "candidate_quotes": [
+            "reversing a lower court ruling in favor of Reynaldo Rueda"
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The precise rehearing history, the full details of the earlier retirement-pay award and day of rehiring, and company staff named in the memorandum."
+      ],
+      "preferred_candidate_id": "C05-2",
+      "comparative_reason": "C05-2 conveys the finding of illegal dismissal and the reason for it, which C05-1 omits. C05-1 quotes the correct final pay interval but puts it next to an incompatible, unattributed earlier calculation. C05-2 still needs correction because it attaches the wrong deduction to that interval."
+    },
+    {
+      "review_id": "N01",
+      "article_id": "633",
+      "candidate_id": "K01",
+      "decision": "acceptable",
+      "reason": "It conveys that the Philippines retained Tier 1 in the 2022 U.S. report, what the ranking means, who announced it, and examples of the work the report recognized. The seven-year streak and relevance to U.S. assistance are supported. The stray reference to a link does not change the substance.",
+      "intended_use": "A standalone overview of the 2022 ranking, its basis and its significance.",
+      "issues": [
+        {
+          "severity": "secondary",
+          "explanation": "The article supplies the report link. The candidate refers to a provided link without including one.",
+          "source_quotes": [
+            "The 2022 Trafficking in Persons Report may be accessed at https://www.state.gov/reports/2022-trafficking-in-persons-report."
+          ],
+          "candidate_quotes": [
+            "The report can be accessed at the provided link."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The July 19 release date, named U.S. law, and the justice secretary’s remarks.",
+        "The comparison with Singapore and the detailed year-over-year and sentencing figures."
+      ],
+      "method": "phi4_mini"
+    },
+    {
+      "review_id": "N02",
+      "article_id": "222430",
+      "candidate_id": "K02",
+      "decision": "needs_correction",
+      "reason": "It identifies what Magalong alleged, preserves Albayalde’s challenge to the timing, and gives the announced investigation after the Senate inquiry. It assigns Magalong the wrong former office and changes the reason and attribution for the reported campaign to discredit Albayalde.",
+      "intended_use": "Finding the article’s allegation and the announced next investigative step. Check the source before relying on its account of the officials’ roles or the speculation about motive.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "Magalong was mayor of Baguio at the time and previously headed the police investigation group. The candidate calls him a former chief of the entire national police force, changing the role of the person who made the central allegation.",
+          "source_quotes": [
+            "is questioning the timing of Baguio City Mayor Benjamin Magalong’s revelations against him.",
+            "Magalong, a former chief of the PNP-Criminal Investigation and Detection Group told a Senate committee hearing"
+          ],
+          "candidate_quotes": [
+            "Magalong, a former PNP chief, accused Albayalde"
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The article identifies the campaign to discredit Albayalde as speculation within the police and links it specifically to reports that his term might be extended. The candidate changes the motive to his retirement and leaves the origin of the speculation unstated.",
+          "source_quotes": [
+            "But there are talks within the PNP that Albayalde is being subjected to a demolition job due to reported plans to extend his term."
+          ],
+          "candidate_quotes": [
+            "a potential demolition job due to his retirement."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The list of possible successors, political alignments, and exact details of the alleged raid payments.",
+        "The full account of the disciplinary cases and Albayalde’s comments on previous charges. The candidate keeps his challenge to the timing and the announced investigation."
+      ],
+      "method": "phi4_mini"
+    },
+    {
+      "review_id": "N03",
+      "article_id": "33",
+      "candidate_id": "K03",
+      "decision": "needs_correction",
+      "reason": "It accurately gives the number and value of contracts missing funding certificates, the reason the certificate matters, and the nature of the rental finding. Its opening links the missing documents directly to May 2019 election purchases. The article puts those contracts in an audit that ended in 2017 and uses the May 2019 election to frame a wider pattern. The candidate also leaves out how the election commission responded to the central finding.",
+      "intended_use": "Article triage for the audit’s main topics and amounts. Check the source to establish which contracts the finding covered and what the election commission did afterward.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "The first sentence presents the lack of funding certification as a finding about the purchases for the May 2019 election. The source compares problems with procurement for that election to what had already surfaced in the earlier audit. It reports the missing certification in the audit ending December 31, 2017, without identifying all 60 contracts as May 2019 election purchases.",
+          "source_quotes": [
+            "the poor planning, delivery delays, wastage, and other irregularities that marked the procurement of goods and services for the May 2019 elections had surfaced early on in the agency’s audit report the year prior.",
+            "The Commission on Audit (COA), in its 2018 management letter on Comelec’s audit ending Dec. 31, 2017, had also taken issue with the 60 contracts worth PhP2.58 billion that the poll body had procured, despite the absence of the Certificate of Availability of Funds (CAF)."
+          ],
+          "candidate_quotes": [
+            "The Commission on Elections (Comelec) has been found to have procured goods and services for the May 2019 elections without proper fund cover documentation, according to the Commission on Audit (COA)."
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The summary presents the audit findings and auditors’ recommendations without giving the election commission’s response to the central missing-certification finding. Management agreed to comply, and a later audit reported that the committee was requesting the certificate before signing. That observed change is the substantive follow-up. It does not establish that the earlier contracts were cured.",
+          "source_quotes": [
+            "Comelec management concurred with the audit recommendations and would strictly comply with the various provisions to ensure that funds are sufficient to cover the expenditures.",
+            "In its succeeding audit covering the 2018 fiscal year, COA noted that the poll body’s Bids and Awards Committee is now requesting the CAF from the FSD prior to contract signing."
+          ],
+          "candidate_quotes": []
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The rental statement accurately reflects the historical finding in substance. Its lack of dates leaves the reader without the boundary between the unsupported 2016 payments and the subsequent audit’s note of a signature, transmission and automatic renewal. The omission matters if the line is read as a description of the later contract status.",
+          "source_quotes": [
+            "Payments that were made to PhilPost in the amount of PhP10.95 million for the use of the warehouse from January to September 2016 were not supported with a copy of a contract.",
+            "the MOA between Comelec and PhilPost has already been signed by PhilPost’s representative and transmitted to the Bids and Awards Committee on Jan. 21, 2019. The contract between the two agencies is automatically renewed, COA noted."
+          ],
+          "candidate_quotes": [
+            "The COA also found that Comelec continued to pay a monthly rental for warehouse services without a valid contract"
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The candidate attaches the full PhP1.96 million purchase to notebooks that 'were not used.' The amount was the price of the entire order, and the article says up to 95 percent remained unused by the end of 2017.",
+          "source_quotes": [
+            "COA took issue with the PhP1.96 million Comelec paid to Consolidated Paper Products, Inc. for the delivery of 300,250 spiral notebooks",
+            "Up to 95 percent or 284,580 notebooks remained unused as of Dec. 31, 2017."
+          ],
+          "candidate_quotes": [
+            "Comelec had paid PhP1.96 million for spiral notebooks that were not used"
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The wording of the statutes, the older lease’s specific terms, and the full inventory of purchasing and warehouse problems.",
+        "The later uncertain report of warehouse repairs. The candidate describes the risk of wastage from the conditions at the time and makes no claim that the warehouse remained in disrepair."
+      ],
+      "method": "phi4_mini"
+    },
+    {
+      "review_id": "N04",
+      "article_id": "211420",
+      "candidate_id": "K04",
+      "decision": "needs_correction",
+      "reason": "The candidate gives the correct service interval for separation pay, from rehiring in 1981 to the end of sick leave in 1989. It presents the earlier labor commission’s total as the Supreme Court’s award and incorrectly includes reinstatement and damages. It also says the Supreme Court upheld the labor commission’s calculation when changing that calculation was the central modification.",
+      "intended_use": "Finding the case and the final service interval. Check the judgment before relying on its account of the award, the reason the dismissal was illegal or the differences between the two decisions.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "The PhP286,449.37 total comes from the earlier labor commission decision and includes back wages, separation pay and attorney’s fees. The Supreme Court retained back wages and separation pay in place of reinstatement and changed the separation-pay calculation. The candidate presents the original total as operative and lists reinstatement and damages as part of the award.",
+          "source_quotes": [
+            "Backwages for three (3) years P135,567.12",
+            "Separation pay computed at 35 days for every year of service (32 years less 2 years gap) per company policy P124,841.40",
+            "Attorney’s fees equivalent to 10% of the total amount awarded P 26,040.85",
+            "the payment of Rueda’s backwages and separation pay, in lieu of reinstatement.",
+            "is AFFIRMED with the modification that, petitioner is ordered to pay Rueda’s separation pay at the rate provided for in Article 284 of the Labor Code"
+          ],
+          "candidate_quotes": [
+            "must pay Reynaldo Rueda P286,449.37 for illegal dismissal, reinstatement, backwages, damages, and attorney's fees."
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The labor commission counted service beginning with original employment in 1956. The Supreme Court rejected that start date and ordered the shorter interval beginning in 1981. The candidate gives the right final interval while attributing it to the labor commission and saying the Supreme Court upheld its calculation.",
+          "source_quotes": [
+            "the payment of Rueda’s separation pay computed from his original employment on May 14, 1956, up to July 1, 1988,",
+            "We hold that public respondent gravely abused its discretion in reckoning the employment of Rueda from May 14, 1956, for the purpose of computing his separation pay.",
+            "with his length of service to be computed from the date he was rehired in 1981 until the expiration of his sick leave in August 1989."
+          ],
+          "candidate_quotes": [
+            "The court also upheld the NLRC's decision to calculate Rueda's separation pay from his rehiring date in 1981 until his sick leave ended in 1989, rather than from his original employment date in 1956."
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The candidate explains that the company chose medical retirement after considering misconduct, but leaves out why the retirement was illegal. The court found that the required public health certification was missing.",
+          "source_quotes": [
+            "The facts show that petitioner abandoned serious misconduct as a ground to dismiss Rueda when it opted to retire him due to illness.",
+            "In this case, petitioner did not submit the required certification by a competent public health authority to show that Rueda’s illness could not be cured within the period specified under the aforequoted rule.",
+            "In the absence of such certification, Rueda’s retirement due to illness has no leg to stand on."
+          ],
+          "candidate_quotes": [
+            "The court ruled that Rueda's retirement was due to illness and not serious misconduct, as Pantrans had initially claimed."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The candidate treats the dates of a disputed service calculation as the period for which Rueda sought back pay. The decision describes an action seeking back wages and a separate request to count service from original hiring through the end of sick leave in 1989.",
+          "source_quotes": [
+            "He pleaded that his service with petitioner be computed continuously from the original date of his employment on May 14, 1956, up to the last day of his sick leave on August 9, 1989.",
+            "Rueda commenced an action for \"illegal dismissal, reinstatement, backwages, damages and attorney’s fees\" against petitioner."
+          ],
+          "candidate_quotes": [
+            "sought reinstatement and back pay from 1956 to 1988."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The company name is misspelled.",
+          "source_quotes": [
+            "PANTRANCO NORTH EXPRESS, INC."
+          ],
+          "candidate_quotes": [
+            "Pantrans North Express, Inc."
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The full details of the stabbing and the initial disciplinary investigation.",
+        "The exact day of rehiring, which the source reports inconsistently, and the details of financial distress that made reinstatement impractical.",
+        "The amounts in the lower rulings when giving an overview focused on the operative Supreme Court decision."
+      ],
+      "method": "phi4_mini"
+    }
+  ],
+  "raw_new_review_sha256": {
+    "review-part1.json": "3b3e2f58e9f2fbb21d715eca99bba34dfb2ddfbb4795909e0f6c07f724a31a80",
+    "review-part2.json": "b79e5e1bfd056719aaeec59b11c86388724bdc6b03d9e80c767d4c47ad62d885",
+    "review-part3.json": "eb4f4de3541eef12c9ff666e1291fae8d0414d2e3da1f590d9bd72cbaafc0757"
+  }
+}

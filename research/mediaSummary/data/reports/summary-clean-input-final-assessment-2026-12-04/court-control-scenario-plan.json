@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-12-04T15:24:38.651391+00:00",
+  "reason": "Extend fixed-source assumption to exact identical leading court control on nine other known inputs; no heading, ruling or footnote removal.",
+  "modifications": [
+    {
+      "id": "202803",
+      "classification": "assumed-identical-court-control",
+      "removed_text": "View printer friendly version ",
+      "source_evidence": "Saved court211419.html verifies this exact opening UI label; DOM not independently checked for this record.",
+      "before_sha256": "7fed2fd8010675a5c6d269877f00bf519354568ae0eb9cb1fd0340f2f7e74e50",
+      "after_sha256": "dd2879ec700ba766b1f7db7248193e15e9d5ccf2c9127708544b44184b6dbb61"
+    },
+    {
+      "id": "193360",
+      "classification": "assumed-identical-court-control",
+      "removed_text": "View printer friendly version ",
+      "source_evidence": "Saved court211419.html verifies this exact opening UI label; DOM not independently checked for this record.",
+      "before_sha256": "0f399dbf8516b2f8a49fbab4fd0b8157180b4d907437beb6ca4b48cd95220918",
+      "after_sha256": "bc57166d51ef75f59b455d8776e89451c6b6b2da3123d2f35248e97674f9e627"
+    },
+    {
+      "id": "207077",
+      "classification": "assumed-identical-court-control",
+      "removed_text": "View printer friendly version ",
+      "source_evidence": "Saved court211419.html verifies this exact opening UI label; DOM not independently checked for this record.",
+      "before_sha256": "7ac615b963d91e5b1b0c9b4d5e89264096ab7858663a15fcbb37b4a62f315e97",
+      "after_sha256": "8bc6941c71272b427c6bc88c579792f5bb7658373f250108adf74f3a8b65b845"
+    },
+    {
+      "id": "211386",
+      "classification": "assumed-identical-court-control",
+      "removed_text": "View printer friendly version ",
+      "source_evidence": "Saved court211419.html verifies this exact opening UI label; DOM not independently checked for this record.",
+      "before_sha256": "b7f7a782a35287191bc0799383af9d6f13fa7eb4be4e76b69c611c7810867921",
+      "after_sha256": "cfae97fcdf86ffab79affe36a6b48147ebc9debabfa505690521405b07ea0ba4"
+    },
+    {
+      "id": "211416",
+      "classification": "assumed-identical-court-control",
+      "removed_text": "View printer friendly version ",
+      "source_evidence": "Saved court211419.html verifies this exact opening UI label; DOM not independently checked for this record.",
+      "before_sha256": "b72df17f006595a8e9b62d5bcef894de8efc4056ec1a8761d08672f7a6e87e01",
+      "after_sha256": "16cc88d73a6102b4407a825c4542171b2fbb2a4a57449d1138a652d30732c50a"
+    },
+    {
+      "id": "211433",
+      "classification": "assumed-identical-court-control",
+      "removed_text": "View printer friendly version ",
+      "source_evidence": "Saved court211419.html verifies this exact opening UI label; DOM not independently checked for this record.",
+      "before_sha256": "b2c81db8e1a017aac5e08e59cb9a9a57b05b5b114d4a4e1d5dde62667eb7672c",
+      "after_sha256": "e97efab0c8e3606cd7e2eea91f5725770c90489ac2d26ce0ac2e3c40b96d572c"
+    },
+    {
+      "id": "211409",
+      "classification": "assumed-identical-court-control",
+      "removed_text": "View printer friendly version ",
+      "source_evidence": "Saved court211419.html verifies this exact opening UI label; DOM not independently checked for this record.",
+      "before_sha256": "26cb0ae6009dc8c520dfb500745c7c2b622e973f37e98add6f182a2eae69ac34",
+      "after_sha256": "ec1d5ca5ae896b61fc673ce357040ec8aad40bb47f15808d23f7d7d4724a2b7c"
+    },
+    {
+      "id": "211420",
+      "classification": "assumed-identical-court-control",
+      "removed_text": "View printer friendly version ",
+      "source_evidence": "Saved court211419.html verifies this exact opening UI label; DOM not independently checked for this record.",
+      "before_sha256": "15dcfc6f429d3a9be8eb7d86732be7d5bbda65ee1768e2a3b6bba3831952fc3a",
+      "after_sha256": "8ae9d0955b50ca6e902619ca322b445da8bcce70ce54b10a5585e958399b281d"
+    },
+    {
+      "id": "211431",
+      "classification": "assumed-identical-court-control",
+      "removed_text": "View printer friendly version ",
+      "source_evidence": "Saved court211419.html verifies this exact opening UI label; DOM not independently checked for this record.",
+      "before_sha256": "fc194a2e8f77dae722d53b8259844a9a852baf41cef72d6f432e65fd2b4eea84",
+      "after_sha256": "172f0547011b51a6465eca900ba0d3eec987b63ea794bc1e0520bf6760e9ba19"
+    }
+  ],
+  "semantic_scope": "All changed outputs compared; detailed quality conclusions remain predefined latest16, plus GMA179125. Other court results checked for change, not newly reviewed in full."
+}

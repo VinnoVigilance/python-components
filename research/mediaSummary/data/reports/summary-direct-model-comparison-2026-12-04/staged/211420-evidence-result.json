@@ -1,0 +1,14 @@
+{
+  "id": "211420",
+  "stage": "evidence",
+  "seconds": 379.1169387999689,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 3.5122642517089844,
+    "commit_available_gib": 17.057296752929688
+  },
+  "done_reason": "length",
+  "prompt_tokens": 3761,
+  "output_tokens": 1536,
+  "technical_pass": false
+}

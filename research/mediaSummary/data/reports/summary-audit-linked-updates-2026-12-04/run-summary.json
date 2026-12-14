@@ -1,0 +1,31 @@
+{
+  "version": "5.2.7",
+  "articles": 97,
+  "outputs": 388,
+  "artifact_audits_pass": 388,
+  "worker_comparisons_pass": 97,
+  "changed": [
+    {
+      "id": "33",
+      "sentences": 0
+    },
+    {
+      "id": "33",
+      "sentences": 3
+    }
+  ],
+  "accepted_pilot_candidates_preserved": 4,
+  "adaptive_routing": {
+    "AUTO_CANDIDATE": 77,
+    "MANUAL_REVIEW": 20
+  },
+  "source_sha256": "48bf2c8264768e9118577c9ba49ac33bf4ecbcfd0aebd89bd9a5e57d61d5913f",
+  "workbook_sha256": "bfb4d4743a06a02a0755d25678ded12512dba0114989fa88eb3e55e7fdfc7736",
+  "review_quotes_normalized_pass": 12,
+  "review_quotes_literal_pass": 12,
+  "pilot_counts": {
+    "borderline": 5,
+    "needs_correction": 7,
+    "acceptable": 4
+  }
+}

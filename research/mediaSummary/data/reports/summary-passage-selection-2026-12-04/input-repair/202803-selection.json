@@ -1,0 +1,48 @@
+{
+  "id": "202803",
+  "wall_seconds": 101.2509230999276,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 2.0999984741210938,
+    "commit_available_gib": 17.38690948486328
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 3864,
+  "eval_count": 27,
+  "valid_schema_and_ids": true,
+  "selected_fields": {
+    "selected_ids": [
+      3,
+      5,
+      12,
+      17,
+      18,
+      20,
+      22,
+      74
+    ]
+  },
+  "selected_ids": [
+    3,
+    5,
+    12,
+    17,
+    18,
+    20,
+    22,
+    74
+  ],
+  "within_eight_id_budget": true,
+  "selected_words": 236,
+  "source_passages": [
+    "Records disclose the following facts: About 8 o’clock in the evening of August 18, 1990, Sinforoso and Valentin Macalinao, respondents, were on board two (2) tractors on their way home from work to Villasis, Pangasinan.",
+    "While traversing southward of the MacArcthur Highway along Barangay Nancayasan, Urdaneta, Pangasinan, a car hit the rear portion of the tractor driven by Valentin.",
+    "At around 9:30 in the evening, a passenger bus of petitioner Philippine Rabbit Bus Lines, Inc. from Laoag City, driven by Juluis Castelo, was negotiating the MacArthur Highway on its way to Pangasinan.",
+    "It was only when his bus was 5 meters away when he saw it.",
+    "Unavoidably, the bus collided with the tractor and hit its left front side portion.",
+    "On January 14, 1991, Sinforoso sent petitioner bus company a letter [3] demanding payment of P74,010.00 for the damages sustained by his son’s tractor; and unearned income in the amount of P1,300.00 a day from August 18, 1990 until full payment.",
+    "On April 7, 1995, the trial court rendered a Decision in favor of the respondents, thus: “WHEREFORE, judgment is rendered in favor of the defendants and against the plaintiff, as follows: 1) The complaint is dismissed; 2) Plaintiff is ordered to pay to the defendants the amount of P72,000.00 as and by way of actual damages and the amount of P10,000.00 as and by way of attorney’s fees.",
+    "WHEREFORE , the instant petition is DENIED."
+  ],
+  "extract": "Records disclose the following facts: About 8 o’clock in the evening of August 18, 1990, Sinforoso and Valentin Macalinao, respondents, were on board two (2) tractors on their way home from work to Villasis, Pangasinan. While traversing southward of the MacArcthur Highway along Barangay Nancayasan, Urdaneta, Pangasinan, a car hit the rear portion of the tractor driven by Valentin. At around 9:30 in the evening, a passenger bus of petitioner Philippine Rabbit Bus Lines, Inc. from Laoag City, driven by Juluis Castelo, was negotiating the MacArthur Highway on its way to Pangasinan. It was only when his bus was 5 meters away when he saw it. Unavoidably, the bus collided with the tractor and hit its left front side portion. On January 14, 1991, Sinforoso sent petitioner bus company a letter [3] demanding payment of P74,010.00 for the damages sustained by his son’s tractor; and unearned income in the amount of P1,300.00 a day from August 18, 1990 until full payment. On April 7, 1995, the trial court rendered a Decision in favor of the respondents, thus: “WHEREFORE, judgment is rendered in favor of the defendants and against the plaintiff, as follows: 1) The complaint is dismissed; 2) Plaintiff is ordered to pay to the defendants the amount of P72,000.00 as and by way of actual damages and the amount of P10,000.00 as and by way of attorney’s fees. WHEREFORE , the instant petition is DENIED."
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "211420",
+    "version": "5.2.3",
+    "ruling_indices": [
+      88
+    ],
+    "group_selected": true,
+    "multiple_rulings": false,
+    "openings": [
+      {
+        "index": 88,
+        "text": "WHEREFORE, the assailed decision of the National Labor Relations Commission, in NLRC-NCR Case No. 002166-91, is AFFIRMED with the modification that, petitioner is ordered to pay Rueda’s separation pay at the rate provided for in Article 284 of the Labor Code, as amended, with his length of service to be computed from the date he was rehired in 1981 until the expiration of his sick leave in August 1989.",
+        "action": true,
+        "selected": true,
+        "quote_interval": null
+      }
+    ]
+  },
+  {
+    "id": "211431",
+    "version": "5.2.3",
+    "ruling_indices": [],
+    "group_selected": null,
+    "multiple_rulings": false,
+    "openings": [
+      {
+        "index": 100,
+        "text": "WHEREFORE, the decision appealed from is REVERSED and the orders dated July 3, 1992 and September 23, 1992 of the Regional Trial Court of Manila, Branch 48 are REINSTATED.",
+        "action": false,
+        "selected": false,
+        "quote_interval": [
+          92,
+          104
+        ]
+      }
+    ]
+  },
+  {
+    "id": "211420",
+    "version": "5.2.4",
+    "ruling_indices": [
+      88
+    ],
+    "group_selected": true,
+    "multiple_rulings": false,
+    "openings": [
+      {
+        "index": 88,
+        "text": "WHEREFORE, the assailed decision of the National Labor Relations Commission, in NLRC-NCR Case No. 002166-91, is AFFIRMED with the modification that, petitioner is ordered to pay Rueda’s separation pay at the rate provided for in Article 284 of the Labor Code, as amended, with his length of service to be computed from the date he was rehired in 1981 until the expiration of his sick leave in August 1989.",
+        "action": true,
+        "selected": true,
+        "quote_interval": null
+      }
+    ]
+  },
+  {
+    "id": "211431",
+    "version": "5.2.4",
+    "ruling_indices": [
+      100
+    ],
+    "group_selected": true,
+    "multiple_rulings": false,
+    "openings": [
+      {
+        "index": 100,
+        "text": "WHEREFORE, the decision appealed from is REVERSED and the orders dated July 3, 1992 and September 23, 1992 of the Regional Trial Court of Manila, Branch 48 are REINSTATED.",
+        "action": true,
+        "selected": true,
+        "quote_interval": [
+          92,
+          104
+        ]
+      }
+    ]
+  }
+]

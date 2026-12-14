@@ -1,0 +1,104 @@
+{
+  "reviewer": "Assistant qualitative judgment; no independent human labeling or population accuracy estimate",
+  "standard": "Practical limited overview; secondary omissions allowed, material outcome/qualification/attribution failures require review. Usable is not complete coverage.",
+  "cohorts": {
+    "general": {
+      "count": 8,
+      "usable_limited_overview": 4,
+      "needs_review": 4
+    },
+    "court_cue": {
+      "count": 2,
+      "usable_limited_overview": 0,
+      "needs_review": 2
+    },
+    "food_safety_cue": {
+      "count": 0
+    }
+  },
+  "comparison": {
+    "changed_text_status_or_flags": 0,
+    "unchanged": 10,
+    "automatic_per_version": 8,
+    "manual_per_version": 2
+  },
+  "articles": [
+    {
+      "id": "211416",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "court_cue",
+      "decision_both_versions": "needs_review",
+      "reason": "Final dismissal of Stellar’s challenge and the upheld illegal-dismissal remedy are omitted. Employer arguments and past infractions dominate parts of the excerpt. Manual quotation flags are appropriate but do not describe the missing outcome."
+    },
+    {
+      "id": "211433",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "court_cue",
+      "decision_both_versions": "needs_review",
+      "reason": "Final modified award of full backwages, its income deduction and rejection of reinstatement/damages are omitted. An earlier arbiter award remains, creating a misleading account of the result. Automatic status is unsafe as factual approval."
+    },
+    {
+      "id": "211409",
+      "source": "SUPREME_COURT_PH",
+      "cohort": "general",
+      "decision_both_versions": "needs_review",
+      "reason": "Final denial is omitted. A petitioner’s assignment of alleged SEC errors is copied without its framing and reads as an established finding. Exact copying alone does not preserve attribution."
+    },
+    {
+      "id": "222457",
+      "source": "ONENEWS_PH",
+      "cohort": "general",
+      "decision_both_versions": "usable_limited_overview",
+      "reason": "Acceptable opening-event overview of the Faeldon/GCTA investigation. It does not cover the full retrospective or refusal to attend the hearing, so it only partially satisfies the pre-generation scope expectation. No son-arrest allegation is selected without its later qualification."
+    },
+    {
+      "id": "300803",
+      "source": "DTI_PH",
+      "cohort": "general",
+      "decision_both_versions": "usable_limited_overview",
+      "reason": "Retains the main DTI seizure, 135 units, Php10,560, location and date. Secondary product categories and officials can be omitted."
+    },
+    {
+      "id": "178245",
+      "source": "PTV",
+      "cohort": "general",
+      "decision_both_versions": "needs_review",
+      "reason": "Retains six arrests across separate operations, but the isolated “we filed charges against them” quotation lacks its antecedent and speaker context. Fuel-operation detail is weak. Manual-review text is present."
+    },
+    {
+      "id": "31649",
+      "source": "SEC_PH",
+      "cohort": "general",
+      "decision_both_versions": "usable_limited_overview",
+      "reason": "Preserves the essential distinction between corporate registration and missing investment/securities authority, plus FDA registration gaps. Secondary products and contacts can be omitted."
+    },
+    {
+      "id": "179189",
+      "source": "GMA_NEWS",
+      "cohort": "general",
+      "decision_both_versions": "needs_review",
+      "reason": "The earlier ramming allegation is selected, but the captain’s later uncertainty—the central change in the article—is missing. A generic changed-tune lead does not explain that qualification."
+    },
+    {
+      "id": "300122",
+      "source": "OMBUDSMAN_PH",
+      "cohort": "general",
+      "decision_both_versions": "usable_limited_overview",
+      "reason": "Preserves Remulla’s internship-graduation appeal for youth integrity and anti-corruption work. Repetition and the dangling final “Rather/its” reference are minor editorial defects within this limited overview."
+    },
+    {
+      "id": "300006",
+      "source": "PANAY_NEWS",
+      "cohort": "general",
+      "decision_both_versions": "needs_review",
+      "reason": "Readable event gist, but omits the historical October 31, 2015 registration deadline and operating window. Incomplete as an actionable registration announcement under the recorded expectation; no invented fact is alleged."
+    }
+  ],
+  "limitations": [
+    "All three court articles have no recognized operative-ruling group. Query cues are broader than implementation support.",
+    "No consumption-safety validation supplied.",
+    "All publishers previously known; exact novelty and overlap screening do not prove semantic independence.",
+    "No server candidate pool supplied; global seeded ranking cannot be independently reproduced.",
+    "No tuning occurred; these ten articles are now development evidence. Total reviewed inputs: 81."
+  ]
+}

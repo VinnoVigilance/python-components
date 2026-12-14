@@ -1,0 +1,52 @@
+{
+  "scope": "One bounded different-model direct-writing screen on four known development cases. Query 6 originals frozen separately; no fresh generation until screen passes.",
+  "baseline_version": "5.2.7",
+  "baseline_sha256": "48bf2c8264768e9118577c9ba49ac33bf4ecbcfd0aebd89bd9a5e57d61d5913f",
+  "article_ids_in_order": [
+    "33",
+    "211420"
+  ],
+  "selection_rationale": "Accepted DOJ control plus three known allegation/audit/court failures. Chosen before Phi output generation.",
+  "model": "phi4-mini:3.8b",
+  "digest_expected": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "think": false,
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "num_thread": 4
+  },
+  "input": "Identical complete prepared article bodies for V527 and direct writer. No sentence selection or added cleaning for writer; no chunking in this initial <=2457-word set. Preserve transformations from earlier corpus.",
+  "length": "Aim 120-220 words, shorter for short articles; at most 300 for complex articles. Judge material meaning separately; baseline length not artificially trimmed. Record actual words and generation stop reason.",
+  "rubric": {
+    "acceptable": "Useful limited overview; central purpose/event, attribution, latest material outcome and relevant response/qualification intact. Secondary omissions and minor awkwardness allowed.",
+    "borderline": "Useful core overview with a stated scope limit, without materially misleading overall account.",
+    "needs_correction": "Wrong or missing central relationships, outcome, attribution, ownership, negation, material response or chronology; invented consequential facts."
+  },
+  "decision_policy": "Control acceptable and at least two of three difficult cases acceptable without consequential unsupported claims before fresh generation. Otherwise stop this batch; no prompt or budget retries.",
+  "follow_on": "Only conditional fresh-set validation. No evidence-first or per-article prompt variations in this model screen.",
+  "review": "Existing approved GPT-6.2 Sol high reviewer, paired source/candidates with method labels hidden; contextual development review, not independent or blind to prior cases.",
+  "resource_policy": "One request at a time; unloaded model requires >=4.5 GiB available initially, loaded model >=1 GiB before subsequent calls; capture snapshots; no claim of measured peak. Unload at end. Max 600 seconds per request. Stop and record memory/inference/context/output failures rather than hide them.",
+  "context_check": "Record reported prompt token count and stop reason. Flag prompt counts >= num_ctx-num_predict as possible context pressure. No independent tokenizer audit; do not claim long-document coverage.",
+  "source_documentation": [
+    "https://ollama.com/library/phi4-mini",
+    "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+    "https://ollama.com/library/gemma3:4b"
+  ],
+  "hardware": {
+    "cpu": "Intel Core i5-1335U",
+    "cores": 10,
+    "logical_processors": 12,
+    "gpu": "Intel Iris Xe",
+    "ram_gib": 15.68863296508789
+  },
+  "resource_resume": {
+    "reason": "Initial serial batch stopped before article33 at <1 GiB available loaded memory; two completed outputs preserved. VS Code working set was trimmed under standing authorization without closing processes or documents.",
+    "change": "Unload after every completed request; require >=4.5 GiB before each unloaded-model request. Same prompt/model/settings; no generation retries.",
+    "original_completed_ids": [
+      "633",
+      "222430"
+    ]
+  }
+}

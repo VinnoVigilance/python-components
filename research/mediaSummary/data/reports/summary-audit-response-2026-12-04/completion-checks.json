@@ -1,0 +1,14 @@
+{
+  "known_title_hashes_unique_count": 87,
+  "known_title_hashes_no_duplicates": true,
+  "known_body_hashes_unique_count": 95,
+  "known_body_hashes_no_duplicates": true,
+  "working_module_restored": true,
+  "excel_unchanged": true,
+  "query3_unchanged": true,
+  "sql_sha256": "8ab5267de861a55bc63d61f9095ce98c3eef443315a5caf55d2d33f09e59793f",
+  "all_91_title_excluded": true,
+  "all_91_body_excluded": true,
+  "query_discovery_regex_escaped_correctly": true,
+  "all_546_artifact_audits_pass": true
+}

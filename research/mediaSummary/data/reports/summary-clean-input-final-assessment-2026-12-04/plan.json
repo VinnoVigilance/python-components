@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-12-04T15:21:36.994810+00:00",
+  "version": "5.2.5",
+  "module_sha256": "aa8f7338f8156d0a272c8392dfe706748793dbfedc04df739d6a945880bb08ac",
+  "settings": {
+    "engine": "hybrid",
+    "sentences": 0,
+    "max_input_chars": 140000
+  },
+  "corpus": "97 previously seen development articles; some inputs already prepared in earlier research. Not fresh validation.",
+  "primary": "Original versus evidence-backed conservative clean copies for all 97. Remove only verified page furniture. No rewriting of factual content.",
+  "sensitivity": "Two Interaksyon articles: remove twitter-tweet blocks, preserve tweet HTML/text/links in sidecar. Narrative-only policy simulation, not asserted source-owner fix. Preserve ordinary blockquotes, captions and publisher duplication.",
+  "manual_scope": [
+    "633",
+    "222430",
+    "300653",
+    "33",
+    "300829",
+    "300023",
+    "179124",
+    "237353",
+    "211420",
+    "211431",
+    "309176",
+    "309191",
+    "32",
+    "211419",
+    "222484",
+    "300159"
+  ],
+  "additional_scope": "Every changed conservative result and both sensitivity results. Court211419 review limited to opening/issues/final order and selected context, not full merits. Other 81 not newly reviewed in full.",
+  "standard": "Useful limited overview may omit secondary details; material outcome, attribution, response, qualifications and coherent reference matter. No population accuracy estimate.",
+  "restrictions": "No summarizer, acquisition code, database, Excel or source CSV modification. No new training, external model, deployment or test-suite run."
+}

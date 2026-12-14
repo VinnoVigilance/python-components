@@ -1,0 +1,17 @@
+{
+  "id": "633",
+  "summary": "The Philippines retained its Tier 1 ranking in the 2022 U.S. Trafficking in Persons Report, indicating it met the minimum standards for eliminating human trafficking. The Inter-Agency Council Against Trafficking (IACAT) announced the achievement, which recognizes the country's efforts in rescuing more victims, drafting procedures for identifying trafficking-related corruption, sentencing traffickers, and establishing an executive-level Department of Migrant Workers. The Philippines has maintained this ranking for seven consecutive years, which impacts its international relations with the U.S. and its eligibility for assistance. The report can be accessed at the provided link.",
+  "words": 91,
+  "wall_seconds": 27.80993590003345,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 2.720623016357422,
+    "commit_available_gib": 17.967464447021484
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 590,
+  "eval_count": 124,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

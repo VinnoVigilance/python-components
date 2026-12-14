@@ -1,0 +1,305 @@
+{
+  "raw_reviews_sha256": {
+    "review-part-1.json": "1695b4d01b72f31c9731ae233bcdba4872313a1a331af25059f05a229a3d61d3",
+    "review-part-2.json": "778e1ccbed6ff7664f5726f4082d9fea6ce395337ba035efe226982a9da7d1e8",
+    "review-part-3.json": "69ddd6e2a01da2a0c22d50ea747619b68b66dc4381a016062dceb3915e9a9d3b",
+    "review-part-4.json": "29238e1d21474b4846ea88f511ea530a62fcf476695e97becca946e2816d8620"
+  },
+  "checks": [
+    {
+      "id": "309135",
+      "field": "source_quotes",
+      "quote": "Communications Secretary Martin Andanar claimed there are destabilization plots against the president:",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "source_quotes",
+      "quote": "He added that the Palace has received information from “credible sources in the United States” but has refused to mention names.",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "source_quotes",
+      "quote": "Duterte accused the LP anew of conspiring with the Communist Party of the Philippines to oust him:",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "candidate_quotes",
+      "quote": "“We take any destabilization moves seriously, whether it’s a rumor or A1 information; it is against the law. It’s inciting to rebellion and this has happened in the past.”",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "candidate_quotes",
+      "quote": "He added that the Palace has received information from “credible sources in the United States” but has refused to mention names.",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "candidate_quotes",
+      "quote": "He eventually warned that he would form a “revolutionary government” if the attempts persist.",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "source_quotes",
+      "quote": "Defense Secretary Delfin Lorenzana, who has repeatedly been asked to confirm the supposed plots, clarified:",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "source_quotes",
+      "quote": "Criticism to the president is not destabilization. In the military, intelligence community there is none.",
+      "exact": true
+    },
+    {
+      "id": "309135",
+      "field": "candidate_quotes",
+      "quote": "“On alleged destabilization, we don’t have that information in the Armed Forces, that’s zero actually.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "source_quotes",
+      "quote": "He attributed the donations to his senatorial campaign but treated them as his personal funds before the Comelec,",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "source_quotes",
+      "quote": "Marcoleta, in a television interview in November 2025, said that he received P75 million donation from his friends but he did not declare this as campaign expenditure because it was upon the request of the donors to become anonymous.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "candidate_quotes",
+      "quote": "The senator, however, said in his position paper submitted to the Commission on Elections (Comelec) that the donation was a personal fund of his, prompting the Comelec to stop the investigation.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "candidate_quotes",
+      "quote": "This inconsistency was cited by the anti-graft court in denying the bail petition filed by Marcoleta and his co-accused.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "source_quotes",
+      "quote": "Likewise, the anti-graft court said that the payment of donor’s taxes undermines Marcoleta’s assertion that the donations were electoral contributions because electoral contributions are exempt from donor’s tax.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "candidate_quotes",
+      "quote": "“On this basis, the donations can only be regarded as gifts received by Senator Marcoleta from Defensor, Espiritu, and Viray by reason of his office.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "source_quotes",
+      "quote": "Each receipt is a distinct act under the Plunder Law consummated upon receipt of the gift.",
+      "exact": true
+    },
+    {
+      "id": "179158",
+      "field": "candidate_quotes",
+      "quote": "“Senator Marcoleta received three separate donations from three donors on three separate occasions.",
+      "exact": true
+    },
+    {
+      "id": "35",
+      "field": "source_quotes",
+      "quote": "Four associate justices of the Supreme Court were interviewed by the JBC last Oct. 2 as possible successor to Chief Justice Lucas P. Bersamin. Thirteen days later, the JBC shortlisted three of the four for President Rodrigo Duterte to choose from.",
+      "exact": true
+    },
+    {
+      "id": "35",
+      "field": "candidate_quotes",
+      "quote": "At the very least, the interviews conducted by the Judicial and Bar Council provided glimpses, though very brief, of the personality of each nominee for the post of Supreme Court chief justice.",
+      "exact": true
+    },
+    {
+      "id": "35",
+      "field": "source_quotes",
+      "quote": "PERLAS-BERNABE: On the decongestion of dockets, I will prioritize the implementing rules on the judge-at-large act as well as the family court act.",
+      "exact": true
+    },
+    {
+      "id": "35",
+      "field": "source_quotes",
+      "quote": "PERLAS-BERNABE: We have a budget already for infrastructure and we are really moving toward establishing courts. Ask congress to approve budget for infrastructure.",
+      "exact": true
+    },
+    {
+      "id": "35",
+      "field": "source_quotes",
+      "quote": "DIOSDADO M. PERALTA Q: How do you monitor that judges and lawyers misbehave?",
+      "exact": true
+    },
+    {
+      "id": "35",
+      "field": "source_quotes",
+      "quote": "ESTELA M. PERLAS-BERNABE: Q: What is your most devastating failure?",
+      "exact": true
+    },
+    {
+      "id": "35",
+      "field": "source_quotes",
+      "quote": "Q: That will require legislation, how about immediate remedy? A: They are covered by insurance. We can adjust pay through steno notes charges.",
+      "exact": true
+    },
+    {
+      "id": "35",
+      "field": "candidate_quotes",
+      "quote": "Ask congress to approve budget for infrastructure.",
+      "exact": true
+    },
+    {
+      "id": "35",
+      "field": "candidate_quotes",
+      "quote": "A: Problems of lack of personnel in OCA (11 Judicial Officers conducting audit)",
+      "exact": true
+    },
+    {
+      "id": "35",
+      "field": "candidate_quotes",
+      "quote": "We can adjust pay through steno notes charges.",
+      "exact": true
+    },
+    {
+      "id": "237386",
+      "field": "source_quotes",
+      "quote": "announced enforcement actions imposing more than $1.21 billion in penalties against Bank of America",
+      "exact": true
+    },
+    {
+      "id": "237386",
+      "field": "source_quotes",
+      "quote": "The Financial Crimes Enforcement Network (FinCEN) assessed a $1.2 billion penalty",
+      "exact": true
+    },
+    {
+      "id": "237386",
+      "field": "source_quotes",
+      "quote": "The OCC assessed a $750 million civil money penalty",
+      "exact": true
+    },
+    {
+      "id": "237386",
+      "field": "source_quotes",
+      "quote": "The Office of Foreign Assets Control (OFAC) announced an $11.6 million settlement agreement",
+      "exact": true
+    },
+    {
+      "id": "237386",
+      "field": "candidate_quotes",
+      "quote": "announced enforcement actions imposing more than $1.21 billion in penalties against Bank of America",
+      "exact": true
+    },
+    {
+      "id": "237386",
+      "field": "candidate_quotes",
+      "quote": "The Financial Crimes Enforcement Network (FinCEN) assessed a $1.2 billion penalty",
+      "exact": true
+    },
+    {
+      "id": "237386",
+      "field": "candidate_quotes",
+      "quote": "The OCC assessed a $750 million civil money penalty",
+      "exact": true
+    },
+    {
+      "id": "237386",
+      "field": "candidate_quotes",
+      "quote": "The Office of Foreign Assets Control (OFAC) announced an $11.6 million settlement agreement",
+      "exact": true
+    },
+    {
+      "id": "237386",
+      "field": "source_quotes",
+      "quote": "Bank of America failed to timely report to FinCEN over $5 billion dollars in suspicious transactions",
+      "exact": true
+    },
+    {
+      "id": "237386",
+      "field": "source_quotes",
+      "quote": "resulting in late reporting of limited utility to law enforcement.",
+      "exact": true
+    },
+    {
+      "id": "237386",
+      "field": "candidate_quotes",
+      "quote": "FAILURE TO REPORT OVER $5 BILLION IN SUSPICIOUS ACTIVITY TO FINCEN",
+      "exact": true
+    },
+    {
+      "id": "211348",
+      "field": "source_quotes",
+      "quote": "In the instant case, neither the Labor Arbiter nor NLRC made a finding of illegal dismissal.",
+      "exact": true
+    },
+    {
+      "id": "211348",
+      "field": "source_quotes",
+      "quote": "WHEREFORE, the petition for certiorari is partially GRANTED; the assailed Decision is hereby MODIFIED by deleting the award for back wages; and petitioner is ORDERED to pay private respondents separation pay equivalent to one-half (1/2) month pay for every year of service, or one (1) month pay, whichever is higher, computed from the commencement of their employment with petitioner until petitioner’s cessation of operations on August 17, 1990.",
+      "exact": true
+    },
+    {
+      "id": "211348",
+      "field": "candidate_quotes",
+      "quote": "The Labor Arbiter then required the parties to submit their position papers on the matter, after which an Order dated May 25, 1992 was issued finding reinstatement impossible and ordering petitioner to pay back wages for a period of three (3) years and separation pay equivalent to one-half month pay for every year of service or one month pay, whichever is higher.",
+      "exact": true
+    },
+    {
+      "id": "211348",
+      "field": "source_quotes",
+      "quote": "View printer friendly version",
+      "exact": true
+    },
+    {
+      "id": "211348",
+      "field": "candidate_quotes",
+      "quote": "View printer friendly version",
+      "exact": true
+    },
+    {
+      "id": "300058",
+      "field": "source_quotes",
+      "quote": "He told me they had sent a demand letter addressed to MIWD, giving them 15 days to settle their accounts.",
+      "exact": true
+    },
+    {
+      "id": "300058",
+      "field": "source_quotes",
+      "quote": "By May 12, should MIWD fail to pay Flo Water, the latter would cut its water supply,” said Nava.",
+      "exact": true
+    },
+    {
+      "id": "300058",
+      "field": "candidate_quotes",
+      "quote": "The governor was reacting to reports that Flo Water will stop supplying water to MIWD on May 12 for not paying for the water delivered.",
+      "exact": true
+    },
+    {
+      "id": "300723",
+      "field": "source_quotes",
+      "quote": "Through the enforcement sweep, DTI cleared 4,745 non-compliant appliances valued at almost ₱20 million from stores in Bulacan and Meycauayan City.",
+      "exact": true
+    },
+    {
+      "id": "300723",
+      "field": "source_quotes",
+      "quote": "In Plaridel, Bulacan, the team also seized 46,342 pieces of substandard ceramic sanitary wares valued at ₱33.3 million.",
+      "exact": true
+    },
+    {
+      "id": "300723",
+      "field": "candidate_quotes",
+      "quote": "In Plaridel, Bulacan, the team also seized 46,342 pieces of substandard ceramic sanitary wares valued at ₱33.3 million.",
+      "exact": true
+    }
+  ],
+  "all_exact": true
+}

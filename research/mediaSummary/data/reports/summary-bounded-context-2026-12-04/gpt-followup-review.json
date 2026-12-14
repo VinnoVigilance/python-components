@@ -1,0 +1,123 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "review_type": "contextual_followup_not_blind",
+  "cases": [
+    {
+      "id": "211419",
+      "review_id": "R008",
+      "setting": "adaptive",
+      "decision": "borderline",
+      "change_effect": "improved",
+      "reason": "Adding the Supreme Court’s order gives the reader a reliable account of who lost the appeal and what sanction the bank received. It also removes the earlier excerpt about dismissal of both cases and the conservator’s unattributed denial of Rivera’s authority. Together with the stated purpose of the suit and the court’s treatment of the agreed price, this works as a limited overview of the dispute and result on appeal. It leaves the reader to infer that the affirmed decision required the bank to go through with the sale.",
+      "remaining_issues": [
+        {
+          "severity": "secondary",
+          "explanation": "The result on appeal is explicit, but the summary omits the substance of the decision being affirmed. It does not directly say the sale was enforceable or that the bank had allowed buyers to reasonably rely on Rivera’s authority. This limits its usefulness for identifying the court’s reasoning and the effect of the order on the sale.",
+          "source_quotes": [
+            "the inevitable conclusion is simply that there was a perfected contract of sale.",
+            "From the evidence found by respondent Court, it is obvious that petitioner Rivera has apparent or implied authority to act for the Bank in the matter of selling its acquired assets.",
+            "Ordering defendant Producers Bank of the Philippines, upon finality of this decision and receipt from the plaintiffs the amount of P5.5 Million, to execute in favor of said plaintiffs a deed of absolute sale"
+          ],
+          "candidate_quotes": [
+            "the Court hereby DENIES the petition. The assailed Decision is AFFIRMED."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "An unfinished citation interrupts the finding on price immediately before the final order. The court’s conclusion that the price could not be lowered remains readable.",
+          "source_quotes": [
+            "confirmed that the P5.5 million price has been passed upon by the Committee and could no longer be lowered (TSN of April 27, 1990, pp. 34-35)."
+          ],
+          "candidate_quotes": [
+            "could no longer be lowered (TSN of April 27, 1990, pp. WHEREFORE"
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The full negotiations, witness testimony, size and title numbers of the parcels, and lower-court fee adjustments.",
+        "A separate discussion of the conservator’s legal powers in a limited overview of the dispute and appeal outcome."
+      ]
+    },
+    {
+      "id": "222484",
+      "review_id": "R005",
+      "setting": "adaptive",
+      "decision": "needs_correction",
+      "change_effect": "unchanged",
+      "reason": "The two candidates are identical. The text remains useful for understanding that the court administrator credited continuous trials and plea bargaining with reducing overcrowding, while the audit office said overcrowding remained severe. It still gives a misleading account of the size of the drop and can leave readers with an incomplete impression of who was eligible for plea bargaining.",
+      "remaining_issues": [
+        {
+          "severity": "material",
+          "explanation": "The candidate repeats the source’s description of a 174 percent reduction. The two stated rates differ by 174 percentage points. The misleading description originates in the source.",
+          "source_quotes": [
+            "Jail congestion in 2018 went down to 438 percent from 612 percent in the previous year or by 174 percent"
+          ],
+          "candidate_quotes": [
+            "Jail congestion in 2018 went down to 438 percent from 612 percent in the previous year or by 174 percent"
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The summary gives only the drug quantities for which the source says both plea bargaining and probation were allowed. In context this can read as the full limit for plea bargaining, even though the next source paragraph describes higher possession quantities for which plea bargaining was allowed without probation.",
+          "source_quotes": [
+            "Plea bargaining is also allowed when a defendant is charged with possession of five to 9.99 grams of shabu, or 300 to 499 grams of marijuana. However, probation of the defendant will not be allowed in such instances."
+          ],
+          "candidate_quotes": [
+            "The rule specifically allows plea bargaining and probation in drug cases, but only when the charges involve possession of illegal drugs with less than five grams of shabu or less than 300 grams of marijuana, and the sale of less than one gram of shabu or less than 10 grams of marijuana."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The reference to 'these RTCs' loses its antecedent because the candidate skips the introduction of the regional trial courts.",
+          "source_quotes": [
+            "The SC authorized 240 more regional trial courts to try, hear and decide newly filed drug cases in addition to a total of 715 RTCs nationwide already doing this."
+          ],
+          "candidate_quotes": [
+            "he also directed these RTCs to closely monitor all branches handling drug cases"
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The historical congestion series, the number of cases filed and the staffing and bail difficulties discussed by auditors.",
+        "The remote-testimony and early-release proposals."
+      ]
+    },
+    {
+      "id": "211419",
+      "review_id": "R008",
+      "setting": "fixed3",
+      "decision": "needs_correction",
+      "change_effect": "improved",
+      "reason": "Replacing a motion to intervene with the final denial meaningfully improves the procedural takeaway. A reader can now identify the case, see what the defendants contested and learn that their petition failed. The only account of the sale is still the defendants’ denial, and the summary does not identify what the Supreme Court left in force or the sanction it imposed.",
+      "remaining_issues": [
+        {
+          "severity": "material",
+          "explanation": "The formal denial identifies how the petition ended without stating the ruling it preserved. A reader is left with the defendants’ objections about authority and price, but has no direct indication that the Court upheld an enforceable sale at PhP5.5 million based on the authority the bank appeared to give its manager.",
+          "source_quotes": [
+            "the inevitable conclusion is simply that there was a perfected contract of sale.",
+            "From the evidence found by respondent Court, it is obvious that petitioner Rivera has apparent or implied authority to act for the Bank in the matter of selling its acquired assets.",
+            "The assailed Decision is AFFIRMED.",
+            "for an agreed price of Five and One Half Million (P5,500,000.00) Pesos"
+          ],
+          "candidate_quotes": [
+            "The defendants took the position that there was no such perfected sale because the defendant Rivera is not authorized to sell the property, and that there was no meeting of the minds as to the price.",
+            "the Court hereby DENIES the petition."
+          ]
+        },
+        {
+          "severity": "material",
+          "explanation": "The candidate gives only the first sentence of the final order and leaves out the reprimand and warning for pursuing the same objective in separate proceedings.",
+          "source_quotes": [
+            "Moreover, petitioner Bank is REPRIMANDED for engaging in forum-shopping and WARNED that a repetition of the same or similar acts will be dealt with more severely."
+          ],
+          "candidate_quotes": []
+        }
+      ],
+      "acceptable_omissions": [
+        "The motion to intervene, names of counsel and the bank shareholding details.",
+        "The step-by-step negotiations, dates of the offers and full asset descriptions."
+      ]
+    }
+  ]
+}

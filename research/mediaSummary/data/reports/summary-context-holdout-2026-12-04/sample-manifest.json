@@ -1,0 +1,98 @@
+{
+  "frozen_at_utc": "2026-12-04T12:51:07.192517+00:00",
+  "source_csv": "C:\\Users\\admin\\Desktop\\query 1.csv",
+  "source_csv_sha256": "80e7df6912258256958475e765a69d806402c82164e49ab15e4eb9ddf741157d",
+  "articles_sha256": "60e675794e9b59cd2f4f5ae251fbdc5e61d7c4d08bfecf904435527bd6477831",
+  "module_hashes": {
+    "mediaSummarizer-v521.py": "c787416ada17f33c1f5205186bbad75d20eebd6c3c96aebc741f1baa698395c8",
+    "mediaSummarizer-v522.py": "f5ff2f1f0176259988412b92299943fb0cd3be0349c33f1af48453054a7cba34"
+  },
+  "settings": {
+    "engine": "hybrid",
+    "sentences": 0,
+    "max_input_chars": 140000
+  },
+  "checks": [
+    {
+      "id": "179191",
+      "source": "GMA_NEWS",
+      "eligible": true,
+      "new_title": true,
+      "new_exact_body": true,
+      "export_word_count_matches": true,
+      "export_body_hash_matches": true,
+      "expected_seed": true
+    },
+    {
+      "id": "309185",
+      "source": "INTERAKSYON",
+      "eligible": true,
+      "new_title": true,
+      "new_exact_body": true,
+      "export_word_count_matches": true,
+      "export_body_hash_matches": true,
+      "expected_seed": true
+    },
+    {
+      "id": "300059",
+      "source": "PANAY_NEWS",
+      "eligible": true,
+      "new_title": true,
+      "new_exact_body": true,
+      "export_word_count_matches": true,
+      "export_body_hash_matches": true,
+      "expected_seed": true
+    },
+    {
+      "id": "222492",
+      "source": "ONENEWS_PH",
+      "eligible": true,
+      "new_title": true,
+      "new_exact_body": true,
+      "export_word_count_matches": true,
+      "export_body_hash_matches": true,
+      "expected_seed": true
+    },
+    {
+      "id": "616",
+      "source": "DOJ_PH",
+      "eligible": true,
+      "new_title": true,
+      "new_exact_body": true,
+      "export_word_count_matches": true,
+      "export_body_hash_matches": true,
+      "expected_seed": true
+    },
+    {
+      "id": "211386",
+      "source": "SUPREME_COURT_PH",
+      "eligible": true,
+      "new_title": true,
+      "new_exact_body": true,
+      "export_word_count_matches": true,
+      "export_body_hash_matches": true,
+      "expected_seed": true
+    },
+    {
+      "id": "300124",
+      "source": "OMBUDSMAN_PH",
+      "eligible": true,
+      "new_title": true,
+      "new_exact_body": true,
+      "export_word_count_matches": true,
+      "export_body_hash_matches": true,
+      "expected_seed": true
+    },
+    {
+      "id": "300717",
+      "source": "UK_GOV",
+      "eligible": true,
+      "new_title": true,
+      "new_exact_body": true,
+      "export_word_count_matches": true,
+      "export_body_hash_matches": true,
+      "expected_seed": true
+    }
+  ],
+  "limitations": "Assistant source review; exact-title/body novelty only, not semantic deduplication. No full server candidate pool/source inventory supplied, so cannot independently reproduce global seeded selection. Do not fetch or clean bodies before comparison. No tuning during evaluation."
+}

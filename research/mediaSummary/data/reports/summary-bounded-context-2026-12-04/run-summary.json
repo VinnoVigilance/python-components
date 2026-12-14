@@ -1,0 +1,26 @@
+{
+  "outputs": 388,
+  "articles": 97,
+  "adaptive_changed": [
+    "211419",
+    "222484"
+  ],
+  "fixed3_changed": [
+    "211419"
+  ],
+  "accepted_pilot_candidates_unchanged": [
+    "633",
+    "179124",
+    "300829",
+    "237353"
+  ],
+  "worker_comparisons_passed": 97,
+  "adaptive_routing": {
+    "AUTO_CANDIDATE": 78,
+    "MANUAL_REVIEW": 19
+  },
+  "seconds_local_run_not_benchmark": 7.616615399951115,
+  "v525_sha256": "aa8f7338f8156d0a272c8392dfe706748793dbfedc04df739d6a945880bb08ac",
+  "v526_sha256": "8b04abe3b7c71bbc8998058783f2238034e2d0732f06319c108fa0614d58b27c",
+  "check_note": "Source-span tuples converted to JSON arrays before comparing serialized artifacts; no model change needed."
+}

@@ -1,0 +1,7 @@
+{
+  "baseline_sha256": "8b04abe3b7c71bbc8998058783f2238034e2d0732f06319c108fa0614d58b27c",
+  "scope": "Explicit subsequent/succeeding/follow-up audit/report updates, linked to a preceding negative finding by shared non-auditor acronym within 32 sentences, or adjacent shared content. Existing atomic dependency expansion only; no ranking changes, replacement or budget increase. Flag recognized omitted/unlinked updates.",
+  "comparisons": "97 known unchanged bodies, adaptive and fixed-three, both frozen versions; source spans, caps, preservation, worker correspondence; contextual GPT follow-up only for changed pilot candidate. Not fresh validation or test-suite execution.",
+  "acceptance": "Preserve original material findings and four GPT-accepted pilot outputs; no unrelated output changes; improve at least one finding/update relationship without misleading completion claims. Reject if generic response displacement recurs.",
+  "limitations": "One observed positive audit article, no independent positive holdout; lexical relationship recognition cannot establish semantic completeness."
+}

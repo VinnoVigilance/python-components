@@ -1,0 +1,159 @@
+{
+  "reviewer": "Assistant supplied-source review; no independent human labels or external fact verification.",
+  "scope": [
+    "633",
+    "222430",
+    "300653",
+    "33",
+    "300829",
+    "300023",
+    "179124",
+    "237353",
+    "211420",
+    "211431",
+    "309176",
+    "309191",
+    "32",
+    "211419",
+    "222484",
+    "300159"
+  ],
+  "court211419_scope": "Opening/issues, selected context and final order; not complete merits.",
+  "standard": "Useful limited overview may omit secondary details; material outcome, attribution, response, qualifications and coherent reference matter. No population accuracy estimate.",
+  "known_development_evidence": true,
+  "counts": {
+    "usable_limited_overview": 6,
+    "borderline": 2,
+    "needs_review": 8
+  },
+  "automatic_candidates_needing_review": [
+    "222430",
+    "300653",
+    "33",
+    "309191"
+  ],
+  "articles": [
+    {
+      "id": "633",
+      "source": "DOJ_PH",
+      "decision": "usable_limited_overview",
+      "reason": "Ranking, its meaning and recognized efforts survive. Seventh consecutive year is secondary.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "300829",
+      "source": "PTV",
+      "decision": "usable_limited_overview",
+      "reason": "Inauguration, location and access-to-justice purpose survive. Merged bullet wording is awkward but understandable.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "179124",
+      "source": "GMA_NEWS",
+      "decision": "usable_limited_overview",
+      "reason": "Credentials event, ambassador, place and date survive; unrelated missile headlines disappear. Not every bilateral detail is required.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "309176",
+      "source": "INTERAKSYON",
+      "decision": "usable_limited_overview",
+      "reason": "Main resignation request and historical context survive. The narrative-only sensitivity changes the historical examples without providing every later outcome.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "300159",
+      "source": "OMBUDSMAN_PH",
+      "decision": "usable_limited_overview",
+      "reason": "Awards event, categories, date and committee survive. One arbitrary recipient fragment is rough; all ten names are not required for an event overview.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "222484",
+      "source": "ONENEWS_PH",
+      "decision": "usable_limited_overview",
+      "reason": "Attributed improvement, court measures and COA's continuing-severity qualification survive. Proposed BJMP program is secondary for this overview. Source figures remain uncorrected.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "237353",
+      "source": "US_TREASURY",
+      "decision": "borderline",
+      "reason": "Main Xinbi action and coordinated seizure survive. Supporting entities are unnamed and generic compliance text consumes space. Not a complete target/entity summary.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "32",
+      "source": "PCIJ",
+      "decision": "borderline",
+      "reason": "Project-management criticism, costs, Abas's peripherals explanation and pending forensic examination survive. Jimenez's replacement/no-compromise response is omitted. The candidate does contain an official response; saying all response was lost would be inaccurate.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "222430",
+      "source": "ONENEWS_PH",
+      "decision": "needs_review",
+      "reason": "Timing/motive defense and an unexplained police-operation allegation survive, but the specific attributed allegation linking Albayalde to the 2013 raid is inadequately introduced.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "300653",
+      "source": "UK_GOV",
+      "decision": "needs_review",
+      "reason": "Generic opportunity/risk/cooperation language replaces all three concrete priorities and initiatives, including the Maritime Cyber Code.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "33",
+      "source": "PCIJ",
+      "decision": "needs_review",
+      "reason": "COA's main CAF finding survives, but Comelec's relevant response/later CAF request and lease update are omitted. Footer cleanup cannot fix selection relationships.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "300023",
+      "source": "PANAY_NEWS",
+      "decision": "needs_review",
+      "reason": "The income threshold has a detached reference and broken quotation. The main cityhood aspiration survives, but its explanation is not coherent enough.",
+      "routing": "MANUAL_REVIEW"
+    },
+    {
+      "id": "211420",
+      "source": "SUPREME_COURT_PH",
+      "decision": "needs_review",
+      "reason": "Final modified service-period order survives, alongside the contrary earlier 1956 computation and broken quoted memorandum. Earlier and final outcomes are easy to confuse.",
+      "routing": "MANUAL_REVIEW"
+    },
+    {
+      "id": "211431",
+      "source": "SUPREME_COURT_PH",
+      "decision": "needs_review",
+      "reason": "Final reversal survives. Assumed control removal additionally recovers a case-specific service rule, but procedural detail and an unrelated precedent fragment remain; no clear complete explanation of invalid service.",
+      "routing": "MANUAL_REVIEW"
+    },
+    {
+      "id": "309191",
+      "source": "INTERAKSYON",
+      "decision": "needs_review",
+      "reason": "Removing tweets replaces a tweet excerpt with a ballot-threshold sentence. The central explanation of PET authority is still omitted.",
+      "routing": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "211419",
+      "source": "SUPREME_COURT_PH",
+      "decision": "needs_review",
+      "reason": "Removing the printer control preserves party identity but does not recover the final petition denial, affirmance and reprimand. Selected forum-shopping discussion must not be mistaken for the final operative order.",
+      "routing": "MANUAL_REVIEW"
+    }
+  ],
+  "additional_changed_case": {
+    "id": "179125",
+    "decision": "borderline",
+    "reason": "Main reporting failure preserved; partly selected bilingual quotation/translation is awkward and deadline omitted. Widget deletion does not ensure polished coherence."
+  },
+  "sensitivity": {
+    "309176": "Still useful limited historical overview; examples differ. Not every later outcome retained.",
+    "309191": "Still needs review: tweet excerpt replaced by ballot-threshold sentence; central PET authority explanation absent."
+  },
+  "recommendation": "Freeze V5.2.5 for assisted staging pilot with every candidate reviewed, including automatic. Do not claim unattended readiness."
+}

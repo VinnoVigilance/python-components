@@ -1,0 +1,101 @@
+{
+  "planned_ids": [
+    "222430",
+    "211420"
+  ],
+  "evidence_requests": 2,
+  "writer_requests": 0,
+  "complete_summaries": 0,
+  "total_evidence_seconds": 541.5884080999531,
+  "outcomes": [
+    {
+      "id": "222430",
+      "stage": "evidence",
+      "seconds": 162.47146929998416,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 3.344684600830078,
+        "commit_available_gib": 17.147262573242188
+      },
+      "done_reason": "stop",
+      "prompt_tokens": 1441,
+      "output_tokens": 823,
+      "quote_schema_checks": [
+        {
+          "index": 0,
+          "exact_quote": false,
+          "complete_schema": false
+        },
+        {
+          "index": 1,
+          "exact_quote": false,
+          "complete_schema": false
+        },
+        {
+          "index": 2,
+          "exact_quote": false,
+          "complete_schema": false
+        },
+        {
+          "index": 3,
+          "exact_quote": false,
+          "complete_schema": false
+        },
+        {
+          "index": 4,
+          "exact_quote": false,
+          "complete_schema": false
+        },
+        {
+          "index": 5,
+          "exact_quote": false,
+          "complete_schema": false
+        },
+        {
+          "index": 6,
+          "exact_quote": false,
+          "complete_schema": false
+        },
+        {
+          "index": 7,
+          "exact_quote": false,
+          "complete_schema": false
+        },
+        {
+          "index": 8,
+          "exact_quote": false,
+          "complete_schema": false
+        },
+        {
+          "index": 9,
+          "exact_quote": false,
+          "complete_schema": false
+        }
+      ],
+      "technical_pass": false
+    },
+    {
+      "id": "211420",
+      "stage": "evidence",
+      "seconds": 379.1169387999689,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 3.5122642517089844,
+        "commit_available_gib": 17.057296752929688
+      },
+      "done_reason": "length",
+      "prompt_tokens": 3761,
+      "output_tokens": 1536,
+      "technical_pass": false
+    }
+  ],
+  "loaded_after": {
+    "models": []
+  },
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 7.355144500732422,
+    "commit_available_gib": 22.25965118408203
+  },
+  "decision": "This specific evidence-first setup failed its technical gate. No writing-stage or semantic summary assessment occurred. Do not infer failure of every two-stage design."
+}

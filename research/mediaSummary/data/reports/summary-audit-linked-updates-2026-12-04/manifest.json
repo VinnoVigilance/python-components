@@ -1,0 +1,17 @@
+{
+  "articles.jsonl": "16878f82485318816eb099b8c1874ea98f47132a7b80b9e02fba44870a2393f1",
+  "artifact-audits.json": "dc72abd687e30a6acdd241f6f58605c9dff82c5fc69dc108ecc57a32e68b43d3",
+  "changes.json": "d2d4ade40de927a328cfa985a24fd090aac124a8b273551376bfc9b84c9fcf50",
+  "completion-checks.json": "07a5f556d412b3643e588199f3c53cdb7be967ffa18390bd65452c90f31b9a98",
+  "frozen-v526.py": "8b04abe3b7c71bbc8998058783f2238034e2d0732f06319c108fa0614d58b27c",
+  "frozen-v527.py": "48bf2c8264768e9118577c9ba49ac33bf4ecbcfd0aebd89bd9a5e57d61d5913f",
+  "gpt-followup-review.json": "c7a24cb270f0104ea13a02c60eeea595154adc3f582f22f81ac1e6b15a2e723d",
+  "outputs.json": "f56ebeef111e26c530ee4eb2ae15b5643ebd7a128192aa763f3f31d8d442c8b6",
+  "pilot-tracking.json": "d84f4eb761fc1e0e26a857e7dcfabd7959f37e33541abd8d2788685bd79dbc5e",
+  "plan.json": "1147d89736926a58bd52fc65c4f815fefb17cebee8b10b9f419be888884406b2",
+  "review-packet.json": "68735b71538f2f27097f26604b81e993a3e675d59f7d01c6022faa9952b8a9be",
+  "review-quote-checks.json": "8abb9495814b073ff6762f3269ecbcb62f9ccef996caeb1d72d15254e04ed9c1",
+  "review.html": "d26b73567074d76527d45911db91f2c52649cc0351741cc1b3f1aeaf4db2b984",
+  "run-summary.json": "a7de9868489b71512136ed2563467de155a09ef19a061719c75bd22042fe0c44",
+  "worker-outputs.json": "41ddb3167870ae710423ee216d1396a8b591d63ab0e4d3e5be23ad6c2ca3a644"
+}

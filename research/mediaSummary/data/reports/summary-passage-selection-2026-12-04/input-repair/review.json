@@ -1,0 +1,487 @@
+[
+  {
+    "id": "32493",
+    "verdict": "Needs review",
+    "review": "All three principal suspects names are omitted while above named subjects remains. Main arrest, allegation and authorization finding survive. The old four-field selection and V5.2 retained the names.",
+    "cue_categories_missing": [
+      "IDENTIFICATION"
+    ],
+    "explicit_back_reference_without_identification_cue": true,
+    "selected": {
+      "id": "32493",
+      "wall_seconds": 24.979970199987292,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 2.6151351928710938,
+        "commit_available_gib": 18.24074935913086
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 782,
+      "eval_count": 15,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "selected_ids": [
+          0,
+          2,
+          3,
+          5,
+          7
+        ]
+      },
+      "selected_ids": [
+        0,
+        2,
+        3,
+        5,
+        7
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 178,
+      "source_passages": [
+        "The National Bureau of Investigation (NBI) today announced the arrest of three (3) individuals by the NBI- Western Mindanao Regional Office (NBI-WEMRO) in Zamboanga City for Large Scale Estafa.",
+        "Director Distor said that the operation was a product of an investigation and case build-up after a complaint was lodge before the NBI-WEMRO alleging that the above named subjects are using the name of NWORLD CORPORATION (NWORLD) and ALPHANETWORLD CORPORATION (ALPHANET) in their swindling activities.",
+        "The complaint alleged that NWORLD and ALPHANET are engaged in recruitment by convincing and promising their victims/applicants a return of 15 to 20 percent income, Php20,000.00 worth of beauty products and Php 100,000.00 worth of insurance in exchange of their Php 10,000.00 investment but in truth, no such thing exists.",
+        "Verification from the Security and Exchange Commission disclosed that NWORLD and ALPHANET is registered in their system but is not authorized to engaged in pooling of investment.",
+        "Thus, on February 7, 2021, NBI-WEMRO operatives launched an entrapment operation, which led in the arrest of the subjects at Shell Gasoline Station, Governor Camins, Zamboanga City."
+      ],
+      "extract": "The National Bureau of Investigation (NBI) today announced the arrest of three (3) individuals by the NBI- Western Mindanao Regional Office (NBI-WEMRO) in Zamboanga City for Large Scale Estafa. Director Distor said that the operation was a product of an investigation and case build-up after a complaint was lodge before the NBI-WEMRO alleging that the above named subjects are using the name of NWORLD CORPORATION (NWORLD) and ALPHANETWORLD CORPORATION (ALPHANET) in their swindling activities. The complaint alleged that NWORLD and ALPHANET are engaged in recruitment by convincing and promising their victims/applicants a return of 15 to 20 percent income, Php20,000.00 worth of beauty products and Php 100,000.00 worth of insurance in exchange of their Php 10,000.00 investment but in truth, no such thing exists. Verification from the Security and Exchange Commission disclosed that NWORLD and ALPHANET is registered in their system but is not authorized to engaged in pooling of investment. Thus, on February 7, 2021, NBI-WEMRO operatives launched an entrapment operation, which led in the arrest of the subjects at Shell Gasoline Station, Governor Camins, Zamboanga City."
+    },
+    "baseline": {
+      "id": "32493",
+      "raw_v52_summary": "The National Bureau of Investigation (NBI) today announced the arrest of three (3) individuals by the NBI- Western Mindanao Regional Office (NBI-WEMRO) in Zamboanga City for Large Scale Estafa. NBI Officer-In-Charge (OIC) Director Eric B. Distor identified the subjects as FRANCIS ARTHUR DALGUNTAS, REHAN TAMORADA y SULAYMAN, and FARHA SALI y BILLY. Director Distor said that the operation was a product of an investigation and case build-up after a complaint was lodge before the NBI-WEMRO alleging that the above named subjects are using the name of NWORLD CORPORATION (NWORLD) and ALPHANETWORLD CORPORATION (ALPHANET) in their swindling activities. The complaint alleged that NWORLD and ALPHANET are engaged in recruitment by convincing and promising their victims/applicants a return of 15 to 20 percent income, Php20,000.00 worth of beauty products and Php 100,000.00 worth of insurance in exchange of their Php 10,000.00 investment but in truth, no such thing exists. Verification from the Security and Exchange Commission disclosed that NWORLD and ALPHANET is registered in their system but is not authorized to engaged in pooling of investment.",
+      "prepared_v52_summary": "The National Bureau of Investigation (NBI) today announced the arrest of three (3) individuals by the NBI- Western Mindanao Regional Office (NBI-WEMRO) in Zamboanga City for Large Scale Estafa. NBI Officer-In-Charge (OIC) Director Eric B. Distor identified the subjects as FRANCIS ARTHUR DALGUNTAS, REHAN TAMORADA y SULAYMAN, and FARHA SALI y BILLY. Director Distor said that the operation was a product of an investigation and case build-up after a complaint was lodge before the NBI-WEMRO alleging that the above named subjects are using the name of NWORLD CORPORATION (NWORLD) and ALPHANETWORLD CORPORATION (ALPHANET) in their swindling activities. The complaint alleged that NWORLD and ALPHANET are engaged in recruitment by convincing and promising their victims/applicants a return of 15 to 20 percent income, Php20,000.00 worth of beauty products and Php 100,000.00 worth of insurance in exchange of their Php 10,000.00 investment but in truth, no such thing exists. Verification from the Security and Exchange Commission disclosed that NWORLD and ALPHANET is registered in their system but is not authorized to engaged in pooling of investment.",
+      "prepared_v521_summary": "The National Bureau of Investigation (NBI) today announced the arrest of three (3) individuals by the NBI- Western Mindanao Regional Office (NBI-WEMRO) in Zamboanga City for Large Scale Estafa. NBI Officer-In-Charge (OIC) Director Eric B. Distor identified the subjects as FRANCIS ARTHUR DALGUNTAS, REHAN TAMORADA y SULAYMAN, and FARHA SALI y BILLY. Director Distor said that the operation was a product of an investigation and case build-up after a complaint was lodge before the NBI-WEMRO alleging that the above named subjects are using the name of NWORLD CORPORATION (NWORLD) and ALPHANETWORLD CORPORATION (ALPHANET) in their swindling activities. The complaint alleged that NWORLD and ALPHANET are engaged in recruitment by convincing and promising their victims/applicants a return of 15 to 20 percent income, Php20,000.00 worth of beauty products and Php 100,000.00 worth of insurance in exchange of their Php 10,000.00 investment but in truth, no such thing exists. Verification from the Security and Exchange Commission disclosed that NWORLD and ALPHANET is registered in their system but is not authorized to engaged in pooling of investment.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    }
+  },
+  {
+    "id": "28651",
+    "verdict": "Usable overview; secondary names omitted",
+    "review": "Preserves Genesis Oquendo, the police account of his death, and other people being arrested. Four arrestees names and weapon inventory are omitted; that is acceptable for an overview but loses identification detail compared with the earlier selection.",
+    "cue_categories_missing": [
+      "IDENTIFICATION"
+    ],
+    "explicit_back_reference_without_identification_cue": false,
+    "selected": {
+      "id": "28651",
+      "wall_seconds": 20.4005685999291,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 2.5272789001464844,
+        "commit_available_gib": 18.117279052734375
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 816,
+      "eval_count": 15,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "selected_ids": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "selected_ids": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 156,
+      "source_passages": [
+        "CAMP OLIVAS, Pampanga — The most wanted person in Samar was killed in a shootout with the police in Tarlac City on Monday.",
+        "Amador V. Corpus, director of the Police Regional Office 3 (PRO3), on Tuesday said that Genesis Oquendo, a native of Calbayog City, Samar and a resident of Barangay San Vicente, Tarlac City, was killed in a firefight with joint operatives of Tarlac City Police and Intelligence Branch and Samar Police Provincial Office.",
+        "The suspect was the leader of Oquedo Group that was engaged in gun-for-hire activities.",
+        "Corpus said that Oquendo opened fire on the operating team that was about to serve him the warrant of arrest for three counts of murder issued by Judge Ernesto L. Penaflor of Regional Trial Court Branch 32 in Calbayog City, Samar.",
+        "“A firefight ensued that resulted in the suspect’s death while his cohorts who were caught in the house adjacent to said apartment were arrested,” he said."
+      ],
+      "extract": "CAMP OLIVAS, Pampanga — The most wanted person in Samar was killed in a shootout with the police in Tarlac City on Monday. Amador V. Corpus, director of the Police Regional Office 3 (PRO3), on Tuesday said that Genesis Oquendo, a native of Calbayog City, Samar and a resident of Barangay San Vicente, Tarlac City, was killed in a firefight with joint operatives of Tarlac City Police and Intelligence Branch and Samar Police Provincial Office. The suspect was the leader of Oquedo Group that was engaged in gun-for-hire activities. Corpus said that Oquendo opened fire on the operating team that was about to serve him the warrant of arrest for three counts of murder issued by Judge Ernesto L. Penaflor of Regional Trial Court Branch 32 in Calbayog City, Samar. “A firefight ensued that resulted in the suspect’s death while his cohorts who were caught in the house adjacent to said apartment were arrested,” he said."
+    },
+    "baseline": {
+      "id": "28651",
+      "raw_v52_summary": "CAMP OLIVAS, Pampanga — The most wanted person in Samar was killed in a shootout with the police in Tarlac City on Monday. Corpus said that Oquendo opened fire on the operating team that was about to serve him the warrant of arrest for three counts of murder issued by Judge Ernesto L. Penaflor of Regional Trial Court Branch 32 in Calbayog City, Samar. Those arrested were identified as William Remon, 53, of Barangay Paulog, Ligao, Albay; Gerome Vasquez, 43, and Victor Vasquez, 40, both of Barangay Banao; Henry Palmores, 48, of Barangay San Francisco, all in Guinobatan, Albay. Seized from their possession were one caliber .45 pistol with serial number 763127 loaded with seven live ammunition; one Colt caliber .45 with serial number 120581 loaded with two live ammunition; one caliber .38 loaded with four live ammunition on its cylinder; and five ammunition for caliber .45 pistol.",
+      "prepared_v52_summary": "CAMP OLIVAS, Pampanga — The most wanted person in Samar was killed in a shootout with the police in Tarlac City on Monday. Corpus said that Oquendo opened fire on the operating team that was about to serve him the warrant of arrest for three counts of murder issued by Judge Ernesto L. Penaflor of Regional Trial Court Branch 32 in Calbayog City, Samar. Those arrested were identified as William Remon, 53, of Barangay Paulog, Ligao, Albay; Gerome Vasquez, 43, and Victor Vasquez, 40, both of Barangay Banao; Henry Palmores, 48, of Barangay San Francisco, all in Guinobatan, Albay. Seized from their possession were one caliber .45 pistol with serial number 763127 loaded with seven live ammunition; one Colt caliber .45 with serial number 120581 loaded with two live ammunition; one caliber .38 loaded with four live ammunition on its cylinder; and five ammunition for caliber .45 pistol.",
+      "prepared_v521_summary": "CAMP OLIVAS, Pampanga — The most wanted person in Samar was killed in a shootout with the police in Tarlac City on Monday. Corpus said that Oquendo opened fire on the operating team that was about to serve him the warrant of arrest for three counts of murder issued by Judge Ernesto L. Penaflor of Regional Trial Court Branch 32 in Calbayog City, Samar. Those arrested were identified as William Remon, 53, of Barangay Paulog, Ligao, Albay; Gerome Vasquez, 43, and Victor Vasquez, 40, both of Barangay Banao; Henry Palmores, 48, of Barangay San Francisco, all in Guinobatan, Albay. Seized from their possession were one caliber .45 pistol with serial number 763127 loaded with seven live ammunition; one Colt caliber .45 with serial number 120581 loaded with two live ammunition; one caliber .38 loaded with four live ammunition on its cylinder; and five ammunition for caliber .45 pistol.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    }
+  },
+  {
+    "id": "31076",
+    "verdict": "Usable warning-focused overview; reservations",
+    "review": "Restores no-corporate-registration, authorization and explicit stop-investing advice. Explicit attribution of Ponzi characteristics to this entity is omitted; a generic sentence about Ponzi investment contracts is not equivalent. V5.2 is clearer on that finding. Generic legal explanation and a registration link make this verbose.",
+    "cue_categories_missing": [
+      "SCHEME_FINDING"
+    ],
+    "explicit_back_reference_without_identification_cue": false,
+    "selected": {
+      "id": "31076",
+      "wall_seconds": 42.59623060002923,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 2.3243408203125,
+        "commit_available_gib": 17.97509002685547
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 1722,
+      "eval_count": 25,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "selected_ids": [
+          0,
+          4,
+          6,
+          8,
+          12,
+          14,
+          15,
+          16
+        ]
+      },
+      "selected_ids": [
+        0,
+        4,
+        6,
+        8,
+        12,
+        14,
+        15,
+        16
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 335,
+      "source_passages": [
+        "This is to inform the public that “MOCA FARM/MOCA FARM DAIRY INC.” is NOT AUTHORIZED TO SOLICIT INVESTMENTS FROM THE PUBLIC.",
+        "Interested investors will be asked to register through the link: https://mocafarm.shop/register/?m=604 after which they may then begin to choose from any of the following (7) products as shown below: The investor can earn Php100.00 after five (5) days or up to Php51,600.00 after One Hundred Twenty Days (120).",
+        "In this regard, the public is made aware that an “investment contract” which is a kind of security, exists when there is an investment or placement of money in a common enterprise with a reasonable expectation of profits to be derived from the efforts of others which is prominent in the scheme of MOCA FARM/MOCA FARM DAIRY INC. As such, the Securities Regulation Code (SRC) requires that said offer and/or sale of securities must be duly registered with the Commission and that the concerned entity and/or its agents should have the appropriate registration and/or license to sell such securities to the public.",
+        "The transactions entered by MOCA FARM/MOCA FARM DAIRY INC. through their online trading platform are considered “investment contracts” and must be registered with the Commission.",
+        "The offering and selling of investment contracts using the “Ponzi Scheme”, which is fraudulent and unsustainable, is NOT a registerable security.",
+        "The records of the Commission show that MOCA FARM/MOCA FARM DAIRY INC. is NOT REGISTERED with the Commission either as a corporation or a partnership.",
+        "Furthermore, MOCA FARM/MOCA FARM DAIRY INC. is NOT AUTHORIZED to solicit investments from the public since it has not secured prior registration and/or license from the Commission as prescribed under Sections 8 and 28 of the SRC.",
+        "Hence, the public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by any individual or group of persons allegedly for or on behalf of MOCA FARM/MOCA FARM DAIRY INC. and to exercise caution in dealing with any individuals or group of persons soliciting investments for and on behalf of it."
+      ],
+      "extract": "This is to inform the public that “MOCA FARM/MOCA FARM DAIRY INC.” is NOT AUTHORIZED TO SOLICIT INVESTMENTS FROM THE PUBLIC. Interested investors will be asked to register through the link: https://mocafarm.shop/register/?m=604 after which they may then begin to choose from any of the following (7) products as shown below: The investor can earn Php100.00 after five (5) days or up to Php51,600.00 after One Hundred Twenty Days (120). In this regard, the public is made aware that an “investment contract” which is a kind of security, exists when there is an investment or placement of money in a common enterprise with a reasonable expectation of profits to be derived from the efforts of others which is prominent in the scheme of MOCA FARM/MOCA FARM DAIRY INC. As such, the Securities Regulation Code (SRC) requires that said offer and/or sale of securities must be duly registered with the Commission and that the concerned entity and/or its agents should have the appropriate registration and/or license to sell such securities to the public. The transactions entered by MOCA FARM/MOCA FARM DAIRY INC. through their online trading platform are considered “investment contracts” and must be registered with the Commission. The offering and selling of investment contracts using the “Ponzi Scheme”, which is fraudulent and unsustainable, is NOT a registerable security. The records of the Commission show that MOCA FARM/MOCA FARM DAIRY INC. is NOT REGISTERED with the Commission either as a corporation or a partnership. Furthermore, MOCA FARM/MOCA FARM DAIRY INC. is NOT AUTHORIZED to solicit investments from the public since it has not secured prior registration and/or license from the Commission as prescribed under Sections 8 and 28 of the SRC. Hence, the public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by any individual or group of persons allegedly for or on behalf of MOCA FARM/MOCA FARM DAIRY INC. and to exercise caution in dealing with any individuals or group of persons soliciting investments for and on behalf of it."
+    },
+    "baseline": {
+      "id": "31076",
+      "raw_v52_summary": "This is to inform the public that “MOCA FARM/MOCA FARM DAIRY INC.” is NOT AUTHORIZED TO SOLICIT INVESTMENTS FROM THE PUBLIC. Furthermore, the investment scheme of MOCA FARM/MOCA FARM DAIRY INC. has the characteristics of a “Ponzi Scheme”, promising exorbitant rates of return with little to no risk at all to the investors as exemplified in the case People of the Philippines vs. Palmy Tibayan and Rico Z. Puerto (G.R. Nos. 209655-60, 14 January 2015). The records of the Commission show that MOCA FARM/MOCA FARM DAIRY INC. is NOT REGISTERED with the Commission either as a corporation or a partnership. Furthermore, MOCA FARM/MOCA FARM DAIRY INC. is NOT AUTHORIZED to solicit investments from the public since it has not secured prior registration and/or license from the Commission as prescribed under Sections 8 and 28 of the SRC. Hence, the public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by any individual or group of persons allegedly for or on behalf of MOCA FARM/MOCA FARM DAIRY INC. and to exercise caution in dealing with any individuals or group of persons soliciting investments for and on behalf of it.",
+      "prepared_v52_summary": "This is to inform the public that “MOCA FARM/MOCA FARM DAIRY INC.” is NOT AUTHORIZED TO SOLICIT INVESTMENTS FROM THE PUBLIC. Furthermore, the investment scheme of MOCA FARM/MOCA FARM DAIRY INC. has the characteristics of a “Ponzi Scheme”, promising exorbitant rates of return with little to no risk at all to the investors as exemplified in the case People of the Philippines vs. Palmy Tibayan and Rico Z. Puerto (G.R. Nos. 209655-60, 14 January 2015). The records of the Commission show that MOCA FARM/MOCA FARM DAIRY INC. is NOT REGISTERED with the Commission either as a corporation or a partnership. Furthermore, MOCA FARM/MOCA FARM DAIRY INC. is NOT AUTHORIZED to solicit investments from the public since it has not secured prior registration and/or license from the Commission as prescribed under Sections 8 and 28 of the SRC. Hence, the public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by any individual or group of persons allegedly for or on behalf of MOCA FARM/MOCA FARM DAIRY INC. and to exercise caution in dealing with any individuals or group of persons soliciting investments for and on behalf of it.",
+      "prepared_v521_summary": "This is to inform the public that “MOCA FARM/MOCA FARM DAIRY INC.” is NOT AUTHORIZED TO SOLICIT INVESTMENTS FROM THE PUBLIC. Furthermore, the investment scheme of MOCA FARM/MOCA FARM DAIRY INC. has the characteristics of a “Ponzi Scheme”, promising exorbitant rates of return with little to no risk at all to the investors as exemplified in the case People of the Philippines vs. Palmy Tibayan and Rico Z. Puerto (G.R. Nos. 209655-60, 14 January 2015). The records of the Commission show that MOCA FARM/MOCA FARM DAIRY INC. is NOT REGISTERED with the Commission either as a corporation or a partnership. Furthermore, MOCA FARM/MOCA FARM DAIRY INC. is NOT AUTHORIZED to solicit investments from the public since it has not secured prior registration and/or license from the Commission as prescribed under Sections 8 and 28 of the SRC. Hence, the public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by any individual or group of persons allegedly for or on behalf of MOCA FARM/MOCA FARM DAIRY INC. and to exercise caution in dealing with any individuals or group of persons soliciting investments for and on behalf of it.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    }
+  },
+  {
+    "id": "41",
+    "verdict": "Needs review",
+    "review": "Central three 2015 net-worth figures remain, but the actress is selected without identifying her as Escudero wife, and the senator assets sentence is selected without its Trillanes context. The combined extract risks attaching figures to the wrong person. Earlier four-field selection avoided those orphan figures.",
+    "cue_categories_missing": [],
+    "explicit_back_reference_without_identification_cue": false,
+    "selected": {
+      "id": "41",
+      "wall_seconds": 87.3250965999905,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 2.061737060546875,
+        "commit_available_gib": 17.656150817871094
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 3319,
+      "eval_count": 26,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "selected_ids": [
+          0,
+          2,
+          5,
+          10,
+          13,
+          17,
+          28,
+          36
+        ]
+      },
+      "selected_ids": [
+        0,
+        2,
+        5,
+        10,
+        13,
+        17,
+        28,
+        36
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 277,
+      "source_passages": [
+        "THREE OF THE SIX candidates for vice president have released copies of their respective Statement of Assets, Liabilities, and Net Worth (SALN) for 2015 within 24 hours upon receipt of PCIJ’s request.",
+        "As of last yearend, Robredo said her net worth was P 8,711,803; Trillanes, P5,984,089.77; and Escudero, P5,847,082.09.",
+        "The 2015 SALN of MARIA LEONOR ROBREDO MARIA LEONOR GERONA ROBREDO, widow of Interior and Local Government Secretary Jesse Robredo who died in a plane crash in 2012, reported a P400,000 uptick in her SALN for 2015 from only P8,302,123.70 in 2014.",
+        "What grew in value, however, are Robredo’s personal properties: P15,376,803 in 2015, including a P2-million increase in her “cash” assets to P10,273,803, from P8,049,123.70 in 2014.",
+        "These include loans she acquired from family members, notably: • Loans payable to the “Estate of Marcelina Robredo” and “Estate of Jose Robredo,” unchanged at P1 million and P2 million, respectively; • Loan from Jose Robredo, Jr., increased from P1.15 million to P1.65 million; • Loan from Jocelyn Austria, increased from P2 million to 2.5 million; and • Loan from her mother Salvacion Gerona, up from P750,000 to P1.25 million.",
+        "The 2015 SALN of FRANCIS JOSEPH ESCUDERO FRANCIS JOSEPH ESCUDERO declared a net worth of P5,847,082.09 in his SALN for 2015, nearly P200,000 less than that in his 2014 SALN of P6,049,082.09.",
+        "The actress also declared her cash at P44.31 million, investment in stocks at P15.37 million, motor vehicles acquired in various years at P3.98 million, and jewelry and other personal properties at P6.85 million.",
+        "The senator declared total real assets of P5.9 million, total personal properties of P6.61 million, and liabilities of P6.2 million, as of Dec. 31, 2015."
+      ],
+      "extract": "THREE OF THE SIX candidates for vice president have released copies of their respective Statement of Assets, Liabilities, and Net Worth (SALN) for 2015 within 24 hours upon receipt of PCIJ’s request. As of last yearend, Robredo said her net worth was P 8,711,803; Trillanes, P5,984,089.77; and Escudero, P5,847,082.09. The 2015 SALN of MARIA LEONOR ROBREDO MARIA LEONOR GERONA ROBREDO, widow of Interior and Local Government Secretary Jesse Robredo who died in a plane crash in 2012, reported a P400,000 uptick in her SALN for 2015 from only P8,302,123.70 in 2014. What grew in value, however, are Robredo’s personal properties: P15,376,803 in 2015, including a P2-million increase in her “cash” assets to P10,273,803, from P8,049,123.70 in 2014. These include loans she acquired from family members, notably: • Loans payable to the “Estate of Marcelina Robredo” and “Estate of Jose Robredo,” unchanged at P1 million and P2 million, respectively; • Loan from Jose Robredo, Jr., increased from P1.15 million to P1.65 million; • Loan from Jocelyn Austria, increased from P2 million to 2.5 million; and • Loan from her mother Salvacion Gerona, up from P750,000 to P1.25 million. The 2015 SALN of FRANCIS JOSEPH ESCUDERO FRANCIS JOSEPH ESCUDERO declared a net worth of P5,847,082.09 in his SALN for 2015, nearly P200,000 less than that in his 2014 SALN of P6,049,082.09. The actress also declared her cash at P44.31 million, investment in stocks at P15.37 million, motor vehicles acquired in various years at P3.98 million, and jewelry and other personal properties at P6.85 million. The senator declared total real assets of P5.9 million, total personal properties of P6.61 million, and liabilities of P6.2 million, as of Dec. 31, 2015."
+    },
+    "baseline": {
+      "id": "41",
+      "raw_v52_summary": "THREE OF THE SIX candidates for vice president have released copies of their respective Statement of Assets, Liabilities, and Net Worth (SALN) for 2015 within 24 hours upon receipt of PCIJ’s request. The three – Senator Francis Escudero of Team Galing at Puso, independent candidate Senator Antonio Trillanes IV, and Representative Leni Robredo of the administration Liberal Party — separately declared slight upticks and downturns in their net worth from a year ago. The 2015 SALN of MARIA LEONOR ROBREDO MARIA LEONOR GERONA ROBREDO, widow of Interior and Local Government Secretary Jesse Robredo who died in a plane crash in 2012, reported a P400,000 uptick in her SALN for 2015 from only P8,302,123.70 in 2014. The 2015 SALN of ANTONIO TRILLANES IV ANTONIO TRILLANES IV declared a net worth of P5,984,089.77, over a million pesos more than the P4,912,000 that he reported in his 2013 SALN. The senator declared total real assets of P5.9 million, total personal properties of P6.61 million, and liabilities of P6.2 million, as of Dec. 31, 2015. Trillanes declared two relatives in government: his brother Antonio F. Trillanes III, his personal staff at the Senate; and his sister-in-law Pia Jane Trillanes, his personal staff in Commission on Appointments.",
+      "prepared_v52_summary": "THREE OF THE SIX candidates for vice president have released copies of their respective Statement of Assets, Liabilities, and Net Worth (SALN) for 2015 within 24 hours upon receipt of PCIJ’s request. The three – Senator Francis Escudero of Team Galing at Puso, independent candidate Senator Antonio Trillanes IV, and Representative Leni Robredo of the administration Liberal Party — separately declared slight upticks and downturns in their net worth from a year ago. The 2015 SALN of MARIA LEONOR ROBREDO MARIA LEONOR GERONA ROBREDO, widow of Interior and Local Government Secretary Jesse Robredo who died in a plane crash in 2012, reported a P400,000 uptick in her SALN for 2015 from only P8,302,123.70 in 2014. The 2015 SALN of ANTONIO TRILLANES IV ANTONIO TRILLANES IV declared a net worth of P5,984,089.77, over a million pesos more than the P4,912,000 that he reported in his 2013 SALN. The senator declared total real assets of P5.9 million, total personal properties of P6.61 million, and liabilities of P6.2 million, as of Dec. 31, 2015. Trillanes declared two relatives in government: his brother Antonio F. Trillanes III, his personal staff at the Senate; and his sister-in-law Pia Jane Trillanes, his personal staff in Commission on Appointments.",
+      "prepared_v521_summary": "THREE OF THE SIX candidates for vice president have released copies of their respective Statement of Assets, Liabilities, and Net Worth (SALN) for 2015 within 24 hours upon receipt of PCIJ’s request. The three – Senator Francis Escudero of Team Galing at Puso, independent candidate Senator Antonio Trillanes IV, and Representative Leni Robredo of the administration Liberal Party — separately declared slight upticks and downturns in their net worth from a year ago. The 2015 SALN of MARIA LEONOR ROBREDO MARIA LEONOR GERONA ROBREDO, widow of Interior and Local Government Secretary Jesse Robredo who died in a plane crash in 2012, reported a P400,000 uptick in her SALN for 2015 from only P8,302,123.70 in 2014. The 2015 SALN of ANTONIO TRILLANES IV ANTONIO TRILLANES IV declared a net worth of P5,984,089.77, over a million pesos more than the P4,912,000 that he reported in his 2013 SALN. The senator declared total real assets of P5.9 million, total personal properties of P6.61 million, and liabilities of P6.2 million, as of Dec. 31, 2015. Trillanes declared two relatives in government: his brother Antonio F. Trillanes III, his personal staff at the Senate; and his sister-in-law Pia Jane Trillanes, his personal staff in Commission on Appointments.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    }
+  },
+  {
+    "id": "179200",
+    "verdict": "Usable",
+    "review": "Retains Lawrence Solis Teves identity, acquittal, prosecution failure, bail and travel relief, amount and court explanation. No material outcome reversal observed.",
+    "cue_categories_missing": [],
+    "explicit_back_reference_without_identification_cue": false,
+    "selected": {
+      "id": "179200",
+      "wall_seconds": 23.494998300098814,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 1.9219627380371094,
+        "commit_available_gib": 17.556045532226562
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 887,
+      "eval_count": 17,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "selected_ids": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "selected_ids": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 178,
+      "source_passages": [
+        "The vice mayor of Tanjay City, Negros Oriental has been acquitted at the Sandiganbayan over the alleged anomalous purchase of construction materials while he was still the city mayor in 2011.",
+        "In its 30-page decision dated February 22, the court's First Division cleared Vice Mayor Lawrence Solis Teves due to the failure of the prosecution to prove his guilt to crime of graft.",
+        "The Sandiganbayan thus ordered the release of Teves' bail bond and the lifting of his holding departure order.",
+        "The case stemmed from the procurement of materials worth P280,876.34 from Megatrend Enterprises for the repair of the covered canals in Barangays 5 and 6 in Tanjay City.",
+        "However, the Sandiganbayan said the prosecution has no case against Teves aside from his signature on documents facilitating the payment to Megatrend.",
+        "\"It was not sufficiently established in the course of trial that the accused had a devious or illegal participation in the subject procurement except that he affixed his signature on the pertinent documents as the final approving authority,\" the decision penned by Associate Justice Edgardo Caldona read."
+      ],
+      "extract": "The vice mayor of Tanjay City, Negros Oriental has been acquitted at the Sandiganbayan over the alleged anomalous purchase of construction materials while he was still the city mayor in 2011. In its 30-page decision dated February 22, the court's First Division cleared Vice Mayor Lawrence Solis Teves due to the failure of the prosecution to prove his guilt to crime of graft. The Sandiganbayan thus ordered the release of Teves' bail bond and the lifting of his holding departure order. The case stemmed from the procurement of materials worth P280,876.34 from Megatrend Enterprises for the repair of the covered canals in Barangays 5 and 6 in Tanjay City. However, the Sandiganbayan said the prosecution has no case against Teves aside from his signature on documents facilitating the payment to Megatrend. \"It was not sufficiently established in the course of trial that the accused had a devious or illegal participation in the subject procurement except that he affixed his signature on the pertinent documents as the final approving authority,\" the decision penned by Associate Justice Edgardo Caldona read."
+    },
+    "baseline": {
+      "id": "179200",
+      "raw_v52_summary": "The vice mayor of Tanjay City, Negros Oriental has been acquitted at the Sandiganbayan over the alleged anomalous purchase of construction materials while he was still the city mayor in 2011. The Sandiganbayan thus ordered the release of Teves' bail bond and the lifting of his holding departure order. The case stemmed from the procurement of materials worth P280,876.34 from Megatrend Enterprises for the repair of the covered canals in Barangays 5 and 6 in Tanjay City. \"It was not sufficiently established in the course of trial that the accused had a devious or illegal participation in the subject procurement except that he affixed his signature on the pertinent documents as the final approving authority,\" the decision penned by Associate Justice Edgardo Caldona read.",
+      "prepared_v52_summary": "The vice mayor of Tanjay City, Negros Oriental has been acquitted at the Sandiganbayan over the alleged anomalous purchase of construction materials while he was still the city mayor in 2011. The Sandiganbayan thus ordered the release of Teves' bail bond and the lifting of his holding departure order. The case stemmed from the procurement of materials worth P280,876.34 from Megatrend Enterprises for the repair of the covered canals in Barangays 5 and 6 in Tanjay City. \"It was not sufficiently established in the course of trial that the accused had a devious or illegal participation in the subject procurement except that he affixed his signature on the pertinent documents as the final approving authority,\" the decision penned by Associate Justice Edgardo Caldona read.",
+      "prepared_v521_summary": "The vice mayor of Tanjay City, Negros Oriental has been acquitted at the Sandiganbayan over the alleged anomalous purchase of construction materials while he was still the city mayor in 2011. The Sandiganbayan thus ordered the release of Teves' bail bond and the lifting of his holding departure order. The case stemmed from the procurement of materials worth P280,876.34 from Megatrend Enterprises for the repair of the covered canals in Barangays 5 and 6 in Tanjay City. \"It was not sufficiently established in the course of trial that the accused had a devious or illegal participation in the subject procurement except that he affixed his signature on the pertinent documents as the final approving authority,\" the decision penned by Associate Justice Edgardo Caldona read.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    }
+  },
+  {
+    "id": "179116",
+    "verdict": "Usable main-event overview; quote context reservations",
+    "review": "Unrelated headlines are gone and officials names are intact. The policy quotation begins without identifying Rina Papa and ends before its closing quote. Main directive is usable, but attribution and quotation readability remain weaker than a clean standalone narrative. Input repair also benefits the existing V5.2 path.",
+    "cue_categories_missing": [],
+    "explicit_back_reference_without_identification_cue": false,
+    "selected": {
+      "id": "179116",
+      "wall_seconds": 22.774940899922512,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 1.7683563232421875,
+        "commit_available_gib": 17.387577056884766
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 845,
+      "eval_count": 20,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "selected_ids": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          9,
+          13
+        ]
+      },
+      "selected_ids": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        9,
+        13
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 180,
+      "source_passages": [
+        "Transportation Secretary Vince Dizon on Wednesday ordered the Maritime Industry Authority (MARINA) and the Land Transportation Office (LTO) to help in addressing the congestion issues hounding at the Port of Manila.",
+        "“‘Yung port congestion natin ngayon sa Port of Manila dahil na rin sa global trade problems natin—madaming mga truck na nakabalagbag… by the way hindi lang 'yan maritime kundi LTO issue din 'yan,” Dizon said at a press conference.",
+        "“Maraming mga nagrereklamo sa ating mga truckers.",
+        "Kailangan pagtulungan 'yan both ni Usec. Markus at ni Asec. Noreen,” the Transportation chief said, referring to newly-installed MARINA administrator Markus Lacanilao and LTO chief Noreen San Luis.",
+        "Last month, a “ port holiday ” was conducted against long queues and logistics issues at the Manila port, with consumer groups raising alarm over its consequences which could end up hurt consumers more.",
+        "“Port congestion goes beyond space and capacity within the ports.",
+        "Latest data from the BOC showed that overall yard utilization at Manila’s South Harbor stood at 74%, as of November 25, while the utilization rate for refrigerated container yards reached 81%."
+      ],
+      "extract": "Transportation Secretary Vince Dizon on Wednesday ordered the Maritime Industry Authority (MARINA) and the Land Transportation Office (LTO) to help in addressing the congestion issues hounding at the Port of Manila. “‘Yung port congestion natin ngayon sa Port of Manila dahil na rin sa global trade problems natin—madaming mga truck na nakabalagbag… by the way hindi lang 'yan maritime kundi LTO issue din 'yan,” Dizon said at a press conference. “Maraming mga nagrereklamo sa ating mga truckers. Kailangan pagtulungan 'yan both ni Usec. Markus at ni Asec. Noreen,” the Transportation chief said, referring to newly-installed MARINA administrator Markus Lacanilao and LTO chief Noreen San Luis. Last month, a “ port holiday ” was conducted against long queues and logistics issues at the Manila port, with consumer groups raising alarm over its consequences which could end up hurt consumers more. “Port congestion goes beyond space and capacity within the ports. Latest data from the BOC showed that overall yard utilization at Manila’s South Harbor stood at 74%, as of November 25, while the utilization rate for refrigerated container yards reached 81%."
+    },
+    "baseline": {
+      "id": "179116",
+      "raw_v52_summary": "Transportation Secretary Vince Dizon on Wednesday ordered the Maritime Industry Authority (MARINA) and the Land Transportation Office (LTO) to help in addressing the congestion issues hounding at the Port of Manila. (The port congestion now at the Port of Manila is due to global trade problems— there’s a lot of long queues of trucks… by the way this not just a maritime issue but also an LTO issue.) Other Stories Marcos appoints LTO's Lacanilao as MARINA administrator Vince Dizon vows no return for dismissed corrupt LTO personnel DOTr eyes barrier-less tollways pilot testing before end of 2026 (A lot of truckers are complaining to us. Latest data from the BOC showed that overall yard utilization at Manila’s South Harbor stood at 74%, as of November 25, while the utilization rate for refrigerated container yards reached 81%.",
+      "prepared_v52_summary": "Transportation Secretary Vince Dizon on Wednesday ordered the Maritime Industry Authority (MARINA) and the Land Transportation Office (LTO) to help in addressing the congestion issues hounding at the Port of Manila. (The port congestion now at the Port of Manila is due to global trade problems— there’s a lot of long queues of trucks… by the way this not just a maritime issue but also an LTO issue.) “Maraming mga nagrereklamo sa ating mga truckers.",
+      "prepared_v521_summary": "Transportation Secretary Vince Dizon on Wednesday ordered the Maritime Industry Authority (MARINA) and the Land Transportation Office (LTO) to help in addressing the congestion issues hounding at the Port of Manila. (The port congestion now at the Port of Manila is due to global trade problems— there’s a lot of long queues of trucks… by the way this not just a maritime issue but also an LTO issue.) (A lot of truckers are complaining to us. This should be addressed by both Usec. Markus and Asec. Noreen.)",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    }
+  },
+  {
+    "id": "540",
+    "verdict": "Usable",
+    "review": "Retains respondent list, specific charging recommendation, falsified-document finding, and dismissal recommendation for the other respondents. Preserves recommendations rather than turning them into completed rulings. Some generic assurance remains.",
+    "cue_categories_missing": [],
+    "explicit_back_reference_without_identification_cue": false,
+    "selected": {
+      "id": "540",
+      "wall_seconds": 22.938806000049226,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 1.7755889892578125,
+        "commit_available_gib": 17.39670181274414
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 830,
+      "eval_count": 21,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "selected_ids": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "selected_ids": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 243,
+      "source_passages": [
+        "The Department of Justice (DOJ) has announced its recommendation to file criminal charges against the parties responsible for the sinking of the M/T Princess Empress on 28 February 2023, which led to a significant oil spill along the coast of Oriental Mindoro.",
+        "The charges have been initiated based on cases filed by the National Bureau of Investigation-Environmental Crime Division (NBI-ECD) and Mayor Jennifer Cruz of Palo, Oriental Mindoro.",
+        "The respondents include RDC Reield Marines Services, Inc., the shipping company that owns and operates M/T Princess Empress, its corporate officers, certain employees, 19 Philippine Coast Guard (PCG) personnel, and two Maritime Industry Authority (MARINA) personnel.",
+        "Following a comprehensive evaluation of affidavits and evidence, the panel of DOJ prosecutors uncovered irregularities in certain documents related to the construction and certificate of public convenience of M/T Princess Empress.",
+        "Consequently, the panel has recommended the filing of charges against the corporate officers of M/T Princess Empress, a MARINA personnel, and a private individual for multiple counts of falsification of public documents by a private individual, multiple use of falsified documents, and multiple counts of falsification of public or official documents.",
+        "The panel also found that RDC Reield Marine Services, Inc. submitted falsified documents, including a Construction Certificate and Affidavit of Ownership.",
+        "However, the charges against the other respondents have been recommended for dismissal due to a lack of probable cause.",
+        "Justice Secretary Jesus Crispin Remulla assured that those responsible for the oil spill will be held accountable."
+      ],
+      "extract": "The Department of Justice (DOJ) has announced its recommendation to file criminal charges against the parties responsible for the sinking of the M/T Princess Empress on 28 February 2023, which led to a significant oil spill along the coast of Oriental Mindoro. The charges have been initiated based on cases filed by the National Bureau of Investigation-Environmental Crime Division (NBI-ECD) and Mayor Jennifer Cruz of Palo, Oriental Mindoro. The respondents include RDC Reield Marines Services, Inc., the shipping company that owns and operates M/T Princess Empress, its corporate officers, certain employees, 19 Philippine Coast Guard (PCG) personnel, and two Maritime Industry Authority (MARINA) personnel. Following a comprehensive evaluation of affidavits and evidence, the panel of DOJ prosecutors uncovered irregularities in certain documents related to the construction and certificate of public convenience of M/T Princess Empress. Consequently, the panel has recommended the filing of charges against the corporate officers of M/T Princess Empress, a MARINA personnel, and a private individual for multiple counts of falsification of public documents by a private individual, multiple use of falsified documents, and multiple counts of falsification of public or official documents. The panel also found that RDC Reield Marine Services, Inc. submitted falsified documents, including a Construction Certificate and Affidavit of Ownership. However, the charges against the other respondents have been recommended for dismissal due to a lack of probable cause. Justice Secretary Jesus Crispin Remulla assured that those responsible for the oil spill will be held accountable."
+    },
+    "baseline": {
+      "id": "540",
+      "raw_v52_summary": "The Department of Justice (DOJ) has announced its recommendation to file criminal charges against the parties responsible for the sinking of the M/T Princess Empress on 28 February 2023, which led to a significant oil spill along the coast of Oriental Mindoro. Consequently, the panel has recommended the filing of charges against the corporate officers of M/T Princess Empress, a MARINA personnel, and a private individual for multiple counts of falsification of public documents by a private individual, multiple use of falsified documents, and multiple counts of falsification of public or official documents. However, the charges against the other respondents have been recommended for dismissal due to a lack of probable cause.",
+      "prepared_v52_summary": "The Department of Justice (DOJ) has announced its recommendation to file criminal charges against the parties responsible for the sinking of the M/T Princess Empress on 28 February 2023, which led to a significant oil spill along the coast of Oriental Mindoro. Consequently, the panel has recommended the filing of charges against the corporate officers of M/T Princess Empress, a MARINA personnel, and a private individual for multiple counts of falsification of public documents by a private individual, multiple use of falsified documents, and multiple counts of falsification of public or official documents. However, the charges against the other respondents have been recommended for dismissal due to a lack of probable cause.",
+      "prepared_v521_summary": "The Department of Justice (DOJ) has announced its recommendation to file criminal charges against the parties responsible for the sinking of the M/T Princess Empress on 28 February 2023, which led to a significant oil spill along the coast of Oriental Mindoro. Consequently, the panel has recommended the filing of charges against the corporate officers of M/T Princess Empress, a MARINA personnel, and a private individual for multiple counts of falsification of public documents by a private individual, multiple use of falsified documents, and multiple counts of falsification of public or official documents. However, the charges against the other respondents have been recommended for dismissal due to a lack of probable cause.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    }
+  },
+  {
+    "id": "202803",
+    "verdict": "Needs review",
+    "review": "Retains petition denial and quoted trial damages of P72000 plus P10000, but omits the explicit appellate affirmation and the complaint-filing passage connecting the bus company with plaintiff. Trial award and Supreme Court denial are spliced without closing the trial quotation. Payer role and final-stage context are insufficiently explicit; the earlier 11-passage historical selection included caption and affirmation.",
+    "cue_categories_missing": [],
+    "explicit_back_reference_without_identification_cue": false,
+    "selected": {
+      "id": "202803",
+      "wall_seconds": 101.2509230999276,
+      "memory_after": {
+        "total_gib": 15.68863296508789,
+        "available_gib": 2.0999984741210938,
+        "commit_available_gib": 17.38690948486328
+      },
+      "done_reason": "stop",
+      "prompt_eval_count": 3864,
+      "eval_count": 27,
+      "valid_schema_and_ids": true,
+      "selected_fields": {
+        "selected_ids": [
+          3,
+          5,
+          12,
+          17,
+          18,
+          20,
+          22,
+          74
+        ]
+      },
+      "selected_ids": [
+        3,
+        5,
+        12,
+        17,
+        18,
+        20,
+        22,
+        74
+      ],
+      "within_eight_id_budget": true,
+      "selected_words": 236,
+      "source_passages": [
+        "Records disclose the following facts: About 8 o’clock in the evening of August 18, 1990, Sinforoso and Valentin Macalinao, respondents, were on board two (2) tractors on their way home from work to Villasis, Pangasinan.",
+        "While traversing southward of the MacArcthur Highway along Barangay Nancayasan, Urdaneta, Pangasinan, a car hit the rear portion of the tractor driven by Valentin.",
+        "At around 9:30 in the evening, a passenger bus of petitioner Philippine Rabbit Bus Lines, Inc. from Laoag City, driven by Juluis Castelo, was negotiating the MacArthur Highway on its way to Pangasinan.",
+        "It was only when his bus was 5 meters away when he saw it.",
+        "Unavoidably, the bus collided with the tractor and hit its left front side portion.",
+        "On January 14, 1991, Sinforoso sent petitioner bus company a letter [3] demanding payment of P74,010.00 for the damages sustained by his son’s tractor; and unearned income in the amount of P1,300.00 a day from August 18, 1990 until full payment.",
+        "On April 7, 1995, the trial court rendered a Decision in favor of the respondents, thus: “WHEREFORE, judgment is rendered in favor of the defendants and against the plaintiff, as follows: 1) The complaint is dismissed; 2) Plaintiff is ordered to pay to the defendants the amount of P72,000.00 as and by way of actual damages and the amount of P10,000.00 as and by way of attorney’s fees.",
+        "WHEREFORE , the instant petition is DENIED."
+      ],
+      "extract": "Records disclose the following facts: About 8 o’clock in the evening of August 18, 1990, Sinforoso and Valentin Macalinao, respondents, were on board two (2) tractors on their way home from work to Villasis, Pangasinan. While traversing southward of the MacArcthur Highway along Barangay Nancayasan, Urdaneta, Pangasinan, a car hit the rear portion of the tractor driven by Valentin. At around 9:30 in the evening, a passenger bus of petitioner Philippine Rabbit Bus Lines, Inc. from Laoag City, driven by Juluis Castelo, was negotiating the MacArthur Highway on its way to Pangasinan. It was only when his bus was 5 meters away when he saw it. Unavoidably, the bus collided with the tractor and hit its left front side portion. On January 14, 1991, Sinforoso sent petitioner bus company a letter [3] demanding payment of P74,010.00 for the damages sustained by his son’s tractor; and unearned income in the amount of P1,300.00 a day from August 18, 1990 until full payment. On April 7, 1995, the trial court rendered a Decision in favor of the respondents, thus: “WHEREFORE, judgment is rendered in favor of the defendants and against the plaintiff, as follows: 1) The complaint is dismissed; 2) Plaintiff is ordered to pay to the defendants the amount of P72,000.00 as and by way of actual damages and the amount of P10,000.00 as and by way of attorney’s fees. WHEREFORE , the instant petition is DENIED."
+    },
+    "baseline": {
+      "id": "202803",
+      "raw_v52_summary": "View printer friendly version 491 Phil. 249 THIRD DIVISION [ G.R. NO. 141856, February 11, 2005 ] PHILIPPINE RABBIT BUS LINES, INC., PETITIONER, VS. SINFOROSO F. MACALINAO (SUBSTITUTED BY HIS WIDOW CLARITA MACALINAO) AND VALENTIN MACALINAO, RESPONDENTS. D E C I S I O N SANDOVAL-GUTIERREZ, J.: This is a petition for review on certiorari assailing the Decision [1] and Resolution [2] of the Court of Appeals in CA-G.R. CV No. 52177 affirming the Decision of the Regional Trial Court (RTC), Branch 65, Tarlac, Tarlac, in Civil Case No. 7401. Upon instruction of SPO1 Dismaya, Sinforoso put on the light of his tractor and focused it on Valentin’s tractor in the middle of the highway. He invariably flashed the light of his tractor whenever a vehicle was fast approaching. He also placed a lighted can 15 meters away from the tractor, at both directions, to serve as an early warning device for all vehicles traversing the highway. On April 7, 1995, the trial court rendered a Decision in favor of the respondents, thus: “WHEREFORE, judgment is rendered in favor of the defendants and against the plaintiff, as follows: 1) The complaint is dismissed; 2) Plaintiff is ordered to pay to the defendants the amount of P72,000.00 as and by way of actual damages and the amount of P10,000.00 as and by way of attorney’s fees. Petitioner filed a motion for reconsideration but was denied. Upon seeing the lights of the plaintiff’s on-going bus, defendant’s caused the lights of the (2) tractors to blink dim and bright as a warning (TSN dated July 27, 1994, p.",
+      "prepared_v52_summary": "View printer friendly version 491 Phil. 249 THIRD DIVISION [ G.R. NO. 141856, February 11, 2005 ] PHILIPPINE RABBIT BUS LINES, INC., PETITIONER, VS. SINFOROSO F. MACALINAO (SUBSTITUTED BY HIS WIDOW CLARITA MACALINAO) AND VALENTIN MACALINAO, RESPONDENTS. D E C I S I O N SANDOVAL-GUTIERREZ, J.: This is a petition for review on certiorari assailing the Decision [1] and Resolution [2] of the Court of Appeals in CA-G.R. CV No. 52177 affirming the Decision of the Regional Trial Court (RTC), Branch 65, Tarlac, Tarlac, in Civil Case No. 7401. Upon instruction of SPO1 Dismaya, Sinforoso put on the light of his tractor and focused it on Valentin’s tractor in the middle of the highway. He invariably flashed the light of his tractor whenever a vehicle was fast approaching. He also placed a lighted can 15 meters away from the tractor, at both directions, to serve as an early warning device for all vehicles traversing the highway. On April 7, 1995, the trial court rendered a Decision in favor of the respondents, thus: “WHEREFORE, judgment is rendered in favor of the defendants and against the plaintiff, as follows: 1) The complaint is dismissed; 2) Plaintiff is ordered to pay to the defendants the amount of P72,000.00 as and by way of actual damages and the amount of P10,000.00 as and by way of attorney’s fees. Petitioner filed a motion for reconsideration but was denied. Upon seeing the lights of the plaintiff’s on-going bus, defendant’s caused the lights of the (2) tractors to blink dim and bright as a warning (TSN dated July 27, 1994, p.",
+      "prepared_v521_summary": "View printer friendly version 491 Phil. 249 THIRD DIVISION [ G.R. NO. 141856, February 11, 2005 ] PHILIPPINE RABBIT BUS LINES, INC., PETITIONER, VS. SINFOROSO F. MACALINAO (SUBSTITUTED BY HIS WIDOW CLARITA MACALINAO) AND VALENTIN MACALINAO, RESPONDENTS. D E C I S I O N SANDOVAL-GUTIERREZ, J.: This is a petition for review on certiorari assailing the Decision [1] and Resolution [2] of the Court of Appeals in CA-G.R. CV No. 52177 affirming the Decision of the Regional Trial Court (RTC), Branch 65, Tarlac, Tarlac, in Civil Case No. 7401. Upon instruction of SPO1 Dismaya, Sinforoso put on the light of his tractor and focused it on Valentin’s tractor in the middle of the highway. He invariably flashed the light of his tractor whenever a vehicle was fast approaching. He also placed a lighted can 15 meters away from the tractor, at both directions, to serve as an early warning device for all vehicles traversing the highway. On April 7, 1995, the trial court rendered a Decision in favor of the respondents, thus: “WHEREFORE, judgment is rendered in favor of the defendants and against the plaintiff, as follows: 1) The complaint is dismissed; 2) Plaintiff is ordered to pay to the defendants the amount of P72,000.00 as and by way of actual damages and the amount of P10,000.00 as and by way of attorney’s fees. Petitioner filed a motion for reconsideration but was denied. Upon seeing the lights of the plaintiff’s on-going bus, defendant’s caused the lights of the (2) tractors to blink dim and bright as a warning (TSN dated July 27, 1994, p.",
+      "status": "MANUAL_REVIEW",
+      "flags": [
+        "UNBALANCED_QUOTE_EXCERPT"
+      ]
+    }
+  }
+]

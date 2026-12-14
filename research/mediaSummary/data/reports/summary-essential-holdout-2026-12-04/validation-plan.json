@@ -1,0 +1,32 @@
+{
+  "frozen_at_utc": "2026-12-04T13:55:51.001994+00:00",
+  "purpose": "New validation after bounded V5.2.3 implementation; do not tune on this sample.",
+  "seed": "2026-12-04-v523-fresh-1",
+  "general_maximum": 8,
+  "challenge_maximum_per_cue": 2,
+  "source_scope": "All common.lkup_media_source rows; newest 100 nondeleted current records per source.",
+  "eligibility": "Nonempty title, normalized body >=80 words, original body <=140000 chars. Exclude historic normalized title/body fingerprints including all 64 development inputs.",
+  "known_title_hash_count": 60,
+  "known_body_hash_count": 68,
+  "selection": "Seeded hash per-source record and source choice for general cohort. Additional source-text-cue challenges by separate seeded record order, excluding general record/body hashes. Cue groups can overlap; review unique records once and retain cohort memberships.",
+  "duplicate_policy": "Exact article identity/body duplicates reviewed once; flag suspected syndicated/semantic duplicates before generating summaries. Do not silently substitute based on output quality.",
+  "settings": {
+    "engine": "hybrid",
+    "sentences": 0,
+    "max_input_chars": 140000
+  },
+  "review_protocol": [
+    "Freeze returned bytes and row metadata; verify eligibility, seed, hashes and novelty locally.",
+    "Read complete unique supplied bodies and write material-fact expectations before either summary version is generated.",
+    "Compare frozen V5.2.2 and V5.2.3 without cleaning, fetching replacements or tuning.",
+    "Judge practical limited overview: principal event, identities, allegation/finding distinction, material outcome/warning scope and coherent attribution; permit secondary omissions.",
+    "Report general and targeted cue cohorts separately; cues are not truth labels. Structural AUTO_CANDIDATE is not factual approval.",
+    "Keep full candidates including MANUAL_REVIEW, source spans and integrity audits. Record model-free call timings without speed claims from one pass."
+  ],
+  "limitations": "Small purposive validation, not population accuracy or independent human review. Live DB contents can change sample membership. Exact fingerprints do not exclude every near-duplicate. A cue-selected article need not contain a recognized supported structure. No complete source fetch certification.",
+  "files_sha256": {
+    "export-fresh-articles.sql": "44bc38cf4d846d929e671c00e4d12e0d5f1548b4a90b8c04ed8f287042129703",
+    "mediaSummarizer-v522.py": "f5ff2f1f0176259988412b92299943fb0cd3be0349c33f1af48453054a7cba34",
+    "mediaSummarizer-v523.py": "cfc6f9a270c721a251d534790e1421f5295a96eea9ddd140c1551b10d041f79a"
+  }
+}

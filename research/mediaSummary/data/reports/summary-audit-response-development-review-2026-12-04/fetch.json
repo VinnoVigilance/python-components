@@ -1,0 +1,38 @@
+[
+  {
+    "id": "309176",
+    "requested_url": "https://interaksyon.philstar.com/breaking-news/2018/04/30/125860/doj-secretaries-not-the-first-courtesy-resignations-under-duterte-admin/",
+    "response_url": "https://interaksyon.philstar.com/breaking-news/2018/04/30/125860/doj-secretaries-not-the-first-courtesy-resignations-under-duterte-admin/",
+    "status": 200,
+    "bytes": 99566,
+    "sha256": "6ecbfa308aa943dfc2a64f637d1e60cf1a4f4823477603dcde5b897cf7af8e1b",
+    "encoding": "UTF-8"
+  },
+  {
+    "id": "32",
+    "requested_url": "https://pcij.org/2019/08/15/lemons-poor-project-management-vote-gone-awry/",
+    "response_url": "https://pcij.org/2019/08/15/lemons-poor-project-management-vote-gone-awry/",
+    "status": 200,
+    "bytes": 167496,
+    "sha256": "425e335af0d623edf323936c1dd9f84ab632f04af5a92c1bd80330abe0400adf",
+    "encoding": "UTF-8"
+  },
+  {
+    "id": "309191",
+    "requested_url": "https://interaksyon.philstar.com/breaking-news/2018/04/19/125007/presidential-electoral-tribunal-power-marcos-robredo-recount/",
+    "response_url": "https://interaksyon.philstar.com/breaking-news/2018/04/19/125007/presidential-electoral-tribunal-power-marcos-robredo-recount/",
+    "status": 200,
+    "bytes": 95802,
+    "sha256": "f72dcf54030bb630a2e6152ecbae375c69c32283781b21ce70001dd733c5138e",
+    "encoding": "UTF-8"
+  },
+  {
+    "id": "222484",
+    "requested_url": "https://www.onenews.ph/articles/decongesting-jails",
+    "response_url": "https://www.onenews.ph/articles/decongesting-jails",
+    "status": 403,
+    "bytes": 5496,
+    "sha256": "af81472b46227e36a8b3bc70f3770bfd0c9da688014c1f71c867cba740d883ad",
+    "encoding": "UTF-8"
+  }
+]

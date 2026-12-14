@@ -1,0 +1,121 @@
+{
+  "source_file": "C:\\Users\\admin\\Desktop\\query 6.csv",
+  "source_sha256": "df50ca490d0640a110ae5a5ac522940e998ec38837b90ba18abb49550db9b7b9",
+  "rows": 8,
+  "known_comparison_corpus": 97,
+  "scope": "Export integrity and source-body preflight only; no model outputs or quality labels. No source-body cleaning. Full-source completeness/authenticity not established by matching export hashes.",
+  "audits": [
+    {
+      "row": 1,
+      "id": "309135",
+      "source": "INTERAKSYON",
+      "words": 1441,
+      "characters": 9134,
+      "reported_words_match": true,
+      "normalized_body_md5_match": true,
+      "id_new": true,
+      "body_new_vs_prepared97": true,
+      "title_new_vs_prepared97": true,
+      "flags": []
+    },
+    {
+      "row": 2,
+      "id": "179158",
+      "source": "GMA_NEWS",
+      "words": 550,
+      "characters": 3628,
+      "reported_words_match": true,
+      "normalized_body_md5_match": true,
+      "id_new": true,
+      "body_new_vs_prepared97": true,
+      "title_new_vs_prepared97": true,
+      "flags": [
+        "EMBEDDED_OTHER_STORIES_REQUIRES_ACQUISITION_OWNER"
+      ]
+    },
+    {
+      "row": 3,
+      "id": "35",
+      "source": "PCIJ",
+      "words": 5015,
+      "characters": 28896,
+      "reported_words_match": true,
+      "normalized_body_md5_match": true,
+      "id_new": true,
+      "body_new_vs_prepared97": true,
+      "title_new_vs_prepared97": true,
+      "flags": [
+        "LONG_INPUT_CONTEXT_ASSESSMENT_REQUIRED",
+        "QUERY_AUDIT_CUE_IS_NOT_AUDIT_ARTICLE_LABEL",
+        "TRAILING_SITE_BOILERPLATE_OBSERVED"
+      ]
+    },
+    {
+      "row": 4,
+      "id": "237386",
+      "source": "US_TREASURY",
+      "words": 1520,
+      "characters": 10816,
+      "reported_words_match": true,
+      "normalized_body_md5_match": true,
+      "id_new": true,
+      "body_new_vs_prepared97": true,
+      "title_new_vs_prepared97": true,
+      "flags": []
+    },
+    {
+      "row": 5,
+      "id": "211348",
+      "source": "SUPREME_COURT_PH",
+      "words": 2053,
+      "characters": 12767,
+      "reported_words_match": true,
+      "normalized_body_md5_match": true,
+      "id_new": true,
+      "body_new_vs_prepared97": true,
+      "title_new_vs_prepared97": true,
+      "flags": []
+    },
+    {
+      "row": 6,
+      "id": "31685",
+      "source": "SEC_PH",
+      "words": 484,
+      "characters": 3340,
+      "reported_words_match": true,
+      "normalized_body_md5_match": true,
+      "id_new": true,
+      "body_new_vs_prepared97": true,
+      "title_new_vs_prepared97": true,
+      "flags": [
+        "QUERY_COURT_CUE_IS_INVESTMENT_ADVISORY_NOT_COURT_DECISION"
+      ]
+    },
+    {
+      "row": 7,
+      "id": "300058",
+      "source": "PANAY_NEWS",
+      "words": 219,
+      "characters": 1344,
+      "reported_words_match": true,
+      "normalized_body_md5_match": true,
+      "id_new": true,
+      "body_new_vs_prepared97": true,
+      "title_new_vs_prepared97": true,
+      "flags": []
+    },
+    {
+      "row": 8,
+      "id": "300723",
+      "source": "DTI_PH",
+      "words": 273,
+      "characters": 1918,
+      "reported_words_match": true,
+      "normalized_body_md5_match": true,
+      "id_new": true,
+      "body_new_vs_prepared97": true,
+      "title_new_vs_prepared97": true,
+      "flags": []
+    }
+  ]
+}

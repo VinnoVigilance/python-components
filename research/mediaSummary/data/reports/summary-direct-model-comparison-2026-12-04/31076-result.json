@@ -1,0 +1,17 @@
+{
+  "id": "31076",
+  "summary": "The Securities and Exchange Commission (SEC) issued a public warning on June 19, 2023, stating that MOCA FARM/MOCA FARM DAIRY INC. is not authorized to solicit investments from the public. The Commission determined that individuals operating under this name are enticing investors through social media and a website to participate in an unregistered investment scheme.\n\nMOCA FARM claims to produce high-quality dairy products but offers returns ranging from Php100 after five days to over Php51,600 after 120 days, alongside complex referral structures involving dividends and recruitment bonuses. The SEC found these transactions constitute \"investment contracts\" under the Securities Regulation Code because they involve placing money in a common enterprise with an expectation of profits derived from others' efforts.\n\nThe Commission concluded that the scheme exhibits characteristics of a Ponzi scheme, promising exorbitant returns with little risk without requiring investor action beyond investment. Since MOCA FARM is not registered as a corporation or partnership and lacks necessary licenses, its offerings are deemed fraudulent and unsustainable under the Financial Products and Services Consumer Protection Act. The SEC will not issue any license to entities engaged in such activities.\n\nThe Commission warned that salesmen, brokers, recruiters, and promoters involved in soliciting investments for MOCA FARM face criminal liability under Sections 28 of the SRC and Section 11 of the FCPA, punishable by a fine of up to Five Million pesos or twenty-one years imprisonment. The public is advised not to invest or stop investing immediately and to report any recruitment activities to the Enforcement and Investor Protection Department.",
+  "words": 255,
+  "wall_seconds": 88.4963851000648,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 2.6715660095214844,
+    "commit_available_gib": 15.871200561523438
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 1542,
+  "eval_count": 328,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

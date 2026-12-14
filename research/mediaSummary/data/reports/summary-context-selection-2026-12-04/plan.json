@@ -1,0 +1,19 @@
+{
+  "scope": "Extend existing bounded context path for immediate backward references and multi-sentence double quotations. No ranking changes, new model, source-specific branches or writer. Preserve candidates and flag unresolved groups. Existing 2-sentence allowance, adaptive maximum10 and fixed-count caps remain.",
+  "cohorts": "48 recovered articles with eight prepared replacements plus eight separate baseline-evaluation articles. All now development/regression evidence, not fresh holdout.",
+  "settings": [
+    {
+      "engine": "hybrid",
+      "sentences": 0,
+      "max_input_chars": 140000
+    },
+    {
+      "engine": "hybrid",
+      "sentences": 3,
+      "max_input_chars": 140000
+    }
+  ],
+  "before_module_sha256": "c787416ada17f33c1f5205186bbad75d20eebd6c3c96aebc741f1baa698395c8",
+  "articles_sha256": "d92573d4c88b54785e955f189d1f0e320abb317496a3a44aac60126cba3518f8",
+  "excel_before_sha256": "bfb4d4743a06a02a0755d25678ded12512dba0114989fa88eb3e55e7fdfc7736"
+}

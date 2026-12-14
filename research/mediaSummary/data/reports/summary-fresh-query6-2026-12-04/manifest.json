@@ -1,0 +1,9 @@
+{
+  "artifacts_sha256": {
+    "articles-original.jsonl": "8ad690053d8910d3349b5901709373fdb970f87498189e3b2539eea0e1d2aaec",
+    "intake.json": "51afc5aea3016f88583cc1de107208bf4b046db8a710e7fda47822c0fe292aa1"
+  },
+  "source_sha256": "df50ca490d0640a110ae5a5ac522940e998ec38837b90ba18abb49550db9b7b9",
+  "original_export_unchanged": true,
+  "model_outputs_created": false
+}

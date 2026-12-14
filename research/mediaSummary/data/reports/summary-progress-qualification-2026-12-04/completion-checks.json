@@ -1,0 +1,10 @@
+{
+  "all_388_artifact_audits_pass": true,
+  "only_onenews_changed": true,
+  "core_event_and_progress_kept": true,
+  "qualifier_kept_both_settings": true,
+  "status_and_flags_unchanged": true,
+  "working_matches_frozen": true,
+  "excel_unchanged": true,
+  "query5_unchanged": true
+}

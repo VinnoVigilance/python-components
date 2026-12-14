@@ -1,0 +1,17 @@
+{
+  "id": "211420",
+  "summary": "The Supreme Court of the Philippines affirmed the decision of the National Labor Relations Commission (NLRC) that Pantrans North Express, Inc. must pay Reynaldo Rueda P286,449.37 for illegal dismissal, reinstatement, backwages, damages, and attorney's fees. Rueda, who was retrenched in 1978 and rehired in 1981, was forced to retire due to illness in 1988. He claimed his dismissal was illegal and sought reinstatement and back pay from 1956 to 1988. The court ruled that Rueda's retirement was due to illness and not serious misconduct, as Pantrans had initially claimed. The court also upheld the NLRC's decision to calculate Rueda's separation pay from his rehiring date in 1981 until his sick leave ended in 1989, rather than from his original employment date in 1956. Pantrans was ordered to pay Rueda's separation pay at the rate provided for in the Labor Code, with his length of service computed from his rehiring date in 1981 until the end of his sick leave in 1989. The court found no reason to set aside the NLRC's findings on the matter.",
+  "words": 175,
+  "wall_seconds": 134.65188649995252,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 4.5629730224609375,
+    "commit_available_gib": 22.90428924560547
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 3544,
+  "eval_count": 254,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

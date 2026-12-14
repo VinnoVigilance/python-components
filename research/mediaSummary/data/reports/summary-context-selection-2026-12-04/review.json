@@ -1,0 +1,108 @@
+{
+  "scope": "Development comparisons on 56 known articles; one assistant review of all changed adaptive outputs and carried eight-case reservations. No new holdout and no population accuracy claim.",
+  "reviews": [
+    {
+      "id": "202803",
+      "source": "SUPREME_COURT_PH",
+      "note": "No text change. Long procedural quotations still cannot fit; explicit quotation-context flag explains the retained manual-review candidate. Does not fix the known court synopsis gap.",
+      "automatic_before": "MANUAL_REVIEW",
+      "automatic_after": "MANUAL_REVIEW"
+    },
+    {
+      "id": "179125",
+      "source": "GMA_NEWS",
+      "note": "Completes the three-sentence Filipino quotation and its speaker attribution. The historical body still contains related-story widget text, and selection leaves a partial parenthesized translation. Not an acceptable standalone final result. No historical-body backfill was performed; the configured extraction repair applies when acquiring fresh input.",
+      "automatic_before": "AUTO_CANDIDATE",
+      "automatic_after": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "300126",
+      "source": "OMBUDSMAN_PH",
+      "note": "Completes the first selected quotation. A second five-sentence quotation cannot fit in the shared allowance; candidate remains MANUAL_REVIEW. Partial improvement, not a fully repaired summary.",
+      "automatic_before": "MANUAL_REVIEW",
+      "automatic_after": "MANUAL_REVIEW"
+    },
+    {
+      "id": "212428",
+      "source": "ONENEWS_PH",
+      "note": "No text change. Required quotation context cannot fit; existing manual review remains, with an explicit reason.",
+      "automatic_before": "MANUAL_REVIEW",
+      "automatic_after": "MANUAL_REVIEW"
+    },
+    {
+      "id": "219022",
+      "source": "ONENEWS_PH",
+      "note": "Final candidate text unchanged. Malformed curly source quotation marks are flagged when selected; useful antecedent context is retained. The first development pass withheld that context; this regression was corrected before the final comparison.",
+      "automatic_before": "MANUAL_REVIEW",
+      "automatic_after": "MANUAL_REVIEW"
+    },
+    {
+      "id": "3",
+      "source": "PCIJ",
+      "note": "No text change. Long quotation cannot fit; pre-existing unbalanced quotation and very-long-sentence concerns remain.",
+      "automatic_before": "MANUAL_REVIEW",
+      "automatic_after": "MANUAL_REVIEW"
+    },
+    {
+      "id": "1192",
+      "source": "DTI_PH",
+      "note": "Improved to a usable enforcement overview: 40,855 permits and 27,947 complaints now precede their 10% changes. Five sentences/141 words become seven/175; no demand to preserve every annual statistic.",
+      "automatic_before": "AUTO_CANDIDATE",
+      "automatic_after": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "1100",
+      "source": "SEC_PH",
+      "note": "Unchanged: SEC entity-specific finding/no authority survive, but the promotional plan fragment and omitted public precaution still need review.",
+      "automatic_before": "AUTO_CANDIDATE",
+      "automatic_after": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "1278",
+      "source": "PCIJ",
+      "note": "Unchanged: five-profile coverage remains materially skewed. A malformed nickname mark elsewhere in the source does not mark unrelated selected sentences as unresolved quotations.",
+      "automatic_before": "AUTO_CANDIDATE",
+      "automatic_after": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "1279",
+      "source": "UK_GOV",
+      "note": "Unchanged usable limited description of the UK working paper; substantive findings remain omitted.",
+      "automatic_before": "AUTO_CANDIDATE",
+      "automatic_after": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "9720",
+      "source": "OMBUDSMAN_PH",
+      "note": "Unchanged: March 8 eligibility/date omission remains material for this public-service notice.",
+      "automatic_before": "AUTO_CANDIDATE",
+      "automatic_after": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "19048",
+      "source": "US_TREASURY",
+      "note": "Unchanged usable main-designation overview; incomplete exchange-house coverage and sanctions consequences.",
+      "automatic_before": "AUTO_CANDIDATE",
+      "automatic_after": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "9619",
+      "source": "INTERAKSYON",
+      "note": "Unchanged: missing central conclusion and limitations. This context repair does not infer an article’s thesis.",
+      "automatic_before": "AUTO_CANDIDATE",
+      "automatic_after": "AUTO_CANDIDATE"
+    },
+    {
+      "id": "live-gma-1011699",
+      "source": "GMA_NEWS",
+      "note": "Quotation is now complete and includes the bank-information explanation. Three sentences/111 words become four/122. Automatic status changes to AUTO_CANDIDATE. Later corrected-entry/unbundling explanation is still omitted, so retain a semantic review reservation; automatic promotion is not factual approval.",
+      "automatic_before": "MANUAL_REVIEW",
+      "automatic_after": "AUTO_CANDIDATE"
+    }
+  ],
+  "additional_artifact_checks": {
+    "all_112_preserve_previously_selected_sentences": true,
+    "all_112_manual_candidates_nonempty": true,
+    "input_file_unchanged": true
+  }
+}

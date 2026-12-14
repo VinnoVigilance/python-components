@@ -1,0 +1,73 @@
+[
+  {
+    "id": "211416",
+    "matches": [
+      {
+        "index": 94,
+        "text": "IN VIEW OF THE FOREGOING, no grave abuse of discretion having been committed by respondent National Labor Relations Commission in its decision and resolution assailed in the case at bar, the instant petition of Stellar Industrial Services, Inc. is hereby DISMISSED for lack of merit.",
+        "opening_match": false,
+        "action_match": true,
+        "closure_match": false
+      },
+      {
+        "index": 95,
+        "text": "SO ORDERED.",
+        "opening_match": false,
+        "action_match": false,
+        "closure_match": true
+      }
+    ]
+  },
+  {
+    "id": "211433",
+    "matches": [
+      {
+        "index": 8,
+        "text": "SO ORDERED.”",
+        "opening_match": false,
+        "action_match": false,
+        "closure_match": false
+      },
+      {
+        "index": 29,
+        "text": "8,154.90 GRAND TOTAL P89.699.90 SO ORDERED.”",
+        "opening_match": false,
+        "action_match": false,
+        "closure_match": false
+      },
+      {
+        "index": 87,
+        "text": "WHEREFORE, the decision of public respondent National Labor Relations Commission dated May 29, 1991 is hereby AFFIRMED subject, however, to the modification that private respondents be ordered to pay petitioner’s full backwages pursuant to Article 279 of the Labor Code, as amended by Section 34 of Republic Act No. 6715, subject to deduction of income earned elsewhere during the period of dismissal to be computed from April 1990, the time he was dismissed, up to the finality of this decision.",
+        "opening_match": true,
+        "action_match": false,
+        "closure_match": false
+      },
+      {
+        "index": 88,
+        "text": "SO ORDERED.",
+        "opening_match": false,
+        "action_match": false,
+        "closure_match": true
+      }
+    ]
+  },
+  {
+    "id": "211409",
+    "matches": [
+      {
+        "index": 77,
+        "text": "WHEREFORE, the petition is denied for lack of merit.",
+        "opening_match": true,
+        "action_match": true,
+        "closure_match": false
+      },
+      {
+        "index": 78,
+        "text": "SO ORDERED: Regalado (Chairman), Romero, and Puno, JJ., concur.",
+        "opening_match": false,
+        "action_match": false,
+        "closure_match": false
+      }
+    ]
+  }
+]

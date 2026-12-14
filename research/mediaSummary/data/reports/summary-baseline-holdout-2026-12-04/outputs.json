@@ -1,0 +1,477 @@
+[
+  {
+    "id": "1192",
+    "source": "DTI_PH",
+    "title": "DTI-FTEB reports Trade and Industry law enforcement upswing in 2022",
+    "elapsed_seconds": 0.012366199982352555,
+    "result": {
+      "summary": "The Department of Trade and Industry – Fair Trade Enforcement Bureau (DTI-FTEB) outlines its 2022 initiative upturns as the implementing arm mandated to regulate businesses; handle complaints and provide redress; conduct market surveillance to determine price and supply availability; and enforce trade and industry laws including compliance to standards. This hits a 10% average increase from the processed applications and issued permits in 2021 and 2020. This is a 10% decrease from the complaints received in 2021, mostly COVID-19 related concerns. Establishments that were non-compliant with the latest SRP bulletin were issued with a Letter of Inquiry (LOI) directing them to submit their explanation within 72 hours. Meanwhile, the DTI-FTEB monitoring and enforcement teams checked 19,680 firms’ compliance with Trade and Industry Laws which resulted in the issuance of Show Cause Orders (SCOs) and Notices of Violation (NOVs) to non-compliant firms.",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        0,
+        2,
+        4,
+        9,
+        10
+      ],
+      "sentences_available": 32,
+      "target": 5,
+      "engine": "hybrid",
+      "removed_noise": [
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "ffb35a08f5588f9a9773123aea3f50e988031bb8130d1b291edc1faf1de29432",
+      "facts_in_source": [
+        "CRIME",
+        "EVENT",
+        "IMPORTANT"
+      ],
+      "facts_in_summary": [
+        "CRIME",
+        "EVENT",
+        "IMPORTANT"
+      ],
+      "selected_sentences": [
+        "The Department of Trade and Industry – Fair Trade Enforcement Bureau (DTI-FTEB) outlines its 2022 initiative upturns as the implementing arm mandated to regulate businesses; handle complaints and provide redress; conduct market surveillance to determine price and supply availability; and enforce trade and industry laws including compliance to standards.",
+        "This hits a 10% average increase from the processed applications and issued permits in 2021 and 2020.",
+        "This is a 10% decrease from the complaints received in 2021, mostly COVID-19 related concerns.",
+        "Establishments that were non-compliant with the latest SRP bulletin were issued with a Letter of Inquiry (LOI) directing them to submit their explanation within 72 hours.",
+        "Meanwhile, the DTI-FTEB monitoring and enforcement teams checked 19,680 firms’ compliance with Trade and Industry Laws which resulted in the issuance of Show Cause Orders (SCOs) and Notices of Violation (NOVs) to non-compliant firms."
+      ],
+      "source_spans": [
+        [
+          0,
+          355
+        ],
+        [
+          457,
+          558
+        ],
+        [
+          693,
+          787
+        ],
+        [
+          1631,
+          1801
+        ],
+        [
+          1803,
+          2036
+        ]
+      ],
+      "cleaned_text": "The Department of Trade and Industry – Fair Trade Enforcement Bureau (DTI-FTEB) outlines its 2022 initiative upturns as the implementing arm mandated to regulate businesses; handle complaints and provide redress; conduct market surveillance to determine price and supply availability; and enforce trade and industry laws including compliance to standards.\n\nLast year, the DTI-FTEB issued a total of 40,855 licenses, permits, authorities, and accreditation. This hits a 10% average increase from the processed applications and issued permits in 2021 and 2020.\n\nThe Bureau also embarked on speedy and equitable complaints handling mechanisms that have led to 27,947 complaints received in 2022. This is a 10% decrease from the complaints received in 2021, mostly COVID-19 related concerns.\n\nOut of the complaints received, the DTI-FTEB processed 5,687 cases under its jurisdiction, of which 5,070 were resolved.\n\nFollowing the DTI’s “no wrong door” policy, consumer complaints that were beyond the DTI’s jurisdiction were referred to the concerned offices or other government agencies.\n\nOn top, the DTI-FTEB also tightened market surveillance to ensure compliance with the Consumer Act of the Philippines (RA No. 7394), the Price Act (RA No. 7581 as amended by RA No. 10623), and the Law on Products Standards (RA No. 4109).\n\nThroughout 2022, the FTEB monitoring teams inspected 750 supermarkets and groceries in the National Capital Region (NCR) to check the price and availability of supply of basic necessities and prime commodities (BNPC), as well as the firms’ compliance with the latest Suggested Retail Price (SRP) Bulletin.\n\nEstablishments that were non-compliant with the latest SRP bulletin were issued with a Letter of Inquiry (LOI) directing them to submit their explanation within 72 hours.\n\nMeanwhile, the DTI-FTEB monitoring and enforcement teams checked 19,680 firms’ compliance with Trade and Industry Laws which resulted in the issuance of Show Cause Orders (SCOs) and Notices of Violation (NOVs) to non-compliant firms.\n\nThe ramped-up monitoring and enforcement cracked down on uncertified products worth Php68,544,456.64.\n\nThe 839% leap in last year’s confiscation of uncertified products takes account of the heightened COVID-19 restrictions in 2021 which imposed limitations on both businesses and government operations.\n\nAlso, to support the national government’s resiliency and recovery efforts, the FTEB represents the Department in the Sub Task Group on Economic Intelligence (STGEI) where DTI-FTEB aids 39 witnessing and destruction activities of smuggled and illegally imported agricultural products in 2022.\n\nMoreover, the Bureau assisted in four (4) joint operations of the Bureau of Customs (BOC) and Sugar Regulatory Board (SRA) which resulted in the seizure of 526,000 sacks of allegedly hoarded sugar said to be causing an artificial shortage.\n\nDespite the easing and lifting of COVID-19 restrictions, the DTI-FTEB received 2,213 Safety Seal applications and approved 1,938. The remaining applications were either disapproved, withdrawn, or subjected to reassessment.\n\nFurther, the Bureau monitored the compliance of 3,150 firms to Minimum Public Health Standards (MPHS). Out of the 966 non-compliant firms, 87.30%. have already complied with the request for corrective action, while the rest were already endorsed to their respective Local Government Units (LGU) for non-action.\n\nKey to these milestones is the Bureau’s dedication to advancing its journey to go digital through the Integrated Registration and Information Systems (IRegIS) and the recently launched FTEB website.\n\nDTI-FTEB also established an Online Monitoring Unit (OMU) tasked to intensify the monitoring and enforcement of Trade and Industry Laws even up to the digital spaces.\n\n“The success of one bureau is the success of the whole Consumer Protection Group (CPG) and the Department of Trade and Industry (DTI), at large. Therefore, I commend the Fair Trade Enforcement Bureau for embodying excellence and genuine service. Patuloy nating ibigay ang serbisyong higit pa sa inaasahan para maprotektahan ang interes at kaligtasan ng bawat Pilipinong mamimili,” CPG Undersecretary Atty. Ruth B. Castelo said.\n\nFTEB OIC Director Atty. Marimel D. Porciuncula and OIC Assistant Director Atty. Joseph Manuel P. Pamittan also underscored that last year’s breakthroughs reflect the DTI-FTEB’s strong commitment to reinventing and redefining its services and processes to protect consumers and uphold consumer welfare.\n\nThe DTI-FTEB Directors also added that the last year’s accomplishment set good momentum for the Bureau’s 2023 plans and goals.\n\nThe DTI-FTEB officially started its operation by virtue of DTI Memorandum Order No. 14009, series of 2014. Thereby, the Department of Budget and Management (DBM) released the Notice of Organization Staffing and Compensation Act (NOSCA) which authorized the hiring of personnel to fill plantilla positions.\n\nTo safeguard the interests of consumers through education, mobilization, and representation, Consumer Protection Group (CPG) fosters synergy and collaboration between the FTEB and two (2) other bureaus: the Bureau of Philippine Standards (BPS) and the Consumer Policy and Advocacy Bureau (CPAB).\n\nFor other consumer concerns, the DTI urges consumers to call the Consumer Care Hotline at DTI (1-384) or send an email to consumercare@dti.gov.ph.\n\nDate of release: 28 February 2023",
+      "sentence_count_valid": 31,
+      "source_word_count": 798,
+      "version": "5.2.1"
+    }
+  },
+  {
+    "id": "1100",
+    "source": "SEC_PH",
+    "title": "Extreme Hataw Enterprises",
+    "elapsed_seconds": 0.005549599998630583,
+    "result": {
+      "summary": "The Commission has received information that individuals or groups of persons representing Extreme Hataw Enterprises are enticing the public to invest in what is obviously a “Ponzi Scheme” in the guise of “Online Paluwagan” or “Onpal”. Based on report received from the public, Extreme Hataw Enterprises is an entity engaged in Online Paluwagan scheme in which potential members are required to give 300 pesos investment. 1 slot (Php 300 pay in) + o invite = Php 3,500.00 pay out In the same Facebook Account, it was posted and announced that Extreme Hataw Enterprises is registered with the DTI and is the longest operating online paluwagan. The public is hereby informed that Extreme Hataw Enterprises is not registered with the Commission as a corporation or partnership and is not authorized to solicit investments from the public, not having secured prior registration and/or license to solicit investment as prescribed under Section 8 of the Securities Regulation Code (SRC).",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        0,
+        1,
+        8,
+        9
+      ],
+      "sentences_available": 16,
+      "target": 4,
+      "engine": "hybrid",
+      "removed_noise": [
+        "WEBSITE_OR_ADVISORY_FRAMING_REMOVED",
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "9445dd999c47c298009e288ea6ea570b6b78b02b9582501cff842c1225a5f7da",
+      "facts_in_source": [
+        "AUTHORIZATION",
+        "EVENT",
+        "REGISTRATION"
+      ],
+      "facts_in_summary": [
+        "AUTHORIZATION",
+        "EVENT",
+        "REGISTRATION"
+      ],
+      "selected_sentences": [
+        "The Commission has received information that individuals or groups of persons representing Extreme Hataw Enterprises are enticing the public to invest in what is obviously a “Ponzi Scheme” in the guise of “Online Paluwagan” or “Onpal”.",
+        "Based on report received from the public, Extreme Hataw Enterprises is an entity engaged in Online Paluwagan scheme in which potential members are required to give 300 pesos investment.",
+        "1 slot (Php 300 pay in) + o invite = Php 3,500.00 pay out In the same Facebook Account, it was posted and announced that Extreme Hataw Enterprises is registered with the DTI and is the longest operating online paluwagan.",
+        "The public is hereby informed that Extreme Hataw Enterprises is not registered with the Commission as a corporation or partnership and is not authorized to solicit investments from the public, not having secured prior registration and/or license to solicit investment as prescribed under Section 8 of the Securities Regulation Code (SRC)."
+      ],
+      "source_spans": [
+        [
+          0,
+          235
+        ],
+        [
+          236,
+          421
+        ],
+        [
+          1322,
+          1542
+        ],
+        [
+          1543,
+          1881
+        ]
+      ],
+      "cleaned_text": "The Commission has received information that individuals or groups of persons representing Extreme Hataw Enterprises are enticing the public to invest in what is obviously a “Ponzi Scheme” in the guise of “Online Paluwagan” or “Onpal”. Based on report received from the public, Extreme Hataw Enterprises is an entity engaged in Online Paluwagan scheme in which potential members are required to give 300 pesos investment. In its Facebook Account, Extreme Hataw Enterprises claimed that their operation is legitimate and have been in operation since 2015. They further announced that they are registered with the Department of Trade and Industry and was founded by Ms. Jenefer Lim Tuazon. In the same Facebook Account, Extreme Hataw Enterprises is inviting the public to join them, promising prospective members that they may become a cellphone load dealer for all networks and will have a lifetime income for only 300 pesos investment. In the facebook account of one of the Extreme Hataw Enterprises associate, the latter is enticing the public to join the said entity with a promise of turning their 300 pesos investment into 10,000 pesos, subject to the following compensation plan, to wit: 1. 1 slot (Php 300 pay in) + 2 invites = Php 10,000.00 pay out; 2. 1 slot (Php 300 pay in) + 1 invite = Php 6,500.00 pay out; 3. 1 slot (Php 300 pay in) + o invite = Php 3,500.00 pay out In the same Facebook Account, it was posted and announced that Extreme Hataw Enterprises is registered with the DTI and is the longest operating online paluwagan. The public is hereby informed that Extreme Hataw Enterprises is not registered with the Commission as a corporation or partnership and is not authorized to solicit investments from the public, not having secured prior registration and/or license to solicit investment as prescribed under Section 8 of the Securities Regulation Code (SRC). Those who act as salesmen, brokers, dealers or agents of Extreme Hataw Enterprises in selling or convincing people to invest in the investment scheme being offered by Extreme Hataw Enterprises including solicitations or recruitment through the internet may likewise be prosecuted and held criminally liable under Section 28 of the Securities Regulation Code and penalized with a maximum fine of Five Million pesos (P5,000,000.00) or imprisonment of Twenty One (21) years or both pursuant to Section 73 of the SRC. Accordingly, those who invite or recruit other people to join or invest in this venture or offer investment contracts or securities to the public may be held criminally liable or accordingly sanctioned or penalized in accordance with the Supreme Court decision in the case of SEC vs. Oudine Santos (G.R. No. 195542, March 19, 2014). Furthermore, the names of all those involved will be reported to the Bureau of Internal Revenue (BIR) so that the appropriate penalties and/or taxes be correspondingly assessed. In view thereof, the public is hereby advised to exercise prudence before investing in these kinds of activities and to take the necessary precaution in dealing with Extreme Hataw Enterprises or its representatives. Should you have any information regarding the operation of the subject entity, please call the Enforcement and Investor Protection Department at telephone numbers 818-6047. For the guidance of the public.",
+      "sentence_count_valid": 14,
+      "source_word_count": 537,
+      "version": "5.2.1"
+    }
+  },
+  {
+    "id": "1278",
+    "source": "PCIJ",
+    "title": "Kamag-anak, Inc.: Power is family to 5 wannabe president",
+    "elapsed_seconds": 0.021464599994942546,
+    "result": {
+      "summary": "VOTERS KEEN in assessing the fitness for office of the five candidates for President in the upcoming elections may want to look at the presidentiables’ political pedigree and blood relations. The five, after all, have occupied elective and appointive posts from a minimum of five to a maximum of 24 years. In many parts of the country, elective power and position typically beget appointive power and positions. The Binays have five children: * Sen. Maria Lourdes Nancy Binay, who is married to Jose Benjamin Raymundo Angeles; * Makati City 2nd District Rep. Mar-Len Abigail Binay, who is married to Luis Jose Angel Nakpil Campos; * Suspended Makati City Mayor Jejomar Erwin ‘Junjun’ Binay Jr., who was married to the late Kennedy Ann L. Binay; * Marita Angeline Binay, and * Joanna Marie Bianca Binay. Marita Angeline, meanwhile, holds the appointive post of head executive assistant, with rank of Director IV, in the Office of the Vice President. President Aquino appointed Roxas’s uncle Valentin Araneta as member of the Monetary Board of the Bangko Sentral ng Pilipinas in 2014, a post that has a fixed six-year term.",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        0,
+        1,
+        3,
+        13,
+        15,
+        62
+      ],
+      "sentences_available": 69,
+      "target": 6,
+      "engine": "hybrid",
+      "removed_noise": [
+        "TRAILING_WIDGET_REMOVED",
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "3f4c275a2b688ba1ec0b0ce7a9f1b308609a9387b7c7ccd9482b2f96da2c0051",
+      "facts_in_source": [
+        "CRIME",
+        "EVENT"
+      ],
+      "facts_in_summary": [
+        "EVENT"
+      ],
+      "selected_sentences": [
+        "VOTERS KEEN in assessing the fitness for office of the five candidates for President in the upcoming elections may want to look at the presidentiables’ political pedigree and blood relations.",
+        "The five, after all, have occupied elective and appointive posts from a minimum of five to a maximum of 24 years.",
+        "In many parts of the country, elective power and position typically beget appointive power and positions.",
+        "The Binays have five children: * Sen. Maria Lourdes Nancy Binay, who is married to Jose Benjamin Raymundo Angeles; * Makati City 2nd District Rep. Mar-Len Abigail Binay, who is married to Luis Jose Angel Nakpil Campos; * Suspended Makati City Mayor Jejomar Erwin ‘Junjun’ Binay Jr., who was married to the late Kennedy Ann L. Binay; * Marita Angeline Binay, and * Joanna Marie Bianca Binay.",
+        "Marita Angeline, meanwhile, holds the appointive post of head executive assistant, with rank of Director IV, in the Office of the Vice President.",
+        "President Aquino appointed Roxas’s uncle Valentin Araneta as member of the Monetary Board of the Bangko Sentral ng Pilipinas in 2014, a post that has a fixed six-year term."
+      ],
+      "source_spans": [
+        [
+          0,
+          191
+        ],
+        [
+          192,
+          305
+        ],
+        [
+          408,
+          513
+        ],
+        [
+          2234,
+          2624
+        ],
+        [
+          2810,
+          2955
+        ],
+        [
+          9255,
+          9427
+        ]
+      ],
+      "cleaned_text": "VOTERS KEEN in assessing the fitness for office of the five candidates for President in the upcoming elections may want to look at the presidentiables’ political pedigree and blood relations. The five, after all, have occupied elective and appointive posts from a minimum of five to a maximum of 24 years. They spring, too, from political families with short to long histories, or slight to strong pedigree. In many parts of the country, elective power and position typically beget appointive power and positions. In the case of the current crop of presidential candidates, are we electing only the persons whose names are on the ballot or members of their family as well? By their own admission in their respective Statement of Assets, Liabilities, and Net Worth (SALN) across the years, in small and large measure, power is family to the top candidates in next month’s balloting. The picture varies, though. Some have as few as two while others have as many as eight relatives in the government service. Here’s a rundown of the political history and family ties in the government of the five presidentiables: VICE PRESIDENT JEJOMAR ‘JOJO’ CABAUATAN BINAY had served as mayor of Makati City for nearly 20 years — from 1986 to 1996, and again, from 2001-2010. During this period and in the intervening years, he had also worked as chairman of the Metropolitan Manila Development Authority; and director of the Light Railway Transit Authority (1987, 1996-1998); director of the Laguna Lake Development Authority (1987), Metropolitan Waterworks and Sewerage System (1987, 1990, 1991). In his younger years as a lawyer, Binay had been a law professor and lecturer at the Philippine College of Commerce; St. Catherine’s School of Nursing and Midwifery; Philippine Women’s University; and St. Scholastica’s College. He was a senior partner of the Binay, Cueva and Associates Law Office and had earlier worked as assistant attorney at the Deogracias T. Reyes Law Office; legal counsel of Manila Councilor Carlos Loyzaga; and claims examiner, Insular Life Assurance Company. He is married to Dr. Elenita Sombillo Binay, who was elected Mayor of Makati City from 1998 to 2001, or during the three years that Binay could not run for the post. The Binays have five children: * Sen. Maria Lourdes Nancy Binay, who is married to Jose Benjamin Raymundo Angeles; * Makati City 2nd District Rep. Mar-Len Abigail Binay, who is married to Luis Jose Angel Nakpil Campos; * Suspended Makati City Mayor Jejomar Erwin ‘Junjun’ Binay Jr., who was married to the late Kennedy Ann L. Binay; * Marita Angeline Binay, and * Joanna Marie Bianca Binay. In his latest SALN, for 2014, Jejomar Binay declared having four children in the government service, including three holding elective posts: son Junjun and daughters Abigail and Nancy. Marita Angeline, meanwhile, holds the appointive post of head executive assistant, with rank of Director IV, in the Office of the Vice President. SENATOR MIRIAM DEFENSOR-SANTIAGO has served as a trial court presiding judge, then Immigration commissioner, and Agrarian Reform secretary. She has been senator since 1997. Her third term in the Upper House will end this June. In December 2011, she was the first Filipina and Asian to be elected to a nine-year tenure as judge of the International Criminal Court. But she later declined the post, citing as reason chronic fatigue, which eventually led to a diagnosis of lung cancer. Santiago’s relatives provide her access to a network of politicians and bureaucrats. Her cousins, nephews, and a niece have served alternately as representatives of the third district of both Quezon City and Iloilo from the 12th to the 15th Congress (2001-2013). Her husband, lawyer Narciso Yap Santiago Jr., has also been appointed to various government offices. Two of Santiago’s cousins and a sister have held key positions in the Bureau of Customs, the Commission on Audit, and the Commission on Higher Education. In her SALN for 2014, Santiago said she has eight relatives in the government service. The senator’s sister Nanalyn Defensor serves as her chief of staff, cousin Mary Grace Katigbak is Political Affairs Officer, and sister-in-law Chona Defensor is Director 1, at the Senate. Her paternal first cousin Arthur Defensor Sr. is incumbent governor, and his son Arthur Jr. is the congressman of the third district of her home province of Iloilo. Maternal cousin-in-law Estrellita Bito-onon Suansing is the congressman of the 1st District of Nueva Ecija. Cousin-in-law Vivian Suansing is assistant director at the Department of the Interior and Local Government. During the Arroyo administration, Santiago’s brother Benjamin P. Defensor Jr. was Air Force chief. Santiago’s husband Narciso Jr., meanwhile, was an undersecretary of the Interior and Local Government under both Joseph Estrada and Gloria Macapagal Arroyo. The Santiagos had two sons Narciso III or “Archie” and Alexander Robert or “AR,” who died in a reported suicide in 2003. On July 18, 2007, Senator Santiago herself swore into office son Archie as representative of the Alliance of Rural Concerns (ARC) party-list group, which won a seat in that year’s elections. This was even after ARC had withdrawn Archie’s nomination as its top nominee, for supposed “loss of confidence, dishonesty, unauthorized exercise of authority and gross violations of the group’s Constitution and by-laws.” ARC has focused its advocacy on the extension of the comprehensive agrarian reform program. The Santiagos have adopted daughters, twins Megan and Molly. RODRIGO “DIGONG’ ROA DUTERTE has dominated Davao City politics for nearly three decades now. He has served as its as mayor for two three-term cycles (1988-1998 and 2001-2010). He was its vice mayor from 2010—2013 and then mayor again from 2013 to the present. In 1998-2001, Duterte sat in Congress as representative of Davao City’s first district. Duterte is separated from first wife Elizabeth Abellana Zimmerman, with whom he has three children: Paolo, Sebastian, and Sara Duterte-Carpio, who was Davao City mayor from 2010 to 2013. A fourth child, Veronica, was born to second wife, Honeylet Avancena, a nurse by profession. Duterte has two siblings: brother Benjamin and sister Jocelyn. In his SALN for 2014, Duterte listed six relatives in the government service. They include son Paolo who is Davao City vice mayor; brother Benjamin who is his “private secretary”; nephew Wilfrido Villarica, Administration Officer I of Davao City; daughter-in-law January Duterte, councilor/barangay captain of Catalunan Grande in Davao City; niece-in-law Jean Villarica, “auxiliary worker” of the CENRO (City Environment and Natural Resources Office); and co-parent-in-law Agnes Reyes-Carpio, a Court of Appeals Justice. SENATOR MARY GRACE POE-LLAMANZARES has the shortest stint in public service among the presidentiables — as chairperson of the Movie and Television Review and Classification Board (MTRCB) from 2010 to 2012, and as senator since June 2013. Poe has spent longer years working in the private sector. In 1995, she worked as a preschool teacher at a Philippine “Montessori education-style school,” and in 1998, as procurement officer at the United States Geological Survey. In 2005, she was named vice president and treasurer of FPJ Productions, the company of her father, popular action movie star Fernando Poe Jr., who died in December 2004. In her SALN for 2014, Poe declared having two relatives in the government: cousin Lawrence Cruz, a PAO (Public Affairs Officer) III at the Senate, and cousin-in-law Anna Camille Sevilla, a Director IV at the Senate. MANUEL ‘MAR’ ARANETA ROXAS II has served three presidents — as Trade and Industry Secretary of Joseph Estrada (1998-2000) and Gloria Macapagal Arroyo (2001-2003), and as Secretary of Transportation and Communication (2011-2012) and Interior and Local Government Secretary of Benigno S. Aquino III (2012-October 2015). In the 2004 elections, Mar Roxas emerged No. 1 among the senatorial candidates, garnering 19 million votes. He ran as Aquino’s running mate in 2010, but lost to Jejomar Binay. The eldest son of the late Senate president Gerardo Manuel de Leon Roxas and Judith Araneta Roxas, Roxas entered politics only in 1993, after the death of his younger brother Gerardo Jr. or ‘Dinggoy,’ then Representative of the 1st District of Capiz. Roxas also has a sister, Maria Lourdes Roxas Ojeda. He is now married to television anchor Korina Sanchez. He has a son, Paolo Gerardo Z. Roxas, by a former girlfriend, 1971 Miss Young International Philippines Maricar Zaldarriaga. Mar Roxas is the grandson of Manuel Roxas, who had served as the third and last president of the Philippine Commonwealth Republic from May 28, 1946 to July 4, 1946 as a Nacionalista Party member, and as the first president of the Third Republic from July 4, 1946 to April 15, 1948 as a Liberal Party member. On his mother’s side, Mar Roxas is the grandson of J. Amado Araneta and nephew of Jorge Araneta, and Maria Lourdes Araneta. J. Amado Araneta and Jorge Araneta have donated significant sums to Mar Roxas’s campaigns in elections past and present. In his SALN for 2014, Roxas declared having an uncle, a cousin, and a niece in the government service. President Aquino appointed Roxas’s uncle Valentin Araneta as member of the Monetary Board of the Bangko Sentral ng Pilipinas in 2014, a post that has a fixed six-year term. Earlier, Araneta had been president of the Philippine Deposit Insurance Corporation. A first cousin of Mar Roxas, Maria Margarita Fores, meanwhile, was elected in January 2014 as one of the nine new Governors of the Philippine Red Cross, which receives some donations from the government but is not a state agency. Nevertheless, Roxas listed her among his relatives in the government service. Fores, who owns and runs the CIBO chain of restaurants and a culinary school, has become the caterer of choice of several Philippine presidents for big receptions at Malacanang Palace. Roxas also has a niece, Pia Jane Trillanes, working as a Field Operator at the Department of Social Welfare and Development. DSWD is headed by Secretary Corazon ‘Dinky’ Soliman, a stalwart of the administration Liberal Party, which remains largely a veritable Roxas family heirloom.",
+      "sentence_count_valid": 67,
+      "source_word_count": 1647,
+      "version": "5.2.1"
+    }
+  },
+  {
+    "id": "1279",
+    "source": "UK_GOV",
+    "title": "Publication of working paper No. 86 The Department for Work and Pensions Social  Cost-Benefit Analysis framework: Methodologies for estimating and incorporating  the wider social and economic impacts of work in cost-benefit analysis of  employment program",
+    "elapsed_seconds": 0.002320899977348745,
+    "result": {
+      "summary": "This report provides a series of recommendations for the integration of social impacts into the Department for Work and Pensions Cost-Benefit Analysis framework for employment programmes. It is based on a comprehensive review that draws on a full search of the relevant academic literature and evaluation evidence. The review encompasses the most robust and highly cited UK and international research and all efforts have been taken to ensure the applicability of evidence to employment programmes within the UK.",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        0,
+        1,
+        2
+      ],
+      "sentences_available": 10,
+      "target": 3,
+      "engine": "hybrid",
+      "removed_noise": [
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "56140a108927068b6eb7358714743f43ce18cb9636dd76f8494d6ea8bf35d37d",
+      "facts_in_source": [],
+      "facts_in_summary": [],
+      "selected_sentences": [
+        "This report provides a series of recommendations for the integration of social impacts into the Department for Work and Pensions Cost-Benefit Analysis framework for employment programmes.",
+        "It is based on a comprehensive review that draws on a full search of the relevant academic literature and evaluation evidence.",
+        "The review encompasses the most robust and highly cited UK and international research and all efforts have been taken to ensure the applicability of evidence to employment programmes within the UK."
+      ],
+      "source_spans": [
+        [
+          0,
+          187
+        ],
+        [
+          188,
+          314
+        ],
+        [
+          315,
+          512
+        ]
+      ],
+      "cleaned_text": "This report provides a series of recommendations for the integration of social impacts into the Department for Work and Pensions Cost-Benefit Analysis framework for employment programmes. It is based on a comprehensive review that draws on a full search of the relevant academic literature and evaluation evidence. The review encompasses the most robust and highly cited UK and international research and all efforts have been taken to ensure the applicability of evidence to employment programmes within the UK. It was undertaken by the Department for Work and Pensions. The author finds that assisting people into work benefits them and society as a whole through increased income and economic output, improved health conditions and reduced crime. The report also considers some of the social costs associated with operating employment programmes. All significant impacts have been quantified in monetary terms for use in Cost-Benefit Analysis. Considering these social impacts in Cost-Benefit Analysis allows the policymaker to assess whether a policy is worthwhile from the point of view of society as a whole. For some of the analyses there is a lack of good evidence for the UK and there is therefore potential for the Department to undertake primary analysis in the future to further improve the Cost-Benefit Analysis framework. Notes to Editors: The Working Paper was undertaken by Daniel Fujiwara (from DWP and London School of Economics and Political Science) It is published on 4th November 2010 in the DWP Working Paper Series",
+      "sentence_count_valid": 9,
+      "source_word_count": 241,
+      "version": "5.2.1"
+    }
+  },
+  {
+    "id": "9720",
+    "source": "OMBUDSMAN_PH",
+    "title": "Office of the Ombudsman supports PCW’s “Serbisyo Para Kay Juana”",
+    "elapsed_seconds": 0.0016453999560326338,
+    "result": {
+      "summary": "OMBUDSMAN CLEARANCE, FREE OF CHARGE: On March 7, the first 100 individual female and male walk-in clients at all Ombudsman Public Assistance and Corruption Prevention Offices nationwide will receive One Free Ombudsman Clearance. The FREE CLEARANCE offering is a public service initiative of the Office of the Ombudsman as a nod to the valuable contributions of women to society.",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        1,
+        3
+      ],
+      "sentences_available": 6,
+      "target": 2,
+      "engine": "hybrid",
+      "removed_noise": [
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "f0ee520a98a36fecf816b5083fefc7b898542bdc987d8a94920e9b0768b98504",
+      "facts_in_source": [
+        "CRIME",
+        "EVENT"
+      ],
+      "facts_in_summary": [
+        "CRIME",
+        "EVENT"
+      ],
+      "selected_sentences": [
+        "OMBUDSMAN CLEARANCE, FREE OF CHARGE: On March 7, the first 100 individual female and male walk-in clients at all Ombudsman Public Assistance and Corruption Prevention Offices nationwide will receive One Free Ombudsman Clearance.",
+        "The FREE CLEARANCE offering is a public service initiative of the Office of the Ombudsman as a nod to the valuable contributions of women to society."
+      ],
+      "source_spans": [
+        [
+          182,
+          410
+        ],
+        [
+          528,
+          677
+        ]
+      ],
+      "cleaned_text": "The Office of the Ombudsman joins the Philippine Commission on Women (PCW) and the whole nation in celebrating Women’s Month 2024 through the following key services and activities:\n\nOMBUDSMAN CLEARANCE, FREE OF CHARGE: On March 7, the first 100 individual female and male walk-in clients at all Ombudsman Public Assistance and Corruption Prevention Offices nationwide will receive One Free Ombudsman Clearance.\n\nThe offer extends to March 8, for the first 100 individual female walk-in clients at OMBUDSMAN offices nationwide.\n\nThe FREE CLEARANCE offering is a public service initiative of the Office of the Ombudsman as a nod to the valuable contributions of women to society.\n\nFor more information, please contact the Public Assistance Bureau-Clearance Unit, OMB-Central.\n###",
+      "sentence_count_valid": 4,
+      "source_word_count": 117,
+      "version": "5.2.1"
+    }
+  },
+  {
+    "id": "19048",
+    "source": "US_TREASURY",
+    "title": "Treasury Sanctions Afghan Narcotics Trafficking Network",
+    "elapsed_seconds": 0.006203599972650409,
+    "result": {
+      "summary": "(Archived Content) Action Targets Barakzai Network Including Affiliated Money Exchange Houses WASHINGTON – The Department of the Treasury’s Office of Foreign Assets Control (OFAC) today designated Shah Mohammad Barakzai and Haji Baz Mohammad for their significant roles in international narcotics trafficking, as Specially Designated Narcotics Traffickers pursuant to the Foreign Narcotics Kingpin Designation Act (Kingpin Act). Barakzai was arrested and sentenced for operating as a narcotics trafficker in Afghanistan in 2011 by Afghan counter narcotics authorities. In addition to Barakzai, who has been convicted and sentenced in Afghanistan for operating as a narcotics trafficker, Treasury is also naming the following drug trafficking associates of Barakzai: Abdul Doctor Hadi, who used his pharmaceutical background to process opium for Barakzai’s network; Haji Baz Mohammad, who controls opium cultivation and transportation for the network; and Mohammad Wali, who served as the main financial conduit for the network in Kandahar, Afghanistan. The investigation that led to these designations was the result of collaborative efforts of Treasury, the Drug Enforcement Administration, the Federal Bureau of Investigation’s Terrorist Financing Operation Section and the Afghan Threat Finance Cell (ATFC).",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        0,
+        2,
+        8,
+        11
+      ],
+      "sentences_available": 21,
+      "target": 4,
+      "engine": "hybrid",
+      "removed_noise": [
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "e248e94af8d41c616cfb3c85bd9bfa412825ee2db8781f98460f082ae835710e",
+      "facts_in_source": [
+        "CRIME",
+        "DISPOSITION",
+        "EVENT"
+      ],
+      "facts_in_summary": [
+        "CRIME",
+        "DISPOSITION",
+        "EVENT"
+      ],
+      "selected_sentences": [
+        "(Archived Content) Action Targets Barakzai Network Including Affiliated Money Exchange Houses WASHINGTON – The Department of the Treasury’s Office of Foreign Assets Control (OFAC) today designated Shah Mohammad Barakzai and Haji Baz Mohammad for their significant roles in international narcotics trafficking, as Specially Designated Narcotics Traffickers pursuant to the Foreign Narcotics Kingpin Designation Act (Kingpin Act).",
+        "Barakzai was arrested and sentenced for operating as a narcotics trafficker in Afghanistan in 2011 by Afghan counter narcotics authorities.",
+        "In addition to Barakzai, who has been convicted and sentenced in Afghanistan for operating as a narcotics trafficker, Treasury is also naming the following drug trafficking associates of Barakzai: Abdul Doctor Hadi, who used his pharmaceutical background to process opium for Barakzai’s network; Haji Baz Mohammad, who controls opium cultivation and transportation for the network; and Mohammad Wali, who served as the main financial conduit for the network in Kandahar, Afghanistan.",
+        "The investigation that led to these designations was the result of collaborative efforts of Treasury, the Drug Enforcement Administration, the Federal Bureau of Investigation’s Terrorist Financing Operation Section and the Afghan Threat Finance Cell (ATFC)."
+      ],
+      "source_spans": [
+        [
+          0,
+          428
+        ],
+        [
+          604,
+          743
+        ],
+        [
+          1447,
+          1930
+        ],
+        [
+          2159,
+          2416
+        ]
+      ],
+      "cleaned_text": "(Archived Content) Action Targets Barakzai Network Including Affiliated Money Exchange Houses WASHINGTON – The Department of the Treasury’s Office of Foreign Assets Control (OFAC) today designated Shah Mohammad Barakzai and Haji Baz Mohammad for their significant roles in international narcotics trafficking, as Specially Designated Narcotics Traffickers pursuant to the Foreign Narcotics Kingpin Designation Act (Kingpin Act). Treasury also designated under the Kingpin Act two other individuals and two entities located in Afghanistan for their support to Shah Mohammad Barakzai and his organization. Barakzai was arrested and sentenced for operating as a narcotics trafficker in Afghanistan in 2011 by Afghan counter narcotics authorities. Today’s action targets Barakzai’s network and its illicit financial activity. The Kingpin Act prohibits U.S. persons from conducting financial or commercial transactions with these individuals and entities, and it freezes any assets the designees may have under U.S. jurisdiction. “Today’s designation builds on Afghan efforts to disrupt heroin trafficking from Afghanistan,” said OFAC Director Adam Szubin. “We will continue to work to expose the support mechanisms for this illicit activity, by targeting the individuals involved and their affiliated businesses and financial networks, including exchange houses.” Barakzai is the head of a drug trafficking organization based in Gereshk, Afghanistan. In addition to Barakzai, who has been convicted and sentenced in Afghanistan for operating as a narcotics trafficker, Treasury is also naming the following drug trafficking associates of Barakzai: Abdul Doctor Hadi, who used his pharmaceutical background to process opium for Barakzai’s network; Haji Baz Mohammad, who controls opium cultivation and transportation for the network; and Mohammad Wali, who served as the main financial conduit for the network in Kandahar, Afghanistan. Also named as part of the network are two exchange houses used by Barakzai’s organization. They include Barakzai’s exchange house, New Ahmadi Ltd., and the Mohammad Wali Money Exchange controlled by his associate Mohammad Wali. The investigation that led to these designations was the result of collaborative efforts of Treasury, the Drug Enforcement Administration, the Federal Bureau of Investigation’s Terrorist Financing Operation Section and the Afghan Threat Finance Cell (ATFC). The ATFC is a tactically-focused, interagency fusion center in Afghanistan that collects, analyzes and disseminates relevant financial intelligence on individuals and organizations involved in financing the Afghan insurgency. Today’s action is part of Treasury’s ongoing efforts to use the Kingpin Act to target the financial and support networks of narcotics traffickers worldwide. Internationally, the Treasury Department has designated more than 1,100 businesses and individuals linked to drug kingpins since June 2000. Penalties for violations of the Kingpin Act range from civil penalties of up to $1.075 million per violation to serious criminal penalties. Criminal penalties for corporate officers may include up to 30 years in prison and fines of up to $5 million. Criminal fines for corporations may reach $10 million. Other individuals face up to 10 years in prison and fines pursuant to Title 18 of the United States Code for criminal violations of the Kingpin Act. *To view a chart of the Barakzai network, see link. * ###",
+      "sentence_count_valid": 20,
+      "source_word_count": 501,
+      "version": "5.2.1"
+    }
+  },
+  {
+    "id": "9619",
+    "source": "INTERAKSYON",
+    "title": "One vaccine to beat COVID, Sars, Mers and common cold – possible?",
+    "elapsed_seconds": 0.01231339992955327,
+    "result": {
+      "summary": "SARS-CoV-2 – the virus that causes COVID-19 – belongs to the family of betacoronaviruses that cause everything from the common cold to Mers (which kills about one in three people infected). Despite causing a wide range of symptoms, these viruses all share similarities. The virus must infect cells in order to replicate, and to do this it must first attach to the cells. By comparing the features of the spikes between all the betacoronaviruses that cause human disease, researchers have discovered similarities and differences between them. Researchers have also found that antibodies to parts of the S2 domain of the spike protein were cross-reactive (albeit weakly) with the other betacorononaviruses in a study that has not yet been peer-reviewed.",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        0,
+        1,
+        6,
+        12,
+        27
+      ],
+      "sentences_available": 52,
+      "target": 5,
+      "engine": "hybrid",
+      "removed_noise": [
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "13d79862906c66b7ea8e21f456666247e571fcf8e57f8540819464de7cd4b610",
+      "facts_in_source": [
+        "EVENT"
+      ],
+      "facts_in_summary": [
+        "EVENT"
+      ],
+      "selected_sentences": [
+        "SARS-CoV-2 – the virus that causes COVID-19 – belongs to the family of betacoronaviruses that cause everything from the common cold to Mers (which kills about one in three people infected).",
+        "Despite causing a wide range of symptoms, these viruses all share similarities.",
+        "The virus must infect cells in order to replicate, and to do this it must first attach to the cells.",
+        "By comparing the features of the spikes between all the betacoronaviruses that cause human disease, researchers have discovered similarities and differences between them.",
+        "Researchers have also found that antibodies to parts of the S2 domain of the spike protein were cross-reactive (albeit weakly) with the other betacorononaviruses in a study that has not yet been peer-reviewed."
+      ],
+      "source_spans": [
+        [
+          0,
+          189
+        ],
+        [
+          190,
+          269
+        ],
+        [
+          631,
+          731
+        ],
+        [
+          1319,
+          1489
+        ],
+        [
+          3237,
+          3446
+        ]
+      ],
+      "cleaned_text": "SARS-CoV-2 – the virus that causes COVID-19 – belongs to the family of betacoronaviruses that cause everything from the common cold to Mers (which kills about one in three people infected). Despite causing a wide range of symptoms, these viruses all share similarities. If they’re similar enough, could one vaccine prevent infection from them all? Scientists have certainly been considering it.\n\nBefore we explore this question, though, we first need to take a detour into the fascinating anatomy of betacoronaviruses.\n\nBetacoronaviruses are microscopic balls covered in spikes that encapsulate a central core of genetic material. The virus must infect cells in order to replicate, and to do this it must first attach to the cells.\n\nBetacoronaviruses use their spikes to attach to cells by latching onto specific targets on the cells called receptors. Scientists from countries including the US and France have examined these spikes and discovered that they are made up of two pieces, or “domains”, imaginatively called S1 and S2.\n\nThese spike domains help the virus attach to host cells in a variety of ways. For example, the viruses that cause COVID-19 and Sars both use a part of the S1 domain called the receptor binding domain (RBD) to stick to the host cell receptor (ACE2). But the cold-causing viruses do not.\n\nBy comparing the features of the spikes between all the betacoronaviruses that cause human disease, researchers have discovered similarities and differences between them. Whereas S1 domains are quite variable between virus family members, the S2 domains are quite similar.\n\nSimilarities in virus structure are important because they can help our immune system get tricked into responding and fighting several types of closely related viruses. This happens because similar domains will have similar features that can be detected by our antibodies.\n\nAntibodies are made by specialised white blood cells called B cells. They have several functions in infection, such as helping other white blood cells detect and kill viruses or virally infected cells. Antibodies can also stop viruses from getting into cells by blocking the cell receptors, such as ACE2 in the case of COVID-19.\n\nHowever, as powerful as they are, antibodies take time to generate – it can take seven to ten days to start making protective antibodies. Once the B cells know what antibodies to make, they will remember, and if they meet the same infection again, they can react almost instantly and make even more antibodies than before. This feature is termed the memory response.\n\nVaccines work by trying to create immune memory by supplying the features of the virus that will trigger natural antibody production without the need for a full-blown infection. Could structural similarities between related betacoronaviruses be used to make vaccines that will generate antibodies recognising several virus family members?\n\nCross-reactivity\n\nTo unpick this puzzle, it is necessary to look at whether antibodies can recognise more than one type of virus, a phenomenon known as cross-reactivity. Tests like this showed that antibodies to the RBD part of the S1 domain of the spike protein that causes Sars cross-reacted with the virus that causes COVID-19.\n\nResearchers have also found that antibodies to parts of the S2 domain of the spike protein were cross-reactive (albeit weakly) with the other betacorononaviruses in a study that has not yet been peer-reviewed. However, antibody binding is not enough to say whether a target is suitable for further development into a vaccine or drug.\n\nThese discoveries of potentially cross-reacting antibodies are exciting because they could open the door to new drugs and vaccines that tackle COVID-19. A side product could be the potential to offer some protection against future coronaviruses that we have yet to encounter.\n\nDisease enhancement\n\nHowever, a cautionary note is warranted. Although antibodies can be powerful allies in the fight against infection, they can pose serious threats to our health. Antibody-dependent enhancement (ADE) is a phenomenon that can occur when an antibody bound to a virus actually helps the viruses to enter and infect cells, including cells it could not normally infect, such as some types of white blood cell.\n\nOnce the virus gets inside the white blood cell, it hijacks the cell and effectively turns it into a Trojan horse. These Trojan horses enable the virus to hide and thrive within the cell and get spread around the body – in effect amplifying and accelerating the course of disease.\n\nADE is not known to occur in COVID-19 but has been observed in dengue fever. There is still much we don’t understand about ADE, but the likelihood appears to be highest when there are several variants of a particular virus circulating in a population.\n\nDisease enhancement has been seen in dengue fever.\nkhlungcenter/Shutterstock\n\nA huge question, therefore, is whether a vaccine that exploited similarities between the cold-causing viruses and COVID-19 would cause a bigger risk of ADE? Most COVID vaccine trials are focused on the RBD region of the spike protein, which does not elicit such broadly cross-reactive antibodies and, as such, are less likely to pose a risk of ADE.\n\nAnother possible risk antibodies can cause is the condition known as vaccine-associated enhanced respiratory disease (ERD). ERD occurs when high levels of antibodies bind to viruses, causing clumps of virus and antibody. The clumps can cause blockages in the small airways in the lungs with potentially devastating results. This risk, although rare and unlikely, emphasises the need for caution to ensure any vaccines and new drugs are properly tested for safety before they are widely used.\n\nOn balance, given the questions around the functionality of cross-reactive antibodies alongside the potential risks, it seems unlikely that in the near future there will be a COVID-19 vaccine that will also protect us from Sars, Mers and some types of common cold. What is clear, though, is that the more we learn about how these viruses evolve, their similarities and differences and the way our immune response reacts, the better chance we have to win the war against COVID-19.\n\nSheena Cruickshank, Professor in Biomedical Sciences, University of Manchester. This article is republished from The Conversation under a Creative Commons license. Read the original article.",
+      "sentence_count_valid": 45,
+      "source_word_count": 1018,
+      "version": "5.2.1"
+    }
+  },
+  {
+    "id": "live-gma-1011699",
+    "source": "GMA_NEWS",
+    "title": "Sara Duterte faces scrutiny over discrepancies in BIR docs and SALN records",
+    "elapsed_seconds": 0.003218500060029328,
+    "result": {
+      "summary": "Vice President Sara Duterte on Friday said she could not explain the discrepancy between her cash records with the Bureau of Internal Revenue (BIR) and the amounts declared in her Statement of Assets, Liabilities and Net Worth (SALN). For 2023, Diokno cited that Duterte declared a total of P13.25 million in cash and personal properties in her joint SALN with her husband, again, a lower amount compared with their 2023 income tax declaration of P28.9 million. Diokno then asked the Vice President if she agrees that the SALN figures should match the BIR submissions, to which the Vice President replied, “I do not base my [SALN] entries on my tax record.",
+      "status": "MANUAL_REVIEW",
+      "flags": [
+        "UNBALANCED_QUOTE_EXCERPT"
+      ],
+      "selected_indices": [
+        0,
+        2,
+        3
+      ],
+      "sentences_available": 11,
+      "target": 3,
+      "engine": "hybrid",
+      "removed_noise": [
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "2b998b5d69955ff2965364089747e6b11da235d53f0ad34cdc348fe1b786d878",
+      "facts_in_source": [],
+      "facts_in_summary": [],
+      "selected_sentences": [
+        "Vice President Sara Duterte on Friday said she could not explain the discrepancy between her cash records with the Bureau of Internal Revenue (BIR) and the amounts declared in her Statement of Assets, Liabilities and Net Worth (SALN).",
+        "For 2023, Diokno cited that Duterte declared a total of P13.25 million in cash and personal properties in her joint SALN with her husband, again, a lower amount compared with their 2023 income tax declaration of P28.9 million.",
+        "Diokno then asked the Vice President if she agrees that the SALN figures should match the BIR submissions, to which the Vice President replied, “I do not base my [SALN] entries on my tax record."
+      ],
+      "source_spans": [
+        [
+          0,
+          234
+        ],
+        [
+          536,
+          762
+        ],
+        [
+          763,
+          957
+        ]
+      ],
+      "cleaned_text": "Vice President Sara Duterte on Friday said she could not explain the discrepancy between her cash records with the Bureau of Internal Revenue (BIR) and the amounts declared in her Statement of Assets, Liabilities and Net Worth (SALN). During cross-examination, public prosecutor Chel Diokno said that while Duterte declared a total of P13.25 million worth of cash and personal properties in her joint 2022 SALN with her husband, the amount is way below the P21 million in her joint income tax return with her husband for the same year. For 2023, Diokno cited that Duterte declared a total of P13.25 million in cash and personal properties in her joint SALN with her husband, again, a lower amount compared with their 2023 income tax declaration of P28.9 million. Diokno then asked the Vice President if she agrees that the SALN figures should match the BIR submissions, to which the Vice President replied, “I do not base my [SALN] entries on my tax record. I base them on information on hand, from updates from banks.” But Diokno pressed and asked anew if the Vice President would agree that the discrepancy between SALN and BIR records on cash and personal properties should not be significant. The Vice President replied by saying, “I cannot explain the income tax. I cannot answer your question because I do not base my [SALN] records on tax records.” Upon further questioning by Diokno, the Vice President said such discrepancy might be attributed to errors in her SALN entries in 2022 and 2023 which were corrected in succeeding years. But when Diokno asked the Vice President to specifically identify the errors, the Vice President said that her assets and those of her husband must be unbundled first. —LDF, GMA News",
+      "sentence_count_valid": 10,
+      "source_word_count": 291,
+      "version": "5.2.1"
+    }
+  }
+]

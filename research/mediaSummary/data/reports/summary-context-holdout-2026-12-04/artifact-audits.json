@@ -1,0 +1,162 @@
+[
+  {
+    "id": "179191",
+    "version": "5.2.1",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "309185",
+    "version": "5.2.1",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300059",
+    "version": "5.2.1",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "222492",
+    "version": "5.2.1",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "616",
+    "version": "5.2.1",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "211386",
+    "version": "5.2.1",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300124",
+    "version": "5.2.1",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300717",
+    "version": "5.2.1",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "179191",
+    "version": "5.2.2",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "309185",
+    "version": "5.2.2",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300059",
+    "version": "5.2.2",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "222492",
+    "version": "5.2.2",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "616",
+    "version": "5.2.2",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "211386",
+    "version": "5.2.2",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300124",
+    "version": "5.2.2",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300717",
+    "version": "5.2.2",
+    "body_hash_matches": true,
+    "source_span_matches": true,
+    "summary_join_matches": true,
+    "source_order_unique": true,
+    "absolute_ten_sentence_cap": true,
+    "nonempty_candidate": true
+  }
+]

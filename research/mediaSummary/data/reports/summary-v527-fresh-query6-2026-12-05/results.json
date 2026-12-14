@@ -1,0 +1,607 @@
+[
+  {
+    "id": "309135",
+    "source": "INTERAKSYON",
+    "title": "The many times Duterte floated ouster plots against him",
+    "elapsed_seconds": 0.02358470000035595,
+    "summary_words": 173,
+    "source_spans_exact": true,
+    "result": {
+      "summary": "President Rodrigo Duterte’s recent remark that China will back him up in case he gets ousted from the presidency may be surprising, but it was not the first time the government hinted at “destabilization” plots led either by the political opposition, the United States or left-leaning organizations. “We take any destabilization moves seriously, whether it’s a rumor or A1 information; it is against the law. It’s inciting to rebellion and this has happened in the past.” He added that the Palace has received information from “credible sources in the United States” but has refused to mention names. He eventually warned that he would form a “revolutionary government” if the attempts persist. Lawyer Jude Sabio, who filed accusations against Duterte before the International Criminal Court, also denied making the move to kick out the president. Duterte announced that Chinese leader Xi Jinping assured him that Beijing would not let him be removed from office, much to the public’s disbelief. “On alleged destabilization, we don’t have that information in the Armed Forces, that’s zero actually.",
+      "status": "MANUAL_REVIEW",
+      "flags": [
+        "ANTECEDENT_NOT_SELECTED",
+        "QUOTATION_CONTEXT_NOT_SELECTED",
+        "UNBALANCED_QUOTE_EXCERPT"
+      ],
+      "selected_indices": [
+        0,
+        10,
+        11,
+        12,
+        55,
+        65,
+        71,
+        80
+      ],
+      "sentences_available": 90,
+      "target": 8,
+      "engine": "hybrid",
+      "removed_noise": [
+        "CRITICAL_CONTEXT_INCLUDED",
+        "ANTECEDENT_CONTEXT_INCLUDED",
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "7fa59147b1c3f9a6cf1a8d3f89d6ce0ef7441c4843df356c7a37fa50f125ddca",
+      "facts_in_source": [
+        "CRIME",
+        "EVENT"
+      ],
+      "facts_in_summary": [
+        "CRIME",
+        "EVENT"
+      ],
+      "selected_sentences": [
+        "President Rodrigo Duterte’s recent remark that China will back him up in case he gets ousted from the presidency may be surprising, but it was not the first time the government hinted at “destabilization” plots led either by the political opposition, the United States or left-leaning organizations.",
+        "“We take any destabilization moves seriously, whether it’s a rumor or A1 information; it is against the law.",
+        "It’s inciting to rebellion and this has happened in the past.”",
+        "He added that the Palace has received information from “credible sources in the United States” but has refused to mention names.",
+        "He eventually warned that he would form a “revolutionary government” if the attempts persist.",
+        "Lawyer Jude Sabio, who filed accusations against Duterte before the International Criminal Court, also denied making the move to kick out the president.",
+        "Duterte announced that Chinese leader Xi Jinping assured him that Beijing would not let him be removed from office, much to the public’s disbelief.",
+        "“On alleged destabilization, we don’t have that information in the Armed Forces, that’s zero actually."
+      ],
+      "source_spans": [
+        [
+          0,
+          299
+        ],
+        [
+          1063,
+          1171
+        ],
+        [
+          1172,
+          1234
+        ],
+        [
+          1236,
+          1364
+        ],
+        [
+          5021,
+          5114
+        ],
+        [
+          6143,
+          6295
+        ],
+        [
+          6920,
+          7067
+        ],
+        [
+          8015,
+          8117
+        ]
+      ],
+      "cleaned_text": "President Rodrigo Duterte’s recent remark that China will back him up in case he gets ousted from the presidency may be surprising, but it was not the first time the government hinted at “destabilization” plots led either by the political opposition, the United States or left-leaning organizations.\n\n“The assurances of [President] Xi Jinping were very encouraging. Eh, they are there. ‘We will not allow you to be taken out from your office, and we will not allow the Philippines to go to the dogs,'” Duterte said as he quoted Jinping.\n\nThe statement was met with ire by some senators, particularly Sen. Ping Lacson:\n\n“God help the Philippines, because we are a sovereign country and only the Filipinos can determine or decide what they want to do and not any foreigner or foreign country.”\n\nRumors of destabilization\n\nDespite his popularity, the tough-talking Duterte has repeatedly claimed there are plans to have him removed from office.\n\nSeptember 2016\n\nCommunications Secretary Martin Andanar claimed there are destabilization plots against the president:\n\n“We take any destabilization moves seriously, whether it’s a rumor or A1 information; it is against the law. It’s inciting to rebellion and this has happened in the past.”\n\nHe added that the Palace has received information from “credible sources in the United States” but has refused to mention names.\n\nApparently, a Cabinet member told Andanar that some Filipino-Americans allegedly wanted Duterte out of office by January 2017.\n\nAFP Public Affairs Office Chief Col. Edgard Arevalo disproved the issue, saying the military has not monitored any form of direct threats at all.\n\nThe military debunked the claims, saying no threats on the president or his position have been monitored.\n\nThe military debunked the claims, saying no threats on the president have been monitored.\n\nOctober 2016\n\nYves Akol, the secretary general of PDP-Laban in Negros Island Region, reportedly outlined a plot against Duterte through Facebook.\n\nThis prompted him to issue an apology to Negros Occidental governor Rafael Coscolluela.\n\nAkol wrote:\n\n“I may not be a fan of the president, and I am critical of his language and his methods, but I will be the first to discourage any deviation from democratic processes to achieve any end.”\n\nDecember 2016\n\nRumors swirled that former US Ambassador to the Philippines Philip Goldberg prepared a blueprint to oust Duterte.\n\nIt came from a news report that quoted an alleged leaked document of “a strategic recommendation ostensibly to the State Department for the ultimate removal of President Rodrigo Roa Duterte from office.”\n\nHouse Speaker Pantaleon Alvarez called for it to be investigated, even as the US Embassy has denied the existence of such a blueprint.\n\nInterestingly, the rumors broke around the time the US was expressing concern over Duterte’s bloody anti-narcotics campaign.\n\nPhilip Goldberg, the former US ambassador to the Philippines, talks to another official in an event. (Philstar/File)\n\nJanuary 2017\n\nVice President Leni Robredo was accused of being involved in a controversial email thread supposedly involving people planning to oust Duterte.\n\nIt was tagged “Leni Leaks,” where her staff reportedly incited her supporters through a Yahoo! Group. Robredo heavily denied the claims and said it was a “malicious” accusation.\n\nHer spokesperson Georgina Hernandez noted that Robredo was not even part of the thread, which was publicly available online.\n\nFebruary 2017\n\nKilusang Pagbabago, a new party formed in 2016 to “protect” the president, called out the Liberal Party and its supporters for plotting against Duterte.\n\nThe group claimed LP is “backed by big business, big landlords and the big financiers of organized illegal drugs and criminal syndicates.”\n\nFormer President Benigno Aquino III dismissed the rumors as pure “kalokohan.”\n\nMarch 2017\n\nDuterte accused some mining executives of funding people to destabilize him:\n\n“When it comes to the preservation of my country, the land… I will do what is necessary. I know that some of you are giving funding to the other side to destabilize me.”\n\nThe Chamber of Mines of the Philippines clarified that it is not aware of such actions by mining companies and executives.\n\nSeptember 2017\n\nThe Palace announced that it is probing the destabilization attempts supposedly planned by the opposition Liberal Party.\n\nDefeated senatorial candidate Greco Belgica, whom Duterte subsequently appointed to an anti-corruption body, said:\n\n“They (the Liberal Party) want to put Leni Robredo in power and evade criminal liabilities. We don’t want that to happen so we should not allow it.”\n\nEven presidential spokesperson Ernesto Abella said Belgica needed to provide “substantial evidence” but added they were looking into it.\n\nOctober 2017\n\nDuterte accused the LP anew of conspiring with the Communist Party of the Philippines to oust him:\n\n“But what is really very clear is ‘yung Left, pati ang kaalyado ng Left… ‘yung mga dilaw. Gusto nila ako paalisin dito sa Malacañang.”\n\nHe eventually warned that he would form a “revolutionary government” if the attempts persist.\n\nHe said in an interview, “‘Pag ang destabilization ninyo patagilid na at medyo magulo na. I will not hesitate to declare a revolutionary government until the end of my term.”\n\nIn this photo, Duterte is seen raising his fist during a speech in the 16th founding anniversary of the Supreme Tribal Council for Peace and Development, Inc. (Presidential Photo/Ace Morandante)\n\nThe president added that he would go on a “full-scale war” against the New People’s Army. He also claimed that the armed forces know the Communist Party of the Philippines is behind the ouster efforts.\n\nOpposition coalition Tindig Pilipinas called him a “paranoid and insecure little man afraid of losing power.”\n\nLater that month, US Ambassador to the Philippines Sung Kim dismissed claims that the Central Intelligence Agency was devising a scheme to depose Duterte, following up the rumors back in December 2016.\n\n“As far as I know, there is absolutely no effort by the CIA to undermine the Philippine leadership,” the ambassador said.\n\nFebruary 2018\n\nLawyer Jude Sabio, who filed accusations against Duterte before the International Criminal Court, also denied making the move to kick out the president.\n\nHe said, “Walang intensyon dito na i-overthrow si President Duterte, but if ever he will have to be overthrown, mas maganda ‘yun para mas madala siya sa Hague.”\n\nSabio added that Duterte has no one to blame but himself if the international court rules against him.\n\n“Ngayon kung may gulong mangyari, kung may destabilization man o ma-overthrow man si Pangulong Duterte, kasalanan ni Pangulong Duterte ‘yan dahil siya mismo ang may pakana, ang mastermind ng sistema ng death squad killings mula pa noong Davao,” he said.\n\nPrior to becoming president, Duterte served as Davao City local executive for two decades.\n\nMay 2018\n\nDuterte announced that Chinese leader Xi Jinping assured him that Beijing would not let him be removed from office, much to the public’s disbelief.\n\nDestabilization or criticism?\n\nRecently, presidential spokesperson Harry Roque explained that Duterte’s remark about Xi could be in the context of possible moves by “Westerners” to oust him.\n\n“Bagamat dito sa Pilipinas napakalaki ng suporta niya ay may mga talagang mga kumakalaban sa kanyang mga dayuhan lalong lalo na ‘yung mga ‘Westerners.”\n\n“Ang konteksto noon siguro eh kung talagang magtatangka ang mga kaputian na iyan na patalsikin siya sa pwesto, eh maasahan niya ang mga kaalyado niya sa Asya na tutulong,” he continued.\n\nRoque referred to Duterte’s so-called Asian “allies,” even as the United States is the Philippines’ only defense ally.\n\nSen. Antonio Trillanes IV, a Duterte critic, rebutted that Duterte was only “destabilizing himself.”\n\n“No one is trying to kick him out; he is doing the destabilizing all by himself.”\n\nDefense Secretary Delfin Lorenzana, who has repeatedly been asked to confirm the supposed plots, clarified:\n\n“On alleged destabilization, we don’t have that information in the Armed Forces, that’s zero actually. Now sometimes there are violent reactions, criticisms to the president. Criticism to the president is not destabilization. In the military, intelligence community there is none.”\n\nThe president has been highly criticized by 39 countries in the United Nations due to his stance on extrajudicial killings. The European Parliament similarly decried the killings and called for the administration to end the brutal campaign.\n\nThe criticisms also came in protests by various sectors who march into the streets a few times during Duterte’s presidency over his policies such as the burial of dictator Ferdinand Marcos at the Heroes’ Cemetery and the deadly war on drugs, among others.\n\nSen. Ping Lacson highlighted the impact of the protests, saying “a protest is a protest that any leader should take account of and not simply dismiss as noise.”\n\n“History of failed leaderships anywhere in the world tells us that the voice of dissent almost always start with few and insignificant numbers,” he said. — Art by Uela Badayos",
+      "sentence_count_valid": 67,
+      "source_word_count": 1441,
+      "version": "5.2.7"
+    }
+  },
+  {
+    "id": "179158",
+    "source": "GMA_NEWS",
+    "title": "Sandiganbayan denies Marcoleta's bid for bail",
+    "elapsed_seconds": 0.0063353999998980726,
+    "summary_words": 154,
+    "source_spans_exact": true,
+    "result": {
+      "summary": "The Sandiganbayan Third Division has denied the petition for bail of Senator Rodante Marcoleta and three others, all of whom are facing a P75 million plunder charge over undeclared campaign contributions to the lawmaker. The senator, however, said in his position paper submitted to the Commission on Elections (Comelec) that the donation was a personal fund of his, prompting the Comelec to stop the investigation. This inconsistency was cited by the anti-graft court in denying the bail petition filed by Marcoleta and his co-accused. “On this basis, the donations can only be regarded as gifts received by Senator Marcoleta from Defensor, Espiritu, and Viray by reason of his office. This was bolstered by his statement in the television program Sa Ganang Mamamayan where he mentioned receiving donations from his friends during his tenure as a Congressman,” the anti-graft court pointed out. “Senator Marcoleta received three separate donations from three donors on three separate occasions.",
+      "status": "MANUAL_REVIEW",
+      "flags": [
+        "QUOTATION_CONTEXT_NOT_SELECTED",
+        "UNBALANCED_QUOTE_EXCERPT"
+      ],
+      "selected_indices": [
+        0,
+        5,
+        6,
+        11,
+        12,
+        13
+      ],
+      "sentences_available": 21,
+      "target": 6,
+      "engine": "hybrid",
+      "removed_noise": [
+        "CRITICAL_CONTEXT_INCLUDED",
+        "ANTECEDENT_CONTEXT_INCLUDED",
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "d723664a929ea4b54a1bc52e9debfec8f022f1293e6d62baf4a9548431233e1c",
+      "facts_in_source": [
+        "EVENT"
+      ],
+      "facts_in_summary": [
+        "EVENT"
+      ],
+      "selected_sentences": [
+        "The Sandiganbayan Third Division has denied the petition for bail of Senator Rodante Marcoleta and three others, all of whom are facing a P75 million plunder charge over undeclared campaign contributions to the lawmaker.",
+        "The senator, however, said in his position paper submitted to the Commission on Elections (Comelec) that the donation was a personal fund of his, prompting the Comelec to stop the investigation.",
+        "This inconsistency was cited by the anti-graft court in denying the bail petition filed by Marcoleta and his co-accused.",
+        "“On this basis, the donations can only be regarded as gifts received by Senator Marcoleta from Defensor, Espiritu, and Viray by reason of his office.",
+        "This was bolstered by his statement in the television program Sa Ganang Mamamayan where he mentioned receiving donations from his friends during his tenure as a Congressman,” the anti-graft court pointed out.",
+        "“Senator Marcoleta received three separate donations from three donors on three separate occasions."
+      ],
+      "source_spans": [
+        [
+          0,
+          220
+        ],
+        [
+          1230,
+          1424
+        ],
+        [
+          1425,
+          1545
+        ],
+        [
+          2175,
+          2324
+        ],
+        [
+          2325,
+          2533
+        ],
+        [
+          2534,
+          2633
+        ]
+      ],
+      "cleaned_text": "The Sandiganbayan Third Division has denied the petition for bail of Senator Rodante Marcoleta and three others, all of whom are facing a P75 million plunder charge over undeclared campaign contributions to the lawmaker. This was confirmed by Atty. Dennis Pulma, Clerk of Court of the Sandiganbayan Third Division. Marcoleta’s other co-accused in the case, who will also remain in detention, are former Anakalusugan party-list Rep. Mike Defensor, businessman Joseph Espiritu, and Aristotle Viray. Based on the criminal information filed by the Ombudsman prosecutors, the donor’s tax for the said P75 million campaign donation was only paid in December 2025, an indication of concealment since the donation was already made in January 2025. Other Stories Hiling na piyansa nina Marcoleta, Defensor, at iba pang kapuwa akusado, tinanggihan ng Sandiganbayan Marcoleta camp maintains P75M was 'campaign contribution' Jinggoy Estrada's 'fees' linked to Bulacan pumping stations, solar lights —witness Marcoleta, in a television interview in November 2025, said that he received P75 million donation from his friends but he did not declare this as campaign expenditure because it was upon the request of the donors to become anonymous. The senator, however, said in his position paper submitted to the Commission on Elections (Comelec) that the donation was a personal fund of his, prompting the Comelec to stop the investigation. This inconsistency was cited by the anti-graft court in denying the bail petition filed by Marcoleta and his co-accused. “Senator Marcoleta was inconsistent in his treatment of the donations. He attributed the donations to his senatorial campaign but treated them as his personal funds before the Comelec,” the Sandiganbayan said. “In acceding to the request of his donors on the non-disclosure of their identities, Senator Marcoleta placed private interest above public interest at the expense of a legal duty,” the Sandiganbayan added. Likewise, the anti-graft court said that the payment of donor’s taxes undermines Marcoleta’s assertion that the donations were electoral contributions because electoral contributions are exempt from donor’s tax. “On this basis, the donations can only be regarded as gifts received by Senator Marcoleta from Defensor, Espiritu, and Viray by reason of his office. This was bolstered by his statement in the television program Sa Ganang Mamamayan where he mentioned receiving donations from his friends during his tenure as a Congressman,” the anti-graft court pointed out. “Senator Marcoleta received three separate donations from three donors on three separate occasions. Each receipt is a distinct act under the Plunder Law consummated upon receipt of the gift. The donations are ill-gotten not because they were disproportionate to his income, but because they were acquired through the means contemplated in Section 1(d)(2) of the Plunder Law,” the Sandiganbayan added. The anti-graft court also said that Marcoleta took advantage of his relationship with the donors who, by themselves, invoke their close and long-standing friendship with him. The Sandiganbayan cited the testimony of prosecution witness and Field Investigation Bureau Director Maria Melinda Mananghaya-Henson of the Office of the Ombudsman, who said that it was Marcoleta who solicited funds from Viray. “The enrichment was unjust and at the expense and to the damage of the Filipino people,” the Sandiganbayan said. This difference in Marcoleta’s accounts was included in the basis of the Ombudsman’s probe and the eventual filing of charges against Marcoleta and his co-accused. –NB, GMA News",
+      "sentence_count_valid": 20,
+      "source_word_count": 550,
+      "version": "5.2.7"
+    }
+  },
+  {
+    "id": "35",
+    "source": "PCIJ",
+    "title": "Shortlisted: The JBC interviews with the CJ nominees",
+    "elapsed_seconds": 0.062294199999996636,
+    "summary_words": 242,
+    "source_spans_exact": true,
+    "result": {
+      "summary": "ONE sweated profusely and even teared up, another confessed to having a talent for dancing, and the third said he would want to have canned goods and a can opener if he were trapped on a deserted island. At the very least, the interviews conducted by the Judicial and Bar Council provided glimpses, though very brief, of the personality of each nominee for the post of Supreme Court chief justice. Corruption and accountability – activate Judicial Integrity Board so that complaints against judges and court personnel/admin can be heard and investigated and seek the creation of the Committee on Ethics so that we can investigate on cases of graft and corruption and other ethical standards. Ask congress to approve budget for infrastructure. A: Problems of lack of personnel in OCA (11 Judicial Officers conducting audit) Apply principle of res ipsa loquitur – even if there is no complainant but the decision is wrong – misappreciation of facts, interpretation of the law, favor a party, did not inhibit when warranted – investigate the judge; cannot wait for a party to file a complaint. A: I’m a good father and good husband. It’s hard if your wife can issue a warrant of arrest against you (it’s possible eh ). A: You have to be cordial to the other person so he will listen to you; but if illegal, I will say do not talk to me. We can adjust pay through steno notes charges.",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        0,
+        1,
+        69,
+        110,
+        146,
+        162,
+        163,
+        170,
+        244
+      ],
+      "sentences_available": 281,
+      "target": 9,
+      "engine": "hybrid",
+      "removed_noise": [
+        "TRAILING_WIDGET_REMOVED",
+        "CRITICAL_CONTEXT_INCLUDED",
+        "ANTECEDENT_CONTEXT_INCLUDED",
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "3ef67315c0aa93070dd058ec86e1f9a502c732e67379e22bb29ff612a29cc492",
+      "facts_in_source": [
+        "CRIME",
+        "EVENT",
+        "LEGAL_PROCESS"
+      ],
+      "facts_in_summary": [
+        "CRIME",
+        "EVENT",
+        "LEGAL_PROCESS"
+      ],
+      "selected_sentences": [
+        "ONE sweated profusely and even teared up, another confessed to having a talent for dancing, and the third said he would want to have canned goods and a can opener if he were trapped on a deserted island.",
+        "At the very least, the interviews conducted by the Judicial and Bar Council provided glimpses, though very brief, of the personality of each nominee for the post of Supreme Court chief justice.",
+        "Corruption and accountability – activate Judicial Integrity Board so that complaints against judges and court personnel/admin can be heard and investigated and seek the creation of the Committee on Ethics so that we can investigate on cases of graft and corruption and other ethical standards.",
+        "Ask congress to approve budget for infrastructure.",
+        "A: Problems of lack of personnel in OCA (11 Judicial Officers conducting audit) Apply principle of res ipsa loquitur – even if there is no complainant but the decision is wrong – misappreciation of facts, interpretation of the law, favor a party, did not inhibit when warranted – investigate the judge; cannot wait for a party to file a complaint.",
+        "A: I’m a good father and good husband.",
+        "It’s hard if your wife can issue a warrant of arrest against you (it’s possible eh ).",
+        "A: You have to be cordial to the other person so he will listen to you; but if illegal, I will say do not talk to me.",
+        "We can adjust pay through steno notes charges."
+      ],
+      "source_spans": [
+        [
+          0,
+          203
+        ],
+        [
+          204,
+          397
+        ],
+        [
+          10404,
+          10697
+        ],
+        [
+          14421,
+          14471
+        ],
+        [
+          17885,
+          18232
+        ],
+        [
+          19897,
+          19935
+        ],
+        [
+          19936,
+          20021
+        ],
+        [
+          20491,
+          20608
+        ],
+        [
+          26618,
+          26664
+        ]
+      ],
+      "cleaned_text": "ONE sweated profusely and even teared up, another confessed to having a talent for dancing, and the third said he would want to have canned goods and a can opener if he were trapped on a deserted island. At the very least, the interviews conducted by the Judicial and Bar Council provided glimpses, though very brief, of the personality of each nominee for the post of Supreme Court chief justice. Four associate justices of the Supreme Court were interviewed by the JBC last Oct. 2 as possible successor to Chief Justice Lucas P. Bersamin. Thirteen days later, the JBC shortlisted three of the four for President Rodrigo Duterte to choose from. To be sure, the justices’ performance at the interviews must have had considerable weight in the JBC’s selection of the final three. But perhaps because some of the applicants had already been interviewed in previous rounds, the questions asked were uneven in tone, content, and relevance. The following are excerpts from those interviews, which ran for more than an hour each. Both questions and replies were edited for brevity and readability. Q: What is your vision for the judiciary? What are your plans for the court? ASSOCIATE JUSTICE DIOSDADO M. PERALTA Eliminate backlog in SC and all other courts; start from home and live by example Reduce timeline in resolving motions and other case incidents as we have done in the lower courts Continue and improve the system we are presently adopting or implementing in the SC Automate court processes and incorporate court technology Propose skills-based training for judges and court personnel like what we have been doing in continuous trial in criminal cases, small claims cases, plea bargaining cases Oral sentencing in plea bargaining cases Weed out misfits from the judiciary Monitor performance in all courts Improve procurement bidding (perennial problem, especially for courts outside Metro Manila) Strengthen the Office of the Court Administrator (OCA) Implement the Judiciary Integrity Board and harmonize its functions with that of the OCA Continue to revise the Rules of Court ASSOCIATE JUSTICE ESTELA M. PERLAS-BERNABE It will be a united judiciary geared toward judicial efficiency and integrity. ASSOCIATE JUSTICE ANDRES B. REYES JR. Inventory of cases and look for the oldest cases and try to issue a program to decide them as soon as possible. Visit lower courts Q: On clogged dockets: One of the reasons for backlog is the failure of courts to continue hearing regularly (Monday to Friday), also because of lack of PAO lawyers and prosecutors. Does your program include coordination with the DOJ? PERALTA: The Justice Zone addresses these problems; SILG takes care of policemen, SOJ takes care of prosecutors, NBI etc., SC Implementation of Continuous Trial showed improvement in resolution of criminal cases (data from report presented to Congress); program ongoing for two years; it is an effective tool in reducing docket Develop skills of judges in handling plea bargaining cases and drugs cases (more than 100,000 cases filed every year with 1,040 RTC, judges are overburdened) PERLAS-BERNABE: The first thing I would do is to set dialogues with various stakeholders and key officials of the institutions and the purpose of this dialogue is to lay down the framework or the groundwork of my vision. I will seek their cooperation and ask them to participate in my vision thereby espousing a culture of inclusivity and empowerment. I will hear from them their problems and I will give them the group work of my vision in such a way that we can hear both sides and all sides of the problem and find a concrete solution. REYES: Was not asked Q: On judicial marshals for judges: At least 35 lawyers and judges were killed in the line of duty. PJA sought the creation of the Marshal system as a result of the killings. Establishing this may help prevent further killings. Is this a good solution to the problem? PERALTA: It is an excellent solution; when one life is in danger, what we do is to seek help from the police agencies, which are not within our control and supervision. If we have the marshals then, they will be reporting to us, then judges’ lives will be safer; but the problem is: can the SC open positions for marshals without violating the rule that only the Congress can open offices? There was a proposal during the budget hearing to help SC for a bill proposing such because of too many deaths and threats. Some problems include budget, administration, judges not used to supervising armed men and so on. PERLAS-BERNABE: I do not know the reason why they are being killed but there should be a reason behind it; but the judges should be secured considering they are the one handling cases involving drugs and other heinous crimes. I would opt more for more security to them than the marshals (the ones who feel that they are in danger). I do not know how much expenses will be incurred to have these special marshals but I can check on the possibility on this plan of action. There are many projects and plans that we can think of but sometimes there are budgetary and logistical concerns. REYES: Was not asked Q: On the lack of court stenographers and backlog in cases. How will you address this problem to avoid accumulation of cases in lower courts? PERALTA: We are employing contractual stenographers to resolve the problem in the meantime; but there is another problem on compensation (SG14) v. Private firm (2x) Work has been lightened in first level courts because all direct testimonies of witnesses are in affidavit form instead of oral testimonies. They will only be taking cross examination Qs propounded. There is also a bill pending in the Senate exempting the judiciary from the Salary Standardization Law. This may entice stenographers from the private sector, may be enticed to join the judiciary. PERLAS-BERNABE: They are now in the process of hiring contractual stenographers. The reason that many stenographers are retiring or getting out of the office is because of the continuous trial; they are so much loaded with having to prepare stenographic notes. Q: Is it possible that it is because of the pay? A: Probably but they also charge a particular rate for every stenographic note made aside from what they receive from the court. It is mostly because of the heavy workload that they get out of government. Post applications on the website and raise pay grade to make it more attractive. REYES: Was not asked Q: Failure to act on survivorship in SC en banc (CJ Sereno), how do you prioritize and ensure that the matter be expedited? PERALTA: Was not asked PERLAS-BERNABE: Q: There have been complaints on the retirement pay for judges and justices, how will you speed it up? (IBP) The benefits are now being taken care of more speedily because applications for survivorship directly go through the Court and will not pass through another committee, unlike before. If there is a need to streamline the process, we could just coordinate with the OCA (Office of Court Administrator) REYES: A: As PJ (ex-presiding justice of Court of Appeals), these petitions needed signatures, processes (explained process); I don’t see any delay. There was some delay because that happened in the RTC and MTC; CA does not have enough funds. Q: On integrity and public’s continued perception that the judiciary is corrupt, justice for sale? PERALTA: Perception is greater than reality but reality is that there are only few corrupt. We publish discipline of judges; but we are passive, we cannot go the media and explain ourselves, our voice is limited; but we can continue informing the public about what we do about the misfits. PERLAS-BERNABE: Everything plays when there is an opportunity but this perception may be erased through visible results like speedy and consistent ruling on cases. REYES: No idea about how public perceive SC, but I am always of the theory that justice delayed is justice denied. The foundation of reform is that there is no delay. Q: On dispensing speedy justice PERALTA: The lower courts have been performing well. Before we revised the guidelines for continuous trial, the dockets went down. For the 2nd level courts, they are drowned in drug cases but we are trying our best; some solutions are legislative but we are trying to develop tools and skills of the judges for plea bargaining, and implement continuous trial, which has considerably reduced the dockets of the court. We are proposing to amend BP 129 on the jurisdiction of the RTC reflecting changes in amount threshold PERLAS-BERNABE: We have a problem on congestion of cases. I would prioritize the implementing rule on the Judges-at-Large act as well as the full implementation of the Family Court Act because right now we have only implemented the 1st tranche of the Family Court Act and there’s so many designated FC judges who are hindered from performing general jurisdiction cases … (inaudible) … such that the OCJ and the OCA will have access to the management system … (inaudible) … Training materials to be used for specialized courts We can also codify the various rules of procedure contained on administrative issuances into ordinary procedure for the guidance of the bench, the bar, and the public. REYES: Talk to judges individually and discuss how they can help with problem; raise to en banc so they can realize that these things have to be done. Make en banc realize passion to help the public. Q: What makes you say that you are better qualified now than before? PERALTA: A: I always practice the principle. I live by example. PERLAS-BERNABE; Was not asked REYES: Q: You will be staying in the court for eight months, what concrete reforms do you intend to implement within the next four months and what other concrete reforms will you implement before you end your term? Good working computer system; it can be installed within the year/ populate data. Once you populate the data, you can update status of the cases. Q: What reforms will you prioritize? PERALTA: Was not asked PERLAS-BERNABE: On the decongestion of dockets, I will prioritize the implementing rules on the judge-at-large act as well as the family court act. Seek codification of rules of procedure. Urge the PhilJA (Philippine Judicial Academy) to create a template for courts not only for orders for specialized courts, but also for decisions and resolutions of the lower court judges. Corruption and accountability – activate Judicial Integrity Board so that complaints against judges and court personnel/admin can be heard and investigated and seek the creation of the Committee on Ethics so that we can investigate on cases of graft and corruption and other ethical standards. REYES: Q: All CJs have promised reforms but mindset of people in the SC is preserving the conservative side/tradition/ not fixing when it’s not broken. Court can only move in a collegial manner, are you confident that you are able to institute reforms considering that you need clearance or en banc? Talk to judges individually and discuss how they can help with problem; raise to en banc so they can realize that these things have to be done. Make en banc realize passion. Q: On dealing with the news media PERALTA: Was not asked PERLAS-BERNABE: Q: Would be you be comfortable talking in media on matters that you feel are of public interest or paramount importance? No, my first duty is to the Court. I will feel uncomfortable speaking about issues because these may come to court and it’s a way that I may really voice out my opinion. REYES: Q. Confidential deliberations are leaked to the public before promulgation, how would you address it as CJ? I don’t bring cell phone. Refrain from making announcement. Q. Would you talk to media on matters of public interest like SAJ Carpio? Is there anything improper? I would not know but I will not talk on any subject at all but if I need to talk, about backlog, but not on issues. Q: How can you effectively promptly initiate reform if you have to go through the en banc to secure the approval? (Reforms may be stymied because of this) PERALTA: If you have an opinion, present your opinion; you can present a dissenting. PERLAS-BERNABE: Was not asked REYES: Q: You are now No. 7 in seniority, do you have moral ascendancy over the six to persuade them to pursue reforms? A: I hope that they will try to listen to me and understand the reforms I try to implement; not personality but reforms. I can talk to them and impart with them the importance of helping the country. Q: On business interests PERALTA: Was not asked PERLAS-BERNABE: (Explained that husband runs and manages two business entities — Ericoil Inc. – gasoline and Bernabeach in Nasugbu, Batangas) REYES: Q: You have many friends in govrnment, private sector, business sector, is this not detrimental to your judicial independence? When you deal with them for the judiciary, isn’t it expected that something in return should be given to them which will impair independence? A: Honesty is the best policy. I hope that they will try to listen to me and understand the reforms I try to implement; not personality but reforms I can talk to them and impart with them the importance of helping the country. Q: What is your defining ponencia? PERALTA: I always practice the principle – I live by example. Rights of the accused – speedy trial, fair, just. Afford due process to everybody. Rolando Corpus case – first time that the legislature amended the RPC and changed the amounts where the subject matter of the penalty is based on the amounts. Dimatuca case amended the law on Probation Law PERLAS-BERNABE: Was not asked REYES: Q: Are there any notable change in your qualifications compared with last year? I am now a Senior member of the court, I am now number seven. I learned to love the Court before than ever before. I enjoy my work now as member of the Court. I look forward to every day. Q: How do you fare with your colleagues? Do you participate actively and intelligently? Yes. Sometimes I ask them Qs. Q: On the judiciary’s funds for benefits, facilities PERALTA: Q: As an Ilocano, will you be stingy/tightwad on giving benefits? We have to be prudent in utilizing our funds and we should not take advantage of our fiscal autonomy. We cannot use savings other than for personnel services. PERLAS-BERNABE: We have a budget already for infrastructure and we are really moving toward establishing courts. Ask congress to approve budget for infrastructure. We can also ask local government to donate land and buildings. REYES: See below Q: On travels PERALTA: Q: Considering travels, will you do the same thing and be an absentee CJ? There are times I did not use my wellness (I’m a workaholic). I will still see to it that I can go around the Philippines to meet with judges but not as much considering administrative work of CJ. PERLAS-BERNABE: Q: When you’re CJ, would you still attend conferences and trainings abroad? No more, I don’t think I cannot travel anymore because of the adjudicative and administrative functions of the CJ except on very important occasions when presence of CJ is required. REYES: Was not asked Q: Only outstanding judges deserve travel/training overseas? PERALTA: Make it a point to include them in training programs abroad. PERLAS-BERNABE: The last time I was tasked to designate judges, I drew by lots the selection of these judges. REYES: Was not asked Q: On getting help from LGUs for the courts PERALTA: Q: Is it about time to refer to LGUs for the construction of halls of justice? If the DILG will spend for SC building, there might be a Q on cross border transfer of funds – not allowed in Consti. SC should form own bidding committee, not ad hoc status quo. PERLAS-BERNABE: Was not asked REYES: Personal experience as RTC judge in Makati, LGU gives allowances We try to give justice to the people by having the cases heard. Q: Salary, retirement pay for judges PERALTA: Was not asked PERLAS-BERNABE: The benefits are now being taken care of more speedily because applications for survivorship directly go through the Court and will not pass through another committee, unlike before. If there is a need to streamline the process, we could just coordinate with the OCA (Office of Court Administrator). Q: On state of wealth PERALTA: Was not asked PERLAS-BERNABE: Q: You have the highest net worth among applicants, can you explain this? I entered the judiciary in 1996 and we have already accumulated a little wealth. My husband is engaged in business and I was earning from private and government institutions since 1977. Business entities: Ericoil Inc. – gasoline, Bernabeach – Nasugbu resort. REYES: Q: Going to your ITR and SALN, I cannot balance…(compares SALN), could you enlighten where you bring your earnings that your net worth goes down each year? I ended my marriage so we haven’t settled property relations. I gave money to children. Q: Final statement? PERALTA: I deserve to be CJ because I worked very hard all these years. I’m not the topnotcher, I’m not an honor student but I’ve compensated for that as a public prosecutors, judge, justice, chairman of various committees etc. I think these are more than enough. PERLAS BERNABE: The position of CJ is not a position of superiority, it is an opportunity to lead the judiciary. So whoever is appointed, I would like to request that he hears the constituents, the problems that they have. Remember that collective effort is the key to success. Above all, he must always remember that he owes loyalty to the Constitution and the people. REYES: Honesty is the best policy – you have to be honest with all your dealings; you must have a good heart and sincere. You must show them that you are a hard worker. Work even beyond 5 PM. Do all your best. DIFFERENT QUESTIONS ASKED OF EACH NOMINEE: DIOSDADO M. PERALTA Q: How do you monitor that judges and lawyers misbehave? A: Problems of lack of personnel in OCA (11 Judicial Officers conducting audit) Apply principle of res ipsa loquitur – even if there is no complainant but the decision is wrong – misappreciation of facts, interpretation of the law, favor a party, did not inhibit when warranted – investigate the judge; cannot wait for a party to file a complaint. For the lawyers, we do not have the resources to monitor performance unless IBP will participate in policing own ranks. Q: Why not tap PhilJA to monitor performance of judges? A: One of my programs is to monitor performance of judges; divide justices into groups and go to judges Q: Estipona case – Court declared unconstitutional shut down provision on plea bargaining for drugs cases; but didn’t it affect campaign against illegal drugs? A: Consultation with different agencies (problem on Sec. 5), we agreed plea bargaining if less than one gram, 10 grams for marijuana. Q: GCTA – Court held that it can be applied retroactively. Can Estipona case be applied retroactively as well? A: Law on penalty shall be given retroactive effect if favorable to accused (unless repeat offender) Prebargaining is a remedial law, not penalty, cannot be given retroactive effect. General rule, not exception. Q: Ban on U.S. entry for officials who participated in De Lima detention: what is your comment on members of foreign Congress commenting on decision by Philippine courts? A: No problem with us, it has been USAID who has been inviting us through ABA ROLI and TAF. The U.S. has been coming here supporting us (i.e. special rules for admiralty cases), offering to travel to U.S. Q: Can you explain that you are not arrogant but just speak with passion (Ilao)? A: The best witnesses would be my colleagues in the SC, how they size me up; but if there’s somebody who committed dishonor, I am passionate about that. I cannot relax my position. Sobrang bait ko – nagpapautang ako, lagi akong nagpapasalubong to my staff. Q: How passionate are you with your wife and family? A: I’m a good father and good husband. It’s hard if your wife can issue a warrant of arrest against you (it’s possible eh ). Q: How will you lead the JBC as ex officio chairperson? A: As how I led the Sandiganbayan as PJ, how I led HRET – Collegiality, all opinions will be respected. Continue leading by example. In order to improve the system, you are better than I; but from what I see is that you are undermanned, a lot of applicants. Q: How can you maximize technology and social media in the SC? A: Through PIO, disseminate what the Court has been doing Q: What is your leadership style? A: You have to be cordial to the other person so he will listen to you; but if illegal, I will say do not talk to me. Q: How do you gain the respect of others? A: All these years, I’ve led by example. I report to work at 8 AM. ESTELA M. PERLAS-BERNABE: Q: What is your most devastating failure? A: Not very devastating except that sometimes you get frustrated by the decisions rendered by the Court Q: Supervision of the Bar: How do you monitor lawyers, who are also under the SC? Who polices the ranks of lawyers (not IBP)? A: Lawyer Information System will determine good standing of lawyers – penalty, active practice or not. IBP can also help. Q: On court administration: Do you intend to commission all the judges-at-large? A: Coordinate with the OCA (Office of Court Administrator) to determine where the judges are needed. Q: There is a complaint on the arbitrary computation of travel bond being discriminatory A: This is an access to justice issue, which needs to be studied. There are indigents exempt from filing fees so we can also consider this when it comes to securing bail bond. Q: Is it proper to revisit decision when the ponente and/or majority of the members of the Court have already retired? A: Overturning jurisprudence is based on the merits of the case. It can only be overturned if founded in the law; but the problem is when the jurisprudence has no more factual basis because of the realities of the time, then, it should be abandoned and overturned. Q: If a law banning premarital sex is introduced in the Philippines, would you consider the law constitutional or unconstitutional? A: There is no prohibition in law and in the Constitution. To restrict that or render it unconstitutional would infringe on the right to liberty and freedom of expression. Q: What is your understanding of academic freedom? A: Freedom from interference in so far as academic institutions are concerned with respect to their goals and objectives. It may include the right to choose the subject they will teach, who will teach, how will it be taught, right to admit students in their schools. Q: Does allowing students to go out of the streets to demonstrate and air their legitimate grievances against the government an exercise of academic freedom? A: It’s more of freedom of expression not the right to academic freedom because academic freedom relates to institutions of education. It will not be included in the academic freedom of the school. Q: What are your pet peeves in the Court during deliberation? A: Arguments with no basis in law and jurisprudence. Q: What do you consider as your greatest accomplishment in the Supreme Court? A: Rules on Financial Rehabilitation and Insolvency Act – financial liquidation and suspension proceedings; cyrbercrime Rules issued under chairmanship; landmark cases that changed landscape on the Court’s stand toward public accountability. Q: What is your proposed plan of action to ensure a reasonable bar examinations? A: I am personally attending to all the Qs to the bar. I have made the syllabus very concise and directed all examinees to focus on the syllabus because I will not include Qs beyond what is contained in the syllabus. I will protect strict confidentiality in the Qs. Q: Were there unreasonable examinations in the past? A: Since 2011, this is the first time the syllabus is revised. I made it very brief and concise. I took away topics that are not relevant and which I think are already obsolete. They can focus on the syllabi of each subject. Q. Any tip? A. None. Q: Do you have a program on those who will not pass the Bar? A: I was one of those responsible who removed the five-strike policy so when they fail, they are still qualified to take the bar provided that they undergo refresher course after three attempts. They can qualify as paralegals for quasi-judicial bodies, they are hired as researchers of law offices. Q: What are your hobbies? A: Golf, watch movies, travel, attend social gatherings as a way to maintain balance. Q. Any talent? I know a bit of dancing. Q: What changes have you made in working with others to be more effective at work? A: Every time a newcomer comes in, I try to tell them of my court habits and I inform them that if you do not move fast enough, you will wake up one day and have heavy caseload. I show them my computer programs, inputs of cases and anything they need especially with respect to advices on cases. I am always open. Q: Your son works in the Malacañang with the Office of the Executive Secretary and in some cases, you voted against the government. It was either there was no influence on you or if any, you were impervious to the influence. Q: Do you feel conflicted when you make decisions that may run against the interest of government? A: No, my son and I are governed by the separation of powers doctrine. Q: You dissented in the quo warranto case filed by OSG but in your dissent, you said that then CJ was not totally blameless. You said that it was the wrong mode, it should have been impeachment. You also dissented in the Martial Law extension case. A: I did not dissent, I concurred. Q: What do you wish you have done differently in your life? A: I would have wanted to be a doctor. Even when I was in my 3rd year college, I wanted to be in medicine; but my parents did not allow me to do so. Q: How do you handle cases being in a bad mood or in a difficult situation? A: I’m always on my feet. Even if I am sick and in a bad mood, I am still able to carry out my duties. Q: What is the ritual that helps you be in a good mood? A: I just take a break once in a while and then get back on my feet and able to work again. Q: If you could be a fictional character, who would you be? A: Superwoman Q: Should there be a rule that a justice should serve for at least two years in the Supreme Court? A: Yes it takes a while to adjust to the work of the Court, about three to six months. Q: How could you help the stenographers? A: Because of the load of work, salary and rank should be upgraded. Q: That will require legislation, how about immediate remedy? A: They are covered by insurance. We can adjust pay through steno notes charges. Q: Are you prepared in giving the Bar Examinations? What will be the effect with being Chairperson if you become CJ? A: Since I’m already done with the Bar preparations, I can focus on the adjudicative and administrative work of the chief justice. ANDRES B. REYES JR. Q. Is mental health of judges important? How does the court monitor? No monitoring . Q: If judges are acting normal, there’s nothing wrong? A: Yes, even in private companies. Hire psychiatrist. Q: If found mentally unstable, remove from office? A: Defer to psychiatrist. Q: From among the candidates, you top my list with 15 administrative cases (impeachment in 2018, admonished for gross ignorance of the law 1998 for imposing erroneous penalty and delay in filing info etc), are these cases a reflection of your work ethic? A: No, those cases were made because the parties were not residents of San Mateo. Q: If I were to point at anyone you’ve worked with, what is the percentage would be not fond of you? A: I hope none. Q: How would your colleagues describe you? A: My door is always open, I act on their request. I always attend to the employees, if you cannot see me, you can talk to your department heads. Connect with the employees. Q: How about the others? A: Just forget him and not worry about him and continue with work. Q: Who prepared your PDS (Personal Data Sheet)? Your height is 60.203 meters, is that correct? In bank deposits, you left the amount blank, why? A: My secretary prepared my PDS. It is a computation error. Attached but I’ll write a letter tomorrow. Q: What are five other uses for a stapler? A: Paper weight, for shoes, self-defense, hammer. Q: If you were stranded in an island but your basic needs are taken care of, what three items do you want to be with you? A: Opening for can, opener, canned goods, water. Q: How about your toupee? A: It’s OK. Q: You will be staying in the court for eight months, what concrete reforms do you intend to implement within the next four months and what other concrete reforms will you implement before you end? A: Good working computer system; it can be installed within the year/ populate data. Once you populate the data, you can update status of the cases.",
+      "sentence_count_valid": 237,
+      "source_word_count": 5010,
+      "version": "5.2.7"
+    }
+  },
+  {
+    "id": "237386",
+    "source": "US_TREASURY",
+    "title": "U.S. Treasury Announces Record Enforcement Actions Against Bank of America",
+    "elapsed_seconds": 0.02212199999985387,
+    "summary_words": 253,
+    "source_spans_exact": true,
+    "result": {
+      "summary": "Third-Largest Penalty in Treasury History; Largest in OCC History WASHINGTON —Today, the U.S. Department of the Treasury announced enforcement actions imposing more than $1.21 billion in penalties against Bank of America (“the Bank”), the second-largest bank in the United States, for violations of anti-money laundering and sanctions laws. The Financial Crimes Enforcement Network (FinCEN) assessed a $1.2 billion penalty for the Bank’s failure to mitigate and report priority national security risks, including Chinese Money Laundering Networks and illicit finance along the southwest border. The OCC assessed a $750 million civil money penalty for the Bank’s deficient and ineffective BSA/AML (anti-money laundering) compliance program. The Office of Foreign Assets Control (OFAC) announced an $11.6 million settlement agreement with the Bank over apparent violations of numerous sanctions programs, including on Iran, Russia, narcotics, and global terrorism. “When a bank of this size fails to meet its anti-money laundering and sanctions obligations, the consequences extend far beyond its own walls, exposing the entire U.S. financial system to significant illicit finance risks. Today’s actions send a clear message that even the biggest financial institutions are not above the law.” FAILURE TO REPORT OVER $5 BILLION IN SUSPICIOUS ACTIVITY TO FINCEN As part of its resolution with FinCEN, Bank of America admits that it willfully violated the BSA and failed to (1) implement and maintain an AML program that met the minimum requirements of the BSA and FinCEN’s implementing regulations, (2) conduct due diligence for correspondent accounts for foreign financial institutions, and (3) file suspicious activity reports (SARs).",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        10
+      ],
+      "sentences_available": 61,
+      "target": 7,
+      "engine": "hybrid",
+      "removed_noise": [
+        "CRITICAL_CONTEXT_INCLUDED",
+        "ANTECEDENT_CONTEXT_INCLUDED",
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "f6a47dfacb4a90b268aa92701d4ba182dd928436fe086104407d9d8a0eef1cb6",
+      "facts_in_source": [
+        "CRIME",
+        "EVENT"
+      ],
+      "facts_in_summary": [
+        "CRIME",
+        "EVENT"
+      ],
+      "selected_sentences": [
+        "Third-Largest Penalty in Treasury History; Largest in OCC History WASHINGTON —Today, the U.S. Department of the Treasury announced enforcement actions imposing more than $1.21 billion in penalties against Bank of America (“the Bank”), the second-largest bank in the United States, for violations of anti-money laundering and sanctions laws.",
+        "The Financial Crimes Enforcement Network (FinCEN) assessed a $1.2 billion penalty for the Bank’s failure to mitigate and report priority national security risks, including Chinese Money Laundering Networks and illicit finance along the southwest border.",
+        "The OCC assessed a $750 million civil money penalty for the Bank’s deficient and ineffective BSA/AML (anti-money laundering) compliance program.",
+        "The Office of Foreign Assets Control (OFAC) announced an $11.6 million settlement agreement with the Bank over apparent violations of numerous sanctions programs, including on Iran, Russia, narcotics, and global terrorism.",
+        "“When a bank of this size fails to meet its anti-money laundering and sanctions obligations, the consequences extend far beyond its own walls, exposing the entire U.S. financial system to significant illicit finance risks.",
+        "Today’s actions send a clear message that even the biggest financial institutions are not above the law.”",
+        "FAILURE TO REPORT OVER $5 BILLION IN SUSPICIOUS ACTIVITY TO FINCEN As part of its resolution with FinCEN, Bank of America admits that it willfully violated the BSA and failed to (1) implement and maintain an AML program that met the minimum requirements of the BSA and FinCEN’s implementing regulations, (2) conduct due diligence for correspondent accounts for foreign financial institutions, and (3) file suspicious activity reports (SARs)."
+      ],
+      "source_spans": [
+        [
+          0,
+          340
+        ],
+        [
+          489,
+          742
+        ],
+        [
+          743,
+          887
+        ],
+        [
+          888,
+          1110
+        ],
+        [
+          1240,
+          1462
+        ],
+        [
+          1463,
+          1568
+        ],
+        [
+          1891,
+          2332
+        ]
+      ],
+      "cleaned_text": "Third-Largest Penalty in Treasury History; Largest in OCC History WASHINGTON —Today, the U.S. Department of the Treasury announced enforcement actions imposing more than $1.21 billion in penalties against Bank of America (“the Bank”), the second-largest bank in the United States, for violations of anti-money laundering and sanctions laws. These actions include the third-largest penalty in Treasury history and the largest in the Office of the Comptroller of the Currency (OCC) history. The Financial Crimes Enforcement Network (FinCEN) assessed a $1.2 billion penalty for the Bank’s failure to mitigate and report priority national security risks, including Chinese Money Laundering Networks and illicit finance along the southwest border. The OCC assessed a $750 million civil money penalty for the Bank’s deficient and ineffective BSA/AML (anti-money laundering) compliance program. The Office of Foreign Assets Control (OFAC) announced an $11.6 million settlement agreement with the Bank over apparent violations of numerous sanctions programs, including on Iran, Russia, narcotics, and global terrorism. “Financial institutions are on the front lines of protecting our economic and national security,” said Secretary Scott Bessent . “When a bank of this size fails to meet its anti-money laundering and sanctions obligations, the consequences extend far beyond its own walls, exposing the entire U.S. financial system to significant illicit finance risks. Today’s actions send a clear message that even the biggest financial institutions are not above the law.” Together, these actions underscore the importance of effectively complying with U.S. AML/CFT and sanctions requirements. Given the converging nature of AML/CFT and sanctions-related risks, financial institutions should ensure their AML and sanctions compliance efforts are effectively integrated and mutually reinforcing. FAILURE TO REPORT OVER $5 BILLION IN SUSPICIOUS ACTIVITY TO FINCEN As part of its resolution with FinCEN, Bank of America admits that it willfully violated the BSA and failed to (1) implement and maintain an AML program that met the minimum requirements of the BSA and FinCEN’s implementing regulations, (2) conduct due diligence for correspondent accounts for foreign financial institutions, and (3) file suspicious activity reports (SARs). The central failures identified through FinCEN’s investigation involved deficiencies related to Bank of America’s suspicious transaction identification and reporting and customer due diligence (CDD) processes. As these issues arose, Bank of America prioritized its revenues and minimized the impact on its required compliance resources. The nature and extent of the Bank’s resulting reliance on law enforcement inquiries, requests by other financial institutions, and similar interventions over its own internal, automated controls to identify potentially suspicious activity meant that the Bank effectively outsourced to third parties a substantial portion of its proactive detection and reporting obligations. The Bank also allowed suspicious activity to accumulate uninvestigated for extended periods without investigation, resulting in late reporting of limited utility to law enforcement. Bank of America maintained this approach and failed to take meaningful action even in the face of testing that highlighted significant problems. Similarly, the Bank’s CDD processes failed to account for customers’ extensive reliance on payments from unknown third parties. The Bank failed to timely and meaningfully respond to mounting red flags involving these customers—including potential ties to narcotics trafficking proceeds—even after compliance personnel escalated concerns related to possible trade-based money laundering and fraud. As a result of these failures, Bank of America failed to timely report to FinCEN over $5 billion dollars in suspicious transactions, with over $1 billion of this activity implicating national security-related and other priority illicit finance risks, including suspicious transactions indicative of Chinese Money Laundering Networks, fraud, and potential trade-based money laundering with a substantial nexus to the southwest border. The Consent Order published today requires Bank of America to work with a third party to complete a lookback to identify and report to FinCEN suspicious transactions that went undetected due to the failures noted above. Bank of America also must undergo an independent review of the effectiveness of its suspicious activity monitoring, CDD, and foreign correspondent account due diligence programs, as well as its data governance framework as it pertains to information used in its AML program. The independent reviews are tailored to the violations and will evaluate the effectiveness of Bank of America’s AML program in addressing priority risks, including (1) the U.S. Southwest border, cartels, and potential narcotics trafficking; (2) Iran; and (3) Russia. Read FinCEN’s full Consent Order. DEFICIENT AND INEFFECTIVE COMPLIANCE PROGRAM The OCC’s penalty is in response to Bank of America’s violations of the Bank Secrecy Act and its implementing regulations, including 12 CFR 21.21 and 12 CFR 21.11. The Bank is also subject to a December 2024 cease-and-desist order (2024 Order), which required the bank to address its deficient BSA/AML compliance program. The Bank’s BSA/AML compliance program is deficient and ineffective. Its transaction monitoring system resulted in the Bank failing to properly monitor trillions of dollars in transactions. This caused large numbers of late SARs involving billions of dollars. Many of the late SARs had indicia of money laundering. The Bank knew for years that it was failing to escalate potentially suspicious activity to investigators for review to determine if a SAR should be filed but failed to correct this serious BSA violation. In addition, the Bank’s BSA Officer and staff lacked sufficient skills and expertise to effectively manage its BSA/AML program. Key BSA personnel did not receive appropriate training regarding suspicious activity identification, investigation, and reporting, which resulted in inaccurate and late SARs. The BSA audit function failed to identify longstanding BSA concerns that examiners subsequently uncovered. After agreeing to the 2024 Order, the Bank still failed to prioritize BSA/AML compliance. The Bank did not complete many of the significant steps needed to establish an effective BSA/AML compliance program and its program continues to have significant breakdowns. For example, more than a year after the 2024 Order, the Bank still failed to escalate potentially suspicious activities to investigators for review. Additionally, the Bank processed potential trade-based money laundering transactions due to a systemic gap in its transaction monitoring program. Bank management failed to ensure the Bank had an effective BSA/AML compliance program and continued to minimize the program’s significant deficiencies. APPARENT SANCTIONS VIOLATIONS ACROSS MULTIPLE PROGRAMS The Bank has agreed to settle with OFAC its potential civil liability for 475 apparent violations of multiple sanctions programs. These apparent violations occurred when Bank of America channeled correspondent banking payments through blocked banks due to technical and human error, allowed designated individuals to make payments and withdraw funds due to poor sanctions alert calibration, failed to promptly update watchlists following OFAC designations, and mishandled business accounts associated with blocked persons due to human error. As a result of these compliance failures, Bank of America processed millions of dollars in payments in apparent violation of sanctions programs targeting Russia, Belarus, Iran, Burma, Somalia, narcotics, and global terrorism. The settlement amount of $11.6 million reflects OFAC’s determination that Bank of America’s apparent violations were non-egregious and largely not voluntarily self-disclosed. This settlement amount also reflects no reduction to the base penalty, including no mitigation for remedial measures or cooperation. As part of the settlement, Bank of America has made significant compliance commitments regarding training, testing and audit, and future communication and cooperation with OFAC. Read OFAC’s full Enforcement Release . COMPLIANCE CONSIDERATIONS Effective AML/CFT programs protect U.S. national security by preventing financial institutions from being used to facilitate money laundering and terrorist financing. Such programs must be risk-based and commensurate with an institution’s size, risk profile, and products and services. In this matter, Bank of America failed to reasonably design its proprietary transaction monitoring system to address its risks and failed to make meaningful improvements despite testing that revealed significant deficiencies in identifying and timely reporting suspicious activity. Financial institutions cannot disregard mounting red flags or internal warnings about ineffective controls, whether under the guise of innovation or otherwise. Nor can they rely on law enforcement inquiries, referrals from other financial institutions, or other external sources as substitutes for their own effective internal monitoring and controls. Bank of America’s transaction monitoring failures resulted in material dependence on external referrals to identify potentially suspicious activity, rather than the Bank’s own controls to identify and investigate such activity. Meaningful, risk-based customer due diligence is critical to meeting AML/CFT obligations. Financial institutions must maintain and update customer risk profiles throughout the customer relationship to reflect relevant information, including customer activity, products and services, and geographic exposure. When new information indicates heightened risks or raises AML/CFT concerns, financial institutions must take timely, meaningful action commensurate with those risks. Merely documenting concerns or engaging in prolonged internal reviews without appropriate corrective action does not satisfy an institution’s compliance obligations. TREASURY WHISTLEBLOWER INCENTIVE PROGRAM Through FinCEN, Treasury maintains a whistleblower incentive program for violations of the BSA and certain national security laws such as the International Emergency Economic Powers Act. Individuals located in the United States or abroad who provide information may be eligible for awards if the information they provide leads to a successful enforcement action that results in monetary penalties exceeding $1,000,000 and the statutory requirements in 31 U.S.C. 5323 are otherwise met. FinCEN is currently accepting whistleblower tips. More information about the whistleblower program can be found here . ###",
+      "sentence_count_valid": 60,
+      "source_word_count": 1520,
+      "version": "5.2.7"
+    }
+  },
+  {
+    "id": "211348",
+    "source": "SUPREME_COURT_PH",
+    "title": "INDUSTRIAL TIMBER CORPORATION - STANPLY OPERATIONS, PETITIONERS, VS. NATIONAL LABOR RELATIONS COMMISSION, JUANITO PABATANG, EDGARDO BANIAS AND ALLAN WACAN, RESPONDENTS. D E C I S I O N",
+    "elapsed_seconds": 0.028225499999734893,
+    "summary_words": 324,
+    "source_spans_exact": true,
+    "result": {
+      "summary": "View printer friendly version 323 Phil. 753 THIRD DIVISION [ G.R. No. 112069, February 14, 1996 ] INDUSTRIAL TIMBER CORPORATION - STANPLY OPERATIONS, PETITIONERS, VS. NATIONAL LABOR RELATIONS COMMISSION, JUANITO PABATANG, EDGARDO BANIAS AND ALLAN WACAN, RESPONDENTS. The orders of the Labor Arbiter in NLRC-RAB X Case No. 6-0389-87 (as affirmed with modification) found the reinstatement of private respondents impossible due to business cessation. The private respondents filed their comment to the petition on January 21, 1994 and the public respondent NLRC, through the Solicitor General, filed its comment on May 22, 1994. Petitioner, however, did not absorb private respondents, because they were not included in the list of those who should be given priority in hiring, in accordance with the memorandum of agreement; moreover, respondents had previously executed a quitclaim wherein \" they forever discharge(d) and release(d) ADD Technical and Labor (S)ervices (C)onsultancy and/or Industrial Timber Corporation from any and all causes of action, suits, debts, sums of money, accounts, x x x in law or in equity, especially and more particularly arising out of or in connection with (their) employment with ADD (T)echnical and (L)abor (S)ervices (C)onsultancy/ Industrial Timber Corporation, which has as of April 19, 1986 been terminated. \" [3] Thus, private respondents filed two separate cases for\"illegal dismissal, reinstatement with back wages, 13th month pay, moral, actual, exemplary damages\" against petitioner. [4] Upon appeal, the NLRC Fifth Division, sitting in Cagayan de Oro City, set aside the decision of the Labor Arbiter and ordered petitioner to absorb private respondents as its employees pursuant to the Memorandum of Agreement. The Labor Arbiter then required the parties to submit their position papers on the matter, after which an Order dated May 25, 1992 was issued finding reinstatement impossible and ordering petitioner to pay back wages for a period of three (3) years and separation pay equivalent to one-half month pay for every year of service or one month pay, whichever is higher.",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        0,
+        1,
+        4,
+        6,
+        13,
+        14,
+        16,
+        22
+      ],
+      "sentences_available": 94,
+      "target": 8,
+      "engine": "hybrid",
+      "removed_noise": [
+        "CRITICAL_CONTEXT_INCLUDED",
+        "ANTECEDENT_CONTEXT_INCLUDED",
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "f3ef24fc99bffe6f57bd418aa404513308192948116f99d4633b5497d6d62790",
+      "facts_in_source": [
+        "CRIME",
+        "EVENT"
+      ],
+      "facts_in_summary": [
+        "CRIME",
+        "EVENT"
+      ],
+      "selected_sentences": [
+        "View printer friendly version 323 Phil.",
+        "753 THIRD DIVISION [ G.R. No. 112069, February 14, 1996 ] INDUSTRIAL TIMBER CORPORATION - STANPLY OPERATIONS, PETITIONERS, VS. NATIONAL LABOR RELATIONS COMMISSION, JUANITO PABATANG, EDGARDO BANIAS AND ALLAN WACAN, RESPONDENTS.",
+        "The orders of the Labor Arbiter in NLRC-RAB X Case No. 6-0389-87 (as affirmed with modification) found the reinstatement of private respondents impossible due to business cessation.",
+        "The private respondents filed their comment to the petition on January 21, 1994 and the public respondent NLRC, through the Solicitor General, filed its comment on May 22, 1994.",
+        "Petitioner, however, did not absorb private respondents, because they were not included in the list of those who should be given priority in hiring, in accordance with the memorandum of agreement; moreover, respondents had previously executed a quitclaim wherein \" they forever discharge(d) and release(d) ADD Technical and Labor (S)ervices (C)onsultancy and/or Industrial Timber Corporation from any and all causes of action, suits, debts, sums of money, accounts, x x x in law or in equity, especially and more particularly arising out of or in connection with (their) employment with ADD (T)echnical and (L)abor (S)ervices (C)onsultancy/ Industrial Timber Corporation, which has as of April 19, 1986 been terminated.",
+        "\" [3] Thus, private respondents filed two separate cases for\"illegal dismissal, reinstatement with back wages, 13th month pay, moral, actual, exemplary damages\" against petitioner.",
+        "[4] Upon appeal, the NLRC Fifth Division, sitting in Cagayan de Oro City, set aside the decision of the Labor Arbiter and ordered petitioner to absorb private respondents as its employees pursuant to the Memorandum of Agreement.",
+        "The Labor Arbiter then required the parties to submit their position papers on the matter, after which an Order dated May 25, 1992 was issued finding reinstatement impossible and ordering petitioner to pay back wages for a period of three (3) years and separation pay equivalent to one-half month pay for every year of service or one month pay, whichever is higher."
+      ],
+      "source_spans": [
+        [
+          0,
+          39
+        ],
+        [
+          40,
+          266
+        ],
+        [
+          986,
+          1167
+        ],
+        [
+          1531,
+          1708
+        ],
+        [
+          2747,
+          3466
+        ],
+        [
+          3467,
+          3647
+        ],
+        [
+          3986,
+          4214
+        ],
+        [
+          4852,
+          5217
+        ]
+      ],
+      "cleaned_text": "View printer friendly version 323 Phil. 753 THIRD DIVISION [ G.R. No. 112069, February 14, 1996 ] INDUSTRIAL TIMBER CORPORATION - STANPLY OPERATIONS, PETITIONERS, VS. NATIONAL LABOR RELATIONS COMMISSION, JUANITO PABATANG, EDGARDO BANIAS AND ALLAN WACAN, RESPONDENTS. D E C I S I O N PANGANIBAN, J.: In the absence of a finding of illegal dismissal, are employees entitled to both back wages and separation pay when reinstatement is no longer feasible due to the cessation of business operation? This is the central issue in this petition for certiorari under Rule 65 of the Revised Rules of Court asking this Court to set aside and reverse the Decision [1] of the National Labor Relations Commission (NLRC) in NLRC CA No. M-000929-92, promulgated on May 31, 1993, affirming with modifications the Orders [2] of the Labor Arbiter dated May 25, 1992 and June 19, 1992 in NLRC-RAB X Cases Nos. 6-0389-87 and 6-0390-87, and the subsequent Resolution denying the motion for reconsideration. The orders of the Labor Arbiter in NLRC-RAB X Case No. 6-0389-87 (as affirmed with modification) found the reinstatement of private respondents impossible due to business cessation. In lieu thereof, petitioner was required to pay private respondents back wages from April 26, 1986 to April 26, 1989, and separation pay equivalent to one-half month pay for every year of service or one month pay which ever is higher, taking into consideration their entire duration of employment up to the shutdown of petitioner’s operations on August 17, 1990. The private respondents filed their comment to the petition on January 21, 1994 and the public respondent NLRC, through the Solicitor General, filed its comment on May 22, 1994. Noting that the question submitted to the Court is simple and responding to the repeated requests for early resolution filed by private respondents, the Court considered the matter submitted for decision without requiring the parties to submit formal memoranda. Thereafter, the case - by the Court’s resolution on October 25, 1995 - was transferred from the First Division to the Third Division and, after due deliberation, was assigned to the undersigned ponente for the writing of the Court’s decision. The Facts Private respondents were employees of ADD Technical and Labor Services Consultancy, labor contractor of petitioner. On April 16, 1986. private respondents, together with petitioner’s employees at the (petitioner’s) Butuan logs and stanply operations, staged a strike to protest the practice of contracting out the work there. On April 26, 1986, the strike was settled and the parties executed a Memorandum of Agreement providing, inter alia, that the contractual workers were to be absorbed as employees of the petitioner. Petitioner, however, did not absorb private respondents, because they were not included in the list of those who should be given priority in hiring, in accordance with the memorandum of agreement; moreover, respondents had previously executed a quitclaim wherein \" they forever discharge(d) and release(d) ADD Technical and Labor (S)ervices (C)onsultancy and/or Industrial Timber Corporation from any and all causes of action, suits, debts, sums of money, accounts, x x x in law or in equity, especially and more particularly arising out of or in connection with (their) employment with ADD (T)echnical and (L)abor (S)ervices (C)onsultancy/ Industrial Timber Corporation, which has as of April 19, 1986 been terminated. \" [3] Thus, private respondents filed two separate cases for\"illegal dismissal, reinstatement with back wages, 13th month pay, moral, actual, exemplary damages\" against petitioner. In a decision dated September 30, 1987, Labor Arbiter Amado M. Solano dismissed the cases on account of the quitclaims executed by the respondents, and because \"(i)t is vividly shown that as of 19 April 1986 (or prior to the settlement of the strike on April 26, 1986, the services of herein complainants with respondent was terminated.\" [4] Upon appeal, the NLRC Fifth Division, sitting in Cagayan de Oro City, set aside the decision of the Labor Arbiter and ordered petitioner to absorb private respondents as its employees pursuant to the Memorandum of Agreement. [5] A subsequent Motion for Reconsideration filed by petitioner was denied. Petitioner then filed two petitions for certiorari with this Court against private respondents. Both were dismissed for failure of the petitions to show that public respondent NLRC committed grave abuse of discretion. [6] On July 29, 1991, private respondents filed a motion for a writ of execution. Execution of said judgment to reinstate private respondents, however, proved futile since ITC-STANPLY was forced to stop operations as of March 1990, after its wood processing plant permit was not renewed by the Department of Environment and Natural Resources. The Labor Arbiter then required the parties to submit their position papers on the matter, after which an Order dated May 25, 1992 was issued finding reinstatement impossible and ordering petitioner to pay back wages for a period of three (3) years and separation pay equivalent to one-half month pay for every year of service or one month pay, whichever is higher. It also directed the parties to submit their individual computations for the back wages and separation pay. [7] While private respondents complied with this directive, petitioner sought reconsideration of said order, and asked that the three years’ back wages be excluded from the award, allegedly because it went beyond the affirmed decision of the NLRC Fifth Division ordering respondents’ reinstatement. Thereafter, Labor Arbiter Marissa Macaraig-Guillen issued her now assailed Order dated June 19, 1992 affirming the May 25, 1992 Order. An appeal from the June 19, 1992 Order was interposed by petitioner. In its Decision dated May 31, 1993, public respondent NLRC affirmed the decision of Labor Arbiter Macaraig-Guillen with modifications, the dispositive portion [8] of which reads: \"WHEREFORE, the Decision appealed from is hereby Affirmed subject to the modification that the portion thereof which awarded complainants holiday pay, service incentive leave pay and 13th month pay is hereby Deleted for lack of factual and legal basis.\" A motion for reconsideration was later denied. Hence, this petition. The Issue Petitioner claims that respondent NLRC gravely abused its discretion amounting to lack of jurisdiction [when it affirmed the Labor Arbiter’s Order] specifically requiring petitioner to pay both (a) back wages and (b) separation pay to private respondents in lieu of reinstatement, even in the absence of a finding of illegal dismissal. Petitioner contends that the case of St. Louis College of Tuguegarao vs. NLRC, [9] cited by NLRC to support its award of back wages is not applicable to this case inasmuch as the former contemplates an illegal dismissal while the case at bench does not involve a finding of illegal dismissal. The Court’s Ruling On the issue of back wages, we find petitioner’s contention to be supported by law and jurisprudence. Article 283 of the Labor Code, as amended, provides: \" Closure of establishment and reduction of personnel. - x x x. x x x. In case of retrenchment to prevent losses and in cases of closures or cessation of operations of establishment or undertaking not due to serious business losses or financial reverses, the separation pay shall be equivalent to one (1) month pay or at least one-half (1/2) month pay for every year of service, whichever is higher. x x x\" (Italics supplied). The above-cited provision clearly does not mandate the award of back wages, but only separation pay. Moreover, the decisions are one in declaring that back wages may be granted only when there is a finding of illegal dismissal. In Sigma Personnel Services vs. National Labor Relations Commission, [10] this Court explained thus: \" Back wages are granted for earnings a worker has lost due to his illegal dismissal. We have held that an employer is obliged to pay an illegally dismissed employee the whole amount of salaries plus all other benefits and bonuses and general increases to which the latter would have been normally entitled had he not been dismissed. x x x.\" (at p. 188; italics supplied). In the instant case, neither the Labor Arbiter nor NLRC made a finding of illegal dismissal. The Solicitor General admitted as much in his Comment (p. 15) . And it is a well-settled rule that: \"The NLRC’s factual findings, if supported by substantial evidence, are entitled to great respect and even finality, unless petitioner is able to show that it simply and arbitrarily disregarded evidence before it or had misapprehended evidence to such an extent as to compel a contrary conclusion if such evidence had been properly appreciated.\" [11] Thus, inasmuch as no finding of illegal dismissal had been made, and considering that the absence of such finding is supported by the records of the case, we are bound by such conclusion and cannot allow an award of back wages. However, insofar as the award of separation pay is concerned, we find the same to be proper. In Galindez vs. Rural Bank of Llanera, Inc., [12] this Court ruled thus: \"x x x, another reason which militates strongly against Galindez’s reinstatement is the fact that the position of cashier has been abolished as a result of liquidation. In point is the ruling in Pizza Inn vs. NLRC. G.R. No. 74531, June 28, 1988, reading: ‘Reinstatement presupposes that the previous position from which one had been removed still exists or there is an unfilled position more or less of similar nature as the one previously occupied by the employee. Admittedly, no such position is available. Reinstatement therefore becomes a legal impossibility. The law cannot exact compliance with what is impossible.\" This Court continued: \"Reinstatement having been rendered non-available, the modification of the Labor Arbiter’s Decision by the NLRC (Second Division) by the deletion of the same, was thus in order. A circumstance had transpired which rendered execution of the said Decision legally impossible. The separation pay, which was awarded in lieu of reinstatement, was likewise proper, x x x\" Petitioner cited its argument raised in its appeal to the NLRC Fifth Division, to the effect that \"the resolution of the Supreme Court affirming the decision of the NLRC Fifth Division x x x has long become final and executory hence may no longer be modified, amended, and/or set aside.\" [13] Applying the case of Galindez vs. Rural Bank of Llanera, Inc., supra, to the case at bench, it is clear that Labor Arbiter Macaraig-Guillen had no other choice but to order the payment of (back wages and) separation pay, thus in effect superseding the Resolution of the Supreme Court sustaining the initial order of the Labor Arbiter to absorb private respondents, upon finding that reinstatement was no longer possible due to cessation of petitioner’s operations. In view of that circumstance, the proper award for private respondents could be none other than separation pay. Anent the issue of the amount of separation pay to be given private respondents, the same must be computed from the time they commenced employment with petitioner until the time when the latter ceased operations. This is because petitioner had already been ordered to absorb private respondents pursuant to the Memorandum of Agreement executed by them, but it did not comply therewith. It follows that from the time they executed the Memorandum of Agreement up to the time the company ceased operations, private respondents were, in truth and in fact, entitled to the positions they would have occupied by virtue of said Memorandum of Agreement. [14] WHEREFORE, the petition for certiorari is partially GRANTED; the assailed Decision is hereby MODIFIED by deleting the award for back wages; and petitioner is ORDERED to pay private respondents separation pay equivalent to one-half (1/2) month pay for every year of service, or one (1) month pay, whichever is higher, computed from the commencement of their employment with petitioner until petitioner’s cessation of operations on August 17, 1990. No costs. SO ORDERD. Narvasa, C.J. (Chairman), Davide, Jr., Melo, and Francisco, JJ., concur. [1] Rollo, pp. 18-24. [2] Rollo, pp. 3 9-43 and 49-52, respectively. [3] Rollo, p. 30. [4] Rollo. pp. 27-30; at p. 30. [5] Rollo, pp. 31-35. [6] Rollo, p. 36. [7] Rollo, pp. 39-43. [8] Rollo, p. 24. [9] 177 SCRA 151 (August 31, 1989). [10] 224 SCRA 181 (June 30, 1993). [11] Loadstar Shipping Co., Inc. vs. Gallo, 229 SCRA 654, 660 (February 4, 1994). [12] 175 SCRA 132,139 (July 5, 1989). [13] Rollo, p. 6. [14] Grolier International, Inc. vs. Amansec, 177 SCRA 196 (August 31,1989).",
+      "sentence_count_valid": 62,
+      "source_word_count": 2053,
+      "version": "5.2.7"
+    }
+  },
+  {
+    "id": "31685",
+    "source": "SEC_PH",
+    "title": "Blazing Traders and Trader Online",
+    "elapsed_seconds": 0.0055526999999528925,
+    "summary_words": 107,
+    "source_spans_exact": true,
+    "result": {
+      "summary": "The Commission has received information that a Filipino investor accessed and invested money in Blazing Traders and Trader.Online. These websites have links about business/investment opportunities involving forex, binary options and contract for differences (CFDs). Upon review, Blazing Traders is a binary options robot that promises, to make investors’ money grow fast. In view of the foregoing, the public is hereby informed that Blazing Traders and Trader.Online are NOT REGISTERED with the Commission as a corporation or partnership and areNOT AUTHORIZED to solicit investments from the public, not having secured prior registration and/or license to solicit investments as prescribed under Section 8 of the Securities Regulation Code (SRC).",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        0,
+        1,
+        3,
+        11
+      ],
+      "sentences_available": 16,
+      "target": 4,
+      "engine": "hybrid",
+      "removed_noise": [
+        "WEBSITE_OR_ADVISORY_FRAMING_REMOVED",
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "828799aacbff100330ffcdabe4310050b5685b0e018f1dba32dc42aff72206b5",
+      "facts_in_source": [
+        "EVENT",
+        "REGISTRATION"
+      ],
+      "facts_in_summary": [
+        "EVENT",
+        "REGISTRATION"
+      ],
+      "selected_sentences": [
+        "The Commission has received information that a Filipino investor accessed and invested money in Blazing Traders and Trader.Online.",
+        "These websites have links about business/investment opportunities involving forex, binary options and contract for differences (CFDs).",
+        "Upon review, Blazing Traders is a binary options robot that promises, to make investors’ money grow fast.",
+        "In view of the foregoing, the public is hereby informed that Blazing Traders and Trader.Online are NOT REGISTERED with the Commission as a corporation or partnership and areNOT AUTHORIZED to solicit investments from the public, not having secured prior registration and/or license to solicit investments as prescribed under Section 8 of the Securities Regulation Code (SRC)."
+      ],
+      "source_spans": [
+        [
+          0,
+          130
+        ],
+        [
+          131,
+          265
+        ],
+        [
+          463,
+          568
+        ],
+        [
+          1799,
+          2173
+        ]
+      ],
+      "cleaned_text": "The Commission has received information that a Filipino investor accessed and invested money in Blazing Traders and Trader.Online. These websites have links about business/investment opportunities involving forex, binary options and contract for differences (CFDs). Binary options and CFDs are financial products that give an investor exposure to price movements in securities without actually owning the underlying assets such as a currency, commodity or stock. Upon review, Blazing Traders is a binary options robot that promises, to make investors’ money grow fast. In an article published by The Straits Times which can be accessed at https://www.straitstimes.com/business/companies-markets/eu-watchdog-clamps-down-on- binary-options-cfds,the European Securities and Markets Authority (ESMA) said that it was prohibiting the marketing, distribution and sale of binary options to retail investors, while its restrictions on CFDs would affect their marketing, sale and distribution. This is in response to the complexity and lack of transparency of binary options and CFDs that makes them a risky undertaking for investors. In another report from the Australian Broadcasting Corporation which can be accessed at http://www.abc.net.au/news/2018-03-10/binary-option-industry-a-scammer-takes-us- inside-the-job/9526606, featured a former employee of a binary options trading company based in Israel. The said employee was a party to defrauding people of their hard-earned money. The employee also claimed to have targeted people from Australia as well as other nations such as New Zealand, Singapore, Malaysia, America, and Canada. Hiding under a fake name, he was able to convince them to invest. Because of these instances, one should not take investing in forex, binary options and CFD’s lightly. In view of the foregoing, the public is hereby informed that Blazing Traders and Trader.Online are NOT REGISTERED with the Commission as a corporation or partnership and areNOT AUTHORIZED to solicit investments from the public, not having secured prior registration and/or license to solicit investments as prescribed under Section 8 of the Securities Regulation Code (SRC). Those who act as salesmen, brokers, dealers or agents of these unregistered investment entities in selling or convincing people to invest in the these schemes being offered by them including solicitations or recruitment through the internet may likewise be prosecuted and held criminally liable under Section 28 of the Securities Regulation Code and penalized with maximum fine of Five Million Pesos (P5,000,000.00) or imprisonment of Twenty One (21) years or both pursuant to Section 73 of the SRC. Accordingly, those who invite or recruit other people to join or invest in this venture or offer investment contracts or securities to the public may be held criminally liable or accordingly sanctioned or penalized in accordance with the Supreme Court decision in the case of SEC vs. Oudine Santos (G.R. No. 195542, March 19, 2014). Should you have any information regarding the operation of the subject entities and other similar schemes, please coordinate with the Enforcement and Investor Protection Department at telephone numbers 818-6047 or email us at epd@sec.gov.ph. For the guidance of the public.",
+      "sentence_count_valid": 12,
+      "source_word_count": 477,
+      "version": "5.2.7"
+    }
+  },
+  {
+    "id": "300058",
+    "source": "PANAY_NEWS",
+    "title": "Water spat alarms Iloilo governor",
+    "elapsed_seconds": 0.002752899999904912,
+    "summary_words": 67,
+    "source_spans_exact": true,
+    "result": {
+      "summary": "ILOILO – Gov. Arthur Defensor Sr. vowed to help settle the ongoing rift between the Metro Iloilo Water District (MIWD) and bulk water supplier Flo Water Resources Iloilo, Inc. The governor was reacting to reports that Flo Water will stop supplying water to MIWD on May 12 for not paying for the water delivered. According to Iloilo City councilor Plaridel Nava, MIWD owes Flo Water P111 million.",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        1,
+        2,
+        6
+      ],
+      "sentences_available": 14,
+      "target": 3,
+      "engine": "hybrid",
+      "removed_noise": [
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "f7661a1d7bcdf19278d1989c4ff10342f34dc4f372e755741ffc619868f67369",
+      "facts_in_source": [],
+      "facts_in_summary": [],
+      "selected_sentences": [
+        "ILOILO – Gov. Arthur Defensor Sr. vowed to help settle the ongoing rift between the Metro Iloilo Water District (MIWD) and bulk water supplier Flo Water Resources Iloilo, Inc.",
+        "The governor was reacting to reports that Flo Water will stop supplying water to MIWD on May 12 for not paying for the water delivered.",
+        "According to Iloilo City councilor Plaridel Nava, MIWD owes Flo Water P111 million."
+      ],
+      "source_spans": [
+        [
+          22,
+          197
+        ],
+        [
+          199,
+          334
+        ],
+        [
+          668,
+          751
+        ]
+      ],
+      "cleaned_text": "BY GLENDA SOLOGASTOA\n\nILOILO – Gov. Arthur Defensor Sr. vowed to help settle the ongoing rift between the Metro Iloilo Water District (MIWD) and bulk water supplier Flo Water Resources Iloilo, Inc.\n\nThe governor was reacting to reports that Flo Water will stop supplying water to MIWD on May 12 for not paying for the water delivered.\n\nDefensor said he will seek contract terms and conditions mutually acceptable to both parties.\n\nHe also said he will seek a meeting with Iloilo City’s Mayor Jed Patrick Mabilog and Ilonggo Senate President Franklin Drilon.\n\n“The welfare of the people should prevail over and above the interests of businessmen,” the governor added.\n\nAccording to Iloilo City councilor Plaridel Nava, MIWD owes Flo Water P111 million.\n\n“He told me they had sent a demand letter addressed to MIWD, giving them 15 days to settle their accounts. By May 12, should MIWD fail to pay Flo Water, the latter would cut its water supply,” said Nava.\n\nMIWD is said to have incurred a P24-million debt from another water supplier, Iloilo Primewater Ventures, Inc.\n\nCity residents and the business sector are anxious. MIWD only serves 20 percent of Iloilo City’s total population.\n\nAside from Iloilo City, MIWD’s franchise area also covers the Iloilo municipalities of Leganes, Oton, Cabatuan, Maasin, Pavia, Sta. Barbara and San Miguel./PN",
+      "sentence_count_valid": 12,
+      "source_word_count": 219,
+      "version": "5.2.7"
+    }
+  },
+  {
+    "id": "300723",
+    "source": "DTI_PH",
+    "title": "DTI removes ₱53M in unsafe appliances, ceramic wares to safeguard consumers",
+    "elapsed_seconds": 0.003436299999975745,
+    "summary_words": 88,
+    "source_spans_exact": true,
+    "result": {
+      "summary": "The Department of Trade and Industry (DTI) strengthened product standards and market safety by clearing ₱53 million worth of uncertified appliances and ceramic sanitary wares identified through online test buys, following President Ferdinand R. Marcos Jr.’s directive to keep only compliant goods available to consumers. In Plaridel, Bulacan, the team also seized 46,342 pieces of substandard ceramic sanitary wares valued at ₱33.3 million. Under the Department Administrative Order (DAO) No. 2:2007, companies selling products covered by mandatory certification must secure approval before these items are offered to consumers.",
+      "status": "AUTO_CANDIDATE",
+      "flags": [],
+      "selected_indices": [
+        0,
+        6,
+        11
+      ],
+      "sentences_available": 15,
+      "target": 3,
+      "engine": "hybrid",
+      "removed_noise": [
+        "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+      ],
+      "source_sha256": "61e7a5ff36aa8f365e87aeaf648368b7241dba22a25c8818cff2f9be85dafd23",
+      "facts_in_source": [
+        "EVENT",
+        "IMPORTANT"
+      ],
+      "facts_in_summary": [
+        "EVENT",
+        "IMPORTANT"
+      ],
+      "selected_sentences": [
+        "The Department of Trade and Industry (DTI) strengthened product standards and market safety by clearing ₱53 million worth of uncertified appliances and ceramic sanitary wares identified through online test buys, following President Ferdinand R. Marcos Jr.’s directive to keep only compliant goods available to consumers.",
+        "In Plaridel, Bulacan, the team also seized 46,342 pieces of substandard ceramic sanitary wares valued at ₱33.3 million.",
+        "Under the Department Administrative Order (DAO) No. 2:2007, companies selling products covered by mandatory certification must secure approval before these items are offered to consumers."
+      ],
+      "source_spans": [
+        [
+          0,
+          320
+        ],
+        [
+          1049,
+          1168
+        ],
+        [
+          1595,
+          1782
+        ]
+      ],
+      "cleaned_text": "The Department of Trade and Industry (DTI) strengthened product standards and market safety by clearing ₱53 million worth of uncertified appliances and ceramic sanitary wares identified through online test buys, following President Ferdinand R. Marcos Jr.’s directive to keep only compliant goods available to consumers.\n\nAs part of its Consumer Act mandate, the DTI-Fair Trade Enforcement Bureau and its E-Kalasag units found some items with fake or misleading Philippine Standard (PS) marks and Import Commodity Clearance (ICC) stickers.\n\nSeveral QR codes, on the other hand, failed verification—either missing from the system, linked to the wrong product models, or outside their certified scope. Other products lacked required manufacturer labels, specifically the manufacturer’s name and address.\n\nThrough the enforcement sweep, DTI cleared 4,745 non-compliant appliances valued at almost ₱20 million from stores in Bulacan and Meycauayan City. These included refrigerators, washing machines, electric fans, ovens, rice cookers, and blenders.\n\nIn Plaridel, Bulacan, the team also seized 46,342 pieces of substandard ceramic sanitary wares valued at ₱33.3 million.\n\nTrade and Industry Secretary Cristina A. Roque said the presence of uncertified goods in the market threatens household safety.\n\n“The DTI supports enterprise growth, but never at the expense of safety. Clearing out uncertified products helps prevent fires, electrical incidents, and other home accidents. Filipino households deserve dependable appliances and sanitary wares that comply with national standards,” Roque said.\n\nUnder the Department Administrative Order (DAO) No. 2:2007, companies selling products covered by mandatory certification must secure approval before these items are offered to consumers. Failure to comply may lead to penalties and legal action depending on the gravity of the offense. END\n\nDate of Release: 4 December 2025",
+      "sentence_count_valid": 14,
+      "source_word_count": 273,
+      "version": "5.2.7"
+    }
+  }
+]

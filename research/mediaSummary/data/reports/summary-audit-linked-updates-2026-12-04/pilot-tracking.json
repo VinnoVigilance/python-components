@@ -1,0 +1,91 @@
+{
+  "not_new_blind_review": true,
+  "known_data_not_population_accuracy": true,
+  "counts": {
+    "borderline": 5,
+    "needs_correction": 7,
+    "acceptable": 4
+  },
+  "articles": [
+    {
+      "id": "309176",
+      "decision": "borderline",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "300023",
+      "decision": "borderline",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "33",
+      "decision": "needs_correction",
+      "origin": "V5.2.7_contextual_followup"
+    },
+    {
+      "id": "633",
+      "decision": "acceptable",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "222484",
+      "decision": "needs_correction",
+      "origin": "contextual_followup"
+    },
+    {
+      "id": "179124",
+      "decision": "acceptable",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "211420",
+      "decision": "needs_correction",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "211419",
+      "decision": "borderline",
+      "origin": "contextual_followup"
+    },
+    {
+      "id": "300653",
+      "decision": "borderline",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "211431",
+      "decision": "needs_correction",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "309191",
+      "decision": "needs_correction",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "300829",
+      "decision": "acceptable",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "222430",
+      "decision": "needs_correction",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "237353",
+      "decision": "acceptable",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "300159",
+      "decision": "borderline",
+      "origin": "unchanged_candidate_prior_blind_review"
+    },
+    {
+      "id": "32",
+      "decision": "needs_correction",
+      "origin": "unchanged_candidate_prior_blind_review"
+    }
+  ]
+}

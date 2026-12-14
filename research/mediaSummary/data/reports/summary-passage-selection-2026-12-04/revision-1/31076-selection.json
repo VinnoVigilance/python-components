@@ -1,0 +1,42 @@
+{
+  "id": "31076",
+  "wall_seconds": 49.614474300062284,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 2.8455162048339844,
+    "commit_available_gib": 17.984203338623047
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 1736,
+  "eval_count": 19,
+  "valid_schema_and_ids": true,
+  "selected_fields": {
+    "selected_ids": [
+      0,
+      4,
+      6,
+      8,
+      15,
+      16
+    ]
+  },
+  "selected_ids": [
+    0,
+    4,
+    6,
+    8,
+    15,
+    16
+  ],
+  "within_eight_id_budget": true,
+  "selected_words": 296,
+  "source_passages": [
+    "ENFORCEMENT AND INVESTOR PROTECTION DEPARTMENT SEC ADVISORY This is to inform the public that “MOCA FARM/MOCA FARM DAIRY INC.” is NOT AUTHORIZED TO SOLICIT INVESTMENTS FROM THE PUBLIC.",
+    "Interested investors will be asked to register through the link: https://mocafarm.shop/register/?m=604 after which they may then begin to choose from any of the following (7) products as shown below: The investor can earn Php100.00 after five (5) days or up to Php51,600.00 after One Hundred Twenty Days (120).",
+    "In this regard, the public is made aware that an “investment contract” which is a kind of security, exists when there is an investment or placement of money in a common enterprise with a reasonable expectation of profits to be derived from the efforts of others which is prominent in the scheme of MOCA FARM/MOCA FARM DAIRY INC. As such, the Securities Regulation Code (SRC) requires that said offer and/or sale of securities must be duly registered with the Commission and that the concerned entity and/or its agents should have the appropriate registration and/or license to sell such securities to the public.",
+    "The transactions entered by MOCA FARM/MOCA FARM DAIRY INC. through their online trading platform are considered “investment contracts” and must be registered with the Commission.",
+    "Furthermore, MOCA FARM/MOCA FARM DAIRY INC. is NOT AUTHORIZED to solicit investments from the public since it has not secured prior registration and/or license from the Commission as prescribed under Sections 8 and 28 of the SRC.",
+    "Hence, the public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by any individual or group of persons allegedly for or on behalf of MOCA FARM/MOCA FARM DAIRY INC. and to exercise caution in dealing with any individuals or group of persons soliciting investments for and on behalf of it."
+  ],
+  "extract": "ENFORCEMENT AND INVESTOR PROTECTION DEPARTMENT SEC ADVISORY This is to inform the public that “MOCA FARM/MOCA FARM DAIRY INC.” is NOT AUTHORIZED TO SOLICIT INVESTMENTS FROM THE PUBLIC. Interested investors will be asked to register through the link: https://mocafarm.shop/register/?m=604 after which they may then begin to choose from any of the following (7) products as shown below: The investor can earn Php100.00 after five (5) days or up to Php51,600.00 after One Hundred Twenty Days (120). In this regard, the public is made aware that an “investment contract” which is a kind of security, exists when there is an investment or placement of money in a common enterprise with a reasonable expectation of profits to be derived from the efforts of others which is prominent in the scheme of MOCA FARM/MOCA FARM DAIRY INC. As such, the Securities Regulation Code (SRC) requires that said offer and/or sale of securities must be duly registered with the Commission and that the concerned entity and/or its agents should have the appropriate registration and/or license to sell such securities to the public. The transactions entered by MOCA FARM/MOCA FARM DAIRY INC. through their online trading platform are considered “investment contracts” and must be registered with the Commission. Furthermore, MOCA FARM/MOCA FARM DAIRY INC. is NOT AUTHORIZED to solicit investments from the public since it has not secured prior registration and/or license from the Commission as prescribed under Sections 8 and 28 of the SRC. Hence, the public is advised NOT TO INVEST or STOP INVESTING in any investment scheme being offered by any individual or group of persons allegedly for or on behalf of MOCA FARM/MOCA FARM DAIRY INC. and to exercise caution in dealing with any individuals or group of persons soliciting investments for and on behalf of it."
+}

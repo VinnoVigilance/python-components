@@ -1,0 +1,84 @@
+{
+  "artifacts": [
+    {
+      "path": "articles.jsonl",
+      "bytes": 785457,
+      "sha256": "16878f82485318816eb099b8c1874ea98f47132a7b80b9e02fba44870a2393f1"
+    },
+    {
+      "path": "artifact-audits.json",
+      "bytes": 45919,
+      "sha256": "865f79176d3b231cfa06bc9778b993fb52ae4b41001365b1edfdf07ef9a8ac2a"
+    },
+    {
+      "path": "changes.json",
+      "bytes": 393631,
+      "sha256": "14bb1966d895aa13a531bbb2cc69c5735dec820fdb02c54689d399b9c588d6b8"
+    },
+    {
+      "path": "completion-checks.json",
+      "bytes": 805,
+      "sha256": "0c154730118dc2d521d4fc545b64daf34c889c98131a9f669316b34eb90ed198"
+    },
+    {
+      "path": "frozen-v525.py",
+      "bytes": 41815,
+      "sha256": "aa8f7338f8156d0a272c8392dfe706748793dbfedc04df739d6a945880bb08ac"
+    },
+    {
+      "path": "frozen-v526.py",
+      "bytes": 43810,
+      "sha256": "8b04abe3b7c71bbc8998058783f2238034e2d0732f06319c108fa0614d58b27c"
+    },
+    {
+      "path": "gpt-followup-review.json",
+      "bytes": 8349,
+      "sha256": "1870c201ffc73049dd3f3dda88d417cb8e488fb8b22e520266a28cfa627ef6c1"
+    },
+    {
+      "path": "outputs.json",
+      "bytes": 3456649,
+      "sha256": "a1d382fff2c5104c46434fa19d0ce81c253ba651e7c00db0379e349ff2e94d6b"
+    },
+    {
+      "path": "pilot-tracking.json",
+      "bytes": 2254,
+      "sha256": "1d3d4d0c9ecafbc5cd50345bd0cd7039e48840520aaba8563a5b4e5b685d66bd"
+    },
+    {
+      "path": "plan.json",
+      "bytes": 2013,
+      "sha256": "94cd0fcf817cb0ed8788470f18d95097b9743784c7533a59fa54e3599464151a"
+    },
+    {
+      "path": "review-updates.json",
+      "bytes": 10077,
+      "sha256": "8f0d6110e45c7a0b30b72237179edd04a47c37c3b9277d9843a36abfffd1901f"
+    },
+    {
+      "path": "review.html",
+      "bytes": 203283,
+      "sha256": "f61fb0cbfd08e3e38938631a9d7e9b3e8e04841d5829cddd549b0228d34c61cc"
+    },
+    {
+      "path": "run-summary.json",
+      "bytes": 725,
+      "sha256": "4b78961b09b4288ad7983e96c913c6bbafd342f1ad0398644bc3b445c764a87c"
+    },
+    {
+      "path": "worker-outputs.json",
+      "bytes": 118117,
+      "sha256": "796ed89bb9a0415647ae386c7398da83e559eda64197c83d16b8e2ea053fa94c"
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/media-summary-bounded-context-2026-12-04.md",
+      "sha256": "f48be40296162b8a028746bf659e6c85ef3aa02c67108c069f0597894792479c"
+    },
+    {
+      "path": "docs/media-summarizer-quality.md",
+      "sha256": "5ca5670e51a34d0543a5e5cc45bfbca4483cdf4326e5e1bd87087cf3ad9514b7"
+    }
+  ]
+}

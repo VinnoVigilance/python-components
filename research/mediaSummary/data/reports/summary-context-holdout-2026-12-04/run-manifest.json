@@ -1,0 +1,17 @@
+{
+  "python": "3.11.9",
+  "module_versions": [
+    "5.2.1",
+    "5.2.2"
+  ],
+  "source_expectations_sha256": "19a5331a647405f186ea977cda1e87e981afc9e49ac2bf5795cf532475ab5ea3",
+  "settings": {
+    "engine": "hybrid",
+    "sentences": 0,
+    "max_input_chars": 140000
+  },
+  "timing_seconds": {
+    "5.2.1": 0.095179200056009,
+    "5.2.2": 0.09233970008790493
+  }
+}

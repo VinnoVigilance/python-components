@@ -1,0 +1,45 @@
+{
+  "id": "179116",
+  "wall_seconds": 22.774940899922512,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 1.7683563232421875,
+    "commit_available_gib": 17.387577056884766
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 845,
+  "eval_count": 20,
+  "valid_schema_and_ids": true,
+  "selected_fields": {
+    "selected_ids": [
+      0,
+      1,
+      3,
+      4,
+      7,
+      9,
+      13
+    ]
+  },
+  "selected_ids": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    9,
+    13
+  ],
+  "within_eight_id_budget": true,
+  "selected_words": 180,
+  "source_passages": [
+    "Transportation Secretary Vince Dizon on Wednesday ordered the Maritime Industry Authority (MARINA) and the Land Transportation Office (LTO) to help in addressing the congestion issues hounding at the Port of Manila.",
+    "“‘Yung port congestion natin ngayon sa Port of Manila dahil na rin sa global trade problems natin—madaming mga truck na nakabalagbag… by the way hindi lang 'yan maritime kundi LTO issue din 'yan,” Dizon said at a press conference.",
+    "“Maraming mga nagrereklamo sa ating mga truckers.",
+    "Kailangan pagtulungan 'yan both ni Usec. Markus at ni Asec. Noreen,” the Transportation chief said, referring to newly-installed MARINA administrator Markus Lacanilao and LTO chief Noreen San Luis.",
+    "Last month, a “ port holiday ” was conducted against long queues and logistics issues at the Manila port, with consumer groups raising alarm over its consequences which could end up hurt consumers more.",
+    "“Port congestion goes beyond space and capacity within the ports.",
+    "Latest data from the BOC showed that overall yard utilization at Manila’s South Harbor stood at 74%, as of November 25, while the utilization rate for refrigerated container yards reached 81%."
+  ],
+  "extract": "Transportation Secretary Vince Dizon on Wednesday ordered the Maritime Industry Authority (MARINA) and the Land Transportation Office (LTO) to help in addressing the congestion issues hounding at the Port of Manila. “‘Yung port congestion natin ngayon sa Port of Manila dahil na rin sa global trade problems natin—madaming mga truck na nakabalagbag… by the way hindi lang 'yan maritime kundi LTO issue din 'yan,” Dizon said at a press conference. “Maraming mga nagrereklamo sa ating mga truckers. Kailangan pagtulungan 'yan both ni Usec. Markus at ni Asec. Noreen,” the Transportation chief said, referring to newly-installed MARINA administrator Markus Lacanilao and LTO chief Noreen San Luis. Last month, a “ port holiday ” was conducted against long queues and logistics issues at the Manila port, with consumer groups raising alarm over its consequences which could end up hurt consumers more. “Port congestion goes beyond space and capacity within the ports. Latest data from the BOC showed that overall yard utilization at Manila’s South Harbor stood at 74%, as of November 25, while the utilization rate for refrigerated container yards reached 81%."
+}

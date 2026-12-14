@@ -1,0 +1,13 @@
+{
+  "user_csv_preserved": true,
+  "original_copy_exact": true,
+  "frozen_inputs_modules_sql": true,
+  "baseline_matches_frozen_plan": true,
+  "candidate_and_current_match_frozen_plan": true,
+  "expectations_unchanged": true,
+  "excel_preserved": true,
+  "20_output_audits": true,
+  "manual_candidates_nonempty": true,
+  "only_valmonte_changes": true,
+  "html_10_sources_20_candidates": true
+}

@@ -1,0 +1,8738 @@
+[
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "540",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "32493",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "28651",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "30876",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "31076",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "31684",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "202803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "309232",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "309233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "309235",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300187",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300196",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300215",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "321",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "639",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300740",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300744",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300797",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "179116",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "179125",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "179200",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "301601",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "302314",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "305139",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "32705",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "32723",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300090",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300126",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300133",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "212428",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "219022",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "220513",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "251386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "263803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "278852",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "3",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "41",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "50",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "13748",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "29498",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "193360",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "207077",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "51409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "58731",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "67641",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "224565",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "228987",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "235325",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "1192",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "1100",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "1278",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "1279",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "9720",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "19048",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "9619",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "live-gma-1011699",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "179191",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "309185",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300059",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "222492",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "616",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "211386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300717",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "1201",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "9613",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "9661",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "18963",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "1233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "1071",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "19056",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "211416",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "211433",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "211409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "222457",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "178245",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "31649",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "179189",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300122",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300006",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "211420",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "211431",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "633",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "222430",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300653",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "33",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300829",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "300023",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "179124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 0,
+    "id": "237353",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "540",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "32493",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "28651",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "30876",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "31076",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "31684",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "202803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "309232",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "309233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "309235",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300187",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300196",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300215",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "321",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "639",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300740",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300744",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300797",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "179116",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "179125",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "179200",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "301601",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "302314",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "305139",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "32705",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "32723",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300090",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300126",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300133",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "212428",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "219022",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "220513",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "251386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "263803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "278852",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "3",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "41",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "50",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "13748",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "29498",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "193360",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "207077",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "51409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "58731",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "67641",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "224565",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "228987",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "235325",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "1192",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "1100",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "1278",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "1279",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "9720",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "19048",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "9619",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "live-gma-1011699",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "179191",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "309185",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300059",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "222492",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "616",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "211386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300717",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "1201",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "9613",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "9661",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "18963",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "1233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "1071",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "19056",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "211416",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "211433",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "211409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "222457",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "178245",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "31649",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "179189",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300122",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300006",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "211420",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "211431",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "633",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "222430",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300653",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "33",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300829",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "300023",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "179124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "sentences": 3,
+    "id": "237353",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "540",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "32493",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "28651",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "30876",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "31076",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "31684",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "202803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "309232",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "309233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "309235",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300187",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300196",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300215",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "321",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "639",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300740",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300744",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300797",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "179116",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "179125",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "179200",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "301601",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "302314",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "305139",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "32705",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "32723",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300090",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300126",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300133",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "212428",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "219022",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "220513",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "251386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "263803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "278852",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "3",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "41",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "50",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "13748",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "29498",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "193360",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "207077",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "51409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "58731",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "67641",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "224565",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "228987",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "235325",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "1192",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "1100",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "1278",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "1279",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "9720",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "19048",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "9619",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "live-gma-1011699",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "179191",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "309185",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300059",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "222492",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "616",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "211386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300717",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "1201",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "9613",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "9661",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "18963",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "1233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "1071",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "19056",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "211416",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "211433",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "211409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "222457",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "178245",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "31649",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "179189",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300122",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300006",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "211420",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "211431",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "633",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "222430",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300653",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "33",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300829",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "300023",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "179124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 0,
+    "id": "237353",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "540",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "32493",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "28651",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "30876",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "31076",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "31684",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "202803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "309232",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "309233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "309235",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300187",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300196",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300215",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "321",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "639",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300740",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300744",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300797",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "179116",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "179125",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "179200",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "301601",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "302314",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "305139",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "32705",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "32723",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300090",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300126",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300133",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "212428",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "219022",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "220513",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "251386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "263803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "278852",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "3",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "41",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "50",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "13748",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "29498",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "193360",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "207077",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "51409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "58731",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "67641",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "224565",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "228987",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "235325",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "1192",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "1100",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "1278",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "1279",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "9720",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "19048",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "9619",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "live-gma-1011699",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "179191",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "309185",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300059",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "222492",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "616",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "211386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300717",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "1201",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "9613",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "9661",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "18963",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "1233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "1071",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "19056",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "211416",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "211433",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "211409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "222457",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "178245",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "31649",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "179189",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300122",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300006",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "211420",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "211431",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "633",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "222430",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300653",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "33",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300829",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "300023",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "179124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-a",
+    "sentences": 3,
+    "id": "237353",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "540",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "32493",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "28651",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "30876",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "31076",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "31684",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "202803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "309232",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "309233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "309235",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300187",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300196",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300215",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "321",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "639",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300740",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300744",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300797",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "179116",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "179125",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "179200",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "301601",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "302314",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "305139",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "32705",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "32723",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300090",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300126",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300133",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "212428",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "219022",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "220513",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "251386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "263803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "278852",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "3",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "41",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "50",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "13748",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "29498",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "193360",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "207077",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "51409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "58731",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "67641",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "224565",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "228987",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "235325",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "1192",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "1100",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "1278",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "1279",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "9720",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "19048",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "9619",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "live-gma-1011699",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "179191",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "309185",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300059",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "222492",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "616",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "211386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300717",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "1201",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "9613",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "9661",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "18963",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "1233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "1071",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "19056",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "211416",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "211433",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "211409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "222457",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "178245",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "31649",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "179189",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300122",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300006",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "211420",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "211431",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "633",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "222430",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300653",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "33",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300829",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "300023",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "179124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 0,
+    "id": "237353",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "540",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "32493",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "28651",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "30876",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "31076",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "31684",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "202803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "309232",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "309233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "309235",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300187",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300196",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300215",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "321",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "639",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300740",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300744",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300797",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "179116",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "179125",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "179200",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "301601",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "302314",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "305139",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "32705",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "32723",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300090",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300126",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300133",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "212428",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "219022",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "220513",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "251386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "263803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "278852",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "3",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "41",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "50",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "13748",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "29498",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "193360",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "207077",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "51409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "58731",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "67641",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "224565",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "228987",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "235325",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "1192",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "1100",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "1278",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "1279",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "9720",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "19048",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "9619",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "live-gma-1011699",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "179191",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "309185",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300059",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "222492",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "616",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "211386",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300717",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "1201",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "9613",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "9661",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "18963",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "1233",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "1071",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "19056",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "211416",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "211433",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "211409",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "222457",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300803",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "178245",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "31649",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "179189",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300122",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300006",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "211420",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "211431",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "633",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "222430",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300653",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "33",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300829",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "300023",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "179124",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  },
+  {
+    "variant": "trial-b",
+    "sentences": 3,
+    "id": "237353",
+    "checks": {
+      "body_hash": true,
+      "exact_spans": true,
+      "ordered_unique": true,
+      "joined_text": true,
+      "absolute_cap": true,
+      "fixed_cap": true,
+      "adaptive_cap": true,
+      "nonempty_candidate": true
+    },
+    "passed": true
+  }
+]

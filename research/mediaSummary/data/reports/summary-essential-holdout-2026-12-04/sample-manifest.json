@@ -1,0 +1,73 @@
+{
+  "frozen_at_utc": "2026-12-04T13:57:59.994543+00:00",
+  "csv_sha256": "a426f2f699615b283f6bf3f6c39bfa6d0cc36ff83542609a2a5f28ca637c97b4",
+  "articles_sha256": "114c8c9753b6252b5a60cb41511effa12fdd9d09f4ec9ae0a7522d2f37d066c9",
+  "checks": [
+    {
+      "id": "1201",
+      "seed_matches": true,
+      "body_md5_matches": true,
+      "word_count_matches": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true
+    },
+    {
+      "id": "9613",
+      "seed_matches": true,
+      "body_md5_matches": true,
+      "word_count_matches": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true
+    },
+    {
+      "id": "9661",
+      "seed_matches": true,
+      "body_md5_matches": true,
+      "word_count_matches": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true
+    },
+    {
+      "id": "18963",
+      "seed_matches": true,
+      "body_md5_matches": true,
+      "word_count_matches": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true
+    },
+    {
+      "id": "1233",
+      "seed_matches": true,
+      "body_md5_matches": true,
+      "word_count_matches": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true
+    },
+    {
+      "id": "1071",
+      "seed_matches": true,
+      "body_md5_matches": true,
+      "word_count_matches": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true
+    },
+    {
+      "id": "19056",
+      "seed_matches": true,
+      "body_md5_matches": true,
+      "word_count_matches": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true
+    }
+  ],
+  "unique_ids": true,
+  "unique_exact_bodies": true,
+  "limitations": "Project-configured database has 12 lookup sources. Seven general rows, zero eligible additional challenge rows. Not independently confirmed as user server. No source replenishment/cherry-picking."
+}

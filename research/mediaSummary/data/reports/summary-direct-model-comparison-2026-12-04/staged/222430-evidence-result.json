@@ -1,0 +1,66 @@
+{
+  "id": "222430",
+  "stage": "evidence",
+  "seconds": 162.47146929998416,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 3.344684600830078,
+    "commit_available_gib": 17.147262573242188
+  },
+  "done_reason": "stop",
+  "prompt_tokens": 1441,
+  "output_tokens": 823,
+  "quote_schema_checks": [
+    {
+      "index": 0,
+      "exact_quote": false,
+      "complete_schema": false
+    },
+    {
+      "index": 1,
+      "exact_quote": false,
+      "complete_schema": false
+    },
+    {
+      "index": 2,
+      "exact_quote": false,
+      "complete_schema": false
+    },
+    {
+      "index": 3,
+      "exact_quote": false,
+      "complete_schema": false
+    },
+    {
+      "index": 4,
+      "exact_quote": false,
+      "complete_schema": false
+    },
+    {
+      "index": 5,
+      "exact_quote": false,
+      "complete_schema": false
+    },
+    {
+      "index": 6,
+      "exact_quote": false,
+      "complete_schema": false
+    },
+    {
+      "index": 7,
+      "exact_quote": false,
+      "complete_schema": false
+    },
+    {
+      "index": 8,
+      "exact_quote": false,
+      "complete_schema": false
+    },
+    {
+      "index": 9,
+      "exact_quote": false,
+      "complete_schema": false
+    }
+  ],
+  "technical_pass": false
+}

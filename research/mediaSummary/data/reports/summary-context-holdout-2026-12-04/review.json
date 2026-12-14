@@ -1,0 +1,149 @@
+{
+  "reviewer": "Assistant semantic review of supplied source bodies; not independent human review",
+  "criterion": "Accept a limited overview when it preserves the principal event, identities, allegation/finding distinction and material outcome or warning scope. Do not require every figure or secondary detail. Require editorial review for confusing quotation or attribution.",
+  "decision": "Retain V5.2.2 as a limited context improvement; this sample does not support dependable automatic factual acceptance. No tuning during this evaluation.",
+  "limitations": [
+    "Eight new exact-title/body articles, not a population accuracy estimate.",
+    "All eight publishers were previously represented; expanded lookup selection did not produce new publishers in this export.",
+    "No complete server candidate pool supplied; seed and row consistency checked, global selection not independently reproduced.",
+    "Exact hashes cannot rule out semantic duplicates. Sources evaluated as supplied, not independently fetched.",
+    "Quotation flags and AUTO_CANDIDATE are mechanical routing signals, not factual approval."
+  ],
+  "articles": [
+    {
+      "id": "179191",
+      "source": "GMA_NEWS",
+      "title": "BFAR: 'Red tide' warning on shellfish up in 4 areas",
+      "judgment_before": "needs review",
+      "judgment_after": "needs review",
+      "finding": "Both extracts omit all four affected locations and the conditions attached to the safe-food exception. The generic warning survives, but the actionable scope does not. This is a material coverage failure, not a quotation repair problem.",
+      "status_before": "AUTO_CANDIDATE",
+      "status_after": "AUTO_CANDIDATE",
+      "flags_before": [],
+      "flags_after": [],
+      "text_changed": false,
+      "added_indices": [],
+      "removed_indices": []
+    },
+    {
+      "id": "309185",
+      "source": "INTERAKSYON",
+      "title": "From behind bars, De Lima keeps reaping international recognition",
+      "judgment_before": "needs review",
+      "judgment_after": "needs review",
+      "finding": "Recognition and detention on charges survive. A tweet footer is joined to subsequent narrative, confusing attribution. V5.2.2 adds a quotation-context review flag without changing the text; this does not establish that the flag specifically detects tweet contamination.",
+      "status_before": "AUTO_CANDIDATE",
+      "status_after": "MANUAL_REVIEW",
+      "flags_before": [],
+      "flags_after": [
+        "QUOTATION_CONTEXT_NOT_SELECTED"
+      ],
+      "text_changed": false,
+      "added_indices": [],
+      "removed_indices": []
+    },
+    {
+      "id": "300059",
+      "source": "PANAY_NEWS",
+      "title": "AFP, PNP deploy maximum force",
+      "judgment_before": "needs review",
+      "judgment_after": "usable limited overview",
+      "finding": "V5.2.2 adds the second sentence of the Army statement, closing its quotation. The deployment and expected rally are preserved without inventing violence or actual turnout. Missing protest detail is acceptable for a limited main-event overview.",
+      "status_before": "MANUAL_REVIEW",
+      "status_after": "AUTO_CANDIDATE",
+      "flags_before": [
+        "UNBALANCED_QUOTE_EXCERPT"
+      ],
+      "flags_after": [],
+      "text_changed": true,
+      "added_indices": [
+        17
+      ],
+      "removed_indices": []
+    },
+    {
+      "id": "222492",
+      "source": "ONENEWS_PH",
+      "title": "To Engage Or Not To Engage",
+      "judgment_before": "needs review",
+      "judgment_after": "needs review",
+      "finding": "Both omit the concluding position favoring continued UNHRC engagement. After describing ICC withdrawal, the phrase same reaction about UNHRC is ambiguous without the contemplated-withdrawal context. Both also select a drug-testing caption. The text does not explicitly assert completed UNHRC withdrawal, but loses a material distinction.",
+      "status_before": "AUTO_CANDIDATE",
+      "status_after": "AUTO_CANDIDATE",
+      "flags_before": [],
+      "flags_after": [],
+      "text_changed": false,
+      "added_indices": [],
+      "removed_indices": []
+    },
+    {
+      "id": "616",
+      "source": "DOJ_PH",
+      "title": "DOJ Task Force secures conviction of an NPA member for rebellion",
+      "judgment_before": "usable",
+      "judgment_after": "usable",
+      "finding": "Both retain the named convicted person, rebellion offense, court, 10-year minimum and 17-year-four-month maximum sentence, and prosecution attribution for alleged attacks. Detailed legal definitions and defense history are acceptable omissions for this overview.",
+      "status_before": "AUTO_CANDIDATE",
+      "status_after": "AUTO_CANDIDATE",
+      "flags_before": [],
+      "flags_after": [],
+      "text_changed": false,
+      "added_indices": [],
+      "removed_indices": []
+    },
+    {
+      "id": "211386",
+      "source": "SUPREME_COURT_PH",
+      "title": "FIRST PHILIPPINE HOLDINGS CORPORATION VS. HON. SANDIGAN BAYAN, REPUBLIC OF THE PHILIPPINES, BENJAMIN (KOKOY) ROMUALDEZ, JULIETTE GOMEZ ROMUALDEZ, TRANS MIDDLE EAST (PHILS.) EQUITIES, INC., AND EDILBERTO S. NARCISO, JR., RESPONDENTS. D E C I S I O N",
+      "judgment_before": "needs review",
+      "judgment_after": "needs review",
+      "finding": "Both retain the lower-court denial but omit the Supreme Court final grant, reversal and instruction to allow intervention. This can leave the opposite procedural impression. The decision does not finally award ownership or prove all allegations. V5.2.2 adds a flag but does not recover the outcome.",
+      "status_before": "MANUAL_REVIEW",
+      "status_after": "MANUAL_REVIEW",
+      "flags_before": [
+        "UNBALANCED_QUOTE_EXCERPT"
+      ],
+      "flags_after": [
+        "QUOTATION_CONTEXT_NOT_SELECTED",
+        "UNBALANCED_QUOTE_EXCERPT"
+      ],
+      "text_changed": false,
+      "added_indices": [],
+      "removed_indices": []
+    },
+    {
+      "id": "300124",
+      "source": "OMBUDSMAN_PH",
+      "title": "OMB Remulla: Conflict of interest is a sin that should be avoided by every government official",
+      "judgment_before": "needs editorial review",
+      "judgment_after": "needs editorial review",
+      "finding": "The core message about an unnamed former lawmaker couple receiving subpoenas survives. Both splice commentary without complete quotation framing. V5.2.2 adds a review flag and drops index 10 (the cong-tractor label), previously added as context. That label is not a material legal outcome, but prior-sentence retention is not guaranteed on new inputs.",
+      "status_before": "AUTO_CANDIDATE",
+      "status_after": "MANUAL_REVIEW",
+      "flags_before": [],
+      "flags_after": [
+        "QUOTATION_CONTEXT_NOT_SELECTED"
+      ],
+      "text_changed": true,
+      "added_indices": [],
+      "removed_indices": [
+        10
+      ]
+    },
+    {
+      "id": "300717",
+      "source": "UK_GOV",
+      "title": "Readout of the Civil Society Council: 15 October 2026",
+      "judgment_before": "usable limited overview",
+      "judgment_after": "usable limited overview",
+      "finding": "Both preserve the council meeting, civil-society partnership, Live Well example and youth discussion. They omit the proposed DHSC-sponsored coalition deep dive and devolution detail. Acceptable for a general overview; insufficient if the product promises a complete action log.",
+      "status_before": "AUTO_CANDIDATE",
+      "status_after": "AUTO_CANDIDATE",
+      "flags_before": [],
+      "flags_after": [],
+      "text_changed": false,
+      "added_indices": [],
+      "removed_indices": []
+    }
+  ]
+}

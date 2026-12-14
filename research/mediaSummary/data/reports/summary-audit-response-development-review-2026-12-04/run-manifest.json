@@ -1,0 +1,55 @@
+{
+  "scope": "Development evidence; no tuning or fresh acceptance claim. Full five general bodies read; court opening/issues/final order/tail inspected only. Same Comelec investigative series as prior PCIJ33, not independent story evidence.",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "settings": [
+    {
+      "engine": "hybrid",
+      "sentences": 0,
+      "max_input_chars": 140000
+    },
+    {
+      "engine": "hybrid",
+      "sentences": 3,
+      "max_input_chars": 140000
+    }
+  ],
+  "query_sha256": "8ab5267de861a55bc63d61f9095ce98c3eef443315a5caf55d2d33f09e59793f",
+  "source_expectations_saved_before_generation": true,
+  "checks": {
+    "all_12_artifact_audits_pass": true,
+    "working_summarizer_unchanged": true,
+    "excel_unchanged": true,
+    "query5_unchanged": true,
+    "manual_text_present": true
+  },
+  "files": {
+    "211419.html": "3e8d72ba16e359c2677408c664d909965e0a7f1dbcb07b03a44d6b463d2ee24e",
+    "222484.html": "af81472b46227e36a8b3bc70f3770bfd0c9da688014c1f71c867cba740d883ad",
+    "300159.html": "93fdc5640e2f4ff9196b07f5905e087b9c7fbd5cdcd75803035cbf203217df1b",
+    "309176-api-content.json": "d03d173d223d6cb74fe895865feb2f14c739dd9fe1e19591332beb564472331c",
+    "309176-api-converted-body.txt": "c48c9c0f010bb17e797ca1cf8286fb13df74c603bde123e82fd6089dd0e23d85",
+    "309176-api.json": "9597e713df74c2c1ede9f2717c4b742ee673dfb0f5690b400b4db5fdff78595e",
+    "309176.html": "6ecbfa308aa943dfc2a64f637d1e60cf1a4f4823477603dcde5b897cf7af8e1b",
+    "309191-api-content.json": "74a9037d62514dcc2f41aebe7b716a2fc0b550fd84625d18429c19dcf9a65c21",
+    "309191-api-converted-body.txt": "110c80a84dd9a35844055570dd0351a3bcec9150298d882afaf74bee08742640",
+    "309191-api.json": "d1c9ccfeb587490d026ee1edfc9eb18998ddb7152da127e9a36d3db249241791",
+    "309191.html": "f72dcf54030bb630a2e6152ecbae375c69c32283781b21ce70001dd733c5138e",
+    "32.html": "425e335af0d623edf323936c1dd9f84ab632f04af5a92c1bd80330abe0400adf",
+    "acquisition-evidence.json": "39a42dc40eaff45b1f1423fbaed3a6b84eff1b1cdbe5595b65b1775748791d15",
+    "additional-fetch.json": "90bcc27a3678bf14d39dfa47957cfdc26da63ada6f0fb52bae6c42a5e18e30e3",
+    "api-content-fetch.json": "6077e7dfff50771efa7ff194e9169389c34a94ab5ba497df4807c906ee4225b5",
+    "api-fetch.json": "6dfba6c3a00bb16dfebbe3faffad51ca50561eeab0f1f322a2d438317d7163e6",
+    "articles.jsonl": "94722a5cb02631b048b818524068ac7d10ee17da9133a3ad3599af9e28e9a9e9",
+    "artifact-audits.json": "d7121292360a9c6524aff425be0f9616da21e789926cb3438972a83d722d21ae",
+    "completion-checks.json": "5ac60060c650134b72775b7cebbfbf36dd388505bf45dd9f0cd44477ad5efda2",
+    "court-live-text-differences.json": "665a3f82d8665fd77d18a2db939b2cdfa1edffce617cc093e7a455af128d0821",
+    "fetch.json": "f115ede319643e6bda16e6040569934cfa92a1b759521f48078034dd236f51be",
+    "mediaSummarizer-v524.py": "64c5b01f686883e69f8469e912baaea9f39d58198aee6ea0e459e70b91da9195",
+    "outputs.json": "0782e090e97ff4f8076aa129b2589453b289d4a4e23d4d57dbd403b1a72e5343",
+    "query-result-original.csv": "d37e5c253dfbec332277b48233d90fcc033ad7559abc549e62b9d5b75408406a",
+    "review.html": "cf79b86fa5d466e7cf30a724a4d6295afa3b83b979b5dcc9b3d7ad9f6426dadb",
+    "review.json": "c48455bf4b07dcedf615181ee5e4321a0262694bc015e35da3bcb7bb68458d1c",
+    "sample-checks.json": "e0b2cbf5bbe0407b92173070da48777c33a64810d265f72ef6afc8e4ca48aff0",
+    "source-expectations.json": "b70564881a3d760d69bcab2721990ceed2e7952b8a29fe8bee8299b2935a89e4"
+  }
+}

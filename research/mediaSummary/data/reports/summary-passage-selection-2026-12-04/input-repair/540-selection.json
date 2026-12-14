@@ -1,0 +1,48 @@
+{
+  "id": "540",
+  "wall_seconds": 22.938806000049226,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 1.7755889892578125,
+    "commit_available_gib": 17.39670181274414
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 830,
+  "eval_count": 21,
+  "valid_schema_and_ids": true,
+  "selected_fields": {
+    "selected_ids": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "selected_ids": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "within_eight_id_budget": true,
+  "selected_words": 243,
+  "source_passages": [
+    "The Department of Justice (DOJ) has announced its recommendation to file criminal charges against the parties responsible for the sinking of the M/T Princess Empress on 28 February 2023, which led to a significant oil spill along the coast of Oriental Mindoro.",
+    "The charges have been initiated based on cases filed by the National Bureau of Investigation-Environmental Crime Division (NBI-ECD) and Mayor Jennifer Cruz of Palo, Oriental Mindoro.",
+    "The respondents include RDC Reield Marines Services, Inc., the shipping company that owns and operates M/T Princess Empress, its corporate officers, certain employees, 19 Philippine Coast Guard (PCG) personnel, and two Maritime Industry Authority (MARINA) personnel.",
+    "Following a comprehensive evaluation of affidavits and evidence, the panel of DOJ prosecutors uncovered irregularities in certain documents related to the construction and certificate of public convenience of M/T Princess Empress.",
+    "Consequently, the panel has recommended the filing of charges against the corporate officers of M/T Princess Empress, a MARINA personnel, and a private individual for multiple counts of falsification of public documents by a private individual, multiple use of falsified documents, and multiple counts of falsification of public or official documents.",
+    "The panel also found that RDC Reield Marine Services, Inc. submitted falsified documents, including a Construction Certificate and Affidavit of Ownership.",
+    "However, the charges against the other respondents have been recommended for dismissal due to a lack of probable cause.",
+    "Justice Secretary Jesus Crispin Remulla assured that those responsible for the oil spill will be held accountable."
+  ],
+  "extract": "The Department of Justice (DOJ) has announced its recommendation to file criminal charges against the parties responsible for the sinking of the M/T Princess Empress on 28 February 2023, which led to a significant oil spill along the coast of Oriental Mindoro. The charges have been initiated based on cases filed by the National Bureau of Investigation-Environmental Crime Division (NBI-ECD) and Mayor Jennifer Cruz of Palo, Oriental Mindoro. The respondents include RDC Reield Marines Services, Inc., the shipping company that owns and operates M/T Princess Empress, its corporate officers, certain employees, 19 Philippine Coast Guard (PCG) personnel, and two Maritime Industry Authority (MARINA) personnel. Following a comprehensive evaluation of affidavits and evidence, the panel of DOJ prosecutors uncovered irregularities in certain documents related to the construction and certificate of public convenience of M/T Princess Empress. Consequently, the panel has recommended the filing of charges against the corporate officers of M/T Princess Empress, a MARINA personnel, and a private individual for multiple counts of falsification of public documents by a private individual, multiple use of falsified documents, and multiple counts of falsification of public or official documents. The panel also found that RDC Reield Marine Services, Inc. submitted falsified documents, including a Construction Certificate and Affidavit of Ownership. However, the charges against the other respondents have been recommended for dismissal due to a lack of probable cause. Justice Secretary Jesus Crispin Remulla assured that those responsible for the oil spill will be held accountable."
+}

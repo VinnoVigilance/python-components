@@ -1,0 +1,17 @@
+{
+  "id": "222430",
+  "summary": "Philippine National Police chief Gen. Oscar Albayalde is facing allegations of involvement in the illegal drug trade and a potential demolition job due to his retirement. Magalong, a former PNP chief, accused Albayalde of protecting \"ninja cops\" involved in drug recycling during his command in Pampanga. Albayalde's men allegedly seized over 200 kilos of shabu but only 38 kilos were declared. Albayalde also denied receiving a sport utility vehicle from his men. Albayalde, who is retiring on Nov. 8, has questioned the timing of Magalong's revelations against him. Albayalde, who was NCRPO commander before becoming PNP chief, sacked the entire Caloocan City police force following the killing of teenager Kian delos Santos. Albayalde said he considered leaving the organization in the past due to internal issues and politicking. Albayalde said he hoped his term would be seen as a turning point in strengthening public trust in the organization. President Duterte announced that Albayalde would face a separate probe by the Department of the Interior and Local Government after the Senate finishes its inquiry.",
+  "words": 173,
+  "wall_seconds": 61.72841099998914,
+  "memory_after": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 0.5906753540039062,
+    "commit_available_gib": 17.2371826171875
+  },
+  "done_reason": "stop",
+  "prompt_eval_count": 1425,
+  "eval_count": 233,
+  "nonempty": true,
+  "within_requested_word_ceiling": true,
+  "possible_context_pressure": false
+}

@@ -1,0 +1,37 @@
+{
+  "model": {
+    "name": "phi4-mini:3.8b",
+    "model": "phi4-mini:3.8b",
+    "modified_at": "2026-12-04T21:32:59.9153006+03:30",
+    "size": 2491876774,
+    "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "phi3",
+      "families": [
+        "phi3"
+      ],
+      "parameter_size": "3.8B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "embedding_length": 3072,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "loaded_before": {
+    "models": []
+  },
+  "memory_before": {
+    "total_gib": 15.68863296508789,
+    "available_gib": 4.154026031494141,
+    "commit_available_gib": 20.997760772705078
+  },
+  "runner_sha256": "485a244f80c60e5d03c47f2565d2127040f7cb9099e6df4a99ad33d8c4c05d47",
+  "plan_sha256": "b63afa51b6054eceb171386a1b5c16d8fbcd93f52ecb37a7363b8ac38d0513c1",
+  "started_utc": "2026-12-04T18:07:29Z"
+}

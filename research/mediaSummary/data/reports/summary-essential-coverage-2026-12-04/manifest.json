@@ -1,0 +1,22 @@
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "settings": [
+    {
+      "engine": "hybrid",
+      "sentences": 0,
+      "max_input_chars": 140000
+    },
+    {
+      "engine": "hybrid",
+      "sentences": 3,
+      "max_input_chars": 140000
+    }
+  ],
+  "files_sha256": {
+    "articles.jsonl": "62c0a29d4d1482aa2966ca4be85d012d69b5199a15519ba4ab48e489768e63f9",
+    "mediaSummarizer-v522-before.py": "f5ff2f1f0176259988412b92299943fb0cd3be0349c33f1af48453054a7cba34",
+    "mediaSummarizer-v523-after.py": "cfc6f9a270c721a251d534790e1421f5295a96eea9ddd140c1551b10d041f79a",
+    "outputs.json": "b70daedc0d9837809506b29de27b33749bf1ae29958b3cb35219e637f9c2c0c3"
+  },
+  "evidence": "64 previously reviewed development inputs. Not unseen validation. No tests run."
+}

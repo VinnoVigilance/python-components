@@ -1,0 +1,72 @@
+{
+  "reviewer": "Assistant semantic review of complete supplied bodies, not independent human review",
+  "decision": "No observed change on seven new general articles. No fresh supported court/safety examples were available, so targeted validation remains outstanding. Do not tune on this sample or treat it as overall acceptance.",
+  "sample": "Seven general articles from the project-configured database (12 lookup sources); no extra challenge rows. Not confirmed identical to user server.",
+  "judgments": [
+    {
+      "id": "1201",
+      "source": "DTI_PH",
+      "title": "DTI ops in Manila obtains beyond P250K unauthorized car tires",
+      "judgment": "usable limited overview",
+      "finding": "Preserves stopped sales, value, 101 tires, nine firms and 48-hour notice response. Extra certification boilerplate is verbose but the principal enforcement event remains clear.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    },
+    {
+      "id": "9613",
+      "source": "INTERAKSYON",
+      "title": "COVID-19 has exposed the limits of philanthropy",
+      "judgment": "needs review",
+      "finding": "The introductory thesis about philanthropy limits survives, but the mechanism (tax incentives diverting public revenue) and proposed application of wealth tax to private foundations are absent. The selected asset/poll facts leave the main argument unexplained.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    },
+    {
+      "id": "9661",
+      "source": "OMBUDSMAN_PH",
+      "title": "PRESS RELEASE | 08 October 2026",
+      "judgment": "needs review",
+      "finding": "Selects press-release/date framing, complaint allegation and a generic penalty warning. Omits the named official administrative dismissal and permanent disqualification, leaving an allegation without the reported finding. LANGUAGE_RULES_LIMITED routes it to review; that flag does not specifically identify this coverage gap.",
+      "status": "MANUAL_REVIEW",
+      "flags": [
+        "LANGUAGE_RULES_LIMITED"
+      ]
+    },
+    {
+      "id": "18963",
+      "source": "US_TREASURY",
+      "title": "Treasury Targets Top Guatemalan Drug Trafficker tied to Los Zetas",
+      "judgment": "needs review",
+      "finding": "Retains named designation and arrest but omits the designation effects: US-person transaction prohibition and freezing of assets under US jurisdiction. Generic criminal-penalty text is selected instead. Archived framing survives; no current sanctions-status claim is made.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    },
+    {
+      "id": "1233",
+      "source": "PCIJ",
+      "title": "Billions for school infrastructure went to contractors tied to flood control scam",
+      "judgment": "input-limited; needs review",
+      "finding": "Supplied body appears to stop after the first numbered finding and includes embedded JavaScript. Summary omits L.A. Clamor, Discaya and P13.4 billion, leaving the title-specific contractor finding vague. Cannot assess completeness against the full published article from this input.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    },
+    {
+      "id": "1071",
+      "source": "SEC_PH",
+      "title": "MOVIE DADDY The public is advised NOT TO INVEST or to STOP INVESTING in the investment scheme of MOVIE DADDY",
+      "judgment": "usable limited warning overview",
+      "finding": "Retains identity, absent registration/authority and advice not to invest or to stop. The possible-Ponzi qualification is not reproduced; this is acceptable only as a limited warning overview, not a complete analysis of the scheme or a court finding.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    },
+    {
+      "id": "19056",
+      "source": "ONENEWS_PH",
+      "title": "Sara Duterte, Leni Robredo Gap Narrows – OCTA",
+      "judgment": "needs review",
+      "finding": "Retains hypothetical poll framing and Duterte 40 percent, down from 43. Omits Robredo 33 percent, the seven-point gap, rising undecided share and caution against a long-term trend. The central two-person comparison is incomplete.",
+      "status": "AUTO_CANDIDATE",
+      "flags": []
+    }
+  ]
+}

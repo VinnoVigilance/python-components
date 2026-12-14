@@ -1,0 +1,14 @@
+{
+  "purpose": "Freeze next independent comparison sample before seeing summaries. No summary generation in export.",
+  "seed": "2026-12-04-v522-fresh-1",
+  "maximum_rows": 8,
+  "per_source": 1,
+  "recent_current_records_per_source": 100,
+  "normalized_known_title_hashes": 52,
+  "normalized_known_body_hashes": 60,
+  "fingerprint_limits": "MD5 of whitespace-normalized bodies and lowercase whitespace-normalized titles; not semantic deduplication. PostgreSQL locale/encoding can differ from Python; recheck supplied export locally.",
+  "missing_body_and_oversize_cases": "Excluded from this evaluation frame; not claimed as successful cases.",
+  "sql_sha256": "71171a4a335b28682f23665b738b167cf30a8755f3ef995489f2d2178535b9b5",
+  "source_scope": "All rows in common.lkup_media_source on the database where the query runs; no fixed list. Only sources with eligible current articles can contribute.",
+  "amendment_before_new_article_retrieval": "User reports expanded sources and requests lookup-driven discovery. Removed fixed source-name list before retrieving or summarizing any new sample; original SQL and plan preserved separately."
+}

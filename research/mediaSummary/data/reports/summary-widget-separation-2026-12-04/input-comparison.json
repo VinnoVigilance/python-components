@@ -1,0 +1,88 @@
+{
+  "supplied": {
+    "summary": "The Philippine ambassador to North Korea presented his credentials to leader Kim Jong Un, marking the first time in more than 30 years that the country's leader personally received the credentials of foreign ambassadors, the Philippine Embassy in Beijing said Tuesday. Ambassador Jaime FlorCruz presented his Letters of Credence in Pyongyang on November 22, alongside nine other ambassadors. Other Stories North Korea's Kim calls for 'military revolution' as he urges stronger army units North Korea test-fired tactical ballistic missile —report North Korea says it conducted intermediate-range strategic missile drill FlorCruz also met with North Korean Vice Foreign Minister Pak Sang Gil and Director-General of the Department of Southeast Asian Affairs Kang Sung Ryong to discuss ways to develop bilateral relations.",
+    "status": "AUTO_CANDIDATE",
+    "flags": [],
+    "selected_indices": [
+      0,
+      1,
+      5
+    ],
+    "sentences_available": 8,
+    "target": 3,
+    "engine": "hybrid",
+    "removed_noise": [
+      "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+    ],
+    "source_sha256": "d2496ecc8ce57636ab943b479143f74549fe750ebf2ffc166115a953a4954aa7",
+    "facts_in_source": [
+      "EVENT"
+    ],
+    "facts_in_summary": [
+      "EVENT"
+    ],
+    "selected_sentences": [
+      "The Philippine ambassador to North Korea presented his credentials to leader Kim Jong Un, marking the first time in more than 30 years that the country's leader personally received the credentials of foreign ambassadors, the Philippine Embassy in Beijing said Tuesday.",
+      "Ambassador Jaime FlorCruz presented his Letters of Credence in Pyongyang on November 22, alongside nine other ambassadors.",
+      "Other Stories North Korea's Kim calls for 'military revolution' as he urges stronger army units North Korea test-fired tactical ballistic missile —report North Korea says it conducted intermediate-range strategic missile drill FlorCruz also met with North Korean Vice Foreign Minister Pak Sang Gil and Director-General of the Department of Southeast Asian Affairs Kang Sung Ryong to discuss ways to develop bilateral relations."
+    ],
+    "source_spans": [
+      [
+        0,
+        268
+      ],
+      [
+        269,
+        391
+      ],
+      [
+        837,
+        1264
+      ]
+    ],
+    "cleaned_text": "The Philippine ambassador to North Korea presented his credentials to leader Kim Jong Un, marking the first time in more than 30 years that the country's leader personally received the credentials of foreign ambassadors, the Philippine Embassy in Beijing said Tuesday. Ambassador Jaime FlorCruz presented his Letters of Credence in Pyongyang on November 22, alongside nine other ambassadors. He will be based in Beijing during his tenure. “The Philippines stands ready to build partnerships with other countries, more so with its Asian neighbors, in order to create conditions that will allow all nations to enjoy peace and prosperity,” FlorCruz said in a statement. In a brief speech during the ceremony, Kim expressed hope that the ambassadors would fulfill their missions and help build confidence between their respective countries. Other Stories North Korea's Kim calls for 'military revolution' as he urges stronger army units North Korea test-fired tactical ballistic missile —report North Korea says it conducted intermediate-range strategic missile drill FlorCruz also met with North Korean Vice Foreign Minister Pak Sang Gil and Director-General of the Department of Southeast Asian Affairs Kang Sung Ryong to discuss ways to develop bilateral relations. The Philippines and North Korea established formal diplomatic relations in 2000. — VBL, GMA News",
+    "sentence_count_valid": 6,
+    "source_word_count": 205,
+    "version": "5.2.4"
+  },
+  "reextracted": {
+    "summary": "The Philippine ambassador to North Korea presented his credentials to leader Kim Jong Un, marking the first time in more than 30 years that the country's leader personally received the credentials of foreign ambassadors, the Philippine Embassy in Beijing said Tuesday. Ambassador Jaime FlorCruz presented his Letters of Credence in Pyongyang on November 22, alongside nine other ambassadors.",
+    "status": "AUTO_CANDIDATE",
+    "flags": [],
+    "selected_indices": [
+      0,
+      1
+    ],
+    "sentences_available": 8,
+    "target": 2,
+    "engine": "hybrid",
+    "removed_noise": [
+      "LAYOUT_OR_CONTACT_SENTENCES_EXCLUDED"
+    ],
+    "source_sha256": "4ef8233bc82f4f2c79d8c78b096e81513fb792c3ff1fa7262068dc971ab68c6d",
+    "facts_in_source": [
+      "EVENT"
+    ],
+    "facts_in_summary": [
+      "EVENT"
+    ],
+    "selected_sentences": [
+      "The Philippine ambassador to North Korea presented his credentials to leader Kim Jong Un, marking the first time in more than 30 years that the country's leader personally received the credentials of foreign ambassadors, the Philippine Embassy in Beijing said Tuesday.",
+      "Ambassador Jaime FlorCruz presented his Letters of Credence in Pyongyang on November 22, alongside nine other ambassadors."
+    ],
+    "source_spans": [
+      [
+        0,
+        268
+      ],
+      [
+        269,
+        391
+      ]
+    ],
+    "cleaned_text": "The Philippine ambassador to North Korea presented his credentials to leader Kim Jong Un, marking the first time in more than 30 years that the country's leader personally received the credentials of foreign ambassadors, the Philippine Embassy in Beijing said Tuesday. Ambassador Jaime FlorCruz presented his Letters of Credence in Pyongyang on November 22, alongside nine other ambassadors. He will be based in Beijing during his tenure. “The Philippines stands ready to build partnerships with other countries, more so with its Asian neighbors, in order to create conditions that will allow all nations to enjoy peace and prosperity,” FlorCruz said in a statement. In a brief speech during the ceremony, Kim expressed hope that the ambassadors would fulfill their missions and help build confidence between their respective countries. FlorCruz also met with North Korean Vice Foreign Minister Pak Sang Gil and Director-General of the Department of Southeast Asian Affairs Kang Sung Ryong to discuss ways to develop bilateral relations. The Philippines and North Korea established formal diplomatic relations in 2000. — VBL, GMA News",
+    "sentence_count_valid": 6,
+    "source_word_count": 174,
+    "version": "5.2.4"
+  }
+}

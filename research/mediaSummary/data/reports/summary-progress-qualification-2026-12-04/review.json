@@ -1,0 +1,12 @@
+{
+  "decision": "Keep narrow local V5.2.5 improvement; not production acceptance",
+  "adaptive": {
+    "222484": "Usable limited overview of reported decrease, court measures and continuing overcrowding. Recovers COA qualifier by replacing earlier caseload-growth background. BJMP proposed program remains omitted; not essential to this limited overview. Both differing source figures and percent wording retained as supplied, not corrected or verified."
+  },
+  "fixed_three": {
+    "222484": "Still manual: detached He said reference and insufficient room for antecedent. Qualification recovered but not an independently usable automatic summary."
+  },
+  "unchanged": "96 of 97 article text/status/flag tuples unchanged in each setting. Only affected output was manually re-reviewed this round; do not claim new semantic verification of unchanged articles.",
+  "limitation": "Only one observed positive match in known evidence. No fresh validation or synthetic examples used to claim general reliability. Explicit concessive progress and continuing-condition wording only; general denials, chronology and final orders remain separate gaps.",
+  "acquisition": "Treat fixes as upstream-owned dependencies. No acquisition workarounds, code changes or replacements of exported bodies; source fixes not verified deployed."
+}

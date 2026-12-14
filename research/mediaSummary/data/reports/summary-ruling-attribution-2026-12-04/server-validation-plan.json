@@ -1,0 +1,18 @@
+{
+  "frozen_at_utc": "2026-12-04T14:21:01.992184+00:00",
+  "seed": "2026-12-04-v524-server-1",
+  "sql_sha256": "4936b78a88dd90b93e15c2edc4d99340cbf9d6c0d55e36962628540ac29e9ba1",
+  "baseline_sha256": "cfc6f9a270c721a251d534790e1421f5295a96eea9ddd140c1551b10d041f79a",
+  "candidate_sha256": "64c5b01f686883e69f8469e912baaea9f39d58198aee6ea0e459e70b91da9195",
+  "settings": {
+    "engine": "hybrid",
+    "sentences": 0,
+    "max_input_chars": 140000
+  },
+  "exclusions": "All 81 known inputs and historic title/body fingerprints; added 10 titles and 10 supplied normalized-body hashes to prior query.",
+  "maximum_rows": 12,
+  "source_scope": "All database lookup sources, newest 100 current nondeleted records per source; up to eight general sources, two additional court-cue and two consumption-safety-cue articles.",
+  "protocol": "Preserve original bytes; check seed/eligibility/exact and overlap novelty; read full supplied bodies and write expectations before generation; do not tune, replace or fetch sources; report general and challenge cohorts separately. Review duplicate cohort memberships as one unique article. Missing cue rows valid.",
+  "availability": "User server execution required. This revised SQL has not been executed or EXPLAINed. Inherits previously checked query structure with changed hashes/seed/court cue only. No global selection reproduction possible without candidate pool.",
+  "sql_hash_note": "Fingerprint of actual saved bytes, including Windows line endings."
+}

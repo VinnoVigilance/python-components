@@ -1,0 +1,8 @@
+{
+  "validation": "EXPLAIN only; no ANALYZE; no article retrieval",
+  "transaction_read_only": "on",
+  "planning_succeeded": true,
+  "plan_lines": 33,
+  "sql_sha256": "71171a4a335b28682f23665b738b167cf30a8755f3ef995489f2d2178535b9b5",
+  "source_scope": "Direct common.lkup_media_source; no fixed name list"
+}

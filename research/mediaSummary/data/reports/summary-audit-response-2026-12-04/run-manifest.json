@@ -1,0 +1,22 @@
+{
+  "decision": "REJECT BOTH TRIALS; working summarizer restored exactly to V5.2.4",
+  "known_articles": 91,
+  "output_count": 546,
+  "audit_passes": 546,
+  "timings_seconds_single_run": {
+    "baseline": 1.78368740004953,
+    "trial-a": 1.7645667999750003,
+    "trial-b": 1.7415894999867305
+  },
+  "hashes": {
+    "articles.jsonl": "e10ff328c2d21f9daf7d86950dd1ffb4bc55bd77c4f1a9a8fbc46a867404c30a",
+    "artifact-audits.json": "0ab87606d379704448e613c0371b556fc6604f86e8a29cd404f1e3f4b019ed39",
+    "changes.json": "cc349411721d083a2823c48bdcb0b80277c289eea0bafc4c1cfab47abdb51412",
+    "mediaSummarizer-v524.py": "64c5b01f686883e69f8469e912baaea9f39d58198aee6ea0e459e70b91da9195",
+    "outputs.json": "4133ec879ff7a57313a1575dc574c327f6d6f8e823c652f7398f78bc98b14ddb",
+    "plan.json": "a173eb9a3dc396fc62b452b10ff12997a0dcf33f568b9abfae1022cb69fa5fc1",
+    "rejected-trial-a.py": "d6a7a60df0023aaa912dc980337373382ae97418babe354d21c49504f480146c",
+    "rejected-trial-b.py": "2e6a83e7a5f217c75535d6ca518715524aeafcf271301833862b6cb56270ad9e"
+  },
+  "working_sha256": "64c5b01f686883e69f8469e912baaea9f39d58198aee6ea0e459e70b91da9195"
+}

@@ -1,0 +1,120 @@
+{
+  "source_csv": "C:\\Users\\admin\\Desktop\\query 3 .csv",
+  "source_csv_sha256": "535be7a1b6df6a22cda7fc02f8b24ffc957a5c61d5045acf93e52ace1aa5c806",
+  "bytes": 77775,
+  "checks": [
+    {
+      "id": "211420",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "211431",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "633",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "222430",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "300653",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "33",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "300829",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "300023",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "179124",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    },
+    {
+      "id": "237353",
+      "seed": true,
+      "word_count": true,
+      "body_md5": true,
+      "new_title": true,
+      "new_body": true,
+      "eligible": true,
+      "known_cohort": true
+    }
+  ],
+  "cohorts": {
+    "court_cue": 2,
+    "general": 8
+  },
+  "unique_ids_and_bodies": true,
+  "general_unique_sources": true,
+  "files_sha256": {
+    "articles.jsonl": "df750d06e74a909d70886696abf06982c47a15c57731ad97f442f064930057b0",
+    "mediaSummarizer-v523.py": "cfc6f9a270c721a251d534790e1421f5295a96eea9ddd140c1551b10d041f79a",
+    "mediaSummarizer-v524.py": "64c5b01f686883e69f8469e912baaea9f39d58198aee6ea0e459e70b91da9195",
+    "export-server-articles.sql": "4936b78a88dd90b93e15c2edc4d99340cbf9d6c0d55e36962628540ac29e9ba1"
+  },
+  "limitations": "No full server candidate pool supplied; exact novelty and overlap screening do not establish semantic independence."
+}

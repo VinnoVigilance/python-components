@@ -1,0 +1,202 @@
+[
+  {
+    "id": "211416",
+    "version": "5.2.2",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "211433",
+    "version": "5.2.2",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "211409",
+    "version": "5.2.2",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "222457",
+    "version": "5.2.2",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300803",
+    "version": "5.2.2",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "178245",
+    "version": "5.2.2",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "31649",
+    "version": "5.2.2",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "179189",
+    "version": "5.2.2",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300122",
+    "version": "5.2.2",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300006",
+    "version": "5.2.2",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "211416",
+    "version": "5.2.3",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "211433",
+    "version": "5.2.3",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "211409",
+    "version": "5.2.3",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "222457",
+    "version": "5.2.3",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300803",
+    "version": "5.2.3",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "178245",
+    "version": "5.2.3",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "31649",
+    "version": "5.2.3",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "179189",
+    "version": "5.2.3",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300122",
+    "version": "5.2.3",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  },
+  {
+    "id": "300006",
+    "version": "5.2.3",
+    "body_hash": true,
+    "source_spans": true,
+    "joined": true,
+    "ordered_unique": true,
+    "absolute_cap": true,
+    "nonempty_candidate": true
+  }
+]

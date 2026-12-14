@@ -1,0 +1,16 @@
+[
+  {
+    "id": "309176",
+    "url": "https://interaksyon.philstar.com/wp-json/wp/v2/posts?slug=doj-secretaries-not-the-first-courtesy-resignations-under-duterte-admin&_fields=id%2Clink%2Ccontent.rendered",
+    "status": 200,
+    "bytes": 171,
+    "sha256": "9597e713df74c2c1ede9f2717c4b742ee673dfb0f5690b400b4db5fdff78595e"
+  },
+  {
+    "id": "309191",
+    "url": "https://interaksyon.philstar.com/wp-json/wp/v2/posts?slug=presidential-electoral-tribunal-power-marcos-robredo-recount&_fields=id%2Clink%2Ccontent.rendered",
+    "status": 200,
+    "bytes": 160,
+    "sha256": "d1c9ccfeb587490d026ee1edfc9eb18998ddb7152da127e9a36d3db249241791"
+  }
+]

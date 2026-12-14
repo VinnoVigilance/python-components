@@ -1,0 +1,23 @@
+{
+  "id": "179124",
+  "url": "https://www.gmanetwork.com/news/topstories/nation/1010678/ph-envoy-presents-credentials-to-north-korean-leader-kim-jong-un/story/",
+  "config": {
+    "selector_type": "xpath",
+    "selector": "//*[contains(concat(' ', normalize-space(@class), ' '), ' story_main ')]//text()[not(ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' story_related_content_holder ')]) and not(ancestor::script) and not(ancestor::style)]",
+    "output": "text",
+    "join_with": " "
+  },
+  "original_body_sha256": "d2496ecc8ce57636ab943b479143f74549fe750ebf2ffc166115a953a4954aa7",
+  "html_sha256": "51bba363535372b437b471c1e061a3dec931af9367d2c4a6befae18df7119c6c",
+  "legacy_matches_supplied_body": true,
+  "legacy_words": 205,
+  "configured_words": 174,
+  "widget_count": 1,
+  "widget_text": [
+    "Other Stories North Korea's Kim calls for 'military revolution' as he urges stronger army units North Korea test-fired tactical ballistic missile —report North Korea says it conducted intermediate-range strategic missile drill"
+  ],
+  "narrative_after_widget_present": true,
+  "beijing_base_present": true,
+  "widget_marker_absent": true,
+  "configured_sha256": "4ef8233bc82f4f2c79d8c78b096e81513fb792c3ff1fa7262068dc971ab68c6d"
+}

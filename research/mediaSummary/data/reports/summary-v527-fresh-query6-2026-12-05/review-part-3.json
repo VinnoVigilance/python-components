@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "review_type": "contextual_gpt_review_not_blind",
+  "cases": [
+    {
+      "review_id": "F05",
+      "article_id": "211348",
+      "candidate_id": "C05",
+      "decision": "needs_correction",
+      "reason": "The summary identifies the dispute and recounts the Labor Arbiter’s earlier award, but omits the Supreme Court’s operative ruling. It ends on an award of three years’ back wages plus separation pay even though the final order deleted back wages and retained separation pay.",
+      "intended_use": "Prior procedural history and case identification. Correct the disposition before using it as a summary of the Supreme Court decision.",
+      "issues": [
+        {
+          "severity": "material",
+          "explanation": "The earlier order quoted in the candidate is real, but it does not resolve the petition. The Court held the employees could not receive back wages absent a finding of illegal dismissal and ordered separation pay because reinstatement was no longer possible. The summary leaves both the modification and the reason for it out.",
+          "source_quotes": [
+            "In the instant case, neither the Labor Arbiter nor NLRC made a finding of illegal dismissal.",
+            "WHEREFORE, the petition for certiorari is partially GRANTED; the assailed Decision is hereby MODIFIED by deleting the award for back wages; and petitioner is ORDERED to pay private respondents separation pay equivalent to one-half (1/2) month pay for every year of service, or one (1) month pay, whichever is higher, computed from the commencement of their employment with petitioner until petitioner’s cessation of operations on August 17, 1990."
+          ],
+          "candidate_quotes": [
+            "The Labor Arbiter then required the parties to submit their position papers on the matter, after which an Order dated May 25, 1992 was issued finding reinstatement impossible and ordering petitioner to pay back wages for a period of three (3) years and separation pay equivalent to one-half month pay for every year of service or one month pay, whichever is higher."
+          ]
+        },
+        {
+          "severity": "secondary",
+          "explanation": "The summary starts with navigation text carried over from the source page. That text is an acquisition artifact, separate from the omission of the disposition.",
+          "source_quotes": [
+            "View printer friendly version"
+          ],
+          "candidate_quotes": [
+            "View printer friendly version"
+          ]
+        }
+      ],
+      "acceptable_omissions": [
+        "The dates of the parties’ comments and most procedural dates.",
+        "Full statutory and precedential quotations, footnotes, and most details about the earlier quitclaim."
+      ]
+    },
+    {
+      "review_id": "F06",
+      "article_id": "31685",
+      "candidate_id": "C06",
+      "decision": "acceptable",
+      "reason": "The summary describes the investment offerings and preserves the advisory’s main warning that the two sites are unregistered and lack authorization to solicit public investments. It keeps Blazing Traders’ promise of fast growth in the context of what the service markets.",
+      "intended_use": "Standalone overview of the advisory and its warning to prospective investors.",
+      "issues": [],
+      "acceptable_omissions": [
+        "Definitions and international examples of risks in binary options and contracts for differences.",
+        "Penalties for people who solicit or recruit others and instructions for contacting the regulator."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "source_csv_unchanged": true,
+  "preserved_csv_exact": true,
+  "input_fingerprint": true,
+  "current_module_unchanged": true,
+  "module_snapshots_unchanged": true,
+  "excel_preserved": true,
+  "all_16_saved_audits_pass": true,
+  "html_all_sources_and_candidates": true,
+  "all_manual_text_nonempty": true,
+  "eight_review_entries": true
+}
