@@ -1757,6 +1757,7 @@ WATCHLIST_CONFIGS = {
                 "dedup_path": "source_record_id",
                 "throttle_delay": 0.3,
                 "write_mode": "list_detail",
+                "max_missing_percent": 1,
             },
         },
 
