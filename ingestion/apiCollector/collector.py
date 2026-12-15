@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from concurrent.futures import FIRST_COMPLETED, CancelledError, wait
 from datetime import timezone
 from email.utils import parsedate_to_datetime
+from fractions import Fraction
 from threading import Event, Lock
 
 import requests
@@ -687,6 +688,9 @@ def _startup_probe(task: ApiCollectorTask, transport: Any) -> int:
     if not task.faceting.get("enabled"):
         return 0
 
+    configured_limit = (
+        task.max_missing_records is not None or task.max_missing_percent is not None
+    )
     cap = task.faceting.get("cap", 160)
     total_path = task.faceting.get("total_path", "total")
     page_param = task.pagination.get("page_param", "page")
@@ -699,10 +703,20 @@ def _startup_probe(task: ApiCollectorTask, transport: Any) -> int:
 
     try:
         payload = _get_json_with_retry(task, task.url, query, transport)
-    except Exception:
+    except Exception as error:
+        if configured_limit:
+            raise RuntimeError(
+                f"{task.list_name}: could not obtain the reported total "
+                "required to enforce the configured completeness limit"
+            ) from error
         return 0
 
     total = read_path(payload, total_path) or 0
+    if configured_limit and (type(total) is not int or total <= 0):
+        raise ValueError(
+            f"{task.list_name}: a positive integer reported total is required "
+            "to enforce the configured completeness limit"
+        )
     got = len(extract_items(payload, task.items_path))
 
     if total > got and got < cap:
@@ -721,6 +735,28 @@ def _check_completeness(
     strict: bool = False,
 ) -> None:
     """Reject strict snapshots or warn when below the API's reported total."""
+
+    limit = task.max_missing_records
+    percent = task.max_missing_percent
+    if strict and (limit is not None or percent is not None):
+        if type(total_hint) is not int or total_hint <= 0:
+            raise RuntimeError(
+                f"{task.list_name}: a positive integer reported total is required "
+                "to enforce the configured completeness limit"
+            )
+        if percent is not None:
+            limit = total_hint * Fraction(str(percent)) // 100
+        gap = max(total_hint - written, 0)
+        if gap > limit:
+            raise RuntimeError(
+                f"Incomplete API snapshot for {task.list_name}: collected {written} of "
+                f"{total_hint}, missing {gap}; limit is {limit}"
+            )
+        logger.info(
+            f"{task.list_name}: collected {written} of {total_hint}; "
+            f"missing {gap}, allowed {limit}."
+        )
+        return
 
     if total_hint <= 0:
         return

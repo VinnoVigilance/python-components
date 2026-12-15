@@ -46,12 +46,34 @@ class ApiCollectorTask:
     faceting: Dict[str, Any] = field(default_factory=dict)
     record_id_path: Optional[str] = None
     endpoints: List[Dict[str, Any]] = field(default_factory=list)
+    max_missing_records: Optional[int] = None
+    max_missing_percent: Optional[float] = None
 
     @classmethod
     def from_config(cls, config: Dict[str, Any]) -> "ApiCollectorTask":
         """Build a task from a source config's ``api_config`` block."""
 
         api_config = config.get("api_config", {})
+        max_missing_records = api_config.get("max_missing_records")
+        max_missing_percent = api_config.get("max_missing_percent")
+        if max_missing_records is not None and (
+            type(max_missing_records) is not int or max_missing_records < 0
+        ):
+            raise ValueError("api_config.max_missing_records must be a non-negative integer")
+        if max_missing_percent is not None:
+            if (
+                type(max_missing_percent) not in (int, float)
+                or not 0 <= max_missing_percent <= 100
+            ):
+                raise ValueError("api_config.max_missing_percent must be a number from 0 to 100")
+            if max_missing_records is not None:
+                raise ValueError("Set only one of max_missing_records and max_missing_percent")
+            if (
+                not api_config.get("faceting", {}).get("enabled")
+                or api_config.get("endpoints")
+                or api_config.get("write_mode", "single_jsonl") not in ("single_jsonl", "list_detail")
+            ):
+                raise ValueError("max_missing_percent requires a faceted, single-endpoint API snapshot")
         collection_name = (
             config.get("list_name")
             or config.get("dataset_name")
@@ -92,4 +114,6 @@ class ApiCollectorTask:
             dedup_path=api_config.get("dedup_path"),
             record_id_path=api_config.get("record_id_path"),
             endpoints=api_config.get("endpoints", []),
+            max_missing_records=max_missing_records,
+            max_missing_percent=max_missing_percent,
         )

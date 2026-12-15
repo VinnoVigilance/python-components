@@ -151,48 +151,13 @@ WATCHLIST_CONFIGS = {
                     "timeout": 60
                 },
                 {
-                    "action": "execute_js",
-                    "await": True,
-                    "script": """(async () => {
-  const tableId = 'tablepress-33';
-  const table = document.getElementById(tableId);
-  if (!table) return 0;
-
-  const api = window.DT_TP && window.DT_TP['33'];
-  if (api && api.page && api.page.len) {
-    api.page.len(-1).draw();
-  } else {
-    const select = document.querySelector(
-      `select[aria-controls="${tableId}"]`
-    );
-    if (select) {
-      if (![...select.options].some(o => o.value === '-1')) {
-        select.add(new Option('All', '-1'));
-      }
-      select.value = '-1';
-      select.dispatchEvent(new Event('change', {bubbles: true}));
-    }
-  }
-
-  for (let i = 0; i < 20; i++) {
-    const count = table.querySelectorAll('tbody tr').length;
-    if (count >= 50) return count;
-    await new Promise(resolve => setTimeout(resolve, 250));
-  }
-  return table.querySelectorAll('tbody tr').length;
-})()""",
-                },
-                {
-                    "action": "wait",
-                    "type": "selector",
-                    "selector": (
-                        "#tablepress-33 tbody "
-                        "tr:nth-child(50)"
-                    ),
-                    "timeout": 15,
-                },
-                {
-                    "action": "save_html",
+                    "action": "save_paginated_html",
+                    "pagination_type": "next_button",
+                    "content_selector": "#tablepress-33 tbody",
+                    "item_selector": "#tablepress-33 tbody > tr",
+                    "next_selector": "button[aria-controls='tablepress-33'].next",
+                    "wait_timeout": 30,
+                    "max_pages": 100,
                     "filename_pattern": "{source}_{list}_{timestamp}.html"
                 }
             ],
@@ -301,48 +266,13 @@ WATCHLIST_CONFIGS = {
                     "timeout": 60
                 },
                 {
-                    "action": "execute_js",
-                    "await": True,
-                    "script": """(async () => {
-  const tableId = 'tablepress-31';
-  const table = document.getElementById(tableId);
-  if (!table) return 0;
-
-  const api = window.DT_TP && window.DT_TP['31'];
-  if (api && api.page && api.page.len) {
-    api.page.len(-1).draw();
-  } else {
-    const select = document.querySelector(
-      `select[aria-controls="${tableId}"]`
-    );
-    if (select) {
-      if (![...select.options].some(o => o.value === '-1')) {
-        select.add(new Option('All', '-1'));
-      }
-      select.value = '-1';
-      select.dispatchEvent(new Event('change', {bubbles: true}));
-    }
-  }
-
-  for (let i = 0; i < 20; i++) {
-    const count = table.querySelectorAll('tbody tr').length;
-    if (count >= 25) return count;
-    await new Promise(resolve => setTimeout(resolve, 250));
-  }
-  return table.querySelectorAll('tbody tr').length;
-})()""",
-                },
-                {
-                    "action": "wait",
-                    "type": "selector",
-                    "selector": (
-                        "#tablepress-31 tbody "
-                        "tr:nth-child(25)"
-                    ),
-                    "timeout": 15,
-                },
-                {
-                    "action": "save_html",
+                    "action": "save_paginated_html",
+                    "pagination_type": "next_button",
+                    "content_selector": "#tablepress-31 tbody",
+                    "item_selector": "#tablepress-31 tbody > tr",
+                    "next_selector": "button[aria-controls='tablepress-31'].next",
+                    "wait_timeout": 30,
+                    "max_pages": 100,
                     "filename_pattern": "{source}_{list}_{timestamp}.html"
                 }
             ],
@@ -1757,6 +1687,7 @@ WATCHLIST_CONFIGS = {
                 "dedup_path": "source_record_id",
                 "throttle_delay": 0.3,
                 "write_mode": "list_detail",
+                "max_missing_percent": 1,
             },
         },
 
