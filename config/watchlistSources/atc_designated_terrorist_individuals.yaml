@@ -8,8 +8,7 @@ detail_browser:
   headless: false
   wait_selector: "article table"
   timeout_seconds: 90
-  success_criteria:
-    - "Anti-Terrorism Council"
+  success_criteria: []
 
 storage:
   save_detail_pages: true

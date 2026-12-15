@@ -375,6 +375,8 @@ class SavePaginatedHtmlAction(SaveHtmlAction):
         engine: Any,
     ) -> bool:
         pagination_type = actionConfig.get("pagination_type", "query")
+        if pagination_type == "next_button":
+            return self._save_next_button_pages(actionConfig, context, engine)
         if pagination_type == "next_link":
             return self._save_next_link_pages(actionConfig, context, engine)
         if pagination_type != "query":
@@ -447,6 +449,97 @@ class SavePaginatedHtmlAction(SaveHtmlAction):
             actionConfig,
             context,
         )
+
+    def _save_next_button_pages(self, actionConfig, context, engine) -> bool:
+        """Capture direct children of a container while a Next button advances.
+
+        CSS selectors identify one container, its direct item children and one
+        Next button. The first document is retained, with later items appended
+        to that container. An absent or ambiguous control, unchanged or repeated
+        items, or a page limit before a disabled Next button fails the capture.
+        """
+        from copy import deepcopy
+        from lxml import html as lxml_html
+
+        context.pop("savedFile", None)
+        context.pop("paginationOutcome", None)
+        try:
+            container_selector = actionConfig["content_selector"]
+            item_selector = actionConfig["item_selector"]
+            next_selector = actionConfig["next_selector"]
+            wait_timeout = float(actionConfig.get("wait_timeout", 30))
+            max_pages = int(actionConfig.get("max_pages", 50))
+            if not all(isinstance(s, str) and s.strip() for s in
+                       (container_selector, item_selector, next_selector)):
+                raise ValueError("Button pagination selectors must be nonempty")
+            if not 0 < wait_timeout < float("inf") or max_pages < 1:
+                raise ValueError("Invalid pagination timeout or page limit")
+
+            def capture():
+                raw = engine.getHtml()
+                if not raw:
+                    raise RuntimeError("Browser returned no HTML")
+                document = lxml_html.fromstring(raw)
+                containers = document.cssselect(container_selector)
+                if len(containers) != 1:
+                    raise ValueError("Content selector must match one container")
+                items = document.cssselect(item_selector)
+                if not items or any(item.getparent() is not containers[0] for item in items):
+                    raise ValueError("Item selector must match direct container children")
+                signature = self._hash(json.dumps(
+                    [lxml_html.tostring(item, encoding="unicode", with_tail=False)
+                     for item in items], ensure_ascii=False,
+                ))
+                return document, containers[0], items, signature
+
+            # The script is a shared browser operation; selectors remain data.
+            script = """
+                Promise.resolve((() => {
+                const nodes = document.querySelectorAll(%s);
+                if (nodes.length !== 1) return 'ambiguous';
+                const button = nodes[0];
+                if (button.disabled || button.getAttribute('aria-disabled') === 'true'
+                    || button.classList.contains('disabled')) return 'disabled';
+                button.click();
+                return 'clicked';
+                })())
+            """ % json.dumps(next_selector)
+            document, container, items, signature = capture()
+            seen = {signature}
+            page_count = 1
+            while True:
+                state = engine.evaluateAwait(script)
+                if state == "disabled":
+                    break
+                if state != "clicked":
+                    raise RuntimeError("Next button is missing, ambiguous or unavailable")
+                if page_count >= max_pages:
+                    raise RuntimeError("Page limit reached before pagination ended")
+                deadline = time.monotonic() + wait_timeout
+                while True:
+                    next_document, next_container, next_items, next_signature = capture()
+                    if next_signature != signature:
+                        break
+                    if time.monotonic() >= deadline:
+                        raise RuntimeError("Next button did not change listing items")
+                    time.sleep(0.25)
+                if next_signature in seen:
+                    raise RuntimeError("Repeated listing page")
+                for item in next_items:
+                    container.append(deepcopy(item))
+                seen.add(next_signature)
+                signature = next_signature
+                page_count += 1
+
+            combined = lxml_html.tostring(document, encoding="unicode", doctype="<!DOCTYPE html>")
+            if not self._save_text(combined, actionConfig, context):
+                return False
+            context["paginationOutcome"] = {"status": "complete", "page_count": page_count}
+            logger.info("Combined %s button-paginated pages", page_count)
+            return True
+        except Exception:
+            logger.exception("Button pagination failed; no partial artifact saved")
+            return False
 
     def _save_next_link_pages(self, actionConfig, context, engine) -> bool:
         from html import escape
