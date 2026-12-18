@@ -49,6 +49,10 @@ class RequestsTransport:
 
         response.raise_for_status()
 
+        # A publisher may declare UTF-8 while prefixing JSON with a BOM.
+        # Let requests retain its normal decoder and retryable JSON errors.
+        if response.content.startswith(b'\xef\xbb\xbf'):
+            response.encoding = 'utf-8-sig'
         return response.json()
 
     def _get(self, url, params):
