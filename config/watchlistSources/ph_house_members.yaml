@@ -32,8 +32,11 @@ discovery:
 list_fields:
   full_name:
     selector_type: xpath
+    # The explicit attribute axis keeps the crawler from resolving this text as a URL.
     selector: >-
-      .//a[contains(@href, '/house-members/view/')][1]//text()
+      normalize-space(
+        string((.//a[contains(attribute::href, '/house-members/view/')])[1])
+      )
     value: text
 
   representing:
