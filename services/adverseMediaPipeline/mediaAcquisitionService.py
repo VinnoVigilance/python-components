@@ -1,7 +1,7 @@
 import logging
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -265,6 +265,30 @@ class MediaAcquisitionService:
         dataset_id = lookup_values[
             "dataset_id"
         ]
+
+        publication_filter = source_config.get("discovery", {}).get("incremental_publication_param")
+        if mode == "INCREMENTAL" and publication_filter:
+            from repositories.adverseMedia.mediaRepository import latest_publication_day
+
+            connection = connection_pool.getconn()
+            try:
+                with connection.cursor() as cursor:
+                    latest_day = latest_publication_day(cursor, source_id, dataset_id)
+            finally:
+                connection_pool.putconn(connection)
+            if latest_day:
+                # WordPress `after` is exclusive: include midnight of the
+                # latest stored day by starting one second before it.
+                lower_bound = datetime.fromisoformat(latest_day) - timedelta(seconds=1)
+                api = source_config["api_config"]
+                source_config = {
+                    **source_config,
+                    "api_config": {
+                        **api,
+                        "params": {**api.get("params", {}), publication_filter: lower_bound.isoformat()},
+                    },
+                }
+                logger.info("Media incremental publication boundary: dataset=%s day=%s", dataset_name, latest_day)
 
         # =================================================
         # 3. Read discovery policy

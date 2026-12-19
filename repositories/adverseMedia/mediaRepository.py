@@ -491,3 +491,20 @@ def mark_media_file_failed(
         raise RuntimeError(
             f"raw.media_file not found: {media_file_id}"
         )
+def latest_publication_day(cursor, source_id, dataset_id):
+    """Latest normalized publication day for one current Media dataset."""
+    cursor.execute(
+        """
+        SELECT MAX(d.value->>'FullDate')
+        FROM core.media_record AS r
+        CROSS JOIN LATERAL jsonb_array_elements(
+            COALESCE(r.media_payload->'Dates', '[]'::jsonb)
+        ) AS d(value)
+        WHERE r.source_id = %s AND r.dataset_id = %s AND r.is_current = TRUE
+          AND d.value->>'Type' = 'Published'
+          AND d.value->>'FullDate' ~ '^\\d{4}-\\d{2}-\\d{2}$'
+        """,
+        (source_id, dataset_id),
+    )
+    return cursor.fetchone()[0]
+
