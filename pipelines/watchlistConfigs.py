@@ -3149,5 +3149,61 @@ WATCHLIST_CONFIGS = {
             },
         ],
     },
+    "PCO_PH_OFFICIALS_DIRECTORY": {
+        "source_name": "PCO_PH",
+        "list_name": "PCO_PH_OFFICIALS_DIRECTORY",
+        "date_order": "MDY",
+        "download_method": "BYPASS",
+        "extraction_method": "SAVED_HTML_SPIDER",
+        "url": "https://pco.gov.ph/about/",
+        "file_type": "html",
+        "source_config": "config/watchlistSources/pco_ph_officials_directory.yaml",
+        "external_id_path": "source_record_id",
+        "schedule": "monthly",
+        "versioning_strategy": "continuous",
+        "bypass_config": {
+            "challenge": "cloudflare",
+            "headless": False,
+            "timeout_seconds": 120,
+            "actions": [
+                {
+                    "action": "save_html",
+                    "filename_pattern": "{source}_{list}_{timestamp}.html",
+                },
+            ],
+            "validation": {
+                "required_content": [
+                    "pcoo-directory",
+                    "pco-official-table",
+                    "pco-division-table",
+                    "pco-attached-agencies-table",
+                ],
+                "min_size_bytes": 10000,
+            },
+        },
+        "preprocessing": [
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {
+                    "output_field": "entity_type",
+                    "value": "Individual",
+                },
+            },
+            {
+                "handler": "generate_composite_id",
+                "level": "record",
+                "config": {
+                    "fields": [
+                        "list.name",
+                        "list.position",
+                        "list.division_or_agency",
+                    ],
+                    "output_field": "source_record_id",
+                    "prefix": "PCO_PH",
+                },
+            },
+        ],
+    },
 }
 

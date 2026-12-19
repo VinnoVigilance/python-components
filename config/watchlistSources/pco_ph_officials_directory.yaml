@@ -1,0 +1,146 @@
+fetch_strategy: saved_html
+record_mode: listing_only
+
+discovery:
+  selector_type: xpath
+  row_selector: >-
+    //div[@id='pcoo-directory']//table[
+      @id='pco-official-table' or @id='pco-division-table'
+      or @id='pco-attached-agencies-table'
+    ]/tbody/tr[td]
+
+list_fields:
+  directory_section:
+    selector_type: xpath
+    selector: "string(ancestor::table/@id)"
+    value: text
+  name:
+    selector_type: xpath
+    selector: "normalize-space(string(td[1]))"
+    value: text
+  position:
+    selector_type: xpath
+    selector: >-
+      normalize-space(string((
+        td[3][ancestor::table[@id='pco-attached-agencies-table']]
+        | td[2][not(ancestor::table[@id='pco-attached-agencies-table'])]
+      )[1]))
+    value: text
+  division_or_agency:
+    selector_type: xpath
+    selector: >-
+      normalize-space(string((
+        td[3][ancestor::table[@id='pco-division-table']]
+        | td[2][ancestor::table[@id='pco-attached-agencies-table']]
+      )[1]))
+    value: text
+  row_contact:
+    selector_type: xpath
+    selector: >-
+      normalize-space(string((
+        td[3][ancestor::table[@id='pco-official-table']]
+        | td[4][ancestor::table[
+          @id='pco-division-table' or @id='pco-attached-agencies-table'
+        ]]
+      )[1]))
+    value: text
+  organization:
+    selector_type: xpath
+    selector: >-
+      normalize-space(string((
+        ancestor::div[@id='pcoo-directory']//header/h3
+      )[1]))
+    value: text
+  organization_address:
+    selector_type: xpath
+    selector: >-
+      substring-after(normalize-space(string((
+        ancestor::div[@id='pcoo-directory']//header/div[
+          starts-with(normalize-space(.), 'Address:')
+        ]
+      )[1])), 'Address:')
+    value: text
+  organization_trunk_lines:
+    selector_type: xpath
+    selector: >-
+      substring-after(normalize-space(string((
+        self::tr[
+          not(ancestor::table[@id='pco-attached-agencies-table']) and (
+            not(normalize-space(string((
+              td[3][ancestor::table[@id='pco-official-table']]
+              | td[4][ancestor::table[@id='pco-division-table']]
+            )[1])))
+            or starts-with(translate(normalize-space(string((
+              td[3][ancestor::table[@id='pco-official-table']]
+              | td[4][ancestor::table[@id='pco-division-table']]
+            )[1])), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'loc')
+            or starts-with(translate(normalize-space(string((
+              td[3][ancestor::table[@id='pco-official-table']]
+              | td[4][ancestor::table[@id='pco-division-table']]
+            )[1])), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'ext')
+          )
+        ]/ancestor::div[@id='pcoo-directory']//header/div[
+          starts-with(normalize-space(.), 'Trunk Lines:')
+        ]
+      )[1])), 'Trunk Lines:')
+    value: text
+  organization_trunk_lines_original:
+    selector_type: xpath
+    selector: >-
+      substring-after(normalize-space(string((
+        ancestor::div[@id='pcoo-directory']//header/div[
+          starts-with(normalize-space(.), 'Trunk Lines:')
+        ]
+      )[1])), 'Trunk Lines:')
+    value: text
+  addresses:
+    selector_type: xpath
+    selector: >-
+      self::tr[not(ancestor::table[@id='pco-attached-agencies-table'] and td[5][normalize-space(.)])]
+      /ancestor::div[@id='pcoo-directory']//header/div[
+        starts-with(normalize-space(.), 'Address:')
+      ] | td[5][ancestor::table[@id='pco-attached-agencies-table']]
+    fields:
+      text:
+        selector_type: xpath
+        selector: "normalize-space(string(.))"
+        value: text
+      country:
+        selector_type: xpath
+        selector: >-
+          substring(
+            normalize-space(string(.)),
+            string-length(normalize-space(string(.))) - 10,
+            11 * boolean(
+              substring(
+                translate(
+                  normalize-space(string(.)),
+                  'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+                  'abcdefghijklmnopqrstuvwxyz'
+                ),
+                string-length(normalize-space(string(.))) - 10
+              ) = 'philippines'
+            )
+          )
+        value: text
+      note:
+        selector_type: xpath
+        selector: >-
+          concat(
+            substring('Shared PCO headquarters', 1, 100 * boolean(self::div)),
+            substring('Attached agency address', 1, 100 * boolean(self::td))
+          )
+        value: text
+
+  organization_trunk_lines_second:
+    selector_type: xpath
+    selector: >-
+      substring-after(normalize-space(string((self::tr[not(ancestor::table[@id='pco-attached-agencies-table']) and contains(translate(normalize-space(string((td[3][ancestor::table[@id='pco-official-table']] | td[4][ancestor::table[@id='pco-division-table']])[1])), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), ' and ') and contains('|loc.|loc|local|local.|ext|ext.|extension|extension.|', concat('|', normalize-space(translate(substring-before(translate(normalize-space(string((td[3][ancestor::table[@id='pco-official-table']] | td[4][ancestor::table[@id='pco-division-table']])[1])), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), ' and '), '0123456789 :', '')), '|')) and string-length(normalize-space(substring-after(translate(normalize-space(string((td[3][ancestor::table[@id='pco-official-table']] | td[4][ancestor::table[@id='pco-division-table']])[1])), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), ' and '))) > 0 and translate(normalize-space(substring-after(translate(normalize-space(string((td[3][ancestor::table[@id='pco-official-table']] | td[4][ancestor::table[@id='pco-division-table']])[1])), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), ' and ')), '0123456789', '') = '']/ancestor::div[@id='pcoo-directory']//header/div[starts-with(normalize-space(.), 'Trunk Lines:')])[1])), 'Trunk Lines:')
+    value: text
+
+pagination:
+  type: none
+
+storage:
+  save_listing_page: false
+  save_detail_pages: false
