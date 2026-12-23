@@ -27,7 +27,7 @@ class TestPdeaSourceIntegration(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
         self.downloads = self.root / 'downloads'
-        self.day = self.downloads / 'PDEA' / SOURCE / 'year=2026/month=10/day=27'
+        self.day = self.downloads / SOURCE / SOURCE / 'year=2026/month=10/day=27'
         self.day.mkdir(parents=True)
         self.image = self.day / 'PDEA_capture_a.jpg'
         self.image.write_bytes(b'original poster bytes')
@@ -85,11 +85,12 @@ class TestPdeaSourceIntegration(unittest.TestCase):
         self.assertEqual(self.select(), self.image)
 
     def test_source_folder_named_images_is_not_silently_skipped(self):
-        directory = self.downloads / 'IMAGE_SOURCE' / SOURCE
+        dataset_code = 'IMAGE_SOURCE'
+        directory = self.downloads / dataset_code / dataset_code
         directory.mkdir(parents=True)
         image = directory / 'source.jpeg'
         image.write_bytes(b'poster')
-        self.assertEqual(self.select({**self.config, 'source_name': 'IMAGE_SOURCE'}), image)
+        self.assertEqual(find_source_file(self.downloads, self.root, dataset_code, self.config), image)
 
     def test_local_image_override_is_supported_but_html_override_fails(self):
         self.assertEqual(self.select({**self.config, 'local_path': str(self.image)}), self.image)

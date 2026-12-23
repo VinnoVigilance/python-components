@@ -3,7 +3,7 @@ artifact (raw source -> canonical JSON). DB-free.
 Reads data/raw/<LIST>_prenorm.jsonl, writes data/raw/<LIST>_mapped.jsonl.
 
 Usage:
-    python -m scripts.watchlist.stage_map EU-MOST-WANTED --preview
+    python -m scripts.watchlist.stage_map EU_MOST_WANTED --preview
 """
 from __future__ import annotations
 
@@ -23,10 +23,10 @@ from scripts.watchlist._harness import (
 
 def main(argv=None) -> None:
     args = stage_parser("Run MAPPING on the prenorm artifact.").parse_args(argv)
-    config = get_config(args.list_name)
-    records = load_stage_input(args.list_name, "map", args.infile)
-    mapped = stage_map(config, records)
-    finish(args.list_name, "map", mapped, out=args.out, preview=args.preview, limit=args.limit)
+    config = get_config(args.dataset_code)
+    records = load_stage_input(args.dataset_code, "map", args.infile)
+    mapped = stage_map(config, records, args.dataset_code)
+    finish(args.dataset_code, "map", mapped, out=args.out, preview=args.preview, limit=args.limit)
 
 
 if __name__ == "__main__":

@@ -50,12 +50,12 @@ STAGES = ["ingest", "extract", "preprocess", "prenorm", "map", "postnorm"]
 from scripts.watchlist.sourceFiles import find_source_file
 
 
-def get_config(list_name: str) -> dict:
+def get_config(dataset_code: str) -> dict:
     """Look up a watchlist config or exit with the known names."""
-    config = WATCHLIST_CONFIGS.get(list_name)
+    config = WATCHLIST_CONFIGS.get(dataset_code)
     if config is None:
         raise SystemExit(
-            f"Unknown list: {list_name}\n"
+            f"Unknown list: {dataset_code}\n"
             f"Known: {', '.join(sorted(WATCHLIST_CONFIGS))}"
         )
     return config
@@ -65,28 +65,28 @@ def is_crawler(config: dict) -> bool:
     return str(config.get("download_method", "")).upper() == "CRAWLER"
 
 
-def _meta_path(list_name: str) -> Path:
-    return RAW_DIR / f"{list_name}_meta.json"
+def _meta_path(dataset_code: str) -> Path:
+    return RAW_DIR / f"{dataset_code}_meta.json"
 
 
-def read_meta(list_name: str) -> dict:
-    path = _meta_path(list_name)
+def read_meta(dataset_code: str) -> dict:
+    path = _meta_path(dataset_code)
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
-def write_meta(list_name: str, **values) -> None:
-    meta = read_meta(list_name)
+def write_meta(dataset_code: str, **values) -> None:
+    meta = read_meta(dataset_code)
     meta.update(
         {key: (str(value) if value is not None else None) for key, value in values.items()}
     )
-    path = _meta_path(list_name)
+    path = _meta_path(dataset_code)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
 
-def find_latest_source_file(list_name: str, config: dict) -> Path | None:
+def find_latest_source_file(dataset_code: str, config: dict) -> Path | None:
     """Select the latest source artifact, excluding image evidence sidecars."""
-    return find_source_file(DOWNLOADS, ROOT, list_name, config)
+    return find_source_file(DOWNLOADS, ROOT, dataset_code, config)
 
 
 def _resolve_preprocessing_rules(config: dict, source_file) -> list[dict]:
@@ -101,16 +101,16 @@ def _resolve_preprocessing_rules(config: dict, source_file) -> list[dict]:
     return rules
 
 
-def stage_ingest(config: dict) -> Path | None:
+def stage_ingest(config: dict, dataset_code: str) -> Path | None:
     """Acquire the source FILE (file / API / bypass). None for crawler sources."""
     if is_crawler(config):
         return None
     return Path(
-        watchlistFileService.acquire_source_file(config=config, downloader=downloader)
+        watchlistFileService.acquire_source_file(config=config, downloader=downloader, dataset_code=dataset_code)
     )
 
 
-def stage_extract(config: dict, source_file=None) -> tuple[list[dict], Path | None]:
+def stage_extract(config: dict, dataset_code: str, source_file=None) -> tuple[list[dict], Path | None]:
     """Parser (file) or spider (crawler / saved_html) -> raw records + the source file used."""
     extraction_method = str(config.get("extraction_method", "")).upper()
     if config.get("api_config", {}).get("enrich_profiles"):
@@ -118,6 +118,7 @@ def stage_extract(config: dict, source_file=None) -> tuple[list[dict], Path | No
             config=config,
             downloader=downloader,
             source_file_path=source_file,
+            dataset_code=dataset_code,
         )
         return (
             list(acquisition.records or []),
@@ -128,8 +129,7 @@ def stage_extract(config: dict, source_file=None) -> tuple[list[dict], Path | No
         result = crawl(
             CrawlerTask(
                 url=config["url"],
-                source_name=config["source_name"],
-                list_name=config["list_name"],
+                dataset_code=dataset_code,
                 source_config_path=str((ROOT / config["source_config"]).resolve()),
                 download_dir=str(DOWNLOADS),
             )
@@ -143,14 +143,13 @@ def stage_extract(config: dict, source_file=None) -> tuple[list[dict], Path | No
         else:
             src = Path(
                 watchlistFileService.acquire_source(
-                    config=config, downloader=downloader
+                    config=config, downloader=downloader, dataset_code=dataset_code
                 ).source_file_path
             )
         result = crawl(
             CrawlerTask(
                 url=config["url"],
-                source_name=config["source_name"],
-                list_name=config["list_name"],
+                dataset_code=dataset_code,
                 source_config_path=str((ROOT / config["source_config"]).resolve()),
                 source_file_path=str(src),
                 download_dir=str(DOWNLOADS),
@@ -159,12 +158,12 @@ def stage_extract(config: dict, source_file=None) -> tuple[list[dict], Path | No
         return list(result.records or []), src
 
     src = source_file and Path(source_file) or find_latest_source_file(
-        config["list_name"], config
+        dataset_code, config
     )
     if src is None:
         raise SystemExit(
-            f"No downloaded source file for {config['list_name']}; "
-            f"run: python -m scripts.watchlist.stage_ingest {config['list_name']}"
+            f"No downloaded source file for {dataset_code}; "
+            f"run: python -m scripts.watchlist.stage_ingest {dataset_code}"
         )
     parser = create_parser(file_type=config["file_type"])
     return list(parser.parse(file_path=str(src), config=config)), Path(src)
@@ -175,21 +174,21 @@ def stage_preprocess(config: dict, records: list[dict], source_file=None) -> lis
     return PreProcessingEngine().preprocess(records=records, rules=rules)
 
 
-def stage_prenorm(config: dict, records: list[dict], engines=None) -> list[dict]:
-    pre_normalizer = (engines or create_normalization_engines(config))[0]
+def stage_prenorm(config: dict, records: list[dict], dataset_code: str, engines=None) -> list[dict]:
+    pre_normalizer = (engines or create_normalization_engines(config, dataset_code))[0]
     return [
-        pre_normalizer.pre_normalize_record(source=config["list_name"], raw_json=record)
+        pre_normalizer.pre_normalize_record(dataset_code=dataset_code, raw_json=record)
         for record in records
     ]
 
 
-def stage_map(config: dict, records: list[dict], engines=None) -> list[dict]:
-    mapper = (engines or create_normalization_engines(config))[1]
+def stage_map(config: dict, records: list[dict], dataset_code: str, engines=None) -> list[dict]:
+    mapper = (engines or create_normalization_engines(config, dataset_code))[1]
     return [mapper.map_record(record) for record in records]
 
 
-def stage_postnorm(config: dict, records: list[dict], engines=None) -> list[dict]:
-    post_normalizer = (engines or create_normalization_engines(config))[2]
+def stage_postnorm(config: dict, records: list[dict], dataset_code: str, engines=None) -> list[dict]:
+    post_normalizer = (engines or create_normalization_engines(config, dataset_code))[2]
     canonical = [post_normalizer.post_normalize_record(record) for record in records]
     for record in canonical:
         if not isinstance(record, dict):
@@ -200,7 +199,7 @@ def stage_postnorm(config: dict, records: list[dict], engines=None) -> list[dict
 def stage_parser(description: str) -> argparse.ArgumentParser:
     """Shared argument parser for the record-transforming stage CLIs."""
     parser = argparse.ArgumentParser(description=description)
-    parser.add_argument("list_name", help="key in WATCHLIST_CONFIGS, e.g. EU-MOST-WANTED")
+    parser.add_argument("dataset_code", help="key in WATCHLIST_CONFIGS, e.g. EU_MOST_WANTED")
     parser.add_argument("--in", dest="infile", default=None, help="override input artifact (.jsonl)")
     parser.add_argument("--out", default=None, help="override output artifact path")
     parser.add_argument("--preview", action="store_true", help="print the first --limit records")
@@ -209,7 +208,7 @@ def stage_parser(description: str) -> argparse.ArgumentParser:
 
 
 def run_chain(
-    list_name: str,
+    dataset_code: str,
     source_file=None,
     stop: str = "postnorm",
     preview: bool = False,
@@ -217,32 +216,32 @@ def run_chain(
     quiet: bool = False,
 ) -> dict:
     """Run extract -> ... -> `stop` for one list, snapshotting each stage. DB-free."""
-    config = get_config(list_name)
-    summary: dict = {"list_name": list_name}
+    config = get_config(dataset_code)
+    summary: dict = {"dataset_code": dataset_code}
 
-    records, src = stage_extract(config, source_file=source_file)
+    records, src = stage_extract(config, dataset_code, source_file=source_file)
     if not is_crawler(config):
-        write_meta(list_name, source_file=src)
-    emit(list_name, "extract", records, quiet, preview, limit)
+        write_meta(dataset_code, source_file=src)
+    emit(dataset_code, "extract", records, quiet, preview, limit)
     summary["extract"] = len(records)
     if stop == "extract":
         return summary
 
     records = stage_preprocess(config, records, source_file=src)
-    emit(list_name, "preprocess", records, quiet, preview, limit)
+    emit(dataset_code, "preprocess", records, quiet, preview, limit)
     summary["preprocess"] = len(records)
     if stop == "preprocess":
         return summary
 
-    engines = create_normalization_engines(config)
+    engines = create_normalization_engines(config, dataset_code)
 
     for stage, transform in (
         ("prenorm", stage_prenorm),
         ("map", stage_map),
         ("postnorm", stage_postnorm),
     ):
-        records = transform(config, records, engines=engines)
-        emit(list_name, stage, records, quiet, preview, limit)
+        records = transform(config, records, dataset_code, engines=engines)
+        emit(dataset_code, stage, records, quiet, preview, limit)
         summary[stage] = len(records)
         if stop == stage and stage != "postnorm":
             return summary

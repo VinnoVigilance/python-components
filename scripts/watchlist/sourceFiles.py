@@ -15,7 +15,7 @@ IMAGE_EXT = {
 SKIP_PARTS = ('attachment', 'profile', 'image')
 
 
-def find_source_file(downloads, project_root, list_name, config):
+def find_source_file(downloads, project_root, dataset_code, config):
     downloads, project_root = Path(downloads), Path(project_root)
     kind = str(config.get('file_type', '')).strip().lower()
     image_extensions = IMAGE_EXT.get(kind)
@@ -26,26 +26,25 @@ def find_source_file(downloads, project_root, list_name, config):
             raise ValueError('Configured image source local_path is not an image file.')
         return path
     extension = EXT.get(kind, '')
-    source = config.get('source_name', '')
     candidates = []
-    for base in (downloads / source / list_name, downloads / list_name):
-        if base.is_dir():
-            for path in base.rglob('*' if image_extensions else f'*{extension}'):
-                if not path.is_file():
+    base = downloads / dataset_code
+    if base.is_dir():
+        for path in base.rglob('*' if image_extensions else f'*{extension}'):
+            if not path.is_file():
+                continue
+            if image_extensions:
+                # Inspect only subfolders relative to this source root; a
+                # user/source folder named "images" is not an attachment.
+                subfolders = path.relative_to(base).parts[:-1]
+                if path.suffix.lower() not in image_extensions or any(
+                    part.lower() != dataset_code.lower() and ('attachment' in part.lower() or 'profile' in part.lower())
+                    for part in subfolders
+                ):
                     continue
-                if image_extensions:
-                    # Inspect only subfolders relative to this source root; a
-                    # user/source folder named "images" is not an attachment.
-                    subfolders = path.relative_to(base).parts[:-1]
-                    if path.suffix.lower() not in image_extensions or any(
-                        'attachment' in part.lower() or 'profile' in part.lower()
-                        for part in subfolders
-                    ):
-                        continue
-                elif any(part in str(path).lower() for part in SKIP_PARTS):
-                    continue
-                candidates.append(path)
-    for pattern in (f'{list_name}*{extension}', f'*{list_name}*{extension}'):
+            elif any(part in str(path.relative_to(base)).lower().replace(dataset_code.lower(), '') for part in SKIP_PARTS):
+                continue
+            candidates.append(path)
+    for pattern in (f'{dataset_code}*{extension}', f'*{dataset_code}*{extension}'):
         candidates.extend(path for path in downloads.glob(pattern) if path.is_file()
                           and (not image_extensions or path.suffix.lower() in image_extensions))
     return max(candidates, key=lambda path: path.stat().st_mtime) if candidates else None
