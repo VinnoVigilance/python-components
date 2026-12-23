@@ -21,8 +21,7 @@ class ApiCollectorTask:
     """Source-agnostic description of a single API acquisition run."""
 
     url: str
-    source_name: str
-    list_name: str
+    dataset_code: str
     pagination: Dict[str, Any] = field(default_factory=dict)
     items_path: str = "items"
     params: Dict[str, Any] = field(default_factory=dict)
@@ -50,8 +49,13 @@ class ApiCollectorTask:
     max_missing_percent: Optional[float] = None
 
     @classmethod
-    def from_config(cls, config: Dict[str, Any]) -> "ApiCollectorTask":
+    def from_config(
+        cls, config: Dict[str, Any], dataset_code: str
+    ) -> "ApiCollectorTask":
         """Build a task from a source config's ``api_config`` block."""
+
+        if not dataset_code:
+            raise ValueError("dataset_code is required")
 
         api_config = config.get("api_config", {})
         max_missing_records = api_config.get("max_missing_records")
@@ -74,16 +78,9 @@ class ApiCollectorTask:
                 or api_config.get("write_mode", "single_jsonl") not in ("single_jsonl", "list_detail")
             ):
                 raise ValueError("max_missing_percent requires a faceted, single-endpoint API snapshot")
-        collection_name = (
-            config.get("list_name")
-            or config.get("dataset_name")
-            or config["source_name"]
-        )
-
         return cls(
             url=config["url"],
-            source_name=config["source_name"],
-            list_name=collection_name,
+            dataset_code=dataset_code,
             pagination=api_config.get("pagination", {}),
             items_path=api_config.get("items_path", "items"),
             params=api_config.get("params", {}),

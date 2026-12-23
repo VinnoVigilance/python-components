@@ -16,7 +16,6 @@ pytestmark = pytest.mark.unit
 
 def _task(tmp_path):
     task = ApiCollectorTask.from_config({
-        "source_name": "TEST", "list_name": "TEST-NOTICES",
         "url": "https://example.test/persons", "download_dir": str(tmp_path),
         "api_config": {
             "write_mode": "list_detail",
@@ -30,7 +29,7 @@ def _task(tmp_path):
             "record_shape": {"id_path": "entity_id"},
             "detail": {"url_path": "_links.self.href"},
         },
-    })
+    }, dataset_code="TEST_NOTICES")
     return replace(task, download_dir=str(tmp_path))
 
 

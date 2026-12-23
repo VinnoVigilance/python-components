@@ -182,7 +182,7 @@ class SaveHtmlAction(BaseAction):
                     image.load()
                 captured.append((selected.url, alt, mime_types[image_format], size, payload))
 
-            title = str(context.get("list_name") or "Source images")
+            title = str(context.get("dataset_code") or "Source images")
             source_url = str(context.get("url") or page_url)
             lines = ['<!DOCTYPE html>', '<html><head><meta charset="utf-8">',
                      '<meta name="snapshot-format" content="embedded-images-v1">',
@@ -226,14 +226,13 @@ class SaveHtmlAction(BaseAction):
     ) -> str:
         pattern = actionConfig.get(
             "filename_pattern",
-            "{source}_{list}_{timestamp}.html",
+            "{dataset_code}_{timestamp}.html",
         )
 
         now = datetime.now()
 
         variables = {
-            "source": context.get("source_name", "UNKNOWN"),
-            "list": context.get("list_name", "UNKNOWN"),
+            "dataset_code": context.get("dataset_code", "UNKNOWN"),
             "date": now.strftime("%Y%m%d"),
             "time": now.strftime("%H%M%S"),
             "timestamp": now.strftime("%Y%m%d_%H%M%S"),
@@ -838,7 +837,7 @@ class SavePdfAction(SaveHtmlAction):
 
             file_config.setdefault(
                 "filename_pattern",
-                "{source}_{list}_{timestamp}.pdf",
+                "{dataset_code}_{timestamp}.pdf",
             )
 
             filename = self._buildFilename(

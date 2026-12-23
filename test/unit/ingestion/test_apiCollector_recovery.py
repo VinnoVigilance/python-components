@@ -13,7 +13,7 @@ pytestmark = pytest.mark.unit
 
 def task_for(tmp_path, pagination=None):
     return ApiCollectorTask(
-        url="https://example.test/api", source_name="SRC", list_name="DATA",
+        url="https://example.test/api", dataset_code="DATA",
         pagination=pagination or {"type": "page", "page_param": "page", "start_page": 1},
         write_mode="record_files", record_id_path="id", download_dir=str(tmp_path),
     )

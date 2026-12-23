@@ -13,7 +13,7 @@ from lxml import html
 from PIL import Image, PngImagePlugin
 
 from ingestion.bypassCollector import BypassCollector
-from ingestion.bypassCollector.actions.saveAction import SaveHtmlAction
+from ingestion.bypassCollector.actions.saveAction import SaveHtmlAction, SaveJsonAction
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -34,7 +34,7 @@ class TestSaveHtmlEmbeddedImages(unittest.TestCase):
         for url, payload in self.payloads.items():
             with Image.open(io.BytesIO(payload)) as image:
                 self.loaded.append({"url": url, "width": image.width, "height": image.height})
-        self.context = {"source_name": "PNP", "list_name": "PNP_SDSPPO_MOST_WANTED",
+        self.context = {"dataset_code": "PNP_SDSPPO_MOST_WANTED",
                         "url": PAGE_URL, "outputDir": self.folder}
         self.config = {"action": "save_html", "embed_images": {
             "content_selector": "article#post-288 .entry-content",
@@ -211,12 +211,22 @@ class TestSaveHtmlEmbeddedImages(unittest.TestCase):
 
     def test_plain_save_html_retains_the_existing_dom_and_does_not_fetch_assets(self):
         self.assertTrue(SaveHtmlAction().execute({}, self.context, self.engine))
-        self.assertEqual(Path(self.context["savedFile"]).read_text(encoding="utf-8"), self.markup)
+        saved = Path(self.context["savedFile"])
+        self.assertRegex(saved.name, r"^PNP_SDSPPO_MOST_WANTED_\d{8}_\d{6}\.html$")
+        self.assertEqual(saved.read_text(encoding="utf-8"), self.markup)
         self.engine.evaluateAwait.assert_not_called()
         self.fetcher.assert_not_called()
 
+    def test_json_filename_uses_dataset_code_once(self):
+        self.engine.fetchText.return_value = '{"items": []}'
+        config = {"url": PAGE_URL, "filename_pattern": "{dataset_code}_{timestamp}.json"}
+        self.assertTrue(SaveJsonAction().execute(config, self.context, self.engine))
+        saved = Path(self.context["savedFile"])
+        self.assertRegex(saved.name, r"^PNP_SDSPPO_MOST_WANTED_\d{8}_\d{6}\.json$")
+        self.assertEqual(saved.read_text(encoding="utf-8"), '{"items": []}')
+
     def test_existing_collector_and_action_executor_return_the_html_primary_file(self):
-        config = {"source_name": "PNP", "list_name": "PNP_SDSPPO_MOST_WANTED",
+        config = {
                   "url": PAGE_URL, "file_type": "html", "bypass_config": {
                       "challenge": "cloudflare", "navigation_mode": "safe_get",
                       "actions": [self.config], "validation": {"min_size_bytes": 1000},
@@ -227,7 +237,7 @@ class TestSaveHtmlEmbeddedImages(unittest.TestCase):
         with patch.object(collector, "_createEngine", return_value=self.engine), patch.object(
             collector, "_cleanupBrowserArtifacts"
         ):
-            path = collector.collect(config)
+            path = collector.collect(config, dataset_code="PNP_SDSPPO_MOST_WANTED")
         self.assertIsNotNone(path)
         self.assertEqual(path.suffix, ".html")
         self.assertEqual(len(html.fromstring(path.read_bytes()).xpath("//figure/img")), 4)

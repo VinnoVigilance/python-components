@@ -109,7 +109,7 @@ class TestSaveImageAction(unittest.TestCase):
         self.action_config = deepcopy(self.config['bypass_config']['actions'][-1])
         self.html = (ROOT / 'test/fixtures/watchlist/pdea_most_wanted/source_page.html').read_text(encoding='utf-8')
         self.payload = (ROOT / 'test/fixtures/watchlist/pdea_most_wanted/source_image.jpg').read_bytes()
-        self.context = {'outputDir': self.folder, 'source_name': 'PDEA', 'list_name': 'PDEA_MOST_WANTED',
+        self.context = {'outputDir': self.folder, 'dataset_code': 'PDEA_MOST_WANTED',
                         'url': self.config['url']}
         self.engine = SimpleNamespace(getHtml=Mock(return_value=self.html),
                                       getCurrentUrl=Mock(return_value=self.config['url']))
@@ -128,6 +128,7 @@ class TestSaveImageAction(unittest.TestCase):
         self.assertEqual(path.suffix, '.jpg')
         self.assertEqual(path.with_suffix('.source.html').read_text(encoding='utf-8'), self.html)
         manifest = json.loads(path.with_suffix('.manifest.json').read_text(encoding='utf-8'))
+        self.assertEqual(manifest['dataset_code'], 'PDEA_MOST_WANTED')
         self.assertEqual(manifest['image']['sha256'], hashlib.sha256(self.payload).hexdigest())
         self.assertEqual(manifest['image']['width'], 1277)
         self.assertEqual(manifest['image']['height'], 1026)

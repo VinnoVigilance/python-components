@@ -92,7 +92,7 @@ class CollectPopupProfilesAction(BaseAction):
                         driver.execute_script("return document.readyState"),
                     )
                     SaveHtmlAction().execute(
-                        {"filename_pattern": "{source}_{list}_popup_discovery_{timestamp}.html"},
+                        {"filename_pattern": "{dataset_code}_popup_discovery_{timestamp}.html"},
                         dict(context),
                         engine,
                     )

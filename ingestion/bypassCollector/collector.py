@@ -46,7 +46,7 @@ class BypassCollector:
         }
         
         collector = BypassCollector()
-        filepath = collector.collect(config)
+        filepath = collector.collect(config, dataset_code="EXAMPLE_CODE")
     """
 
     # Which engine clears which challenge. The config declares the
@@ -70,13 +70,15 @@ class BypassCollector:
         self.outputDir = outputDir
         self.actionExecutor = ActionExecutor()
     
-    def collect(self, config: Dict[str, Any]) -> Optional[Path]:
+    def collect(
+        self, config: Dict[str, Any], dataset_code: str
+    ) -> Optional[Path]:
         """Return only complete artifacts for existing callers."""
-        result = self.collect_result(config)
+        result = self.collect_result(config, dataset_code=dataset_code)
         return result.file_path if result is not None and result.status == "complete" else None
 
     def collect_result(
-        self, config: Dict[str, Any], *, allow_partial: bool = False,
+        self, config: Dict[str, Any], *, dataset_code: str, allow_partial: bool = False,
         page_callback: Callable[[str, str], bool] | None = None,
     ) -> Optional[BypassCollectionResult]:
         """Collect an artifact; a Next-link callback returns whether to keep paging.
@@ -86,14 +88,16 @@ class BypassCollector:
         It is a runtime dependency, never executable code from configuration.
         """
         
+        if not dataset_code:
+            raise ValueError("dataset_code is required")
+
         bypassConfig = config.get("bypass_config", {})
         
         # Build context
         context = {
-            "source_name": config.get("source_name", "UNKNOWN"),
-            "list_name": config.get("list_name", "UNKNOWN"),
+            "dataset_code": dataset_code,
             "url": config.get("url"),
-            "outputDir": self._buildOutputDir(config),
+            "outputDir": self._buildOutputDir(dataset_code),
             "allowPartial": allow_partial,
             "pageCallback": page_callback,
         }
@@ -266,26 +270,13 @@ class BypassCollector:
             logger.error(f"Unknown engine: {engineType}")
             return None
     
-    def _buildOutputDir(
-        self,
-        config: Dict[str, Any]
-    ) -> Path:
-        """
-        Build output directory based on source config.
-        
-        Structure:
-        data/downloads/{source}/{list}/year={YYYY}/month={MM}/day={DD}/
-        """
-        
-        sourceName = config.get("source_name", "UNKNOWN")
-        listName = config.get("list_name", "UNKNOWN")
-        
+    def _buildOutputDir(self, dataset_code: str) -> Path:
+        """Build the dated output directory under the dataset code."""
         now = datetime.now()
         
         outputDir = (
             self.outputDir
-            / sourceName
-            / listName
+            / dataset_code
             / f"year={now.year}"
             / f"month={now.month:02d}"
             / f"day={now.day:02d}"

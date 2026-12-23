@@ -75,16 +75,16 @@ class SaveImageAction(BaseAction):
             output_dir = Path(actionConfig.get("outputDir") or context.get("outputDir") or "data/downloads")
             output_dir.mkdir(parents=True, exist_ok=True)
             stamp = datetime.now(timezone.utc)
-            labels = [re.sub(r"[^\w.-]+", "_", str(context.get(key) or "source")).strip(".")
-                      for key in ("source_name", "list_name")]
-            stem = "_".join(labels + [stamp.strftime("%Y%m%dT%H%M%S_%fZ"), uuid4().hex[:8]])
+            dataset_code = context.get("dataset_code")
+            label = re.sub(r"[^\w.-]+", "_", str(dataset_code or "source")).strip(".")
+            stem = "_".join((label, stamp.strftime("%Y%m%dT%H%M%S_%fZ"), uuid4().hex[:8]))
             image_path = output_dir / (stem + "." + EXTENSIONS[image_format])
             html_path = output_dir / (stem + ".source.html")
             manifest_path = output_dir / (stem + ".manifest.json")
             html_bytes = html.encode("utf-8")
             manifest = {
                 "schema_version": 1, "retrieved_at": stamp.isoformat(),
-                "source_name": context.get("source_name"), "list_name": context.get("list_name"),
+                "dataset_code": dataset_code,
                 "page_url": page_url, "image_url": selected.url,
                 "final_image_url": response["final_url"], "response_content_type": response["content_type"],
                 "selection": {"attribute": selected.attribute, "descriptor": selected.descriptor,
