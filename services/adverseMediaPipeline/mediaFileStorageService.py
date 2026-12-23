@@ -29,8 +29,7 @@ class MediaRawService:
     def register_file(
         source_id: int,
         dataset_id: int,
-        source_name: str,
-        dataset_name: str,
+        dataset_code: str,
         file_metadata: dict[str, Any],
         download_method: str,
     ) -> dict[str, Any]:
@@ -73,8 +72,7 @@ class MediaRawService:
 
         storage_path = (
             MediaRawService._store_file(
-                source_name=source_name,
-                dataset_name=dataset_name,
+                dataset_code=dataset_code,
                 local_path=file_metadata[
                     "local_path"
                 ],
@@ -166,8 +164,7 @@ class MediaRawService:
             
     @staticmethod
     def _store_file(
-        source_name: str,
-        dataset_name: str,
+        dataset_code: str,
         local_path: str,
         file_hash: str,
     ) -> str:
@@ -183,8 +180,7 @@ class MediaRawService:
         )
 
         object_path = (
-            f"{source_name}/"
-            f"{dataset_name}/"
+            f"{dataset_code}/"
             f"year={stored_at:%Y}/"
             f"month={stored_at:%m}/"
             f"day={stored_at:%d}/"

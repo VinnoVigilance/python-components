@@ -33,70 +33,70 @@ def pending_kind() -> str:
     return _pending_kind
 
 
-def start_initial_run(run_id: str, dataset_names: list[str]) -> str:
+def start_initial_run(run_id: str, dataset_codes: list[str]) -> str:
     """Register a fresh INITIAL queue so interrupted runs remain recoverable."""
-    jobStateRepository.save_state(_INITIAL_KIND, run_id, {"datasets": dataset_names})
+    jobStateRepository.save_state(_INITIAL_KIND, run_id, {"datasets": dataset_codes})
     return f"{_INITIAL_KIND}/{run_id}"
 
 
-def merge_initial_run(run_id: str, dataset_names: list[str]) -> None:
+def merge_initial_run(run_id: str, dataset_codes: list[str]) -> None:
     """Transfer selected unfinished items before removing their run-local state."""
     kind = f"{_INITIAL_KIND}/{run_id}"
-    for dataset_name in dataset_names:
-        initial = jobStateRepository.load_state(kind, dataset_name)
+    for dataset_code in dataset_codes:
+        initial = jobStateRepository.load_state(kind, dataset_code)
         if initial is None:
             continue
-        persistent = jobStateRepository.load_state(MEDIA_TODO_KIND, dataset_name) or {
-            "dataset_name": dataset_name, "items": {},
+        persistent = jobStateRepository.load_state(MEDIA_TODO_KIND, dataset_code) or {
+            "dataset_code": dataset_code, "items": {},
         }
         for key, item in initial.get("items", {}).items():
             persistent["items"][key] = {**persistent["items"].get(key, {}), **item}
         if persistent["items"]:
-            jobStateRepository.save_state(MEDIA_TODO_KIND, dataset_name, persistent)
-        jobStateRepository.delete_state(kind, dataset_name)
+            jobStateRepository.save_state(MEDIA_TODO_KIND, dataset_code, persistent)
+        jobStateRepository.delete_state(kind, dataset_code)
     if not jobStateRepository.list_state_names(kind):
         jobStateRepository.delete_state(_INITIAL_KIND, run_id)
 
 
-def recover_initial_runs(dataset_names: list[str]) -> None:
+def recover_initial_runs(dataset_codes: list[str]) -> None:
     """Merge interrupted INITIAL queues only for the selected datasets."""
     for run_id in jobStateRepository.list_state_names(_INITIAL_KIND):
         manifest = jobStateRepository.load_state(_INITIAL_KIND, run_id) or {}
-        selected = [name for name in dataset_names if name in manifest.get("datasets", [])]
+        selected = [name for name in dataset_codes if name in manifest.get("datasets", [])]
         merge_initial_run(run_id, selected)
 
 
-def load_items(dataset_name: str) -> list[dict[str, Any]]:
-    state = jobStateRepository.load_state(_pending_kind, dataset_name)
+def load_items(dataset_code: str) -> list[dict[str, Any]]:
+    state = jobStateRepository.load_state(_pending_kind, dataset_code)
     return list((state or {}).get("items", {}).values())
 
 
 def queue_items(
-    dataset_name: str, pending: list[dict[str, Any]],
+    dataset_code: str, pending: list[dict[str, Any]],
     completed_keys: list[str] | None = None,
 ) -> None:
     """Save pending acquisition or processing work without changing other items."""
-    state = jobStateRepository.load_state(_pending_kind, dataset_name) or {
-        "dataset_name": dataset_name, "items": {},
+    state = jobStateRepository.load_state(_pending_kind, dataset_code) or {
+        "dataset_code": dataset_code, "items": {},
     }
     for key in completed_keys or []:
         state["items"].pop(key, None)
     for item in pending:
         key = item["record_key"]
         state["items"][key] = {**state["items"].get(key, {}), **item}
-    jobStateRepository.save_state(_pending_kind, dataset_name, state)
+    jobStateRepository.save_state(_pending_kind, dataset_code, state)
 
 
-def remove_items(dataset_name: str, keys: list[str]) -> None:
+def remove_items(dataset_code: str, keys: list[str]) -> None:
     """Complete acquisition work after its downloaded children are durable."""
-    state = jobStateRepository.load_state(_pending_kind, dataset_name)
+    state = jobStateRepository.load_state(_pending_kind, dataset_code)
     if state:
         for key in keys:
             state["items"].pop(key, None)
         if state["items"]:
-            jobStateRepository.save_state(_pending_kind, dataset_name, state)
+            jobStateRepository.save_state(_pending_kind, dataset_code, state)
         else:
-            jobStateRepository.delete_state(_pending_kind, dataset_name)
+            jobStateRepository.delete_state(_pending_kind, dataset_code)
 
 
 def _candidate_keys(
@@ -171,7 +171,7 @@ def _retry_item(
 
 
 def update_items(
-    dataset_name: str,
+    dataset_code: str,
     acquired_records: list[dict[str, Any]],
     record_results: list[dict[str, Any]],
     discovery_retry_items: list[dict[str, Any]] | None = None,
@@ -179,8 +179,8 @@ def update_items(
 ) -> dict[str, int]:
     """Remove items that reached Core; add or update items that failed."""
 
-    state = jobStateRepository.load_state(_pending_kind, dataset_name) or {
-        "dataset_name": dataset_name,
+    state = jobStateRepository.load_state(_pending_kind, dataset_code) or {
+        "dataset_code": dataset_code,
         "items": {},
     }
     items = state["items"]
@@ -249,9 +249,9 @@ def update_items(
             removed += items.pop(key, None) is not None
 
     if items:
-        jobStateRepository.save_state(_pending_kind, dataset_name, state)
+        jobStateRepository.save_state(_pending_kind, dataset_code, state)
     else:
-        jobStateRepository.delete_state(_pending_kind, dataset_name)
+        jobStateRepository.delete_state(_pending_kind, dataset_code)
 
     return {
         "todo_added_count": added,

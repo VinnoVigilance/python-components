@@ -188,7 +188,7 @@ def test_incremental_uses_both_delta_and_analysis_feeds(monkeypatch):
                                          {'member_post_processing': {'enabled': True}}])
 def test_reprocess_forces_model_even_with_current_members(monkeypatch, stage_config):
     monkeypatch.setattr(pipeline, 'load_media_config', lambda: {'sources': {
-        'NEWS': {'source_name': 'Publisher', 'dataset_name': 'News', 'enabled': True, **stage_config},
+        'NEWS': {'enabled': True, **stage_config},
     }})
     connection = object()
     monkeypatch.setattr(pipeline,'get_db_connection',lambda:nullcontext(connection))
@@ -226,9 +226,9 @@ def test_reprocess_forces_model_even_with_current_members(monkeypatch, stage_con
 def test_disabled_dataset_skips_analysis_and_member_writes(monkeypatch, mode, options, dataset_flags):
     load_config = Mock(return_value={'sources': {
         'DISABLED': {
-            'source_name': 'Publisher A', 'dataset_name': 'News', **dataset_flags,
+            **dataset_flags,
         },
-        'ENABLED': {'source_name': 'Publisher B', 'dataset_name': 'News'},
+        'ENABLED': {},
     }})
     monkeypatch.setattr(pipeline, 'load_media_config', load_config)
     lookup_cursor = Mock()
@@ -259,7 +259,7 @@ def test_disabled_dataset_skips_analysis_and_member_writes(monkeypatch, mode, op
     assert result['error_count'] == 0
     load_config.assert_called_once_with()
     lookup_cursor.execute.assert_called_once()
-    assert lookup_cursor.execute.call_args.args[1] == (['Publisher A'], ['News'])
+    assert lookup_cursor.execute.call_args.args[1] == (['DISABLED'],)
     article_cursor.execute.assert_called_once()
     assert 'FROM core.media_record WHERE' in article_cursor.execute.call_args.args[0]
     extractor_factory.assert_not_called()

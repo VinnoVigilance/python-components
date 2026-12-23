@@ -61,8 +61,8 @@ def run_media_member_post_processing(
         raise ValueError('reprocess requires exactly one of --vv-media-id or --all')
 
     disabled_datasets = [
-        (source['source_name'], source['dataset_name'])
-        for source in load_media_config().get('sources', {}).values()
+        dataset_code
+        for dataset_code, source in load_media_config().get('sources', {}).items()
         if (
             not source.get('enabled', True)
             or (source.get('member_post_processing') or {}).get('enabled', True) is False
