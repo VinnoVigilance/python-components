@@ -26,8 +26,7 @@ class TestDownloadTask:
     def test_defaults(self):
         task = DownloadTask(
             url="https://example.com/list.xml",
-            source_name="OFAC",
-            list_name="SDN",
+            dataset_code="OFAC_SDN",
         )
         assert task.timeout == 30
         assert task.retry == 3
@@ -37,8 +36,8 @@ class TestDownloadTask:
     def test_headers_are_independent_between_instances(self):
         # A shared mutable default would leak headers between tasks; the model
         # uses field(default_factory=dict) to prevent that. Guard it here.
-        a = DownloadTask(url="u", source_name="s", list_name="l")
-        b = DownloadTask(url="u", source_name="s", list_name="l")
+        a = DownloadTask(url="u", dataset_code="TEST_LIST")
+        b = DownloadTask(url="u", dataset_code="TEST_LIST")
         a.headers["x"] = "1"
         assert b.headers == {}
 
@@ -46,8 +45,7 @@ class TestDownloadTask:
 def test_download_delegates_to_structured_downloader():
     task = DownloadTask(
         url="https://example.com/list.xml",
-        source_name="OFAC",
-        list_name="SDN",
+        dataset_code="OFAC_SDN",
     )
 
     with patch.object(

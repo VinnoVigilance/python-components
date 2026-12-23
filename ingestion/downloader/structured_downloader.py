@@ -44,8 +44,7 @@ def _build_download_directory(
 
     return (
         download_root
-        / task.source_name
-        / task.list_name
+        / task.dataset_code
         / f"year={downloaded_at:%Y}"
         / f"month={downloaded_at:%m}"
         / f"day={downloaded_at:%d}"
@@ -66,7 +65,7 @@ def _build_final_filename(
     if not extension and task.file_type:
         extension = "." + task.file_type.lower().lstrip(".")
 
-    return f"{task.list_name}_{timestamp}{extension}"
+    return f"{task.dataset_code}_{timestamp}{extension}"
 
 def download_file(task: DownloadTask) -> str:
     downloaded_at = datetime.now()

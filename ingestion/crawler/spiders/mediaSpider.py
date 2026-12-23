@@ -279,7 +279,7 @@ class MediaSpider(scrapy.Spider):
                 if self.discovery_service.discovery_failure_count == 0:
                     self.discovery_service.stop_reason = "CONFIGURED_RANGE_COMPLETE"
             return
-        dataset = self.source_config["dataset_name"]
+        dataset = self.source_config["dataset_code"]
         if retry_items is None:
             stages = settings.get("stages", [])
             if not stages:
@@ -612,14 +612,14 @@ class MediaSpider(scrapy.Spider):
                     if row_evidence not in previous_fields["SourceRows"]:
                         previous_fields["SourceRows"].append(row_evidence)
                     if self.persist_pending_work:
-                        mediaTodoService.queue_items(self.source_config["dataset_name"], [{"kind": "process", **previous_record}])
+                        mediaTodoService.queue_items(self.source_config["dataset_code"], [{"kind": "process", **previous_record}])
                     self.logger.warning("Conflicting source rows retained for publication %s", record_key)
             return
         known = False
         if self.discovery_service:
             known, _ = self.discovery_service.check_record_key(record_key)
             self.discovery_service.record_detail_selected()
-        pending = (mediaTodoService.load_items(self.source_config["dataset_name"])
+        pending = (mediaTodoService.load_items(self.source_config["dataset_code"])
                    if self.persist_pending_work else [])
         previous = next((entry.get("extracted") or {} for entry in pending
                          if entry.get("record_key") == record_key), {})
@@ -653,11 +653,11 @@ class MediaSpider(scrapy.Spider):
                 for reference in references:
                     reference["extracted"]["SharedPDFReference"] = True
                     if self.persist_pending_work:
-                        mediaTodoService.queue_items(self.source_config["dataset_name"], [{"kind": "process", **reference}])
+                        mediaTodoService.queue_items(self.source_config["dataset_code"], [{"kind": "process", **reference}])
                 self.logger.warning("Different publication identities share document %s", response.url)
             references.append(record)
         if self.persist_pending_work:
-            mediaTodoService.queue_items(self.source_config["dataset_name"], [{"kind": "process", **record}])
+            mediaTodoService.queue_items(self.source_config["dataset_code"], [{"kind": "process", **record}])
         self.form_publications[record_key] = record
 
     def _start_listing_group(self, index):
@@ -1086,7 +1086,7 @@ class MediaSpider(scrapy.Spider):
             record["detail_file_path"] = self.storage.save_detail_file(digest, payload, "json")
         if self.persist_pending_work and records:
             mediaTodoService.queue_items(
-                self.source_config["dataset_name"], [{**record, "kind": "process"} for record in records],
+                self.source_config["dataset_code"], [{**record, "kind": "process"} for record in records],
             )
         for record in records:
             self.records.append(record)
@@ -1438,7 +1438,7 @@ class MediaSpider(scrapy.Spider):
         next_url = (None if request.meta.get("retry_listing_item")
                     else self._build_next_page_url(current_page=item["page_number"]))
         if self.persist_pending_work:
-            mediaTodoService.queue_items(self.source_config["dataset_name"], [item])
+            mediaTodoService.queue_items(self.source_config["dataset_code"], [item])
         self.discovery_service.mark_discovery_failure("LISTING_FETCH_FAILED")
         self.discovery_service.record_detail_selected()
         yield self._failed_json_entry_retry(item, failure.getErrorMessage())
@@ -1683,7 +1683,7 @@ class MediaSpider(scrapy.Spider):
                         yield item
                 return
             if self.persist_pending_work and not row_retry:
-                mediaTodoService.queue_items(self.source_config["dataset_name"], [page_item])
+                mediaTodoService.queue_items(self.source_config["dataset_code"], [page_item])
 
         matched = False
         for record in self.parse_list_rows(
@@ -1696,7 +1696,7 @@ class MediaSpider(scrapy.Spider):
                     "index_file_url": response.url, "page_number": page_number}
             record["discovery_retry_item"] = item
             if self.persist_pending_work:
-                mediaTodoService.queue_items(self.source_config["dataset_name"], [item])
+                mediaTodoService.queue_items(self.source_config["dataset_code"], [item])
             if not record.get("failed"):
                 await self._download_row_documents(record)
             self.records.append(record)

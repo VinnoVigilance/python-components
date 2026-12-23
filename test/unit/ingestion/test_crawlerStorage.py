@@ -11,7 +11,7 @@ pytestmark = pytest.mark.unit
 
 
 def test_binary_storage_preserves_bytes_and_replaces_existing_destination(tmp_path):
-    storage = CrawlerStorage("SOURCE", "DATASET", str(tmp_path), detail_directory="")
+    storage = CrawlerStorage(dataset_code="TEST_DATASET", base_dir=str(tmp_path), detail_directory="")
     payload = b"%PDF-1.7\n\x00\xff\x80\n"
 
     path = Path(storage.save_detail_file("abc123", payload, "pdf"))
@@ -29,7 +29,7 @@ def test_binary_storage_preserves_bytes_and_replaces_existing_destination(tmp_pa
     ("../outside", "pdf"), ("abc", "../pdf"), ("", "pdf"), ("abc", ""),
 ])
 def test_invalid_filename_components_write_nothing(tmp_path, record_id, extension):
-    storage = CrawlerStorage("SOURCE", "DATASET", str(tmp_path))
+    storage = CrawlerStorage(dataset_code="TEST_DATASET", base_dir=str(tmp_path))
 
     with pytest.raises(ValueError):
         storage.save_detail_file(record_id, b"content", extension)
@@ -38,7 +38,7 @@ def test_invalid_filename_components_write_nothing(tmp_path, record_id, extensio
 
 
 def test_interrupted_write_preserves_existing_publication(tmp_path, monkeypatch):
-    storage = CrawlerStorage("SOURCE", "DATASET", str(tmp_path))
+    storage = CrawlerStorage(dataset_code="TEST_DATASET", base_dir=str(tmp_path))
     path = Path(storage.save_detail_file("abc123", b"original", "pdf"))
 
     def interrupted_write(temporary, content):
@@ -55,7 +55,7 @@ def test_interrupted_write_preserves_existing_publication(tmp_path, monkeypatch)
 
 
 def test_existing_html_storage_preserves_unicode(tmp_path):
-    storage = CrawlerStorage("SOURCE", "DATASET", str(tmp_path))
+    storage = CrawlerStorage(dataset_code="TEST_DATASET", base_dir=str(tmp_path))
     html = "<p>Philippines \u00f1</p>"
 
     path = Path(storage.save_detail_html("html1", html))
@@ -64,7 +64,7 @@ def test_existing_html_storage_preserves_unicode(tmp_path):
 
 
 def test_listing_pages_remain_separate_from_each_other_and_publication_html(tmp_path):
-    storage = CrawlerStorage("SOURCE", "DATASET", str(tmp_path), detail_directory="")
+    storage = CrawlerStorage(dataset_code="TEST_DATASET", base_dir=str(tmp_path), detail_directory="")
     source = Path(storage.save_source_html("source original"))
     row = Path(storage.save_detail_html("row1", "row original"))
     first = Path(storage.save_listing_html("https://example.test/news", "<main>Page one ñ</main>"))
@@ -86,7 +86,7 @@ def test_listing_pages_remain_separate_from_each_other_and_publication_html(tmp_
 
 
 def test_failed_listing_replacement_preserves_saved_page(tmp_path, monkeypatch):
-    storage = CrawlerStorage("SOURCE", "DATASET", str(tmp_path))
+    storage = CrawlerStorage(dataset_code="TEST_DATASET", base_dir=str(tmp_path))
     url = "https://example.test/news?page=1"
     path = Path(storage.save_listing_html(url, "original page"))
 

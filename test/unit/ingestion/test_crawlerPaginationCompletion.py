@@ -39,8 +39,7 @@ class TestCrawlerPaginationCompletion(unittest.TestCase):
             saved_file.write_text("<html><body>Saved</body></html>")
             task = CrawlerTask(
                 url="https://example.test/list",
-                source_name="TEST",
-                list_name="TEST-LIST",
+                dataset_code="TEST_LIST",
                 source_config=config,
                 download_dir=directory,
                 detail_items=detail_items,
