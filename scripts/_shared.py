@@ -38,8 +38,8 @@ PREVIOUS_STAGE = {
 }
 
 
-def artifact_path(list_name: str, stage: str) -> Path:
-    return Path(str(ARTIFACTS[stage]).format(list=list_name))
+def artifact_path(dataset_code: str, stage: str) -> Path:
+    return Path(str(ARTIFACTS[stage]).format(list=dataset_code))
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -55,22 +55,22 @@ def write_jsonl(path: Path, records: list[dict]) -> Path:
     return path
 
 
-def load_stage_input(list_name: str, stage: str, override: str | None = None) -> list[dict]:
+def load_stage_input(dataset_code: str, stage: str, override: str | None = None) -> list[dict]:
     """Records feeding `stage`: an explicit --in file, else the previous stage's artifact."""
     if override:
         return read_jsonl(Path(override))
     previous = PREVIOUS_STAGE.get(stage)
     if previous is None:
         raise SystemExit(f"Stage '{stage}' has no default input; pass --in.")
-    path = artifact_path(list_name, previous)
+    path = artifact_path(dataset_code, previous)
     if not path.is_file():
         raise SystemExit(f"Missing input {path}. Run the earlier stage first.")
     return read_jsonl(path)
 
 
-def finish(list_name, stage, records, *, out=None, preview=False, limit=3) -> Path:
+def finish(dataset_code, stage, records, *, out=None, preview=False, limit=3) -> Path:
     """Write a stage's output artifact, report the count, optionally preview records."""
-    out_path = Path(out) if out else artifact_path(list_name, stage)
+    out_path = Path(out) if out else artifact_path(dataset_code, stage)
     write_jsonl(out_path, records)
     print(f"{stage:10} : {len(records):>6} records -> {out_path}")
     if preview:
@@ -80,9 +80,9 @@ def finish(list_name, stage, records, *, out=None, preview=False, limit=3) -> Pa
     return out_path
 
 
-def emit(list_name, stage, records, quiet, preview, limit) -> None:
+def emit(dataset_code, stage, records, quiet, preview, limit) -> None:
     """Quiet: persist the artifact only. Otherwise write + report (+ optional preview)."""
     if quiet:
-        write_jsonl(artifact_path(list_name, stage), records)
+        write_jsonl(artifact_path(dataset_code, stage), records)
     else:
-        finish(list_name, stage, records, preview=preview, limit=limit)
+        finish(dataset_code, stage, records, preview=preview, limit=limit)

@@ -22,16 +22,16 @@ from scripts.adverseMedia._media_harness import DEFAULT_MAX_RECORDS, get_media_c
 
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Crawl an adverse-media source (DB-free).")
-    parser.add_argument("dataset_name", help="key under 'sources' in config/mediaSources.yaml")
+    parser.add_argument("dataset_code", help="dataset code under 'sources' in config/mediaSources.yaml")
     parser.add_argument("--max-records", type=int, default=DEFAULT_MAX_RECORDS, help="cap the crawl to this many articles (default: no cap)")
     parser.add_argument("--out", default=None, help="override output artifact path")
     parser.add_argument("--preview", action="store_true", help="print the first --limit records")
     parser.add_argument("--limit", type=int, default=3)
     args = parser.parse_args(argv)
 
-    _, source_config = get_media_config(args.dataset_name)
+    _, source_config = get_media_config(args.dataset_code)
     records = stage_extract(source_config, max_records=args.max_records)
-    finish(args.dataset_name, "extract", records, out=args.out, preview=args.preview, limit=args.limit)
+    finish(args.dataset_code, "extract", records, out=args.out, preview=args.preview, limit=args.limit)
 
 
 if __name__ == "__main__":

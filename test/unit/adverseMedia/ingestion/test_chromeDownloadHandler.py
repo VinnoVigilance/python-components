@@ -82,10 +82,11 @@ def test_chrome_downloads_respect_scrapy_queue(tmp_path, scenario, profile):
         if profile != "default":
             settings["impersonate"] = None if profile == "null" else profile
         task = CrawlerTask(
-            url=urls[0], source_name="TEST", list_name="TRANSPORT",
+            url=urls[0], dataset_code="TEST_TRANSPORT",
             download_dir=sys.argv[1],
             detail_items=[{"detail_url": url, "record_key": url} for url in urls],
             source_config={
+                "dataset_code": "TEST_TRANSPORT",
                 "acquisition": {
                     "spider": "media",
                     "crawler_settings": settings,

@@ -52,9 +52,9 @@ def test_feed_replay_and_recovery(tmp_path, monkeypatch):
         discovery.build_record_key.side_effect = lambda record: MediaIdentityService.generate_record_key(source, record)
         discovery.check_record_key.side_effect = lambda key: (key in known_keys, False)
         crawler = MediaSpider(
-            task=CrawlerTask(url=source["url"], source_name=DATASET, list_name=DATASET),
+            task=CrawlerTask(url=source["url"], dataset_code=DATASET),
             source_config=source,
-            storage=CrawlerStorage(DATASET, DATASET, base_dir=str(tmp_path)),
+            storage=CrawlerStorage(dataset_code=DATASET, base_dir=str(tmp_path)),
             records=[],
             discovery_service=discovery,
         )

@@ -23,11 +23,11 @@ from scripts.adverseMedia._media_harness import (
 
 def main(argv=None) -> None:
     args = media_stage_parser("Run POST-NORMALIZATION on the mapping artifact.").parse_args(argv)
-    global_config, source_config = get_media_config(args.dataset_name)
-    records = load_stage_input(args.dataset_name, "postnorm", args.infile)
+    global_config, source_config = get_media_config(args.dataset_code)
+    records = load_stage_input(args.dataset_code, "postnorm", args.infile)
     service = _load_engines(global_config, source_config)
     canonical = stage_postnorm(service, records)
-    finish(args.dataset_name, "postnorm", canonical, out=args.out, preview=args.preview, limit=args.limit)
+    finish(args.dataset_code, "postnorm", canonical, out=args.out, preview=args.preview, limit=args.limit)
 
 
 if __name__ == "__main__":

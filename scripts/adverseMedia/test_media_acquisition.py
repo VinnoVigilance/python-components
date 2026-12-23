@@ -31,7 +31,7 @@ MEDIA_CONFIG_PATH = (
 )
 
 
-def load_source_config(dataset_name: str) -> dict:
+def load_source_config(dataset_code: str) -> dict:
 
     with MEDIA_CONFIG_PATH.open(
         "r",
@@ -42,11 +42,7 @@ def load_source_config(dataset_name: str) -> dict:
             file
         )
 
-    return config[
-        "sources"
-    ][
-        dataset_name
-    ]
+    return {**config["sources"][dataset_code], "dataset_code": dataset_code}
 
 
 def cap_discovery(max_records: int) -> None:
@@ -72,7 +68,7 @@ def main():
         description="Run Media acquisition for one dataset.",
     )
     parser.add_argument(
-        "dataset_name",
+        "dataset_code",
         nargs="?",
         default="NBI_PRESS_RELEASES",
         help="key under 'sources' in config/mediaSources.yaml",
@@ -97,13 +93,13 @@ def main():
 
     print(
         "\n"
-        f"=== {args.dataset_name} MEDIA ACQUISITION TEST ==="
+        f"=== {args.dataset_code} MEDIA ACQUISITION TEST ==="
         "\n"
     )
 
     source_config = (
         load_source_config(
-            args.dataset_name
+            args.dataset_code
         )
     )
 

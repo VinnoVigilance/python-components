@@ -23,11 +23,11 @@ from scripts.adverseMedia._media_harness import (
 
 def main(argv=None) -> None:
     args = media_stage_parser("Run MAPPING on the prenorm artifact.").parse_args(argv)
-    global_config, source_config = get_media_config(args.dataset_name)
-    records = load_stage_input(args.dataset_name, "map", args.infile)
+    global_config, source_config = get_media_config(args.dataset_code)
+    records = load_stage_input(args.dataset_code, "map", args.infile)
     service = _load_engines(global_config, source_config)
     mapped = stage_map(service, records)
-    finish(args.dataset_name, "map", mapped, out=args.out, preview=args.preview, limit=args.limit)
+    finish(args.dataset_code, "map", mapped, out=args.out, preview=args.preview, limit=args.limit)
 
 
 if __name__ == "__main__":
