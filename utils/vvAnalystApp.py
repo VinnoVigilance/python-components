@@ -176,45 +176,20 @@ def get_xml_sources():
     }
 
 
-def source_aliases(source_name: str, config: dict) -> set:
-    """
-    Names a downloaded file might carry for this source.
-
-    Everything is read from the config itself, so renaming a source
-    renames its aliases with it. Extra names for files that predate a
-    rename can be listed under "filename_aliases".
-    """
-    aliases = {
-        source_name,
-        config.get("source_name"),
-        config.get("list_name"),
-        *config.get("filename_aliases", []),
-    }
-
-    return {str(a).upper() for a in aliases if a}
-
-
 def detect_source_for_file(filename: str, xml_sources: dict):
     """
-    Match an uploaded filename against the configured sources.
+    Match an uploaded filename against configured dataset codes.
 
-    The longest matching alias wins, so OFAC-NON-SDN beats OFAC. When
-    several sources tie, they only conflict if they disagree on root
-    tags -- otherwise the parse is identical and either will do.
-    Returns (None, {}) when nothing matches or the tie is real.
+    The longest matching code wins. If equally long matches have
+    different root tags, return no match so the user can choose them.
     """
     name = filename.upper()
 
-    scores = {}
-
-    for source_name, config in xml_sources.items():
-        matched = [
-            alias for alias in source_aliases(source_name, config)
-            if alias in name
-        ]
-
-        if matched:
-            scores[source_name] = max(len(a) for a in matched)
+    scores = {
+        dataset_code: len(dataset_code)
+        for dataset_code in xml_sources
+        if dataset_code.upper() in name
+    }
 
     if not scores:
         return None, {}
@@ -305,12 +280,12 @@ if tool == "Source File Parser":
         if suffix == ".xml":
             if detected:
                 st.success(
-                    f"Detected source: {detected} "
+                    f"Detected dataset code: {detected} "
                     f"(root tags: {', '.join(config.get('root_tags', []))})"
                 )
             else:
                 st.warning(
-                    "Could not detect the source from the filename. "
+                    "Could not detect a dataset code in the filename. "
                     "Enter the root tags below, otherwise the parser "
                     "falls back to 'Designation' and may return nothing."
                 )
