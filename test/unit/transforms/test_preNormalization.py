@@ -419,7 +419,7 @@ class TestRuleSelectionAcrossRecords:
 
 
 class TestAliasDequoteEndToEnd:
-    """The FBI-WANTED alias-dequote setup, driven end-to-end via regex_extract.
+    """The FBI_WANTED alias-dequote setup, driven end-to-end via regex_extract.
 
     FBI has no sourceConfig row, so its entity_type stays None and the rule must
     carry entity_type "*" to apply. ``aliases`` is a list of bare strings, so
@@ -430,10 +430,10 @@ class TestAliasDequoteEndToEnd:
     RULE = r'^"?(.*?)"?$'
 
     def _engine(self, field):
-        # Empty source config -> no entity_field for FBI-WANTED (type stays None).
+        # Empty source config -> no entity_field for FBI_WANTED (type stays None).
         source_config_df = pd.DataFrame(columns=["source", "entity_field"])
         prenorm_df = pd.DataFrame([{
-            "source": "FBI-WANTED", "field": field, "entity_type": "*",
+            "source": "FBI_WANTED", "field": field, "entity_type": "*",
             "normalization_type": "regex_extract", "normalization_rule": self.RULE,
         }])
         return PreNormalizationEngine(prenorm_df, source_config_df)
@@ -442,7 +442,7 @@ class TestAliasDequoteEndToEnd:
         engine = self._engine("aliases[]")
 
         result = engine.pre_normalize_record(
-            "FBI-WANTED",
+            "FBI_WANTED",
             {"aliases": ['"La Firma"', "Manuel Perez", '"El Chess"']},
         )
 
@@ -456,7 +456,7 @@ class TestAliasDequoteEndToEnd:
         # aliases[] -- so each element is handled individually.
         engine = self._engine("aliases")
 
-        result = engine.pre_normalize_record("FBI-WANTED", {"aliases": ['"La Firma"']})
+        result = engine.pre_normalize_record("FBI_WANTED", {"aliases": ['"La Firma"']})
 
         # no longer the original list -> proves the bracketless path is wrong
         assert result["aliases"] != ['"La Firma"']

@@ -31,7 +31,7 @@ class MediaNormalizationService:
         self.global_config = global_config
         self.source_config = source_config
 
-        self.dataset_name = source_config["dataset_name"]
+        self.dataset_code = source_config["dataset_code"]
 
         self.pre_normalizer = self._create_pre_normalizer()
         self.mapper = self._create_mapper()
@@ -50,26 +50,26 @@ class MediaNormalizationService:
 
         logger.debug(
             "Normalizing Media record. dataset=%s field_count=%s",
-            self.dataset_name,
+            self.dataset_code,
             len(record),
         )
 
         if self.pre_normalizer is not None:
             record = self.pre_normalizer.pre_normalize_record(
-                source=self.dataset_name,
+                dataset_code=self.dataset_code,
                 raw_json=record,
             )
 
             logger.debug(
                 "Media pre-normalization completed. "
                 "dataset=%s field_count=%s",
-                self.dataset_name,
+                self.dataset_code,
                 len(record),
             )
         else:
             logger.debug(
                 "Media pre-normalization skipped. dataset=%s",
-                self.dataset_name,
+                self.dataset_code,
             )
 
         mapped_record = self.mapper.map_record(
@@ -109,12 +109,12 @@ class MediaNormalizationService:
 
         rules = load_rules(
             mapping_file=str(mapping_file),
-            source_name=self.dataset_name,
+            dataset_code=self.dataset_code,
         )
 
         logger.debug(
             "Loaded Media mapping rules. dataset=%s file=%s count=%s",
-            self.dataset_name,
+            self.dataset_code,
             mapping_file,
             len(rules),
         )
@@ -122,7 +122,7 @@ class MediaNormalizationService:
         if not rules:
             logger.warning(
                 "No Media mapping rules were loaded. dataset=%s",
-                self.dataset_name,
+                self.dataset_code,
             )
 
         return MappingEngine(
@@ -144,7 +144,7 @@ class MediaNormalizationService:
         logger.debug(
             "Loaded Media pre-normalization rules. "
             "dataset=%s file=%s count=%s",
-            self.dataset_name,
+            self.dataset_code,
             pre_file,
             len(pre_df),
         )
@@ -155,7 +155,7 @@ class MediaNormalizationService:
         source_config_df = pd.DataFrame(
             [
                 {
-                    "source": self.dataset_name,
+                    "source": self.dataset_code,
                     "entity_field": "entity_type",
                 }
             ]
@@ -181,7 +181,7 @@ class MediaNormalizationService:
         logger.debug(
             "Loaded Media post-normalization rules. "
             "dataset=%s file=%s count=%s",
-            self.dataset_name,
+            self.dataset_code,
             post_file,
             len(post_df),
         )

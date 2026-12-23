@@ -65,9 +65,9 @@ class TestSecUsPauseMapping(unittest.TestCase):
             config = yaml.safe_load((ROOT / 'config/watchlistSources/sec_us_pause.yaml')
                                     .read_text(encoding='utf-8'))
             spider = GenericSpider(
-                task=CrawlerTask(url=BASE, source_name='TEST-SEC-US', list_name='TEST-PAUSE'),
+                task=CrawlerTask(url=BASE, dataset_code='SEC_US_PAUSE'),
                 crawler_config=config, records=[],
-                storage=CrawlerStorage(source_name='TEST-SEC-US', list_name='TEST-PAUSE',
+                storage=CrawlerStorage(dataset_code='SEC_US_PAUSE',
                                        base_dir=directory))
             fixtures = ROOT / 'test/fixtures/watchlist/sec_us_pause'
             listing = HtmlResponse(url=BASE, body=(fixtures / 'listing.html').read_bytes(),

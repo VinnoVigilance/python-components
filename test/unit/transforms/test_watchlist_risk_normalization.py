@@ -6,7 +6,7 @@ from services.watchlistPipeline.watchlistNormalizationService import normalize_r
 
 
 class Identity:
-    def pre_normalize_record(self, source, raw_json):
+    def pre_normalize_record(self, dataset_code, raw_json):
         return raw_json
 
     def map_record(self, record):
@@ -18,7 +18,7 @@ class Identity:
 
 def normalize(record):
     engine = Identity()
-    return normalize_record(record, {"list_name": "TEST"}, engine, engine, engine)
+    return normalize_record(record, engine, engine, engine, dataset_code="TEST")
 
 
 def test_missing_risk_category_gets_empty_labels():

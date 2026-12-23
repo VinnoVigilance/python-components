@@ -1208,16 +1208,9 @@ class GroupProcessor:
 
         group_root = rules[0].target_path.split("[]")[0]
 
-        # Source metadata is meaningful even when supplied as constants.
-        # Require both source and list names to avoid empty source entries.
-        if group_root == "Sources":
-            has_source_identity = all(
-                not is_empty_value(obj.get(field))
-                for field in ("SourceName", "ListName")
-            )
-
-            if has_source_identity:
-                return [obj]
+        # Keep nonempty source metadata even when supplied as constants.
+        if group_root == "Sources" and has_meaningful_data(obj):
+            return [obj]
 
         # A list-wide risk assertion consists entirely of mapped constants.
         if group_root == "RiskCategory.Labels" and obj.get("Type") in ("List", "Record") and obj.get("Value"):
@@ -1472,13 +1465,16 @@ class MappingEngine:
 
 def load_rules(
     mapping_file: str,
-    source_name: str
+    dataset_code: str
 ) -> List[Rule]:
 
     df = pd.read_excel(mapping_file)
 
-    type_col = f"{source_name} TYPE"
-    value_col = source_name
+    type_col = f"{dataset_code} TYPE"
+    value_col = dataset_code
+    missing_columns = [column for column in (value_col, type_col) if column not in df.columns]
+    if missing_columns:
+        raise ValueError(f"Mapping columns missing for dataset {dataset_code!r}: {missing_columns}")
 
     rules = []
 
@@ -1524,9 +1520,9 @@ def run_mapping(
     input_file: str,
     mapping_file: str,
     output_file: str,
-    source_name: str
+    dataset_code: str
 ):
-    rules = load_rules(mapping_file, source_name)
+    rules = load_rules(mapping_file, dataset_code)
 
     engine = MappingEngine(rules)
 
