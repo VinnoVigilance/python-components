@@ -77,13 +77,11 @@ def _build_spider(
 
     task = CrawlerTask(
         url="https://example.test/list",
-        source_name="TEST-SOURCE",
-        list_name="TEST-LIST",
+        dataset_code="TEST_LIST",
     )
 
     storage = CrawlerStorage(
-        source_name="TEST-SOURCE",
-        list_name="TEST-LIST",
+        dataset_code="TEST_LIST",
         base_dir=str(tmp_path),
         detail_directory=(
             "attachments/members"

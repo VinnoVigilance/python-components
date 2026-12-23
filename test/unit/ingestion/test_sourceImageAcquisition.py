@@ -39,7 +39,7 @@ class TestSourceImageAcquisition(unittest.TestCase):
             with patch.object(self.collector, '_cleanupBrowserArtifacts') as cleanup:
                 with patch('ingestion.bypassCollector.actions.saveImageAction.fetch_browser_binary',
                            return_value=(self.image, response)):
-                    path = self.collector.collect(self.config)
+                    path = self.collector.collect(self.config, dataset_code="PDEA_MOST_WANTED")
         self.assertIsNotNone(path)
         self.assertEqual(path.suffix, '.jpg')
         self.assertEqual(path.read_bytes(), self.image)
@@ -55,7 +55,7 @@ class TestSourceImageAcquisition(unittest.TestCase):
                 with patch('ingestion.bypassCollector.actions.saveImageAction.fetch_browser_binary',
                            side_effect=RuntimeError('HTTP 403')):
                     with self.assertLogs('ingestion.bypassCollector', level='ERROR'):
-                        self.assertIsNone(self.collector.collect(self.config))
+                        self.assertIsNone(self.collector.collect(self.config, dataset_code="PDEA_MOST_WANTED"))
 
     def test_pdea_uses_existing_safe_get_navigation_without_reconnect_options(self):
         with patch('ingestion.bypassCollector.collector.StealthBrowserEngine') as engine:
