@@ -205,6 +205,7 @@ def _run(
         source_id=1,
         list_type_id=2,
         config=config,
+        dataset_code="EXAMPLE_LIST",
     )
 
 

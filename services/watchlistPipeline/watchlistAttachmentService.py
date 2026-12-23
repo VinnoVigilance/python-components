@@ -23,6 +23,7 @@ def process_attachments(
     source_file_path: Path,
     watchlist_file_id: int,
     config: dict[str, Any],
+    dataset_code: str,
 ) -> dict[str, int]:
     """Store attachments and register their Raw relationships."""
 
@@ -264,8 +265,7 @@ def process_attachments(
                         )
 
                         object_path = (
-                            f"{config['source_name']}/"
-                            f"{config['list_name']}/"
+                            f"{dataset_code}/"
                             f"{year_part}/"
                             f"{month_part}/"
                             f"{day_part}/"

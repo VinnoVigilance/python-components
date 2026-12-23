@@ -25,6 +25,7 @@ def process_watchlist_source(
     acquisition,
     config: dict[str, Any],
     watchlist_file_id: int,
+    dataset_code: str,
 ) -> dict[str, int]:
     """Extract, preprocess and store a watchlist source in the Raw Layer."""
 
@@ -56,11 +57,7 @@ def process_watchlist_source(
         crawl_result = crawl(
             CrawlerTask(
                 url=config["url"],
-                source_name=config["source_name"],
-                list_name=config.get(
-                    "list_name",
-                    config["source_name"],
-                ),
+                dataset_code=dataset_code,
                 source_config_path=str(
                     (
                         ROOT_DIR
@@ -79,9 +76,9 @@ def process_watchlist_source(
         )
 
         broken_details = watchlistFileService.hold_incomplete_crawl(
-            config,
             crawl_result,
             file_path,
+            dataset_code,
         )
 
         parsed_records = list(
