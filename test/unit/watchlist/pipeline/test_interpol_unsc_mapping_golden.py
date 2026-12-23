@@ -20,9 +20,9 @@ FIXTURE = (Path(__file__).resolve().parents[3] / "fixtures" / "sources"
 @pytest.fixture(scope="module")
 def canonical():
     config = WATCHLIST_CONFIGS[SOURCE]
-    engines = create_normalization_engines(config)
+    engines = create_normalization_engines(config, SOURCE)
     rows = [json.loads(line) for line in FIXTURE.read_text(encoding="utf-8").splitlines()]
-    return {row["source_record_id"]: normalize_record(row, config, *engines) for row in rows}
+    return {row["source_record_id"]: normalize_record(row, *engines, dataset_code=SOURCE) for row in rows}
 
 
 def test_birth_country_and_nationality_remain_distinct(canonical):

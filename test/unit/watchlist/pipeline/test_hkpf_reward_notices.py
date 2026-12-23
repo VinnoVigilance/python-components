@@ -25,8 +25,8 @@ def cases():
 def records(cases):
     config = WATCHLIST_CONFIGS[SOURCE]
     processed = PreProcessingEngine().preprocess(deepcopy(cases), config["preprocessing"])
-    engines = create_normalization_engines(config)
-    canonical = {r["person_name"]: normalize_record(r, config, *engines) for r in processed}
+    engines = create_normalization_engines(config, SOURCE)
+    canonical = {r["person_name"]: normalize_record(r, *engines, dataset_code=SOURCE) for r in processed}
     return processed, canonical
 
 

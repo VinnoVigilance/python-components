@@ -25,26 +25,31 @@ FIXTURES = Path(__file__).resolve().parents[3] / "fixtures" / "sources"
 
 
 @lru_cache(maxsize=None)
-def _records(list_name):
+def _records(dataset_code):
     """Run the real full chain (preprocess -> preNorm -> map -> postNorm)."""
-    config = WATCHLIST_CONFIGS[list_name]
+    config = WATCHLIST_CONFIGS[dataset_code]
 
-    with open(FIXTURES / f"{list_name}_raw_sample.jsonl", encoding="utf-8") as f:
+    sample_names = {
+        "ADB_DEBARMENT_SUSPENSION": "ADB-DEBARMENT-SUSPENSION_raw_sample.jsonl",
+        "WORLD_BANK_OTHER_SANCTIONS": "WORLD-BANK-OTHER-SANCTIONS_raw_sample.jsonl",
+        "DFAT": "DFAT_raw_sample.jsonl",
+    }
+    with open(FIXTURES / sample_names[dataset_code], encoding="utf-8") as f:
         raw = [json.loads(line) for line in f if line.strip()]
 
     processed = PreProcessingEngine().preprocess(
         records=raw, rules=config.get("preprocessing", [])
     )
-    pre, mapper, post = norm.create_normalization_engines(config)
+    pre, mapper, post = norm.create_normalization_engines(config, dataset_code)
 
-    return tuple(norm.normalize_record(r, config, pre, mapper, post) for r in processed)
+    return tuple(norm.normalize_record(r, pre, mapper, post, dataset_code) for r in processed)
 
 
-def _marked_measures(list_name):
+def _marked_measures(dataset_code):
     """Every measure on the list that carries a Duration marker."""
     return [
         m
-        for rec in _records(list_name)
+        for rec in _records(dataset_code)
         for m in (rec.get("Measures") or [])
         if m.get("Duration")
     ]
@@ -53,7 +58,7 @@ def _marked_measures(list_name):
 class TestMeasureDuration:
 
     def test_adb_enddate_marker_moves_to_duration(self):
-        marked = _marked_measures("ADB-DEBARMENT-SUSPENSION")
+        marked = _marked_measures("ADB_DEBARMENT_SUSPENSION")
         assert marked, "ADB sample should contain no-end markers"
 
         values = {m["Duration"] for m in marked}
@@ -63,7 +68,7 @@ class TestMeasureDuration:
         assert all(not (m.get("EndDate") or "").strip() for m in marked)
 
     def test_wb_other_ongoing_moves_to_duration(self):
-        marked = _marked_measures("WORLD-BANK-OTHER-SANCTIONS")
+        marked = _marked_measures("WORLD_BANK_OTHER_SANCTIONS")
         assert any(m["Duration"] == "Ongoing" for m in marked)
         assert all(not (m.get("EndDate") or "").strip() for m in marked)
 

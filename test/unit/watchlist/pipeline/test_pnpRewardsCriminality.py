@@ -19,8 +19,8 @@ def source():
     config = WATCHLIST_CONFIGS[KEY]
     extracted = PdfParser().parse(PDF, config)
     processed = PreProcessingEngine().preprocess(deepcopy(extracted), config["preprocessing"])
-    pre, mapper, post = norm.create_normalization_engines(config)
-    canonical = [norm.normalize_record(row, config, pre, mapper, post) for row in processed]
+    pre, mapper, post = norm.create_normalization_engines(config, KEY)
+    canonical = [norm.normalize_record(row, pre, mapper, post, KEY) for row in processed]
     return extracted, processed, canonical
 
 
@@ -37,8 +37,6 @@ def test_complete_document_reaches_canonical_output(source):
     assert sum(bool(row["Aliases"]) for row in canonical) == 367
     for row in canonical:
         assert row["EntityType"] == "Individual"
-        assert row["Sources"][0]["SourceName"] == "PNP"
-        assert row["Sources"][0]["ListName"] == KEY
         assert row["Sources"][0]["DatasetCategory"] == ["Law Enforcement"]
         assert info(row)["List Reference Date"] == "13 October 2022"
         assert not row["Addresses"]

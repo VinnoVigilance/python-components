@@ -20,8 +20,8 @@ def records():
     config = WATCHLIST_CONFIGS[SOURCE]
     parsed = list(XmlParser().parse(str(FIXTURE), config=config))
     processed = PreProcessingEngine().preprocess(parsed, config["preprocessing"])
-    engines = create_normalization_engines(config)
-    return parsed, processed, {r["id"]: normalize_record(r, config, *engines) for r in processed}
+    engines = create_normalization_engines(config, SOURCE)
+    return parsed, processed, {r["id"]: normalize_record(r, *engines, dataset_code=SOURCE) for r in processed}
 
 
 def test_complete_xml_roster_has_34_distinct_people(records):

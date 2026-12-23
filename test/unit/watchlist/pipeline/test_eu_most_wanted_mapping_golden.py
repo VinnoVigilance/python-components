@@ -48,13 +48,14 @@ _PHONE = re.compile(r"\+?\d[\d\s./-]*\d")
 @lru_cache(maxsize=None)
 def _records_by_id():
     """Run the real normalization chain over the frozen EU sample."""
-    config = WATCHLIST_CONFIGS["EU-MOST-WANTED"]
-    pre, mapper, post = norm.create_normalization_engines(config)
+    dataset_code = "EU_MOST_WANTED"
+    config = WATCHLIST_CONFIGS[dataset_code]
+    pre, mapper, post = norm.create_normalization_engines(config, dataset_code)
 
     with open(FIXTURE, encoding="utf-8") as f:
         raw = [json.loads(line) for line in f if line.strip()]
 
-    canonical = [norm.normalize_record(r, config, pre, mapper, post) for r in raw]
+    canonical = [norm.normalize_record(r, pre, mapper, post, dataset_code) for r in raw]
     return {rec["EntityId"]: rec for rec in canonical}
 
 

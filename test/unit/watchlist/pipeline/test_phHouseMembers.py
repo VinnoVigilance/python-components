@@ -19,12 +19,13 @@ from transforms.preProcessingEngine import PreProcessingEngine
 
 pytestmark = pytest.mark.unit
 ROOT = Path(__file__).resolve().parents[4]
-CONFIG = WATCHLIST_CONFIGS["PH-HOUSE-MEMBERS"]
+DATASET_CODE = "PH_HOUSE_MEMBERS"
+CONFIG = WATCHLIST_CONFIGS[DATASET_CODE]
 
 
 @pytest.fixture(scope="module")
 def engines():
-    return create_normalization_engines(CONFIG)
+    return create_normalization_engines(CONFIG, DATASET_CODE)
 
 
 def test_listing_link_text_becomes_the_canonical_name(engines):
@@ -34,8 +35,7 @@ def test_listing_link_text_becomes_the_canonical_name(engines):
     spider = SavedHtmlSpider(
         task=CrawlerTask(
             url=CONFIG["url"],
-            source_name=CONFIG["source_name"],
-            list_name=CONFIG["list_name"],
+            dataset_code=DATASET_CODE,
         ),
         crawler_config=config,
         storage=storage,
@@ -76,7 +76,7 @@ def test_listing_link_text_becomes_the_canonical_name(engines):
     assert committee["committee_url"] == "https://www.congress.gov.ph/committees/committee/view/0511"
 
     processed, = PreProcessingEngine().preprocess([record], CONFIG["preprocessing"])
-    canonical = normalize_record(processed, CONFIG, *engines)
+    canonical = normalize_record(processed, *engines, dataset_code=DATASET_CODE)
     assert canonical["EntityId"] == "I007"
     assert canonical["Names"][0]["Name"] == "Austria-Barzaga, Jennifer"
     assert canonical["Names"][0]["Search_Tokens"] == ["austria", "barzaga", "jennifer"]
@@ -85,8 +85,7 @@ def test_listing_link_text_becomes_the_canonical_name(engines):
 def test_failed_browser_profile_keeps_a_named_canonical_record(engines):
     config = yaml.safe_load((ROOT / CONFIG["source_config"]).read_text())
     spider = SavedHtmlSpider(
-        task=CrawlerTask(url=CONFIG["url"], source_name=CONFIG["source_name"],
-                         list_name=CONFIG["list_name"]),
+        task=CrawlerTask(url=CONFIG["url"], dataset_code=DATASET_CODE),
         crawler_config=config, storage=MagicMock(), records=[], expected_details=[],
     )
     item = {
@@ -107,16 +106,16 @@ def test_failed_browser_profile_keeps_a_named_canonical_record(engines):
     processed, = PreProcessingEngine().preprocess([record], CONFIG["preprocessing"])
     assert processed["last_name"] == "Abalos"
     assert processed["nickname"] == "Jay"
-    canonical = normalize_record(processed, CONFIG, *engines)
+    canonical = normalize_record(processed, *engines, dataset_code=DATASET_CODE)
     assert canonical["EntityId"] == "K106"
     assert canonical["Names"][0]["Name"] == item["list_data"]["full_name"]
-    assert canonical["Sources"][0]["ListName"] == "PH-HOUSE-MEMBERS"
+    assert canonical["Sources"][0]["ListName"] == "PH_HOUSE_MEMBERS"
 
 
 def test_listing_name_remains_primary_when_profile_name_differs(engines):
     raw = {"source_record_id": "K106", "list": {"full_name": "Abalos, JC M."},
            "detail": {"profile_name": "Different, Profile Name"}, "attachments": []}
     processed, = PreProcessingEngine().preprocess([raw], CONFIG["preprocessing"])
-    canonical = normalize_record(processed, CONFIG, *engines)
+    canonical = normalize_record(processed, *engines, dataset_code=DATASET_CODE)
     assert processed["last_name"] == "Abalos"
     assert canonical["Names"][0]["Name"] == "Abalos, JC M."

@@ -23,7 +23,7 @@ def engine():
     return PreProcessingEngine()
 
 
-@pytest.mark.parametrize("source", ["OFAC-SDN", "OFAC-NON-SDN"])
+@pytest.mark.parametrize("source", ["OFAC_SDN", "OFAC_NON_SDN"])
 @pytest.mark.parametrize(
     ("authorities", "expected"),
     [
@@ -53,7 +53,7 @@ def test_ofac_preprocessing_joins_record_authorities(engine, source, authorities
         assert result["legalAuthorities"] == {"legalAuthority": authorities}
 
 
-@pytest.mark.parametrize("source", ["OFAC-SDN", "OFAC-NON-SDN"])
+@pytest.mark.parametrize("source", ["OFAC_SDN", "OFAC_NON_SDN"])
 def test_ofac_declarative_preprocessing_keeps_authorities_specific_to_each_record(engine, source):
     records = [
         {"legalAuthorities": {"legalAuthority": [{"text": "Authority A"}]}},
