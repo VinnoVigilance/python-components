@@ -32,6 +32,35 @@ def test_failed_fetch_becomes_fetch_item():
     assert item["error"] == "timeout"
 
 
+@pytest.mark.parametrize("stage", ["parse", "download"])
+def test_document_error_refetches_and_success_clears_retry(tmp_path, stage):
+    saved = tmp_path / "old-manifest.json"
+    saved.write_text("{}", encoding="utf-8")
+    acquired = {"record_key": "notice", "detail_file_path": str(saved),
+                "extracted": {"SourceURL": "https://example.test/notice"}}
+    error = {"stage": stage, "error": "failed"}
+    todo.update_items(DATASET, [acquired], [{"status": "INSERTED", "document_errors": [error]}],
+                      refetch_on_document_error=True)
+    [item] = todo.load_items(DATASET)
+    assert item["kind"] == "fetch"
+    assert item["detail_url"] == "https://example.test/notice"
+    assert "detail_file_path" not in item
+    todo.update_items(DATASET, [acquired], [{"status": "SKIPPED", "document_errors": []}],
+                      refetch_on_document_error=True)
+    assert todo.load_items(DATASET) == []
+
+
+def test_refetch_does_not_use_local_file_without_article_url(tmp_path):
+    saved = tmp_path / "old-manifest.json"
+    saved.write_text("{}", encoding="utf-8")
+    acquired = {"record_key": "notice", "detail_file_path": str(saved)}
+    counts = todo.update_items(DATASET, [acquired],
+        [{"status": "INSERTED", "document_errors": [{"stage": "parse", "error": "failed"}]}],
+        refetch_on_document_error=True)
+    assert counts["todo_unretryable_count"] == 1
+    assert todo.load_items(DATASET) == []
+
+
 def test_failed_item_with_saved_file_becomes_process_item(tmp_path):
     saved = tmp_path / "detail.html"
     saved.write_text("<html/>", encoding="utf-8")

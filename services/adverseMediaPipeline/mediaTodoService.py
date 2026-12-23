@@ -118,6 +118,7 @@ def _candidate_keys(
 def _retry_item(
     acquired: dict[str, Any],
     document_errors: list[dict[str, Any]] | None = None,
+    refetch_on_document_error: bool = False,
 ) -> dict[str, Any] | None:
     """Keep what a later run needs to retry one failed item."""
 
@@ -130,12 +131,10 @@ def _retry_item(
     extracted = acquired.get("extracted") or {}
     detail_url = acquired.get("detail_url") or extracted.get("SourceURL")
     errors = document_errors if document_errors is not None else extracted.get("DocumentErrors", [])
-    # A saved article cannot repair a missing attachment by being parsed again.
-    # Fetch it through the ordinary article/downloader path. Parse-only failures
-    # below reuse the saved manifest and PDFs instead. Unstaged legacy errors
-    # are acquisition errors, matching the downloader's original error format.
+    # Refetch when configured or when acquisition failed. Otherwise parse-only
+    # failures reuse the saved manifest. Unstaged errors are acquisition errors.
     if (detail_url and acquired.get("record_key")
-            and (acquired.get("error_stage") == "DOCUMENT_FETCH"
+            and ((refetch_on_document_error and errors) or acquired.get("error_stage") == "DOCUMENT_FETCH"
                  or any(error.get("stage") != "parse" for error in errors))):
         return {
             "kind": "fetch",
@@ -144,6 +143,10 @@ def _retry_item(
             "source_record_id": acquired.get("source_record_id") or extracted.get("SourceRecordId"),
             "identity_fields": acquired.get("identity_fields") or {},
         }
+
+    if refetch_on_document_error and errors:
+        # A URL is required: do not silently fall back to a local file.
+        return None
 
     detail_file_path = acquired.get("detail_file_path")
 
@@ -176,6 +179,7 @@ def update_items(
     record_results: list[dict[str, Any]],
     discovery_retry_items: list[dict[str, Any]] | None = None,
     acquisition_complete: bool | None = None,
+    refetch_on_document_error: bool = False,
 ) -> dict[str, int]:
     """Remove items that reached Core; add or update items that failed."""
 
@@ -229,7 +233,7 @@ def update_items(
             (items.pop(key) for key in keys if key in items),
             {},
         )
-        item = _retry_item(acquired, document_errors) or (dict(previous) if previous else None)
+        item = _retry_item(acquired, document_errors, refetch_on_document_error) or (dict(previous) if previous else None)
 
         if item is None or not keys:
             unretryable += 1
