@@ -39,8 +39,10 @@ class WatchlistRiskClassifier:
             self.rules_version, self.runtime_version,
         )
 
-    def classify(self, payload):
+    def classify(self, payload, dataset_code):
         """Return labels and passage decisions tied to the frozen model recipe."""
+        if not isinstance(dataset_code, str) or not dataset_code.strip():
+            raise ValueError("A watchlist risk assessment requires a dataset code.")
         categories = {}
         for name, explanation in lookupRules.record_rule_labels(payload, self.taxonomy).items():
             label_id, display_name = self.lookup_labels[name]
@@ -58,16 +60,10 @@ class WatchlistRiskClassifier:
                 "taxonomyVersion": self.taxonomy_version,
                 "calculationVersion": self.lookup_calculation_version,
             }
-        sources = list(dict.fromkeys(
-            item["ListName"].strip() for item in payload.get("Sources") or []
-            if isinstance(item, dict) and isinstance(item.get("ListName"), str) and item["ListName"].strip()
-        ))
-        if len(sources) != 1:
-            raise ValueError("A source member assessment requires exactly one distinct Sources[].ListName.")
-        source = sources[0]
+
         text = watchlistText.render(payload)
         units = highlighter.split_units(text)
-        candidates = highlighter.flag_units(units, self.triggers, source=source, version="v6")
+        candidates = highlighter.flag_units(units, self.triggers, source=dataset_code, version="v6")
         names, texts = [], []
         context = self.student.policy["context_chars"]
         for index, label, _ in candidates:

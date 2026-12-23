@@ -16,15 +16,17 @@ def find_scan_end(cursor, mode, effective_date=None):
     return cursor.fetchone()[0]
 
 
-def find_current_batch(connection, after_id, end_id, batch_size, source_name=None):
+def find_current_batch(connection, after_id, end_id, batch_size, dataset_id=None):
     with connection.cursor(cursor_factory=RealDictCursor) as cursor:
         cursor.execute("""
-            SELECT id, vv_media_id AS subject_id, version_no, media_payload AS payload, change_type
-            FROM core.media_record
-            WHERE is_current = TRUE AND id > %(after)s AND id <= %(end)s
-              AND (%(source)s IS NULL OR dataset_id IN (SELECT id FROM common.lkup_media_dataset WHERE name = %(source)s))
-            ORDER BY id LIMIT %(size)s
-        """, {"after": after_id, "end": end_id, "size": batch_size, "source": source_name})
+            SELECT m.id, m.vv_media_id AS subject_id, m.version_no,
+                   m.media_payload AS payload, m.change_type, d.code AS dataset_code
+            FROM core.media_record m
+            LEFT JOIN common.lkup_media_dataset d ON d.id = m.dataset_id
+            WHERE m.is_current = TRUE AND m.id > %(after)s AND m.id <= %(end)s
+              AND (%(dataset_id)s IS NULL OR m.dataset_id = %(dataset_id)s)
+            ORDER BY m.id LIMIT %(size)s
+        """, {"after": after_id, "end": end_id, "size": batch_size, "dataset_id": dataset_id})
         return [dict(row) for row in cursor.fetchall()]
 
 

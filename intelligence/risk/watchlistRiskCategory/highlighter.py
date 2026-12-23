@@ -6,7 +6,7 @@ SKIP_FIELD = re.compile(r"^(source list|entity type|website|email|tel|fax|gender
 FIELD = re.compile(r"^([A-Z][A-Za-z ]{1,40}?) ?: ")
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"“(])")
 HAS_LETTERS = re.compile(r"[^\W\d_]{3,}")
-BOILERPLATE_FIELDS = {"US-STATE-TERRORIST-EXCLUSION": {"Additional info"}, "PH-HOUSE-MEMBERS": {"Additional info"}}
+BOILERPLATE_FIELDS = {"US_STATE_TERRORIST_EXCLUSION": {"Additional info"}, "PH_HOUSE_MEMBERS": {"Additional info"}}
 BOILERPLATE_UNIT = re.compile(r"Rewards For Justice|^\s*(?:Council (?:Decision|Regulation|Implementing)|Executive Order)", re.I)
 FIGHTING_BEFORE = re.compile(r"\b(?:anti|counter|countering|against|combat(?:ing|ting)|prevention of)\s+(?:\w+\s+)?$")
 FIGHTING_AFTER = re.compile(r"^\s+(?:control\b|enforcement\s+(?:administration|agenc|authorit|unit|department|officer))")

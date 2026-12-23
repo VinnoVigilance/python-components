@@ -18,7 +18,7 @@ def item(work_id, subject_id=5):
 
 def saved_item(work_id=2, effective_date="2026-10-02"):
     return dict(item=item(work_id), mode="incremental", effective_date=effective_date,
-                source_name=None, attempts=3, error="failed", error_type="ValueError")
+                dataset_code=None, attempts=3, error="failed", error_type="ValueError")
 
 
 @pytest.fixture
@@ -275,3 +275,40 @@ def test_media_delete_protects_newer_results(
         repository.expire_current.assert_called_once_with(cursor, work["subject_id"])
     else:
         repository.expire_current.assert_not_called()
+
+
+@pytest.mark.parametrize("subject", ["watchlist", "media"])
+def test_scoped_initial_run_retries_only_its_dataset_after_unscoped_failure(
+    runtime, monkeypatch, subject,
+):
+    repository, _ = runtime
+    repository.find_scan_end.side_effect = None
+    repository.find_scan_end.return_value = 2
+    repository.find_current_batch.return_value = [
+        {"id": 1, "subject_id": 101, "dataset_code": "OTHER_DATASET"},
+        {"id": 2, "subject_id": 102, "dataset_code": "SELECTED_DATASET"},
+    ]
+    cursor = processing.connection_pool.getconn.return_value.cursor.return_value.__enter__.return_value
+    cursor.fetchall.return_value = [(42, 7)]
+    process = MagicMock(side_effect=ValueError("temporary failure"))
+    monkeypatch.setattr(processing, "_process", process)
+
+    result = processing.run(subject, repository, 1, mode="initial")
+
+    assert result["pending_count"] == 2
+    state = jobStateRepository.load_state("risk", subject)
+    assert state["items"]["initial:1"]["dataset_code"] == "OTHER_DATASET"
+    assert state["items"]["initial:2"]["dataset_code"] == "SELECTED_DATASET"
+
+    repository.find_current_batch.reset_mock()
+    process.reset_mock(side_effect=True)
+    process.return_value = "skipped"
+    result = processing.run(
+        subject, repository, 1, mode="initial", dataset_code="SELECTED_DATASET", max_rows=1,
+    )
+
+    assert result["retried_count"] == 1
+    assert result["pending_count"] == 1
+    assert [call.args[2]["id"] for call in process.call_args_list] == [2]
+    repository.find_current_batch.assert_not_called()
+    assert set(jobStateRepository.load_state("risk", subject)["items"]) == {"initial:1"}

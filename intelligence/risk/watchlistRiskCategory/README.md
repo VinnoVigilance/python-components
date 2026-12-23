@@ -44,7 +44,7 @@ maximum of 256 tokens, and uses 150 characters of neighboring evidence context.
 A text label is selected if any candidate passage score is >= 0.5, unless the
 victim/missing-person score is >= 0.5. Programme text is eligible for keyword
 matching for all text labels, including PEP, subject to the usual boilerplate
-and keyword filters. The source-list name is used to filter boilerplate but is
+and keyword filters. The dataset code selects list-specific boilerplate filters and is
 absent from model text. Victim input is limited to the original 1,200 characters.
 Lookup labels remain separate. Business activity
 descriptions and notes, plus vessel and aircraft notes, are included when mapped;

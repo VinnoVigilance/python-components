@@ -3,7 +3,7 @@
 import unittest
 from unittest.mock import MagicMock, patch
 
-from services.risk.processing import _process, run
+from services.risk.processing import _process, _scan, run
 
 
 class ProcessingTests(unittest.TestCase):
@@ -14,7 +14,8 @@ class ProcessingTests(unittest.TestCase):
         self.item = {"id": 205, "subject_id": "member-1", "source_record_id": 205,
                      "action": "UPDATE"}
         self.source = {"id": 205, "subject_id": "member-1", "version_no": 2,
-                       "change_type": "UPDATED", "payload": {"name": "Example"}}
+                       "change_type": "UPDATED", "dataset_code": "EXAMPLE_LIST",
+                       "payload": {"name": "Example"}}
         self.repository.find_current_source.return_value = self.source
         self.repository.find_source_version.return_value = self.source
         self.classify = MagicMock(return_value={"assessmentStatus": "CLASSIFIED",
@@ -129,7 +130,7 @@ class ProcessingTests(unittest.TestCase):
                              "incremental", self.classify, subject="watchlist"),
                     "versioned",
                 )
-                self.classify.assert_called_once_with(payload, run_model=enabled)
+                self.classify.assert_called_once_with(payload, run_model=enabled, dataset_code="EXAMPLE_LIST")
 
     def test_shared_list_does_not_apply_person_label_to_organization_subject(self):
         sources = [{"ListName": "DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY"}]
@@ -140,7 +141,7 @@ class ProcessingTests(unittest.TestCase):
         self.source["payload"] = person
         self.assertEqual(_process(self.connection, self.repository, self.item,
                                   "incremental", self.classify, subject="watchlist"), "versioned")
-        self.classify.assert_called_once_with(person, run_model=False)
+        self.classify.assert_called_once_with(person, run_model=False, dataset_code="EXAMPLE_LIST")
         self.classify.reset_mock()
         self.repository.reset_mock()
         self.item = {**self.item, "subject_id": "office-1", "source_record_id": 206}
@@ -154,6 +155,77 @@ class ProcessingTests(unittest.TestCase):
         self.repository.insert_risk.assert_not_called()
         self.repository.expire_current.assert_called_once_with(self.cursor, "office-1")
 
+
+class DatasetCodeScopeTests(unittest.TestCase):
+    def setUp(self):
+        from contextlib import nullcontext
+
+        self.connection = MagicMock()
+        self.cursor = self.connection.cursor.return_value.__enter__.return_value
+        self.repository = MagicMock()
+        day = {key: 0 for key in (
+            "processed_count", "versioned_count", "historical_count", "skipped_count",
+            "deleted_count", "failed_count",
+        )}
+        day["limit_reached"] = False
+        patches = {
+            "advisory_job_lock": MagicMock(return_value=nullcontext(True)),
+            "connection_pool": MagicMock(),
+            "_scan": MagicMock(return_value=day),
+        }
+        for name, value in patches.items():
+            patcher = patch(f"services.risk.processing.{name}", value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.pool = patches["connection_pool"]
+        self.pool.getconn.return_value = self.connection
+        self.scan = patches["_scan"]
+        state = patch("services.risk.processing.jobStateRepository.load_state", return_value={})
+        state.start()
+        self.addCleanup(state.stop)
+
+    def test_initial_scope_uses_code_lookup_and_database_dataset_id(self):
+        for subject, code, dataset_id in (
+            ("watchlist", "OFAC_SDN", 42),
+            ("media", "BUSINESSWORLD_NEWS", 84),
+        ):
+            with self.subTest(subject=subject):
+                self.cursor.reset_mock()
+                self.scan.reset_mock()
+                self.cursor.fetchall.return_value = [(dataset_id, 7)]
+                result = run(subject, self.repository, 1, mode="initial", dataset_code=code)
+                self.assertEqual(result["run_status"], "SUCCESS")
+                query, params = self.cursor.execute.call_args.args
+                self.assertIn("WHERE code = %s", query)
+                self.assertEqual(params, (code,))
+                self.assertEqual(self.scan.call_args.args[5], dataset_id)
+                self.pool.putconn.assert_called_with(self.connection)
+
+    def test_initial_scan_passes_dataset_id_to_record_query(self):
+
+
+        self.repository.find_scan_end.return_value = 10
+        self.repository.find_current_batch.return_value = []
+        _scan(self.connection, self.repository, "watchlist", "initial", None, 42,
+              100, None, MagicMock())
+        self.repository.find_current_batch.assert_called_once_with(self.connection, 0, 10, 100, 42)
+    def test_missing_or_duplicate_code_stops_before_scan(self):
+        for subject in ("watchlist", "media"):
+            for rows in ([], [(1, 7), (2, 8)]):
+                with self.subTest(subject=subject, rows=rows):
+                    self.scan.reset_mock()
+                    self.cursor.fetchall.return_value = rows
+                    with self.assertRaises(ValueError):
+                        run(subject, self.repository, 1, mode="initial", dataset_code="BAD_CODE")
+                    self.scan.assert_not_called()
+                    self.pool.putconn.assert_called_with(self.connection)
+
+    def test_blank_code_and_incremental_dataset_scope_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "must not be blank"):
+            run("watchlist", self.repository, 1, mode="initial", dataset_code="   ")
+        with self.assertRaisesRegex(ValueError, "omit dataset_code"):
+            run("watchlist", self.repository, 1, mode="incremental", dataset_code="OFAC_SDN")
+        self.pool.getconn.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()

@@ -47,7 +47,7 @@ def test_list_origin_label_is_local_to_payload_even_when_list_name_is_shared():
     organization = {"EntityId": "office", "EntityType": "Entity", "Sources": source,
                     "RiskCategory": {"RiskModelEnabled": False, "Labels": []}}
     for record, expected in ((person, ["PEP"]), (organization, []), (person, ["PEP"]), (organization, [])):
-        result = classifier.classify(record)
+        result = classifier.classify(record, dataset_code="DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY")
         assert [r["riskCategoryName"] for r in result["riskCategories"]] == expected
 
 

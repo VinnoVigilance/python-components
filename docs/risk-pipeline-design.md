@@ -177,13 +177,13 @@ The existing single-domain pipeline remains available for advanced source/model
 selection:
 
 ```powershell
-./vv-env/Scripts/python.exe -m pipelines.riskCategoryPipeline --subject media --initial --source SEC_PH_ADVISORIES
-./vv-env/Scripts/python.exe -m pipelines.riskCategoryPipeline --subject watchlist --initial --source OFAC-SDN
+./vv-env/Scripts/python.exe -m pipelines.riskCategoryPipeline --subject media --initial --dataset-code SEC_PH_ADVISORIES
+./vv-env/Scripts/python.exe -m pipelines.riskCategoryPipeline --subject watchlist --initial --dataset-code OFAC_SDN
 ./vv-env/Scripts/python.exe -m pipelines.riskCategoryPipeline --subject watchlist --initial --model-path intelligence/risk/watchlistRiskCategory/models/student-e5small-v6
 ```
 
---source means media dataset name or watchlist ListName and applies to INITIAL.
---initial-load and --list remain aliases. This older pipeline defaults to
+--dataset-code selects a media or watchlist dataset by its code and applies to INITIAL.
+--initial-load remains an alias for initial mode. This older pipeline defaults to
 watchlist/incremental and writes per-domain logs under logs/risk-<subject>.
 Risk REPROCESS is rejected; ingestion REPROCESS is unchanged. --use-llm and the
 old Ollama --model option are unsupported. Risk orchestration stays under
