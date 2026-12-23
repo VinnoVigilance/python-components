@@ -15,7 +15,7 @@ def _state_path(kind: str, name: str) -> Path:
 
 
 def load_state(kind: str, name: str) -> dict[str, Any] | None:
-    """Return the saved state for one source, or None when there is none."""
+    """Return the saved state for one key, or None when there is none."""
 
     path = _state_path(kind, name)
 
@@ -44,7 +44,7 @@ def delete_state(kind: str, name: str) -> None:
 
 
 def export_pending_csv(kind: str, path: Path, names: list[str] | None = None) -> int:
-    """Export pending items, optionally restricted to selected source names."""
+    """Export pending items, optionally restricted to selected state keys."""
 
     rows = []
 
@@ -78,7 +78,7 @@ def export_pending_csv(kind: str, path: Path, names: list[str] | None = None) ->
 
 
 def list_state_names(kind: str) -> list[str]:
-    """Return the sources that currently have saved state."""
+    """Return the keys that currently have saved state."""
 
     folder = STATE_DIR / kind
 
