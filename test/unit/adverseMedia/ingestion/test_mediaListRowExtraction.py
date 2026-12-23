@@ -40,8 +40,7 @@ def _spider(tmp_path):
         "extraction": {"strategy": "regex", "pattern": r"^(.+\.pdf)(?:%E2%80%9D)?$"},
     }
     config = {
-        "source_name": "COURT",
-        "dataset_name": "CASES",
+        "dataset_code": "COURT_CASES",
         "discovery": {
             "strategy": "list_only",
             "article": {
@@ -53,13 +52,13 @@ def _spider(tmp_path):
         },
         "identity": {"record_key": {
             "hash": True,
-            "fields": ["source_name", "dataset_name", "CaseNumber", "NextHearing", "Pleadings", "PDFURL"],
+            "fields": ["dataset_code", "CaseNumber", "NextHearing", "Pleadings", "PDFURL"],
         }},
     }
     discovery = MagicMock()
     discovery.build_record_key.side_effect = lambda record: MediaIdentityService.generate_record_key(config, record)
     discovery.check_record_key.return_value = (False, False)
-    storage = CrawlerStorage(source_name="COURT", list_name="CASES", base_dir=str(tmp_path), detail_directory="")
+    storage = CrawlerStorage(dataset_code="COURT_CASES", base_dir=str(tmp_path), detail_directory="")
     spider = MediaSpider(task=None, source_config=config, storage=storage, records=[], discovery_service=discovery)
     return spider, discovery
 

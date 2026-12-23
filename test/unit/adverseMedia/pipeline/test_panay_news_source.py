@@ -12,7 +12,7 @@ def test_panay_requests_configured_categories_in_descending_pages():
     root = Path(__file__).resolve().parents[4]
     config = yaml.safe_load((root / "config/mediaSources.yaml").read_text(encoding="utf-8"))
     source = config["sources"]["PANAY_NEWS"]
-    task = ApiCollectorTask.from_config(source)
+    task = ApiCollectorTask.from_config(source, dataset_code="PANAY_NEWS")
     task.throttle_delay = 0
 
     class Transport:

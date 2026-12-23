@@ -12,8 +12,8 @@ pytestmark = pytest.mark.unit
 class TestGenerateRecordKey:
 
     def test_joins_configured_fields_with_pipe(self):
-        source_config = {"identity": {"record_key": {"fields": ["source", "url"]}}}
-        record = {"source": "AMLC", "url": "http://x/y"}
+        source_config = {"identity": {"record_key": {"fields": ["dataset_code", "url"]}}}
+        record = {"dataset_code": "AMLC", "url": "http://x/y"}
         assert (
             MediaIdentityService.generate_record_key(source_config, record)
             == "AMLC|http://x/y"
@@ -22,10 +22,10 @@ class TestGenerateRecordKey:
     def test_source_config_value_wins_over_record(self):
         # A field present on the source config is preferred over the record's.
         source_config = {
-            "source_name": "CONFIG_SRC",
-            "identity": {"record_key": {"fields": ["source_name", "url"]}},
+            "dataset_code": "CONFIG_SRC",
+            "identity": {"record_key": {"fields": ["dataset_code", "url"]}},
         }
-        record = {"source_name": "RECORD_SRC", "url": "u"}
+        record = {"dataset_code": "RECORD_SRC", "url": "u"}
         assert (
             MediaIdentityService.generate_record_key(source_config, record)
             == "CONFIG_SRC|u"
@@ -46,11 +46,11 @@ class TestGenerateRecordKey:
 
     def test_hashed_key_is_stable_after_text_normalization(self):
         source_config = {
-            "source_name": "DOJ_PH",
+            "dataset_code": "DOJ_PH_NEWS",
             "identity": {
                 "record_key": {
                     "fields": [
-                        "source_name",
+                        "dataset_code",
                         "date",
                         "title",
                     ],

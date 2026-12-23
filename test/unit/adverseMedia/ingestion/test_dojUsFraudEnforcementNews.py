@@ -37,13 +37,13 @@ def config():
 
 @pytest.fixture
 def source(config):
-    return deepcopy(config["sources"][DATASET])
+    return {**deepcopy(config["sources"][DATASET]), "dataset_code": DATASET}
 
 
 @pytest.fixture(scope="module")
 def normalizer():
     config = yaml.safe_load((ROOT / "config/mediaSources.yaml").read_text(encoding="utf-8"))
-    return MediaNormalizationService(config.get("global", {}), config["sources"][DATASET])
+    return MediaNormalizationService(config.get("global", {}), {**config["sources"][DATASET], "dataset_code": DATASET})
 
 
 def response(name, url=NJ, page_number=0):
@@ -60,8 +60,8 @@ def make_spider(source, monkeypatch, tmp_path, *, known=False, mode="INITIAL"):
     discovery = MediaDiscoveryService(None, 1, 2, source, mode == "INCREMENTAL",
                                       known_threshold=source["discovery"].get("threshold", 10))
     discovery.persist_pending_work = False
-    task = CrawlerTask(url=BASE, source_name="DOJ_US", list_name=DATASET, source_config=source)
-    spider = MediaSpider(task, source, CrawlerStorage("DOJ_US", DATASET, base_dir=str(tmp_path)), [], discovery)
+    task = CrawlerTask(url=BASE, dataset_code=DATASET, source_config=source)
+    spider = MediaSpider(task, source, CrawlerStorage(dataset_code=DATASET, base_dir=str(tmp_path)), [], discovery)
     return spider, discovery
 
 

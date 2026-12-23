@@ -19,8 +19,7 @@ FEED = BASE + "/news?format=feed&type=rss"
 
 def make_spider(monkeypatch, known=(), *, incremental=False):
     config = {
-        "source_name": "EXAMPLE", "dataset_name": "EXAMPLE_NEWS",
-        "discovery": {
+        "dataset_code": "EXAMPLE_NEWS", "discovery": {
             "strategy": "rss", "policy": "stop_after_known" if incremental else "full_scan",
             "feed_urls": [FEED],
             "pagination": {"type": "offset", "page_size": 20, "offset_param": "start", "size_param": None},
@@ -32,7 +31,7 @@ def make_spider(monkeypatch, known=(), *, incremental=False):
                 "extraction": {"strategy": "regex", "pattern": r"/news/([^/?#]+)$"},
             },
         },
-        "identity": {"record_key": {"fields": ["source_name", "dataset_name", "SourceRecordId"]}},
+        "identity": {"record_key": {"fields": ["dataset_code", "SourceRecordId"]}},
     }
     monkeypatch.setattr(
         "services.adverseMediaPipeline.mediaDiscoveryService.exists_by_record_key",

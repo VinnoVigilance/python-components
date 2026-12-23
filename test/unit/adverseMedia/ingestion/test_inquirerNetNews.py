@@ -24,7 +24,7 @@ def config():
 
 @pytest.fixture
 def source(config):
-    return deepcopy(config["sources"][DATASET])
+    return {**deepcopy(config["sources"][DATASET]), "dataset_code": DATASET}
 
 
 def article(url, *, bylines=True):
@@ -74,7 +74,7 @@ def test_identity_ignores_slug_but_keeps_host(source):
 
 
 def test_source_uses_shared_listing_path_and_separate_run_modes(source):
-    assert source["source_name"] == source["dataset_name"] == DATASET
+    assert source["dataset_code"] == DATASET
     assert source["schedule"] == "daily"
     assert source["enabled"] is True
     archives = source["discovery"]["archive_urls"]

@@ -28,8 +28,7 @@ LISTING = """
 def _build_spider(tmp_path, listing_html):
     """Build a list_only SavedHtmlMediaSpider over a saved listing, with a mocked discovery service."""
     source_config = {
-        "source_name": "ADB",
-        "dataset_name": "ADB_CASE_SUMMARIES",
+        "dataset_code": "ADB_CASE_SUMMARIES",
         "url": URL,
         "acquisition": {"type": "crawler", "spider": "media"},
         "discovery": {
@@ -54,7 +53,7 @@ def _build_spider(tmp_path, listing_html):
         "storage": {"reuse_saved_detail_pages": False, "detail_directory": ""},
         "identity": {
             "record_key": {
-                "fields": ["source_name", "dataset_name", "CaseNumber", "EntityType"],
+                "fields": ["dataset_code", "CaseNumber", "EntityType"],
             },
         },
     }
@@ -64,22 +63,20 @@ def _build_spider(tmp_path, listing_html):
 
     task = CrawlerTask(
         url=URL,
-        source_name="ADB",
-        list_name="ADB_CASE_SUMMARIES",
+        dataset_code="ADB_CASE_SUMMARIES",
         source_config=source_config,
         source_file_path=str(listing_file),
         download_dir=str(tmp_path),
     )
     storage = CrawlerStorage(
-        source_name="ADB",
-        list_name="ADB_CASE_SUMMARIES",
+        dataset_code="ADB_CASE_SUMMARIES",
         base_dir=str(tmp_path),
         detail_directory="",
     )
 
     discovery_service = MagicMock()
     discovery_service.build_record_key.side_effect = (
-        lambda fields: f"ADB|ADB_CASE_SUMMARIES|{fields['CaseNumber']}|{fields['EntityType']}"
+        lambda fields: f"ADB_CASE_SUMMARIES|{fields['CaseNumber']}|{fields['EntityType']}"
     )
     discovery_service.check_record_key.return_value = (False, False)
 
@@ -104,9 +101,9 @@ def test_each_row_becomes_one_record(tmp_path):
     results = asyncio.run(_collect(spider))
 
     assert [r["record_key"] for r in results] == [
-        "ADB|ADB_CASE_SUMMARIES|20-0223-2306|Firm",
-        "ADB|ADB_CASE_SUMMARIES|20-0223-2306|Individual",
-        "ADB|ADB_CASE_SUMMARIES|23-0178-1106|Firm",
+        "ADB_CASE_SUMMARIES|20-0223-2306|Firm",
+        "ADB_CASE_SUMMARIES|20-0223-2306|Individual",
+        "ADB_CASE_SUMMARIES|23-0178-1106|Firm",
     ]
     assert results[1]["extracted"] == {
         "SourceURL": URL,

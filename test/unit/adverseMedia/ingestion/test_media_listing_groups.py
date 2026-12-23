@@ -17,8 +17,7 @@ BASE = "https://news.example.test/"
 
 def make_spider(monkeypatch, known, *, incremental):
     config = {
-        "source_name": "EXAMPLE", "dataset_name": "EXAMPLE_NEWS",
-        "identity": {"record_key": {"fields": ["source_name", "dataset_name", "SourceRecordId"]}},
+        "dataset_code": "EXAMPLE_NEWS", "identity": {"record_key": {"fields": ["dataset_code", "SourceRecordId"]}},
         "discovery": {
             "strategy": "listing_groups", "policy": "full_scan", "skip_known_details": True,
             "start_url": "https://api.example.test/articles", "article_base_url": BASE,

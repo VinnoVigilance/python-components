@@ -42,7 +42,7 @@ def test_complete_spool_manifest_contains_reusable_result(tmp_path):
 def test_initial_incremental_and_retry_spools_cannot_overlap(tmp_path):
     def paths(scope):
         return _media_spool_paths(CrawlerTask(
-            url="https://example.test", source_name="SRC", list_name="NEWS",
+            url="https://example.test", dataset_code="NEWS",
             download_dir=str(tmp_path), spool_scope=scope,
         ))
 

@@ -27,15 +27,15 @@ pytestmark = pytest.mark.unit
 
 def _direct_task_with_legacy_browser_option(tmp_path):
     config = {
-        "source_name": "EXAMPLE", "dataset_name": "EXAMPLE_NEWS",
+        "dataset_code": "EXAMPLE_NEWS",
         "acquisition": {"spider": "media", "fetch_strategy": "direct",
                         "detail_fetch_strategy": "browser"},
         "discovery": {"strategy": "listing_groups", "groups": [
             {"url": "https://example.test/news", "link_selector": "article a"},
         ]},
     }
-    return CrawlerTask(url="https://example.test/news", source_name="EXAMPLE",
-                       list_name="EXAMPLE_NEWS", source_config=config,
+    return CrawlerTask(url="https://example.test/news", dataset_code="EXAMPLE_NEWS",
+                       source_config=config,
                        download_dir=str(tmp_path))
 
 
@@ -129,8 +129,7 @@ def test_direct_media_still_uses_media_spider(
     """
 
     source_config = {
-        "source_name": "NBI",
-        "dataset_name": (
+        "dataset_code": (
             "NBI_PRESS_RELEASES"
         ),
         "url": (
@@ -146,12 +145,7 @@ def test_direct_media_still_uses_media_spider(
 
     task = CrawlerTask(
         url=source_config["url"],
-        source_name=(
-            source_config["source_name"]
-        ),
-        list_name=(
-            source_config["dataset_name"]
-        ),
+        dataset_code=source_config["dataset_code"],
         source_config=source_config,
         download_dir=str(tmp_path),
     )
@@ -205,8 +199,7 @@ def test_saved_html_media_uses_saved_html_media_spider(
     )
 
     source_config = {
-        "source_name": "DOJ-PH",
-        "dataset_name": "DOJ-PH-NEWS",
+        "dataset_code": "DOJ_PH_NEWS",
         "url": (
             "https://www.doj.gov.ph/"
             "news.html"
@@ -222,12 +215,7 @@ def test_saved_html_media_uses_saved_html_media_spider(
 
     task = CrawlerTask(
         url=source_config["url"],
-        source_name=(
-            source_config["source_name"]
-        ),
-        list_name=(
-            source_config["dataset_name"]
-        ),
+        dataset_code=source_config["dataset_code"],
         source_config=source_config,
         source_file_path=str(
             listing_file
@@ -301,8 +289,7 @@ def test_saved_html_watchlist_still_uses_existing_spider(
             "https://example.test/"
             "watchlist"
         ),
-        source_name="TEST-WATCHLIST",
-        list_name="TEST-WATCHLIST",
+        dataset_code="TEST_WATCHLIST",
         source_config=crawler_config,
         source_file_path=str(
             listing_file
