@@ -24,7 +24,7 @@ from scripts.watchlist._harness import STAGES, run_chain
 
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Full DB-free transform chain for one list.")
-    parser.add_argument("list_name", help="key in WATCHLIST_CONFIGS")
+    parser.add_argument("dataset_code", help="key in WATCHLIST_CONFIGS")
     parser.add_argument("--to", choices=STAGES[1:], default="postnorm", help="stop after this stage")
     parser.add_argument("--source-file", default=None, help="parse this exact file (file sources)")
     parser.add_argument("--preview", action="store_true", help="print the first --limit records per stage")
@@ -32,7 +32,7 @@ def main(argv=None) -> None:
     args = parser.parse_args(argv)
 
     run_chain(
-        args.list_name,
+        args.dataset_code,
         source_file=args.source_file,
         stop=args.to,
         preview=args.preview,

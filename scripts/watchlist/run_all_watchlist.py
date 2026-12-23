@@ -12,26 +12,26 @@ from pipelines.watchlistPipeline import run_watchlist_pipeline
 
 
 def main() -> None:
-    watchlist_names = list(WATCHLIST_CONFIGS.keys())
+    dataset_codes = list(WATCHLIST_CONFIGS.keys())
 
     print("Watchlists to run:")
-    print(watchlist_names)
-    print(f"Total: {len(watchlist_names)}")
+    print(dataset_codes)
+    print(f"Total: {len(dataset_codes)}")
 
-    for watchlist_name in watchlist_names:
-        print(f"\nStarting: {watchlist_name}")
+    for dataset_code in dataset_codes:
+        print(f"\nStarting: {dataset_code}")
 
         started_at = perf_counter()
 
         try:
             run_watchlist_pipeline(
-                watchlist_name=watchlist_name
+                dataset_code=dataset_code
             )
 
             elapsed = perf_counter() - started_at
 
             print(
-                f"{watchlist_name} finished "
+                f"{dataset_code} finished "
                 f"in {elapsed:.2f} seconds"
             )
 
@@ -39,7 +39,7 @@ def main() -> None:
             elapsed = perf_counter() - started_at
 
             print(
-                f"{watchlist_name} failed "
+                f"{dataset_code} failed "
                 f"after {elapsed:.2f} seconds: {exc}"
             )
 

@@ -6,7 +6,7 @@ writes data/raw/ + data/final/, and prints extracted/written counts. A list that
 
 Usage:
     python -m scripts.watchlist.run_all_no_db                 # all lists
-    python -m scripts.watchlist.run_all_no_db UN-SANCTIONS DFAT   # only these
+    python -m scripts.watchlist.run_all_no_db UN_SANCTIONS DFAT   # only these
 """
 from __future__ import annotations
 

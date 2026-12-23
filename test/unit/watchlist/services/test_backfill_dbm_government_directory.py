@@ -45,7 +45,7 @@ def test_fetch_pins_year_and_preserves_source_provenance(fetched):
     resolve.assert_called_once_with(backfill.build_edition_config(2020)["url_resolver"], last_year=2020)
     assert "url_resolver" not in config
     assert config["url"] == "https://dbm.test/2020.pdf"
-    acquire.assert_called_once_with(config, backfill.downloader)
+    acquire.assert_called_once_with(config, backfill.downloader, backfill.DBM_KEY)
     parse.assert_called_once_with(path, config)
     assert actual == records
     assert actual_path == path
@@ -90,7 +90,7 @@ def test_load_reuses_cia_snapshot_loader(monkeypatch, tmp_path):
     config, records, path = {"versioning_strategy": "continuous"}, [{}], tmp_path / "file.pdf"
     assert backfill.run_edition(2020, (config, records, path), dry_run=False,
                                 jsonl_dir=tmp_path) == {"status": "RESUMED"}
-    loader.assert_called_once_with(config, records, path)
+    loader.assert_called_once_with(config, records, path, backfill.DBM_KEY)
 
 
 @pytest.mark.parametrize("dry_run", [False, True])

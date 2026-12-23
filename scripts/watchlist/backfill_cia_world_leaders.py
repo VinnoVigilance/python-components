@@ -54,7 +54,7 @@ from services.watchlistPipeline import (
 
 logger = logging.getLogger(__name__)
 
-CIA_KEY = "CIA-WORLD-LEADERS-HISTORICAL"
+CIA_KEY = "CIA_WORLD_LEADERS_HISTORICAL"
 BASE_URL = (
     "https://www.cia.gov/resources/world-leaders/static/historical-data/"
     "{year}/{month}{year}ChiefsDirectory.pdf"
@@ -530,13 +530,12 @@ def archive_month_exists(year: int, month: str) -> bool:
 def crawl_archive_month(config: dict[str, Any]) -> tuple[list[dict[str, Any]], Path]:
     """Render the month's index in the browser, then crawl every country page."""
 
-    index_path = watchlistFileService.acquire_source_file(config=config, downloader=None)
+    index_path = watchlistFileService.acquire_source_file(config=config, downloader=None, dataset_code=CIA_KEY)
 
     crawl_result = crawl(
         CrawlerTask(
             url=config["url"],
-            source_name=config["source_name"],
-            list_name=config["list_name"],
+            dataset_code=CIA_KEY,
             source_config_path=str((ROOT_DIR / config["source_config"]).resolve()),
             source_file_path=str(index_path),
             download_dir=str(ROOT_DIR / "data" / "downloads"),
@@ -566,6 +565,7 @@ def load_month(
     base_config: dict[str, Any],
     records: list[dict[str, Any]],
     pdf_path: Path,
+    dataset_code: str,
 ) -> dict[str, Any]:
     """Register one month as a watchlist file and run raw + core processing."""
 
@@ -573,7 +573,7 @@ def load_month(
     config["local_path"] = str(pdf_path)
 
     file_metadata = watchlistFileService.calculate_file_metadata(file_path=pdf_path)
-    lookup = watchlistFileService.resolve_lookup_values(config=config)
+    lookup = watchlistFileService.resolve_lookup_values(dataset_code=dataset_code)
     source_id = lookup["source_id"]
     list_type_id = lookup["list_type_id"]
 
@@ -598,8 +598,8 @@ def load_month(
         )
 
         storage_path = watchlistFileService.store_source_file(
-            config=config,
             file_path=pdf_path,
+            dataset_code=dataset_code,
         )
 
         watchlist_file_id = watchlistFileService.insert_watchlist_file(
@@ -626,6 +626,7 @@ def load_month(
         source_id=source_id,
         list_type_id=list_type_id,
         config=config,
+        dataset_code=dataset_code,
     )
 
     return {
@@ -794,7 +795,7 @@ def run_edition(year: int, month: str, fetched: tuple, dry_run: bool, jsonl_dir:
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
         return out.name
 
-    return load_month(month_config, records, source_path)
+    return load_month(month_config, records, source_path, CIA_KEY)
 
 
 if __name__ == "__main__":
