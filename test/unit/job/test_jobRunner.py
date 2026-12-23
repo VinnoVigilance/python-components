@@ -11,7 +11,7 @@ from services.job.jobRunner import SourceOutcome, format_summary_table, run_sour
 pytestmark = pytest.mark.unit
 
 
-def _due(config, now, timezone_name):
+def _due(dataset_code, config, now, timezone_name):
     return SimpleNamespace(should_run=True, reason="due", last_successful_check=None)
 
 

@@ -32,7 +32,6 @@ def _config(enabled=True):
         "sources": {
             "TEST_DATASET": {
                 "enabled": enabled,
-                "source_name": "TESTSRC",
                 "dataset_category": "News",
             }
         },
@@ -166,13 +165,15 @@ class TestMediaPipelineWiring:
         assert result["processed_count"] == 2
         assert result["core_inserted_count"] == 2
         assert result["processing_failed_count"] == 0
-        assert result["source_name"] == "TESTSRC"
+        assert result["dataset_code"] == "TEST_DATASET"
+        assert result["source_id"] == 1
+        assert result["dataset_id"] == 2
         assert result["mode"] == "INCREMENTAL"
         assert result["run_status"] == "SUCCESS"
         assert result["total_failed_count"] == 0
         assert mocks.core.process.call_count == 2
         mocks.acquisition.acquire.assert_called_once_with(
-            source_config=_config()["sources"]["TEST_DATASET"],
+            source_config={**_config()["sources"]["TEST_DATASET"], "dataset_code": "TEST_DATASET"},
             mode="INCREMENTAL",
         )
 
@@ -247,7 +248,7 @@ class TestMediaPipelineWiring:
 
         assert result["mode"] == "INITIAL"
         mocks.acquisition.acquire.assert_called_once_with(
-            source_config=_config()["sources"]["TEST_DATASET"],
+            source_config={**_config()["sources"]["TEST_DATASET"], "dataset_code": "TEST_DATASET"},
             mode="INITIAL",
         )
 
@@ -301,7 +302,7 @@ class TestMediaPipelineWiring:
         assert result["mode"] == "REPROCESS"
         mocks.acquisition.acquire.assert_not_called()
         reprocessing.load.assert_called_once_with(
-            source_config=_config()["sources"]["TEST_DATASET"],
+            source_config={**_config()["sources"]["TEST_DATASET"], "dataset_code": "TEST_DATASET"},
         )
 
     def test_incomplete_discovery_is_not_reported_as_success(

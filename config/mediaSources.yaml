@@ -18,8 +18,7 @@ sources:
 
   BUSINESSWORLD_NEWS:
     enabled: true
-    source_name: BUSINESSWORLD
-    dataset_name: BUSINESSWORLD_NEWS
+    dataset_code: BUSINESSWORLD_NEWS
     dataset_category: Media
     schedule: hourly
     date_order: YMD
@@ -61,17 +60,11 @@ sources:
       external_id:
         field: id
       record_key:
-        fields: [source_name, dataset_name, id]
-
-  # To skip a dataset in Media Member Post Process, add this to its block:
-  # member_post_processing:
-  #   enabled: false
-  # The stage defaults to enabled. The dataset's top-level enabled: false takes precedence.
+        fields: [dataset_code, id]
 
   SANDIGANBAYAN_FLOOD_CONTROL_AND_INFRASTRUCTURE_CASES:
     enabled: false
-    source_name: SANDIGANBAYAN
-    dataset_name: SANDIGANBAYAN_FLOOD_CONTROL_AND_INFRASTRUCTURE_CASES
+    dataset_code: SANDIGANBAYAN_FLOOD_CONTROL_AND_INFRASTRUCTURE_CASES
     dataset_category: Crime / Judicial Records
     schedule: daily
     date_order: MDY
@@ -107,7 +100,7 @@ sources:
             throw new Error('The complete case table was not rendered');
           }
       - action: save_html
-        filename_pattern: '{source}_{list}_{timestamp}.html'
+        filename_pattern: '{dataset_code}_{timestamp}.html'
       validation:
         required_content: ['Date Filed', 'Case Number', 'Case Title', 'Offense', 'Division', 'Status', 'Next Hearing', 'Pleadings']
         min_size_bytes: 15000
@@ -192,12 +185,11 @@ sources:
     identity:
       record_key:
         hash: true
-        fields: [source_name, dataset_name, CaseNumber, NextHearing, Pleadings, PDFURL]
+        fields: [dataset_code, CaseNumber, NextHearing, Pleadings, PDFURL]
 
   SANDIGANBAYAN_DECISIONS:
     enabled: false
-    source_name: SANDIGANBAYAN
-    dataset_name: SANDIGANBAYAN_DECISIONS
+    dataset_code: SANDIGANBAYAN_DECISIONS
     dataset_category: Crime / Judicial Records
     schedule: daily
     date_order: DMY
@@ -301,13 +293,12 @@ sources:
     identity:
       external_id: {field: SourceRecordId}
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
         hash: true
 
   SANDIGANBAYAN_RESOLUTIONS:
     enabled: false
-    source_name: SANDIGANBAYAN
-    dataset_name: SANDIGANBAYAN_RESOLUTIONS
+    dataset_code: SANDIGANBAYAN_RESOLUTIONS
     dataset_category: Crime / Judicial Records
     schedule: daily
     date_order: DMY
@@ -390,14 +381,13 @@ sources:
     identity:
       external_id: {field: SourceRecordId}
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
         hash: true
 
 
   AL_JAZEERA_PHILIPPINES_NEWS:
     enabled: true
-    source_name: AL_JAZEERA
-    dataset_name: AL_JAZEERA_PHILIPPINES_NEWS
+    dataset_code: AL_JAZEERA_PHILIPPINES_NEWS
     dataset_category: Media
     schedule: hourly
     date_order: DMY
@@ -460,12 +450,11 @@ sources:
     identity:
       external_id: {field: SourceRecordId}
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
 
   ABS_CBN_NEWS:
     enabled: true
-    source_name: ABS_CBN
-    dataset_name: ABS_CBN_NEWS
+    dataset_code: ABS_CBN_NEWS
     dataset_category: Media
     schedule: daily
     date_order: YMD
@@ -544,12 +533,11 @@ sources:
     identity:
       external_id: {field: SourceRecordId}
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
 
   MANILA_BULLETIN:
     enabled: true
-    source_name: MANILA_BULLETIN
-    dataset_name: MANILA_BULLETIN
+    dataset_code: MANILA_BULLETIN
     dataset_category: Media
     schedule: daily
     date_order: YMD
@@ -638,12 +626,11 @@ sources:
     identity:
       external_id: {field: SourceRecordId}
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
 
   PHILSTAR_NEWS:
     enabled: true
-    source_name: PHILSTAR_NEWS
-    dataset_name: PHILSTAR_NEWS
+    dataset_code: PHILSTAR_NEWS
     dataset_category: Media
     schedule: hourly
     date_order: MDY
@@ -718,12 +705,11 @@ sources:
     identity:
       external_id: {field: SourceRecordId}
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
 
   NCA_NEWS:
     enabled: true
-    source_name: NCA
-    dataset_name: NCA_NEWS
+    dataset_code: NCA_NEWS
     dataset_category: Media
     schedule: daily
     date_order: DMY
@@ -771,14 +757,13 @@ sources:
     identity:
       external_id: {field: SourceRecordId}
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
 
   COURT_OF_APPEALS_PH_DECISIONS_AND_RESOLUTIONS:
     enabled: false
     member_post_processing:
       enabled: false
-    source_name: COURT_OF_APPEALS_PH
-    dataset_name: COURT_OF_APPEALS_PH_DECISIONS_AND_RESOLUTIONS
+    dataset_code: COURT_OF_APPEALS_PH_DECISIONS_AND_RESOLUTIONS
     dataset_category: Crime / Judicial Records
     schedule: daily
     date_order: MDY
@@ -848,8 +833,7 @@ sources:
         field: SourceRecordId
       record_key:
         fields:
-        - source_name
-        - dataset_name
+        - dataset_code
         - SourceRecordId
         hash: true
     discovery_by_mode:
@@ -938,8 +922,7 @@ sources:
   GMA_NEWS:
     enabled: true
 
-    source_name: GMA_NEWS
-    dataset_name: GMA_NEWS
+    dataset_code: GMA_NEWS
     dataset_category: Media
     schedule: daily
     date_order: YMD
@@ -1002,7 +985,7 @@ sources:
               poll_interval_seconds: 2
 
             - action: save_html
-              filename_pattern: '{source}_{list}_{timestamp}.html'
+              filename_pattern: '{dataset_code}_{timestamp}.html'
 
       INCREMENTAL:
         strategy: rss
@@ -1083,16 +1066,14 @@ sources:
         field: SourceRecordId
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - SourceRecordId
 
   SUPREME_COURT_PH_DECISIONS_AND_SIGNED_RESOLUTIONS:
     enabled: false
     member_post_processing:
       enabled: false
-    source_name: SUPREME_COURT_PH
-    dataset_name: SUPREME_COURT_PH_DECISIONS_AND_SIGNED_RESOLUTIONS
+    dataset_code: SUPREME_COURT_PH_DECISIONS_AND_SIGNED_RESOLUTIONS
     dataset_category: Crime / Judicial Records
     schedule: daily
     date_order: MDY
@@ -1141,12 +1122,11 @@ sources:
       external_id:
         field: SourceRecordId
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
 
   ONENEWS_PH_POLITICS_AND_OTHER_NEWS_FEATURES:
     enabled: true
-    source_name: ONENEWS_PH
-    dataset_name: ONENEWS_PH_POLITICS_AND_OTHER_NEWS_FEATURES
+    dataset_code: ONENEWS_PH_POLITICS_AND_OTHER_NEWS_FEATURES
     dataset_category: Media
     schedule: daily
     date_order: YMD
@@ -1185,7 +1165,7 @@ sources:
       external_id:
         field: id
       record_key:
-        fields: [source_name, dataset_name, id]
+        fields: [dataset_code, id]
     preprocessing:
       - handler: build_url_from_template
         level: record
@@ -1195,8 +1175,7 @@ sources:
 
   US_TREASURY_PRESS_RELEASES:
     enabled: true
-    source_name: US_TREASURY
-    dataset_name: US_TREASURY_PRESS_RELEASES
+    dataset_code: US_TREASURY_PRESS_RELEASES
     dataset_category: Media
     schedule: daily
     date_order: MDY
@@ -1248,12 +1227,11 @@ sources:
       external_id:
         field: SourceRecordId
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
 
   PANAY_NEWS:
     enabled: true
-    source_name: PANAY_NEWS
-    dataset_name: PANAY_NEWS
+    dataset_code: PANAY_NEWS
     dataset_category: Media
     schedule: daily
     date_order: YMD
@@ -1299,12 +1277,11 @@ sources:
       external_id:
         field: id
       record_key:
-        fields: [source_name, dataset_name, id]
+        fields: [dataset_code, id]
 
   OMBUDSMAN_PH_LATEST_NEWS:
     enabled: true
-    source_name: OMBUDSMAN_PH
-    dataset_name: OMBUDSMAN_PH_LATEST_NEWS
+    dataset_code: OMBUDSMAN_PH_LATEST_NEWS
     dataset_category: Media
     schedule: daily
     date_order: YMD
@@ -1340,13 +1317,12 @@ sources:
       external_id:
         field: id
       record_key:
-        fields: [source_name, dataset_name, id]
+        fields: [dataset_code, id]
 
   NBI_PRESS_RELEASES:
     enabled: true
 
-    source_name: NBI
-    dataset_name: NBI_PRESS_RELEASES
+    dataset_code: NBI_PRESS_RELEASES
     dataset_category: Media
 
     schedule: daily
@@ -1432,15 +1408,13 @@ sources:
 
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - SourceRecordId
 
   AMLC_NEWS_AND_ANNOUNCEMENTS:
     enabled: true
 
-    source_name: AMLC
-    dataset_name: AMLC_NEWS_AND_ANNOUNCEMENTS
+    dataset_code: AMLC_NEWS_AND_ANNOUNCEMENTS
     dataset_category: Media
 
     schedule: daily
@@ -1487,8 +1461,7 @@ sources:
 
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - id
 
     preprocessing:
@@ -1501,8 +1474,7 @@ sources:
   PCIJ_CORRUPTION_WATCH:
     enabled: true
 
-    source_name: PCIJ
-    dataset_name: PCIJ_CORRUPTION_WATCH
+    dataset_code: PCIJ_CORRUPTION_WATCH
     dataset_category: Media
 
     schedule: daily
@@ -1632,15 +1604,13 @@ sources:
 
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - SourceRecordId
 
   PCIJ_INVESTIGATIVE_REPORTS:
     enabled: true
 
-    source_name: PCIJ
-    dataset_name: PCIJ_INVESTIGATIVE_REPORTS
+    dataset_code: PCIJ_INVESTIGATIVE_REPORTS
     dataset_category: Media
 
     schedule: daily
@@ -1770,15 +1740,13 @@ sources:
 
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - SourceRecordId
 
   DOJ_PH_NEWS:
     enabled: true
 
-    source_name: DOJ_PH
-    dataset_name: DOJ_PH_NEWS
+    dataset_code: DOJ_PH_NEWS
     dataset_category: Media
 
     schedule: daily
@@ -1814,7 +1782,7 @@ sources:
           timeout: 120
 
         - action: save_html
-          filename_pattern: "{source}_{list}_{timestamp}.html"
+          filename_pattern: "{dataset_code}_{timestamp}.html"
 
       validation:
         required_content:
@@ -1890,8 +1858,7 @@ sources:
     identity:
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - ListingPublishedDate
           - ListingTitle
 
@@ -1900,8 +1867,7 @@ sources:
   UK_GOV_NEWS_COMMUNICATIONS:
     enabled: true
 
-    source_name: UK_GOV
-    dataset_name: UK_GOV_NEWS_COMMUNICATIONS
+    dataset_code: UK_GOV_NEWS_COMMUNICATIONS
     dataset_category: Media
 
     schedule: daily
@@ -1955,8 +1921,7 @@ sources:
 
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - content_id
 
     preprocessing:
@@ -1975,8 +1940,7 @@ sources:
   DTI_PH_FAIR_TRADE_PRESS_RELEASES:
     enabled: true
 
-    source_name: DTI_PH
-    dataset_name: DTI_PH_FAIR_TRADE_PRESS_RELEASES
+    dataset_code: DTI_PH_FAIR_TRADE_PRESS_RELEASES
     dataset_category: Media
 
     schedule: daily
@@ -2027,15 +1991,13 @@ sources:
 
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - id
 
   DTI_PH_FAIR_TRADE_UPDATES:
     enabled: true
 
-    source_name: DTI_PH
-    dataset_name: DTI_PH_FAIR_TRADE_UPDATES
+    dataset_code: DTI_PH_FAIR_TRADE_UPDATES
     dataset_category: Regulatory
 
     schedule: weekly
@@ -2086,15 +2048,13 @@ sources:
 
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - id
 
   PTV_NEWS:
     enabled: true
 
-    source_name: PTV
-    dataset_name: PTV_NEWS
+    dataset_code: PTV_NEWS
     dataset_category: Media
 
     schedule: daily
@@ -2147,15 +2107,13 @@ sources:
 
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - id
 
   INTERAKSYON_POLITICS_ISSUES:
     enabled: true
 
-    source_name: INTERAKSYON
-    dataset_name: INTERAKSYON_POLITICS_ISSUES
+    dataset_code: INTERAKSYON_POLITICS_ISSUES
     dataset_category: Media
 
     schedule: daily
@@ -2208,15 +2166,13 @@ sources:
 
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - id
 
   SEC_PH_ADVISORIES:
     enabled: true
 
-    source_name: SEC_PH
-    dataset_name: SEC_PH_ADVISORIES
+    dataset_code: SEC_PH_ADVISORIES
     dataset_category: Regulatory
 
     schedule: daily
@@ -2249,7 +2205,7 @@ sources:
           timeout: 120
 
         - action: save_html
-          filename_pattern: "{source}_{list}_{timestamp}.html"
+          filename_pattern: "{dataset_code}_{timestamp}.html"
 
       validation:
         required_content:
@@ -2371,16 +2327,14 @@ sources:
 
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - SourceRecordId
 
 
   ADB_CASE_SUMMARIES:
     enabled: true
 
-    source_name: ADB
-    dataset_name: ADB_CASE_SUMMARIES
+    dataset_code: ADB_CASE_SUMMARIES
     dataset_category: Regulatory
 
     schedule: daily
@@ -2407,7 +2361,7 @@ sources:
           timeout: 120
 
         - action: save_html
-          filename_pattern: "{source}_{list}_{timestamp}.html"
+          filename_pattern: "{dataset_code}_{timestamp}.html"
 
       validation:
         required_content:
@@ -2466,16 +2420,14 @@ sources:
     identity:
       record_key:
         fields:
-          - source_name
-          - dataset_name
+          - dataset_code
           - CaseNumber
           - EntityType
 
 
   DOJ_US_FRAUD_ENFORCEMENT_NEWS:
     enabled: true
-    source_name: DOJ_US
-    dataset_name: DOJ_US_FRAUD_ENFORCEMENT_NEWS
+    dataset_code: DOJ_US_FRAUD_ENFORCEMENT_NEWS
     dataset_category: Regulatory
     schedule: daily
     date_order: MDY
@@ -2584,12 +2536,11 @@ sources:
     identity:
       external_id: {field: SourceRecordId}
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
 
   INQUIRER_NET:
     enabled: true
-    source_name: INQUIRER_NET
-    dataset_name: INQUIRER_NET
+    dataset_code: INQUIRER_NET
     dataset_category: Media
     schedule: daily
     date_order: DMY
@@ -2624,7 +2575,7 @@ sources:
           wait_timeout: 120
           delay_seconds: 2
           max_pages: 10000
-          filename_pattern: '{source}_{list}_{timestamp}.html'
+          filename_pattern: '{dataset_code}_{timestamp}.html'
           page_attempts: 3
           page_retry_delay_seconds: 5
       validation:
@@ -2716,12 +2667,11 @@ sources:
     identity:
       external_id: {field: SourceRecordId}
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
 
   ATC_PH_RESOLUTIONS:
     enabled: true
-    source_name: ATC_PH
-    dataset_name: ATC_PH_RESOLUTIONS
+    dataset_code: ATC_PH_RESOLUTIONS
     dataset_category: Regulatory
     schedule: daily
     date_order: YMD
@@ -2749,7 +2699,7 @@ sources:
           selector: 'article ul.wp-block-latest-posts__list a.wp-block-latest-posts__post-title'
           timeout: 90
         - action: save_html
-          filename_pattern: '{source}_{list}_{timestamp}.html'
+          filename_pattern: '{dataset_code}_{timestamp}.html'
       validation:
         required_content: ['wp-block-latest-posts__post-title']
         min_size_bytes: 1000
@@ -2806,12 +2756,11 @@ sources:
     identity:
       external_id: {field: SourceRecordId}
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]
 
   SEC_US_ADMINISTRATIVE_PROCEEDINGS:
     enabled: true
-    source_name: SEC_US
-    dataset_name: SEC_US_ADMINISTRATIVE_PROCEEDINGS
+    dataset_code: SEC_US_ADMINISTRATIVE_PROCEEDINGS
     dataset_category: Regulatory
     schedule: daily
     date_order: YMD
@@ -2908,7 +2857,7 @@ sources:
     identity:
       external_id: {field: PublicationURL}
       record_key:
-        fields: [source_name, dataset_name, PublicationURL]
+        fields: [dataset_code, PublicationURL]
         hash: true
 
     discovery_by_mode:
@@ -2919,8 +2868,7 @@ sources:
 
   MANILA_TIMES:
     enabled: true
-    source_name: MANILA_TIMES
-    dataset_name: MANILA_TIMES
+    dataset_code: MANILA_TIMES
     dataset_category: Media
     schedule: daily
     date_order: YMD
@@ -2996,4 +2944,4 @@ sources:
     identity:
       external_id: {field: SourceRecordId}
       record_key:
-        fields: [source_name, dataset_name, SourceRecordId]
+        fields: [dataset_code, SourceRecordId]

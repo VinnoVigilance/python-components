@@ -51,7 +51,7 @@ def _mock_services(monkeypatch, duplicate_status, extra_dup=None):
         dup_result.update(extra_dup)
 
     mocks = {
-        "acquire_source_file": MagicMock(return_value=Path("source.xml")),
+        "acquire_source": MagicMock(return_value=fs.AcquisitionResult(source_file_path=Path("source.xml"))),
         "calculate_file_metadata": MagicMock(return_value={
             "file_hash": "abc123", "file_name": "source.xml", "file_size": 42,
         }),
@@ -79,7 +79,7 @@ def _mock_services(monkeypatch, duplicate_status, extra_dup=None):
         }),
     }
 
-    monkeypatch.setattr(fs, "acquire_source_file", mocks["acquire_source_file"])
+    monkeypatch.setattr(fs, "acquire_source", mocks["acquire_source"])
     monkeypatch.setattr(fs, "calculate_file_metadata", mocks["calculate_file_metadata"])
     monkeypatch.setattr(fs, "resolve_lookup_values", mocks["resolve_lookup_values"])
     monkeypatch.setattr(fs, "check_duplicate", mocks["check_duplicate"])
@@ -97,7 +97,7 @@ def _mock_services(monkeypatch, duplicate_status, extra_dup=None):
 def test_first_download_runs_the_full_chain(monkeypatch):
     mocks = _mock_services(monkeypatch, duplicate_status="FIRST_DOWNLOAD")
 
-    result = wp.run_watchlist_pipeline("OFAC-SDN")
+    result = wp.run_watchlist_pipeline("OFAC_SDN")
 
     # --- the orchestration produced a fully-normalized result ---
     assert result["pipeline_result"] == "NORMALIZED"
@@ -113,15 +113,18 @@ def test_first_download_runs_the_full_chain(monkeypatch):
     assert result["core_new_count"] == 5
 
     # --- config values were carried onto the result ---
-    assert result["source_name"] == "OFAC"        # from WATCHLIST_CONFIGS["OFAC-SDN"]
-    assert result["list_name"] == "OFAC-SDN"
+    assert result["dataset_code"] == "OFAC_SDN"
+    assert result["lookup_values"] == {"source_id": 1, "list_type_id": 2}
 
     # --- the chain actually ran, and later steps got the id from earlier ones ---
-    mocks["acquire_source_file"].assert_called_once()
+    mocks["acquire_source"].assert_called_once()
     mocks["process_raw"].assert_called_once()
     assert mocks["process_raw"].call_args.kwargs["watchlist_file_id"] == 123
     mocks["process_core"].assert_called_once()
     assert mocks["process_core"].call_args.kwargs["watchlist_file_id"] == 123
+    assert mocks["process_core"].call_args.kwargs["dataset_code"] == "OFAC_SDN"
+    assert mocks["process_core"].call_args.kwargs["source_id"] == 1
+    assert mocks["process_core"].call_args.kwargs["list_type_id"] == 2
 
 
 def test_exact_duplicate_short_circuits_before_processing(monkeypatch):
@@ -135,7 +138,7 @@ def test_exact_duplicate_short_circuits_before_processing(monkeypatch):
         },
     )
 
-    result = wp.run_watchlist_pipeline("OFAC-SDN")
+    result = wp.run_watchlist_pipeline("OFAC_SDN")
 
     # It skipped, and reused the existing file's identity ...
     assert result["pipeline_result"] == "SKIPPED"
@@ -166,14 +169,14 @@ def test_retry_held_watchlist_saves_then_releases(monkeypatch):
     release = MagicMock()
     monkeypatch.setattr(wp.watchlistFileService, "release_held_crawl", release)
 
-    result = wp.retry_held_watchlist("OFAC-SDN")
+    result = wp.retry_held_watchlist("OFAC_SDN")
 
     assert result["pipeline_result"] == "NORMALIZED"
-    mocks["acquire_source_file"].assert_not_called()
-    release.assert_called_once()
+    mocks["acquire_source"].assert_not_called()
+    release.assert_called_once_with("OFAC_SDN")
 
 
 def test_retry_held_watchlist_with_nothing_held_does_nothing(monkeypatch):
     monkeypatch.setattr(wp.watchlistFileService, "retry_held_crawl", MagicMock(return_value=None))
 
-    assert wp.retry_held_watchlist("OFAC-SDN") is None
+    assert wp.retry_held_watchlist("OFAC_SDN") is None

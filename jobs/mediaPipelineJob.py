@@ -3,7 +3,7 @@
 Run with:
 
     python -m jobs.mediaPipelineJob
-    python -m jobs.mediaPipelineJob --mode INITIAL --source SEC_PH_ADVISORIES
+    python -m jobs.mediaPipelineJob --mode INITIAL --dataset-code SEC_PH_ADVISORIES
     python -m jobs.mediaPipelineJob --retry-only
 """
 
@@ -65,7 +65,7 @@ def _run_media_worker(
 
     with mediaTodoService.pending_scope(pending_kind):
         result = run_media_pipeline(
-            dataset_name=name,
+            dataset_code=name,
             mode=mode,
         )
 
@@ -110,7 +110,7 @@ def _execute_media(
         ).result()
 
 
-def _always_due(config: dict, now, timezone_name) -> SimpleNamespace:
+def _always_due(_dataset_code: str, _config: dict, _now, _timezone_name) -> SimpleNamespace:
     return SimpleNamespace(
         should_run=True,
         reason="media runs every time the job starts",
@@ -128,7 +128,7 @@ def _enabled_sources() -> dict:
 
 def run_media_job(
     mode: str = "INCREMENTAL",
-    dataset_names: list[str] | None = None,
+    dataset_codes: list[str] | None = None,
     retry_only: bool = False,
 ) -> dict:
     if mode not in _JOB_MODES:
@@ -136,8 +136,8 @@ def run_media_job(
     enabled = _enabled_sources()
     sources = (
         enabled
-        if not dataset_names
-        else {name: enabled[name] for name in dataset_names}
+        if not dataset_codes
+        else {name: enabled[name] for name in dataset_codes}
     )
 
     def todo_sources() -> dict:
@@ -207,10 +207,10 @@ def main(
         default="INCREMENTAL",
     )
     parser.add_argument(
-        "--source",
+        "--dataset-code",
         nargs="+",
         metavar="DATASET",
-        help="Dataset names from config/mediaSources.yaml (default: all enabled).",
+        help="Dataset codes from config/mediaSources.yaml (default: all enabled).",
     )
     parser.add_argument(
         "--retry-only",
@@ -220,7 +220,7 @@ def main(
     arguments = parser.parse_args(argv)
 
     unknown = sorted(
-        set(arguments.source or [])
+        set(arguments.dataset_code or [])
         - set(_enabled_sources())
     )
 
@@ -238,7 +238,7 @@ def main(
     try:
         result = run_media_job(
             mode=arguments.mode,
-            dataset_names=arguments.source,
+            dataset_codes=arguments.dataset_code,
             retry_only=arguments.retry_only,
         )
 

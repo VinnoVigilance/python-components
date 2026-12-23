@@ -32,14 +32,14 @@ def _new_counts() -> dict:
     )
 
 
-def _pending_retry(config: dict, now: datetime, timezone_name: str | None) -> Any:
+def _pending_retry(_dataset_code: str, _config: dict, _now: datetime, _timezone_name: str | None) -> Any:
     return SimpleNamespace(should_run=True, reason="pending retry", last_successful_check=None)
 
 
 def _run_source(
     name: str,
     config: dict,
-    decision_fn: Callable[[dict, datetime, str | None], Any],
+    decision_fn: Callable[[str, dict, datetime, str | None], Any],
     execute_fn: Callable[[str], SourceOutcome],
     log: JobLog,
     summary: dict,
@@ -62,7 +62,8 @@ def _run_source(
         with log.bind(name, stage="SCHEDULE"):
             log.event("SOURCE_CHECK_STARTED", started_at=started_at,
                       schedule=config.get("schedule"))
-            decision = decision_fn(config, datetime.now(timezone.utc), log.timezone_name)
+            now = datetime.now(timezone.utc)
+            decision = decision_fn(name, config, now, log.timezone_name)
             reason = decision.reason
             last_successful_check = log.localize(decision.last_successful_check)
             if not decision.should_run:
@@ -211,7 +212,7 @@ def format_summary_table(rows: list[dict]) -> str:
 def run_sources(
     *,
     sources: Mapping[str, dict],
-    decision_fn: Callable[[dict, datetime, str | None], Any],
+    decision_fn: Callable[[str, dict, datetime, str | None], Any],
     execute_fn: Callable[[str], SourceOutcome],
     log: JobLog,
     lock: Callable[[], Any],

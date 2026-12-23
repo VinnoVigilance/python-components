@@ -79,7 +79,7 @@ class TestJob:
     def test_initial_does_not_retry_existing_persistent_work(self, execute):
         jobStateRepository.save_state("media", "ON2", {"items": {"k": {"record_key": "k"}}})
 
-        result = job.run_media_job(mode="INITIAL", dataset_names=["ON2"])
+        result = job.run_media_job(mode="INITIAL", dataset_codes=["ON2"])
 
         assert execute == [("ON2", "INITIAL")]
         assert jobStateRepository.load_state("media", "ON2")["items"]["k"]["record_key"] == "k"
@@ -97,7 +97,7 @@ class TestJob:
         monkeypatch.setattr(job, "advisory_job_lock", lambda lock_id: nullcontext(True))
         monkeypatch.setattr(job, "PROJECT_ROOT", tmp_path)
         jobStateRepository.save_state("media", "ON", {"items": {"old": {"record_key": "old"}}})
-        job.run_media_job(mode="INITIAL", dataset_names=["ON"])
+        job.run_media_job(mode="INITIAL", dataset_codes=["ON"])
         assert calls == ["INITIAL", "RETRY"]
         assert set(jobStateRepository.load_state("media", "ON")["items"]) == {"old", "new"}
 
@@ -110,7 +110,7 @@ class TestJob:
         monkeypatch.setattr(job, "_execute_media", run)
         for name in ("ON", "ON2"):
             jobStateRepository.save_state("media", name, {"items": {"k": {"record_key": "k"}}})
-        job.run_media_job(mode="INCREMENTAL", dataset_names=["ON"])
+        job.run_media_job(mode="INCREMENTAL", dataset_codes=["ON"])
         assert calls == [("ON", "RETRY"), ("ON", "INCREMENTAL"), ("ON", "RETRY")]
         assert jobStateRepository.load_state("media", "ON2") is not None
 
@@ -126,21 +126,21 @@ class TestJob:
 class TestCli:
     def test_disabled_source_is_rejected(self):
         with pytest.raises(SystemExit) as exit_info:
-            job.main(["--source", "OFF"])
+            job.main(["--dataset-code", "OFF"])
 
         assert exit_info.value.code == 2
 
     def test_unknown_source_is_rejected(self):
         with pytest.raises(SystemExit):
-            job.main(["--source", "NOPE"])
+            job.main(["--dataset-code", "NOPE"])
 
     def test_enabled_source_runs(self, monkeypatch):
         run = MagicMock(return_value={"failed": 0, "retry": {"failed": 0}})
         monkeypatch.setattr(job, "run_media_job", run)
 
-        assert job.main(["--source", "ON", "--mode", "initial"]) == 0
+        assert job.main(["--dataset-code", "ON", "--mode", "initial"]) == 0
         assert run.call_args.kwargs == {
-            "mode": "INITIAL", "dataset_names": ["ON"], "retry_only": False,
+            "mode": "INITIAL", "dataset_codes": ["ON"], "retry_only": False,
         }
 
     def test_failed_retry_gives_exit_code_1(self, monkeypatch):
