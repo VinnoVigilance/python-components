@@ -35,21 +35,25 @@ class OcrParser:
         if file_type in HTML_TYPES and str(settings.get("mode", "")).strip().lower() != "ocr":
             raise ValueError("HTML OCR requires explicit parser.mode='ocr'.")
         allowed = {"type", "mode", "layout_path", "layout", "engine", "document",
-                   "page_numbers", "saved_ocr_path"}
+                   "page_numbers", "saved_ocr_path", "require_text"}
         unknown = set(settings) - allowed
         if unknown:
             raise ValueError(f"Unknown OCR parser settings: {sorted(unknown)}")
         mode = str(settings.get("mode", "ocr")).strip().lower()
-        if mode != "ocr":
-            raise ValueError("OcrParser supports only parser.mode='ocr'.")
-        if ("layout_path" in settings) == ("layout" in settings):
+        if mode not in {"ocr", "text"}:
+            raise ValueError("OcrParser supports parser.mode='ocr' or 'text'.")
+        if mode == "text" and str(settings.get("type", "")).lower() not in IMAGE_TYPES:
+            raise ValueError("OCR text mode requires an image parser type.")
+        if mode == "text" and ("layout_path" in settings or "layout" in settings):
+            raise ValueError("OCR text mode does not use a layout.")
+        if mode == "ocr" and ("layout_path" in settings) == ("layout" in settings):
             raise ValueError("Define exactly one of parser.layout_path or parser.layout.")
-        if "layout_path" in settings:
+        if mode == "ocr" and "layout_path" in settings:
             layout_path = self._resolve_path(settings["layout_path"], "layout_path")
             layout = json.loads(layout_path.read_text(encoding="utf-8"))
-        else:
+        elif mode == "ocr":
             layout = deepcopy(settings["layout"])
-        extractor = OcrRecordExtractor(layout)
+        extractor = OcrRecordExtractor(layout) if mode == "ocr" else None
 
         # Parser construction/factory imports remain independent of OCR packages.
         from parsing.ocr.documentOcrReader import DocumentOcrReader, DocumentOcrSettings
@@ -99,7 +103,20 @@ class OcrParser:
             raise ValueError(f"Expected {expected_kind} content for declared file_type={file_type!r}.")
 
         # First validate the common OCR schema/coverage through the extractor.
-        records = extractor.extract(document)
+        if mode == "ocr":
+            records = extractor.extract(document)
+        else:
+            if document.get("document_type") != "image" or not document.get("all_pages_processed"):
+                raise ValueError("OCR text mode requires a complete image document.")
+            OcrRecordExtractor._validate_document(document)
+            pages = []
+            for page in document["pages"]:
+                lines = OcrRecordExtractor._prepare_lines(page)
+                text = "\n".join(line[0]["text"].strip() for line in lines if line[0]["text"].strip())
+                if settings.get("require_text") and not text:
+                    raise ValueError("OCR did not find text on an image page.")
+                pages.append(text)
+            records = [{"BodyText": "\n\n".join(pages), "_ocr": {"document": document}}]
         if len(document["pages"]) > document_settings.max_pages:
             raise ValueError("OCR document exceeds parser.document.max_pages.")
         for page in document["pages"]:
