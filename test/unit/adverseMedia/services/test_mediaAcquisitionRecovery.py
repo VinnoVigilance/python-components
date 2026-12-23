@@ -19,7 +19,7 @@ def service(monkeypatch):
 
 
 def source():
-    return {"source_name": "SRC", "dataset_name": "DATA", "url": "https://example.test/news",
+    return {"dataset_code": "DATA", "url": "https://example.test/news",
             "discovery": {"policy": "stop_after_known", "threshold": 10}}
 
 

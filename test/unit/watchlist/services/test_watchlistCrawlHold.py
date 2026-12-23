@@ -15,9 +15,8 @@ from services.watchlistPipeline import watchlistFileService as fs  # noqa: E402
 
 pytestmark = pytest.mark.unit
 
+DATASET_CODE = "NCA_MOST_WANTED"
 CONFIG = {
-    "list_name": "NCA-MOST-WANTED",
-    "source_name": "NCA",
     "url": "https://nca/list",
     "source_config": "config/watchlistSources/nca.yaml",
 }
@@ -48,14 +47,14 @@ def _crawl_result(records, missing, expected, broken=()):
 
 
 def _held():
-    return jobStateRepository.load_state(fs.WATCHLIST_HOLD_KIND, CONFIG["list_name"])
+    return jobStateRepository.load_state(fs.WATCHLIST_HOLD_KIND, DATASET_CODE)
 
 
 class TestHoldIncompleteCrawl:
     def test_complete_crawl_is_not_held_and_clears_old_hold(self, tmp_path):
-        jobStateRepository.save_state(fs.WATCHLIST_HOLD_KIND, CONFIG["list_name"], {"old": True})
+        jobStateRepository.save_state(fs.WATCHLIST_HOLD_KIND, DATASET_CODE, {"old": True})
 
-        broken = fs.hold_incomplete_crawl(CONFIG, _crawl_result([{}], [], 1), tmp_path / "l.html")
+        broken = fs.hold_incomplete_crawl(_crawl_result([{}], [], 1), tmp_path / "l.html", DATASET_CODE)
 
         assert broken == []
         assert _held() is None
@@ -65,7 +64,7 @@ class TestHoldIncompleteCrawl:
 
         result = _crawl_result([{}, _list_only(gone)], [], 2, broken=[gone])
 
-        broken = fs.hold_incomplete_crawl(CONFIG, result, tmp_path / "l.html")
+        broken = fs.hold_incomplete_crawl(result, tmp_path / "l.html", DATASET_CODE)
 
         assert broken == [gone]
         assert _held() is None
@@ -77,12 +76,13 @@ class TestHoldIncompleteCrawl:
         result = _crawl_result(records, missing, 3, broken=[gone])
 
         with pytest.raises(fs.CrawlOnHold) as hold:
-            fs.hold_incomplete_crawl(CONFIG, result, tmp_path / "l.html")
+            fs.hold_incomplete_crawl(result, tmp_path / "l.html", DATASET_CODE)
 
         assert hold.value.expected_count == 3
         assert hold.value.missing_urls == ["https://nca/2"]
         assert "read 2 of 3 detail pages" in str(hold.value)
         held = _held()
+        assert held["dataset_code"] == DATASET_CODE
         assert held["records"] == records
         assert held["missing"] == missing
         assert held["broken"] == [gone]
@@ -92,7 +92,7 @@ class TestHoldIncompleteCrawl:
 
 class TestRetryHeldCrawl:
     def _hold(self, tmp_path):
-        jobStateRepository.save_state(fs.WATCHLIST_HOLD_KIND, CONFIG["list_name"], {
+        jobStateRepository.save_state(fs.WATCHLIST_HOLD_KIND, DATASET_CODE, {
             "source_file_path": str(tmp_path / "l.html"),
             "attempts": 1,
             "expected_count": 3,
@@ -104,7 +104,7 @@ class TestRetryHeldCrawl:
         crawl = MagicMock()
         monkeypatch.setattr(fs, "crawl", crawl)
 
-        assert fs.retry_held_crawl(CONFIG) is None
+        assert fs.retry_held_crawl(CONFIG, DATASET_CODE) is None
         crawl.assert_not_called()
 
     def test_retry_fetches_only_missing_pages_and_returns_full_list(self, monkeypatch, tmp_path):
@@ -113,10 +113,11 @@ class TestRetryHeldCrawl:
         crawl = MagicMock(return_value=_crawl_result(new_records, [], 2))
         monkeypatch.setattr(fs, "crawl", crawl)
 
-        result = fs.retry_held_crawl(CONFIG)
+        result = fs.retry_held_crawl(CONFIG, DATASET_CODE)
 
         task = crawl.call_args.args[0]
         assert [item["record_id"] for item in task.detail_items] == ["2", "3"]
+        assert task.dataset_code == DATASET_CODE
         assert task.source_file_path == str(tmp_path / "l.html")
         assert [r["source_record_id"] for r in result.records] == ["1", "2", "3"]
         assert result.broken_details == []
@@ -128,7 +129,7 @@ class TestRetryHeldCrawl:
             return_value=_crawl_result([{"source_record_id": "2"}, _list_only(gone)], [], 2, broken=[gone])
         ))
 
-        result = fs.retry_held_crawl(CONFIG)
+        result = fs.retry_held_crawl(CONFIG, DATASET_CODE)
 
         assert [r["source_record_id"] for r in result.records] == ["1", "2", "3"]
         assert result.broken_details == [gone]
@@ -140,7 +141,7 @@ class TestRetryHeldCrawl:
         ))
 
         with pytest.raises(fs.CrawlOnHold):
-            fs.retry_held_crawl(CONFIG)
+            fs.retry_held_crawl(CONFIG, DATASET_CODE)
 
         held = _held()
         assert held["attempts"] == 2
@@ -150,6 +151,6 @@ class TestRetryHeldCrawl:
     def test_release_deletes_the_hold(self, tmp_path):
         self._hold(tmp_path)
 
-        fs.release_held_crawl(CONFIG)
+        fs.release_held_crawl(DATASET_CODE)
 
         assert _held() is None

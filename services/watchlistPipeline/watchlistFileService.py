@@ -40,6 +40,8 @@ def acquire_source(
     config: dict[str, Any],
     downloader: Any,
     source_file_path=None,
+    *,
+    dataset_code: str,
 ) -> AcquisitionResult:
     """Acquire a source and return a consistent acquisition result."""
 
@@ -51,8 +53,7 @@ def acquire_source(
 
         task = CrawlerTask(
             url=config["url"],
-            source_name=config["source_name"],
-            list_name=config.get("list_name", config["source_name"]),
+            dataset_code=dataset_code,
             source_config_path=source_config_path,
             download_dir=str(ROOT_DIR / "data" / "downloads"),
         )
@@ -69,7 +70,7 @@ def acquire_source(
                 f"Crawler source file was not found: {source_file_path}"
             )
 
-        broken = hold_incomplete_crawl(config, crawl_result, source_file_path)
+        broken = hold_incomplete_crawl(crawl_result, source_file_path, dataset_code)
 
         return AcquisitionResult(
             source_file_path=source_file_path,
@@ -83,6 +84,7 @@ def acquire_source(
         else acquire_source_file(
             config=config,
             downloader=downloader,
+            dataset_code=dataset_code,
         )
     )
 
@@ -90,8 +92,7 @@ def acquire_source(
         if source_file_path.suffix.lower() != ".jsonl":
             result = crawl(CrawlerTask(
                 url=config["url"],
-                source_name=config["source_name"],
-                list_name=config["list_name"],
+                dataset_code=dataset_code,
                 source_config_path=str(
                     (ROOT_DIR / config["source_config"]).resolve()
                 ),
@@ -113,7 +114,7 @@ def acquire_source(
                 )
 
             source_file_path = Path(collect_profiles(
-                ApiCollectorTask.from_config(config),
+                ApiCollectorTask.from_config(config, dataset_code=dataset_code),
                 records,
                 source_file_path,
             ))
@@ -135,36 +136,35 @@ def acquire_source(
 class CrawlOnHold(Exception):
     """A crawl missed detail pages, so its list waits in a holding file."""
 
-    def __init__(self, watchlist_name: str, expected_count: int, missing: list[dict]):
-        self.watchlist_name = watchlist_name
+    def __init__(self, dataset_code: str, expected_count: int, missing: list[dict]):
+        self.dataset_code = dataset_code
         self.expected_count = expected_count
         self.missing = missing
         self.missing_urls = [item["detail_url"] for item in missing]
         super().__init__(
-            f"{watchlist_name} is waiting: read {expected_count - len(missing)} of "
+            f"{dataset_code} is waiting: read {expected_count - len(missing)} of "
             f"{expected_count} detail pages. Missing: {', '.join(self.missing_urls[:10])}"
         )
 
 
 def hold_incomplete_crawl(
-    config: dict[str, Any],
     crawl_result: Any,
     source_file_path: Path,
+    dataset_code: str,
 ) -> list[dict]:
     """Hold a crawl that missed pages for temporary reasons; return pages broken on the source."""
 
-    watchlist_name = config["list_name"]
 
     if not crawl_result.missing_details:
-        jobStateRepository.delete_state(WATCHLIST_HOLD_KIND, watchlist_name)
+        jobStateRepository.delete_state(WATCHLIST_HOLD_KIND, dataset_code)
         return crawl_result.broken_details
 
     now = datetime.now(timezone.utc).isoformat()
     jobStateRepository.save_state(
         WATCHLIST_HOLD_KIND,
-        watchlist_name,
+        dataset_code,
         {
-            "watchlist_name": watchlist_name,
+            "dataset_code": dataset_code,
             "source_file_path": str(source_file_path),
             "held_at": now,
             "last_tried_at": now,
@@ -177,17 +177,16 @@ def hold_incomplete_crawl(
     )
 
     raise CrawlOnHold(
-        watchlist_name,
+        dataset_code,
         crawl_result.selected_detail_count,
         crawl_result.missing_details,
     )
 
 
-def retry_held_crawl(config: dict[str, Any]) -> AcquisitionResult | None:
+def retry_held_crawl(config: dict[str, Any], dataset_code: str) -> AcquisitionResult | None:
     """Fetch a held list's missing detail pages; return the full list once complete."""
 
-    watchlist_name = config["list_name"]
-    held = jobStateRepository.load_state(WATCHLIST_HOLD_KIND, watchlist_name)
+    held = jobStateRepository.load_state(WATCHLIST_HOLD_KIND, dataset_code)
 
     if held is None:
         return None
@@ -195,8 +194,7 @@ def retry_held_crawl(config: dict[str, Any]) -> AcquisitionResult | None:
     crawl_result = crawl(
         CrawlerTask(
             url=config["url"],
-            source_name=config["source_name"],
-            list_name=watchlist_name,
+            dataset_code=dataset_code,
             source_config_path=str((ROOT_DIR / config["source_config"]).resolve()),
             source_file_path=held["source_file_path"],
             download_dir=str(ROOT_DIR / "data" / "downloads"),
@@ -213,8 +211,8 @@ def retry_held_crawl(config: dict[str, Any]) -> AcquisitionResult | None:
     )
 
     if crawl_result.missing_details:
-        jobStateRepository.save_state(WATCHLIST_HOLD_KIND, watchlist_name, held)
-        raise CrawlOnHold(watchlist_name, held["expected_count"], held["missing"])
+        jobStateRepository.save_state(WATCHLIST_HOLD_KIND, dataset_code, held)
+        raise CrawlOnHold(dataset_code, held["expected_count"], held["missing"])
 
     return AcquisitionResult(
         source_file_path=Path(held["source_file_path"]),
@@ -223,8 +221,8 @@ def retry_held_crawl(config: dict[str, Any]) -> AcquisitionResult | None:
     )
 
 
-def release_held_crawl(config: dict[str, Any]) -> None:
-    jobStateRepository.delete_state(WATCHLIST_HOLD_KIND, config["list_name"])
+def release_held_crawl(dataset_code: str) -> None:
+    jobStateRepository.delete_state(WATCHLIST_HOLD_KIND, dataset_code)
 
 
 def calculate_file_metadata(
@@ -255,14 +253,15 @@ def calculate_file_metadata(
 def acquire_source_file(
     config: dict[str, Any],
     downloader: Any,
+    dataset_code: str,
 ) -> Path:
     """Acquire a normal file/API/manual watchlist source."""
 
     if config.get("download_method") == "API":
-        return _collect_api_source(config=config)
+        return _collect_api_source(config=config, dataset_code=dataset_code)
 
     if config.get("download_method") == "BYPASS":
-        return _collect_bypass_source(config=config)
+        return _collect_bypass_source(config=config, dataset_code=dataset_code)
 
     local_path = config.get("local_path")
 
@@ -279,6 +278,7 @@ def acquire_source_file(
     return _download_source_file(
         config=config,
         downloader=downloader,
+        dataset_code=dataset_code,
     )
 
 
@@ -303,10 +303,10 @@ def _get_manual_file(local_path: str) -> Path:
     return source_file_path
 
 
-def _collect_api_source(config: dict[str, Any]) -> Path:
+def _collect_api_source(config: dict[str, Any], dataset_code: str) -> Path:
     """Acquire an API-based source into a JSONL snapshot."""
 
-    collected_path = collect(ApiCollectorTask.from_config(config))
+    collected_path = collect(ApiCollectorTask.from_config(config, dataset_code=dataset_code))
     source_file_path = Path(collected_path).resolve()
 
     if not source_file_path.exists():
@@ -319,6 +319,7 @@ def _collect_api_source(config: dict[str, Any]) -> Path:
 
 def _collect_bypass_source(
     config: dict[str, Any],
+    dataset_code: str,
 ) -> Path:
     """
     Acquire a bot-protected source by driving a stealth browser.
@@ -328,13 +329,12 @@ def _collect_bypass_source(
     HTML artifact. It reads its ``bypass_config`` block off the config dict.
     """
 
-    collected_path = BypassCollector().collect(config)
+    collected_path = BypassCollector().collect(config, dataset_code=dataset_code)
 
     if collected_path is None:
         raise RuntimeError(
             f"Bypass collection failed for "
-            f"{config.get('source_name')}/"
-            f"{config.get('list_name')}."
+            f"{dataset_code}."
         )
 
     source_file_path = Path(collected_path).resolve()
@@ -351,6 +351,7 @@ def _collect_bypass_source(
 def _download_source_file(
     config: dict[str, Any],
     downloader: Any,
+    dataset_code: str,
 ) -> Path:
     download_url = resolve_url(config)
 
@@ -378,11 +379,7 @@ def _download_source_file(
 
     download_task = DownloadTask(
         url=download_url,
-        source_name=config["source_name"],
-        list_name=config.get(
-            "list_name",
-            config["source_name"],
-        ),
+        dataset_code=dataset_code,
         file_type=(
             config.get("download_file_type")
             or config.get("file_type")
@@ -413,17 +410,14 @@ def _download_source_file(
     return source_file_path
 
 def store_source_file(
-    config: dict[str, Any],
     file_path: str | Path,
+    dataset_code: str,
 ) -> str:
     source_file_path = Path(file_path)
     stored_at = datetime.now()
 
-    source_name = config["source_name"]
-    list_name = config.get("list_name", source_name)
-
     object_path = (
-        f"{source_name}/{list_name}/"
+        f"{dataset_code}/"
         f"year={stored_at:%Y}/month={stored_at:%m}/day={stored_at:%d}/"
         f"{source_file_path.name}"
     )
@@ -434,39 +428,16 @@ def store_source_file(
     )
 
 
-def resolve_lookup_values(config: dict[str, Any]) -> dict[str, int]:
-    source_name = config["source_name"]
-    list_name = config.get("list_name", source_name)
-
+def resolve_lookup_values(dataset_code: str) -> dict[str, int]:
     connection = connection_pool.getconn()
 
     try:
         with connection:
             with connection.cursor() as cursor:
-                source_id = watchlistFileRepository.find_source_id(
+                return watchlistFileRepository.find_list_type_by_code(
                     cursor=cursor,
-                    source_name=source_name,
+                    dataset_code=dataset_code,
                 )
-
-                if source_id is None:
-                    raise LookupError(f"Source not found: {source_name}")
-
-                list_type_id = watchlistFileRepository.find_list_type_id(
-                    cursor=cursor,
-                    source_id=source_id,
-                    list_name=list_name,
-                )
-
-                if list_type_id is None:
-                    raise LookupError(
-                        f"List type not found: {list_name} for source: {source_name}"
-                    )
-
-                return {
-                    "source_id": source_id,
-                    "list_type_id": list_type_id,
-                }
-
     finally:
         connection_pool.putconn(connection)
 
@@ -520,13 +491,13 @@ def determine_file_version(
     source_id: int,
     list_type_id: int,
 ) -> str | None:
+    if duplicate_status not in {"FIRST_DOWNLOAD", "NEW_VERSION"}:
+        raise ValueError(f"Cannot determine a new file version for status: {duplicate_status}")
+
     versioning_strategy = config["versioning_strategy"]
 
     if versioning_strategy == "independent":
         return None
-
-    if duplicate_status == "DUPLICATE":
-        raise ValueError("Duplicate files must not receive a new version.")
 
     if duplicate_status == "FIRST_DOWNLOAD":
         return "1"

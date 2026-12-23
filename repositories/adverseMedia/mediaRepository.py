@@ -8,47 +8,26 @@ from psycopg2.extras import Json
 # =========================================================
 
 
-def find_media_source_id(
-    cursor,
-    source_name: str,
-) -> int | None:
+def find_media_dataset_by_code(cursor, dataset_code: str) -> dict[str, int]:
     cursor.execute(
         """
-        SELECT id
-        FROM common.lkup_media_source
-        WHERE name = %s
-        LIMIT 1
-        """,
-        (source_name,),
-    )
-
-    row = cursor.fetchone()
-
-    return row[0] if row else None
-
-
-def find_media_dataset_id(
-    cursor,
-    dataset_name: str,
-    source_id: int,
-) -> int | None:
-    cursor.execute(
-        """
-        SELECT id
+        SELECT id, source_id
         FROM common.lkup_media_dataset
-        WHERE name = %s
-          AND source_id = %s
-        LIMIT 1
+        WHERE code = %s
+        LIMIT 2
         """,
-        (
-            dataset_name,
-            source_id,
-        ),
+        (dataset_code,),
     )
 
-    row = cursor.fetchone()
+    rows = cursor.fetchall()
+    if not rows:
+        raise ValueError(f"No media dataset found for code: {dataset_code}")
+    if len(rows) > 1:
+        raise ValueError(f"Multiple media datasets found for code: {dataset_code}")
+    if rows[0][1] is None:
+        raise ValueError(f"Media dataset has no source ID for code: {dataset_code}")
 
-    return row[0] if row else None
+    return {"dataset_id": rows[0][0], "source_id": rows[0][1]}
 
 
 # =========================================================

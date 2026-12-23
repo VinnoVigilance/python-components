@@ -169,6 +169,8 @@ class MediaAcquisitionService:
         mode: str,
     ) -> MediaAcquisitionResult:
 
+        dataset_code = source_config["dataset_code"]
+
         if mode not in {
             "INITIAL",
             "INCREMENTAL",
@@ -180,7 +182,7 @@ class MediaAcquisitionService:
             )
 
         pending_acquisition = next((item for item in mediaTodoService.load_items(
-            source_config["dataset_name"]
+            source_config["dataset_code"]
         ) if item.get("kind") == "acquisition"), None)
         acquisition_mode = pending_acquisition.get("mode", "INITIAL") if pending_acquisition else mode
         mode_config = source_config.get("discovery_by_mode", {}).get(acquisition_mode)
@@ -210,14 +212,6 @@ class MediaAcquisitionService:
         self._validate_source_config(
             source_config
         )
-
-        source_name = source_config[
-            "source_name"
-        ]
-
-        dataset_name = source_config[
-            "dataset_name"
-        ]
 
         source_url = source_config[
             "url"
@@ -253,8 +247,7 @@ class MediaAcquisitionService:
 
         lookup_values = (
             self._resolve_lookup_values(
-                source_name=source_name,
-                dataset_name=dataset_name,
+                dataset_code=dataset_code,
             )
         )
 
@@ -288,7 +281,7 @@ class MediaAcquisitionService:
                         "params": {**api.get("params", {}), publication_filter: lower_bound.isoformat()},
                     },
                 }
-                logger.info("Media incremental publication boundary: dataset=%s day=%s", dataset_name, latest_day)
+                logger.info("Media incremental publication boundary: dataset=%s day=%s", dataset_code, latest_day)
 
         # =================================================
         # 3. Read discovery policy
@@ -348,12 +341,12 @@ class MediaAcquisitionService:
 
         full_acquisition = mode != "RETRY" or pending_acquisition is not None
         if mode == "RETRY" and acquisition_type == "api" and not full_acquisition:
-            api_items = [item for item in mediaTodoService.load_items(dataset_name)
+            api_items = [item for item in mediaTodoService.load_items(source_config["dataset_code"])
                          if item.get("kind") == "api_page"]
         else:
             api_items = []
         if full_acquisition:
-            mediaTodoService.queue_items(dataset_name, [{
+            mediaTodoService.queue_items(source_config["dataset_code"], [{
                 "kind": "acquisition", "record_key": mediaTodoService.ACQUISITION_KEY,
                 "mode": acquisition_mode, "url": source_url,
             }])
@@ -369,7 +362,7 @@ class MediaAcquisitionService:
                     discovery_policy="full_scan" if pending_acquisition else discovery_policy,
                     known_threshold=known_threshold,
                     listing_items=(
-                        [item for item in mediaTodoService.load_items(dataset_name)
+                        [item for item in mediaTodoService.load_items(source_config["dataset_code"])
                          if item.get("kind") in {"listing_segment", "listing_continuation"}]
                         if pending_acquisition and acquisition_config.get("allow_partial_listings")
                         else None
@@ -383,7 +376,7 @@ class MediaAcquisitionService:
         else:
             if (source_config.get("discovery", {}).get("strategy") == "list_only"
                     and any(item.get("kind") == "list_only"
-                            for item in mediaTodoService.load_items(dataset_name))):
+                            for item in mediaTodoService.load_items(source_config["dataset_code"]))):
                 # Row positions are not replayable URLs. Refresh the index using
                 # its normal acquisition path, including browser clearing.
                 source_result = self._acquire_source(
@@ -469,8 +462,7 @@ class MediaAcquisitionService:
                     record=record,
                     source_id=source_id,
                     dataset_id=dataset_id,
-                    source_name=source_name,
-                    dataset_name=dataset_name,
+                    dataset_code=dataset_code,
                     download_method=download_method,
                     acquisition_url=source_url,
                 ), "persisted"
@@ -539,7 +531,7 @@ class MediaAcquisitionService:
                         "dataset=%s processed=%s total=%s stored=%s "
                         "duplicates=%s failed=%s remaining=%s "
                         "elapsed_seconds=%.2f records_per_second=%.2f",
-                        dataset_name,
+                        dataset_code,
                         record_index,
                         persistence_total,
                         stored_count,
@@ -625,8 +617,7 @@ class MediaAcquisitionService:
 
     @staticmethod
     def _resolve_lookup_values(
-        source_name: str,
-        dataset_name: str,
+        dataset_code: str,
     ) -> dict[str, int]:
 
         connection = (
@@ -637,41 +628,10 @@ class MediaAcquisitionService:
             with connection:
                 with connection.cursor() as cursor:
 
-                    source_id = (
-                        mediaRepository
-                        .find_media_source_id(
-                            cursor=cursor,
-                            source_name=source_name,
-                        )
+                    return mediaRepository.find_media_dataset_by_code(
+                        cursor=cursor,
+                        dataset_code=dataset_code,
                     )
-
-                    if source_id is None:
-                        raise ValueError(
-                            "Media source not found: "
-                            f"{source_name}"
-                        )
-
-                    dataset_id = (
-                        mediaRepository
-                        .find_media_dataset_id(
-                            cursor=cursor,
-                            dataset_name=dataset_name,
-                            source_id=source_id,
-                        )
-                    )
-
-                    if dataset_id is None:
-                        raise ValueError(
-                            "Media dataset not found: "
-                            f"{dataset_name} "
-                            "for source "
-                            f"{source_name}"
-                        )
-
-                    return {
-                        "source_id": source_id,
-                        "dataset_id": dataset_id,
-                    }
 
         finally:
             connection_pool.putconn(
@@ -711,12 +671,6 @@ class MediaAcquisitionService:
                     known_threshold=(
                         known_threshold
                     ),
-                    source_name=source_config[
-                        "source_name"
-                    ],
-                    dataset_name=source_config[
-                        "dataset_name"
-                    ],
                     source_url=source_config[
                         "url"
                     ],
@@ -833,8 +787,7 @@ class MediaAcquisitionService:
     ) -> MediaSourceAcquisitionResult:
         """Rebuild records for to-do items: saved files as-is, failed pages fetched again."""
 
-        dataset_name = source_config["dataset_name"]
-        items = [item for item in mediaTodoService.load_items(dataset_name)
+        items = [item for item in mediaTodoService.load_items(source_config["dataset_code"])
                  if item.get("kind") not in {"acquisition", "api_page"}]
         spool_scope = "retry"
         pending_kind = mediaTodoService.pending_kind()
@@ -920,8 +873,7 @@ class MediaAcquisitionService:
                 crawl_result = crawl(
                     task=CrawlerTask(
                         url=source_config["url"],
-                        source_name=source_config["source_name"],
-                        list_name=dataset_name,
+                        dataset_code=source_config["dataset_code"],
                         source_config=source_config,
                         fetch_strategy=fetch_strategy,
                         download_dir=str(
@@ -991,8 +943,6 @@ class MediaAcquisitionService:
         dataset_id: int,
         stop_after_known: bool,
         known_threshold: int,
-        source_name: str,
-        dataset_name: str,
         source_url: str,
         mode: str = "INITIAL",
         listing_items: list[dict[str, Any]] | None = None,
@@ -1073,7 +1023,7 @@ class MediaAcquisitionService:
                         known_threshold=known_threshold,
                     )
                     listing_parser = SavedHtmlMediaSpider(
-                        task=CrawlerTask(url=url, source_name=source_name, list_name=dataset_name),
+                        task=CrawlerTask(url=url, dataset_code=source_config["dataset_code"]),
                         source_config=source_config, storage=None, records=[],
                         discovery_service=archive_discovery,
                     )
@@ -1111,13 +1061,13 @@ class MediaAcquisitionService:
                     MediaAcquisitionService._collect_bypass_listing(
                         source_config={**source_config, "url": url,
                                        "bypass_config": item.get("bypass_config", source_config.get("bypass_config", {}))},
-                        dataset_name=dataset_name, archive_url=archive_url,
+                        archive_url=archive_url,
                         page_callback=page_callback, listing_discovery=listing_discovery,
                         continuation_key=item.get("record_key"),
                     )
                 except (RuntimeError, OSError):
                     logger.warning("Could not collect browser listing: %s", url, exc_info=True)
-            work = [item for item in mediaTodoService.load_items(dataset_name)
+            work = [item for item in mediaTodoService.load_items(source_config["dataset_code"])
                     if item.get("kind") in {"listing_segment", "listing_continuation"}
                     and item.get("archive_url") in requested_archives]
             segments = [item for item in work if item["kind"] == "listing_segment"]
@@ -1140,7 +1090,7 @@ class MediaAcquisitionService:
                         saved_listing_files[listing_url] = (
                             MediaAcquisitionService._collect_bypass_listing(
                                 source_config={**source_config, "url": listing_url},
-                                dataset_name=dataset_name,
+
                             )
                         )
                     except (RuntimeError, OSError):
@@ -1153,12 +1103,12 @@ class MediaAcquisitionService:
 
                 if not saved_listing_files:
                     raise RuntimeError(
-                        f"No Media archive listings were saved for {dataset_name}."
+                        f"No Media archive listings were saved for {source_config['dataset_code']}."
                     )
             else:
                 source_file_path = MediaAcquisitionService._collect_bypass_listing(
                     source_config=source_config,
-                    dataset_name=dataset_name,
+
                 )
 
         elif fetch_strategy != "direct":
@@ -1212,8 +1162,7 @@ class MediaAcquisitionService:
 
                 task = CrawlerTask(
                     url=source_url,
-                    source_name=source_name,
-                    list_name=dataset_name,
+                    dataset_code=source_config["dataset_code"],
 
                     source_config=(
                         source_config
@@ -1262,7 +1211,6 @@ class MediaAcquisitionService:
     @staticmethod
     def _collect_bypass_listing(
         source_config: dict[str, Any],
-        dataset_name: str,
         archive_url: str | None = None,
         page_callback: Callable[[str, str], bool] | None = None,
         listing_discovery: dict[str, Any] | None = None,
@@ -1277,12 +1225,7 @@ class MediaAcquisitionService:
         individual Media file in raw.media_file.
         """
 
-        # BypassCollector uses list_name for its
-        # output path. Media uses dataset_name.
-        bypass_source_config = {
-            **source_config,
-            "list_name": dataset_name,
-        }
+        bypass_source_config = dict(source_config)
 
         collector = BypassCollector(
             outputDir=(
@@ -1298,7 +1241,7 @@ class MediaAcquisitionService:
             if (not actions or actions[-1].get("action") != "save_paginated_html"
                     or actions[-1].get("pagination_type") != "next_link"):
                 raise ValueError("Partial listing recovery requires a final next_link save action")
-            filename = Path(actions[-1].get("filename_pattern", "{source}_{list}_{timestamp}.html"))
+            filename = Path(actions[-1].get("filename_pattern", "{dataset_code}_{timestamp}.html"))
             actions[-1]["filename_pattern"] = str(filename.with_name(
                 f"{filename.stem}_{uuid4().hex}{filename.suffix}"
             ))
@@ -1314,9 +1257,9 @@ class MediaAcquisitionService:
                 "archive_url": archive_url, "url": source_config["url"],
                 "bypass_config": source_config.get("bypass_config", {}),
             }
-            mediaTodoService.queue_items(dataset_name, [intent])
+            mediaTodoService.queue_items(source_config["dataset_code"], [intent])
             collection = collector.collect_result(
-                bypass_source_config, allow_partial=True, page_callback=page_callback,
+                bypass_source_config, allow_partial=True, page_callback=page_callback, dataset_code=source_config["dataset_code"],
             )
             if collection is None:
                 raise RuntimeError("Bypass listing collection failed: " + source_config["url"])
@@ -1343,17 +1286,16 @@ class MediaAcquisitionService:
                 pending.append({**intent, "url": collection.continuation_url,
                                 "error": collection.error, "error_stage": "DISCOVERY"})
             mediaTodoService.queue_items(
-                dataset_name, pending,
+                source_config["dataset_code"], pending,
                 completed_keys=[continuation_key] if collection.status == "complete" else None,
             )
         else:
-            collected_path = collector.collect(bypass_source_config)
+            collected_path = collector.collect(bypass_source_config, dataset_code=source_config["dataset_code"])
 
         if collected_path is None:
             raise RuntimeError(
                 "Bypass collection failed for "
-                f"{source_config.get('source_name')}/"
-                f"{dataset_name}."
+                f"{source_config['dataset_code']}."
             )
 
         listing_path = Path(
@@ -1391,7 +1333,7 @@ class MediaAcquisitionService:
                     known_threshold=known_threshold,
                 )
             collection = collect_artifacts(
-                ApiCollectorTask.from_config(source_config),
+                ApiCollectorTask.from_config(source_config, dataset_code=source_config["dataset_code"]),
                 stop_check=(MediaAcquisitionService._build_api_stop_check(discovery, source_config)
                             if discovery else None),
                 retry_items=retry_items,
@@ -1399,14 +1341,14 @@ class MediaAcquisitionService:
             )
             if collection.pending_requests:
                 previous = {item["record_key"]: item for item in
-                            mediaTodoService.load_items(source_config["dataset_name"])}
+                            mediaTodoService.load_items(source_config["dataset_code"])}
                 now = datetime.now(timezone.utc).isoformat()
                 for item in collection.pending_requests:
                     old = previous.get(item["record_key"], {})
                     item.update(attempts=old.get("attempts", 0) + 1,
                                 first_failed_at=old.get("first_failed_at", now),
                                 last_failed_at=now, error_stage="DISCOVERY")
-                mediaTodoService.queue_items(source_config["dataset_name"], collection.pending_requests)
+                mediaTodoService.queue_items(source_config["dataset_code"], collection.pending_requests)
             records = [{"detail_file_path": path} for path in collection.file_paths]
             records.extend({"record_key": key, "discovery_retry_complete": True}
                            for key in set(collection.completed_request_keys))
@@ -1526,8 +1468,7 @@ class MediaAcquisitionService:
         record: dict[str, Any],
         source_id: int,
         dataset_id: int,
-        source_name: str,
-        dataset_name: str,
+        dataset_code: str,
         download_method: str,
         acquisition_url: str,
     ) -> dict[str, Any]:
@@ -1559,7 +1500,7 @@ class MediaAcquisitionService:
                         file_path=document["local_path"], file_url=document["url"])
                     stored = MediaRawService.register_file(
                         source_id=source_id, dataset_id=dataset_id,
-                        source_name=source_name, dataset_name=dataset_name,
+                        dataset_code=dataset_code,
                         file_metadata=metadata, download_method=download_method,
                     )
                     document.update({key: stored[key] for key in
@@ -1617,8 +1558,7 @@ class MediaAcquisitionService:
             .register_file(
                 source_id=source_id,
                 dataset_id=dataset_id,
-                source_name=source_name,
-                dataset_name=dataset_name,
+                dataset_code=dataset_code,
                 file_metadata=file_metadata,
                 download_method=download_method,
             )
@@ -1711,8 +1651,7 @@ class MediaAcquisitionService:
     ) -> None:
 
         required_fields = [
-            "source_name",
-            "dataset_name",
+            "dataset_code",
             "url",
         ]
 

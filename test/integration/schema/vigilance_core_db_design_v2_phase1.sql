@@ -302,14 +302,14 @@ BEGIN
         (3, 2, 'OFAC-NON-SDN', 'OFAC_NON_SDN', 'OFAC Non-SDN Sanctions List.'),
         (4, 3, 'UKSL', 'UKSL', 'UK Sanctions List maintained by OFSI.'),
         (5, 4, 'DNFBP', 'DNFBP', 'AMLC Designated Non-Financial Businesses and Professions List.'),
-        (6, 5, 'ATC-DESIGNATED-TERRORIST-GROUPS', 'ATC_GROUPS', 'ATC Designated Terrorist Groups.'),
-        (7, 5, 'ATC-DESIGNATED-TERRORIST-INDIVIDUALS', 'ATC_INDIVIDUALS', 'ATC Designated Terrorist Individuals.'),
-        (8, 6, 'EU-DESIGNATED-VESSELS', 'EU_VESSELS', 'European Union Designated Vessels List.'),
+        (6, 5, 'ATC-DESIGNATED-TERRORIST-GROUPS', 'ATC_DESIGNATED_TERRORIST_GROUPS', 'ATC Designated Terrorist Groups.'),
+        (7, 5, 'ATC-DESIGNATED-TERRORIST-INDIVIDUALS', 'ATC_DESIGNATED_TERRORIST_INDIVIDUALS', 'ATC Designated Terrorist Individuals.'),
+        (8, 6, 'EU-DESIGNATED-VESSELS', 'EU_DESIGNATED_VESSELS', 'European Union Designated Vessels List.'),
         (9, 6, 'EU-TRAVEL-BAN', 'EU_TRAVEL_BAN', 'European Union Travel Ban List.'),
-        (10, 6, 'EU-FINANCIAL-SANCTIONS', 'EU_CONS', 'European Union Consolidated List.'),
+        (10, 6, 'EU-FINANCIAL-SANCTIONS', 'EU_FINANCIAL_SANCTIONS', 'European Union Consolidated List.'),
         (11, 7, 'SEC-ADVISORY', 'SEC_ADVISORY', 'Philippine SEC Investor Advisory List.'),
-        (12, 8, 'UN-SANCTIONS', 'UN', NULL),
-		(13, 9, 'SECO-SANCTIONS', 'SECO', NULL)
+        (12, 8, 'UN-SANCTIONS', 'UN_SANCTIONS', NULL),
+		(13, 9, 'SECO-SANCTIONS', 'SECO_SANCTIONS', NULL)
     ON CONFLICT (id) DO NOTHING;
 
     -- =====================================================================
@@ -390,14 +390,14 @@ BEGIN
         (3, 2, 'OFAC-NON-SDN', 'OFAC_NON_SDN', 'OFAC Non-SDN Sanctions List.'),
         (4, 3, 'UKSL', 'UKSL', 'UK Sanctions List maintained by OFSI.'),
         (5, 4, 'DNFBP', 'DNFBP', 'AMLC Designated Non-Financial Businesses and Professions List.'),
-        (6, 5, 'ATC-DESIGNATED-TERRORIST-GROUPS', 'ATC_GROUPS', 'ATC Designated Terrorist Groups.'),
-        (7, 5, 'ATC-DESIGNATED-TERRORIST-INDIVIDUALS', 'ATC_INDIVIDUALS', 'ATC Designated Terrorist Individuals.'),
-        (8, 6, 'EU-DESIGNATED-VESSELS', 'EU_VESSELS', 'European Union Designated Vessels List.'),
+        (6, 5, 'ATC-DESIGNATED-TERRORIST-GROUPS', 'ATC_DESIGNATED_TERRORIST_GROUPS', 'ATC Designated Terrorist Groups.'),
+        (7, 5, 'ATC-DESIGNATED-TERRORIST-INDIVIDUALS', 'ATC_DESIGNATED_TERRORIST_INDIVIDUALS', 'ATC Designated Terrorist Individuals.'),
+        (8, 6, 'EU-DESIGNATED-VESSELS', 'EU_DESIGNATED_VESSELS', 'European Union Designated Vessels List.'),
         (9, 6, 'EU-TRAVEL-BAN', 'EU_TRAVEL_BAN', 'European Union Travel Ban List.'),
-        (10, 6, 'EU-FINANCIAL-SANCTIONS', 'EU_CONS', 'European Union Consolidated List.'),
+        (10, 6, 'EU-FINANCIAL-SANCTIONS', 'EU_FINANCIAL_SANCTIONS', 'European Union Consolidated List.'),
         (11, 7, 'SEC-ADVISORY', 'SEC_ADVISORY', 'Philippine SEC Investor Advisory List.'),
-        (12, 8, 'UN-SANCTIONS', 'UN', NULL),
-		(13, 9, 'SECO-SANCTIONS', 'SECO', NULL)
+        (12, 8, 'UN-SANCTIONS', 'UN_SANCTIONS', NULL),
+		(13, 9, 'SECO-SANCTIONS', 'SECO_SANCTIONS', NULL)
     ON CONFLICT (id) DO UPDATE SET 
         source_id = EXCLUDED.source_id, 
         name = EXCLUDED.name, 

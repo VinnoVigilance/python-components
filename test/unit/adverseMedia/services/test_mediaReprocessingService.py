@@ -35,8 +35,7 @@ def test_listing_replay_preserves_refresh_context_for_attachment_recovery(monkey
     monkeypatch.setattr(module, "MediaRawRecordService", lambda: raw)
 
     result = module.MediaReprocessingService().load({
-        "source_name": "COURT", "dataset_name": "ENTRIES",
-        "discovery": {"strategy": "list_only"}, "document_download": {"manifest": True},
+        "dataset_code": "COURT_ENTRIES", "discovery": {"strategy": "list_only"}, "document_download": {"manifest": True},
     })
 
     [record] = result.records
@@ -62,8 +61,8 @@ def test_reprocess_loads_current_raw_files_without_source_acquisition(
     monkeypatch,
 ):
     raw_files = [
-        _raw_file(10, "SRC|DATA|10"),
-        _raw_file(11, "SRC|DATA|11"),
+        _raw_file(10, "DATA|10"),
+        _raw_file(11, "DATA|11"),
     ]
 
     monkeypatch.setattr(
@@ -96,10 +95,8 @@ def test_reprocess_loads_current_raw_files_without_source_acquisition(
 
     result = module.MediaReprocessingService().load(
         source_config={
-            "source_name": "SRC",
-            "dataset_name": "DATA",
-        }
-    )
+            "dataset_code": "DATA",
+        })
 
     assert result.source_id == 1
     assert result.dataset_id == 2
@@ -109,8 +106,8 @@ def test_reprocess_loads_current_raw_files_without_source_acquisition(
         record["record_key"]
         for record in result.records
     ] == [
-        "SRC|DATA|10",
-        "SRC|DATA|11",
+        "DATA|10",
+        "DATA|11",
     ]
     assert download.call_count == 2
     assert raw_service.extract.call_count == 2
@@ -120,8 +117,8 @@ def test_reprocess_isolates_one_raw_file_failure(
     monkeypatch,
 ):
     raw_files = [
-        _raw_file(10, "SRC|DATA|10"),
-        _raw_file(11, "SRC|DATA|11"),
+        _raw_file(10, "DATA|10"),
+        _raw_file(11, "DATA|11"),
     ]
 
     monkeypatch.setattr(
@@ -154,10 +151,8 @@ def test_reprocess_isolates_one_raw_file_failure(
 
     result = module.MediaReprocessingService().load(
         source_config={
-            "source_name": "SRC",
-            "dataset_name": "DATA",
-        }
-    )
+            "dataset_code": "DATA",
+        })
 
     assert result.failed_count == 1
     assert result.records[0]["failed"] is False
