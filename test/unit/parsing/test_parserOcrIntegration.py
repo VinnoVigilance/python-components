@@ -64,6 +64,20 @@ class TestParserOcrIntegration(unittest.TestCase):
     def parse(self):
         return create_parser(self.config["file_type"]).parse(self.source, self.config)
 
+    def test_text_mode_returns_recognized_image_text(self):
+        self.config["parser"] = {"type": "png", "mode": "text", "require_text": True,
+                                 "saved_ocr_path": str(self.cache)}
+        self.assertEqual(self.parse()[0]["BodyText"], "EXAMPLE NAME")
+
+    def test_text_mode_rejects_empty_ocr_result(self):
+        page = self.document["pages"][0]
+        page.update(status="NO_TEXT", line_count=0, lines=[])
+        self.save_cache()
+        self.config["parser"] = {"type": "png", "mode": "text", "require_text": True,
+                                 "saved_ocr_path": str(self.cache)}
+        with self.assertRaisesRegex(ValueError, "OCR did not find text"):
+            self.parse()
+
     def test_factory_registers_image_formats_without_changing_legacy_routes(self):
         for name in ("image", "img", "jpg", "jpeg", "png", "tif", "tiff", "bmp", "webp", "gif"):
             with self.subTest(name=name):

@@ -12,6 +12,36 @@ from services.adverseMediaPipeline.mediaRawRecordService import (
 pytestmark = pytest.mark.unit
 
 
+@pytest.mark.parametrize("body,images,failed,expected", [
+    ("Article text", ["image one"], False, "Article text"),
+    ("", ["image one"], False, "image one"),
+    ("", ["image one", "image two"], False, "image one\n\nimage two"),
+    ("", ["image one", "image two"], True, ""),
+])
+def test_attachment_ocr_body_fallback_is_complete_and_preserves_article_text(
+        tmp_path, monkeypatch, body, images, failed, expected):
+    service = MediaRawRecordService()
+    documents = []
+    for index, text in enumerate(images):
+        path = tmp_path / f"{index}.png"
+        path.write_text(text, encoding="utf-8")
+        documents.append({"url": f"https://example.test/{index}.png",
+                          "file_type": "png", "local_path": str(path)})
+
+    def extract(source_config, source_file_path):
+        if failed and str(source_file_path).endswith("1.png"):
+            raise ValueError("OCR failed")
+        return [{"BodyText": Path(source_file_path).read_text(encoding="utf-8")}]
+
+    monkeypatch.setattr(service, "extract", extract)
+    record = {"BodyText": body, "DocumentFiles": documents}
+    service._parse_document_attachments(record, {"document_download": {
+        "body_fallback": True, "types": ["png"], "parsers": {"png": {"type": "png"}},
+    }})
+    assert record["BodyText"] == expected
+    assert bool(record["DocumentErrors"]) is failed
+
+
 def test_extracts_media_fields_from_saved_raw_html(
     tmp_path,
 ):
