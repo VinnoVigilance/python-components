@@ -1,5 +1,6 @@
 import codecs
 import hashlib
+import io
 import itertools
 import json
 import re
@@ -1759,13 +1760,18 @@ class MediaSpider(scrapy.Spider):
                          "error": "Source document URL does not match the configured document format"}
                 if error not in fields["DocumentErrors"]:
                     fields["DocumentErrors"].append(error)
-        if not urls and config.get("required", False):
+        empty_field = config.get("required_when_field_empty")
+        if empty_field is not None and (not isinstance(empty_field, str) or not empty_field.strip()):
+            raise ValueError("required_when_field_empty must name a field")
+        needs_document = config.get("required", False) or (
+            empty_field and not str(fields.get(empty_field) or "").strip())
+        if not urls and needs_document:
             self._mark_document_failure(result, "No document URL found on the publication.")
         return config
 
     @staticmethod
     def _validate_document_types(config: dict, *, transport: str) -> list[str] | None:
-        """Resolve fixed/mixed PDF/TXT rules independently of the download mechanism.
+        """Resolve configured document formats independently of the download mechanism.
 
         Untyped legacy downloads return None and keep their existing file recipe.
         Mixed formats require a portable manifest to select a parser per file.
@@ -1775,15 +1781,15 @@ class MediaSpider(scrapy.Spider):
             kind = config.get("type")
             if kind is None:
                 return None
-            if kind not in {"pdf", "txt"}:
-                raise ValueError("Document attachments support PDF or TXT formats")
+            if kind not in {"pdf", "txt", "jpg", "png", "webp"}:
+                raise ValueError("Unsupported document attachment format")
             parser = config.get("parser")
             if parser is not None and (not isinstance(parser, dict) or parser.get("type") != kind):
                 raise ValueError("The document parser must match its configured type")
             return [kind]
         if (not isinstance(allowed, list) or not allowed
-                or any(kind not in {"pdf", "txt"} for kind in allowed)):
-            raise ValueError("document_download.types must be a nonempty list of pdf/txt formats")
+                or any(kind not in {"pdf", "txt", "jpg", "png", "webp"} for kind in allowed)):
+            raise ValueError("document_download.types contains an unsupported format")
         if config.get("type") or config.get("parser"):
             raise ValueError("Use types/parsers or type/parser, not both")
         if config.get("transport") != transport or not config.get("manifest"):
@@ -1883,7 +1889,7 @@ class MediaSpider(scrapy.Spider):
     @staticmethod
     def _validate_mixed_document(payload: bytes, metadata: dict, allowed_types: list[str],
                                  requested_url: str) -> dict:
-        """Validate configured PDF/plain-text responses and reject recognized error formats.
+        """Validate configured PDF, plain-text, or single-frame image responses.
 
         PDF uses its signature. Text requires text/plain or an absent/octet-stream
         MIME type with a .txt URL. Charset decoding stays in TextParser.
@@ -1913,7 +1919,15 @@ class MediaSpider(scrapy.Spider):
                 raise ValueError("Plain-text document returned HTML or binary content")
             kind = "txt"
         else:
-            raise ValueError(f"Unsupported document response: {content_type!r}")
+            from PIL import Image, UnidentifiedImageError
+            try:
+                with Image.open(io.BytesIO(payload)) as image:
+                    kind = {"JPEG": "jpg", "PNG": "png", "WEBP": "webp"}.get(image.format)
+                    if not kind or getattr(image, "n_frames", 1) != 1:
+                        raise ValueError("Unsupported or multi-frame image attachment")
+                    image.verify()
+            except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as error:
+                raise ValueError(f"Unsupported document response: {content_type!r}") from error
         if kind not in allowed_types:
             raise ValueError(f"Document format {kind!r} is not allowed")
         result = {**metadata, "final_url": final_url, "file_type": kind}
@@ -2425,6 +2439,8 @@ class MediaSpider(scrapy.Spider):
                     raw = node.attrib.get(attribute)
 
                     if not raw:
+                        if field_config.get("require_attribute_for_each"):
+                            raise ValueError(f"Missing {attribute} on a selected element: {selector}")
                         continue
 
                     if attribute in {"href", "src"}:

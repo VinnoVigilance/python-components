@@ -2945,3 +2945,121 @@ sources:
       external_id: {field: SourceRecordId}
       record_key:
         fields: [dataset_code, SourceRecordId]
+
+  BUSINESSMIRROR:
+    enabled: true
+    dataset_code: BUSINESSMIRROR
+    dataset_category: Media
+    schedule: daily
+    date_order: YMD
+    source_page_url: https://businessmirror.com.ph/
+    url: https://businessmirror.com.ph/category/news/nation/
+    acquisition:
+      type: crawler
+      spider: media
+      fetch_strategy: saved_html
+      download_method: BYPASS
+      allow_partial_listings: true
+      crawler_settings:
+        concurrent_requests: 1
+        concurrent_requests_per_domain: 1
+        download_timeout: 300
+        retry_times: 3
+    bypass_config:
+      challenge: cloudflare
+      headless: false
+      navigation_mode: safe_get
+      timeout_seconds: 300
+      actions:
+        - action: save_paginated_html
+          pagination_type: next_link
+          next_selector: '.nav-links a.next'
+          content_selector: '.post-archive'
+          item_link_selector: '.post-archive article .entry-title a'
+          wait_selector: '.post-archive article .entry-title a'
+          wait_timeout: 180
+          delay_seconds: 2
+          max_pages: 10000
+          page_attempts: 3
+          page_retry_delay_seconds: 10
+          filename_pattern: '{dataset_code}_{timestamp}.html'
+      validation:
+        required_content: ['data-bypass-pagination-complete="true"', 'data-listing-url=', 'post-archive']
+        partial_required_content: ['data-bypass-pagination-complete="false"', 'data-listing-url=', 'post-archive']
+        min_size_bytes: 1000
+    detail_fetch_strategy: browser
+    detail_browser:
+      headless: false
+      navigation_mode: safe_get
+      timeout_seconds: 300
+      wait_selector: 'main article section.entry-content'
+    storage:
+      save_detail_pages: true
+      reuse_saved_detail_pages: false
+      minimum_detail_size_bytes: 1000
+    discovery:
+      strategy: list_detail
+      policy: full_scan
+      archive_urls:
+        - https://businessmirror.com.ph/category/news/nation/
+        - https://businessmirror.com.ph/category/news/world/
+        - https://businessmirror.com.ph/category/news/top-news/
+        - https://businessmirror.com.ph/category/business/companies/
+        - https://businessmirror.com.ph/category/business/banking-finance/
+        - https://businessmirror.com.ph/category/business/entrepreneur/
+        - https://businessmirror.com.ph/category/business/agri-commodities/
+        - https://businessmirror.com.ph/category/business/integrity-initiative/
+      pagination: {type: none}
+      article:
+        link_selector: '.post-archive article .entry-title a'
+    discovery_by_mode:
+      INITIAL: {policy: full_scan, skip_known_details: false}
+      INCREMENTAL: {policy: full_scan, skip_known_details: true}
+    extraction:
+      SourceURL: {source: response_url}
+      SourceRecordId:
+        source: response_url
+        extraction:
+          strategy: regex
+          pattern: '^(https://businessmirror\.com\.ph/[0-9]{4}/[0-9]{2}/[0-9]{2}/[^/?#]+)/?'
+      Title: {selector: 'meta[property="og:title"]', output: attribute, attribute: content, required: true}
+      BodyText:
+        selector_type: xpath
+        selector: >-
+          //main//article//section[contains(concat(' ', normalize-space(@class), ' '), ' entry-content ')]/*[self::p or self::h2 or self::h3 or self::h4 or self::ul or self::ol or self::blockquote]
+        join_with: "\n\n"
+      NoticeImageUrls:
+        selector_type: xpath
+        selector: >-
+          //main//article//section[contains(concat(' ', normalize-space(@class), ' '), ' entry-content ')][not(*[(self::p or self::h2 or self::h3 or self::h4 or self::ul or self::ol or self::blockquote) and normalize-space(.)])]/*[self::figure and contains(concat(' ', normalize-space(@class), ' '), ' wp-block-image ')]//img
+        output: attribute
+        attribute: data-pk-src
+        multiple: true
+        require_attribute_for_each: true
+      PublishedAtRaw: {selector: 'meta[property="article:published_time"]', output: attribute, attribute: content, required: true}
+      date.originalValue: {selector: 'meta[property="article:published_time"]', output: attribute, attribute: content, required: true}
+      AuthorName: {selector: 'meta[name="author"]', output: attribute, attribute: content}
+      Summary: {selector: 'meta[property="og:description"]', output: attribute, attribute: content}
+      FeaturedImageUrl: {selector: 'meta[property="og:image"]', output: attribute, attribute: content}
+    required_article_fields: [Title, date.originalValue]
+    document_download:
+      manifest: true
+      failure_policy: retain_metadata
+      transport: browser
+      types: [jpg, png, webp]
+      url_fields: [NoticeImageUrls]
+      required_when_field_empty: BodyText
+      body_fallback: true
+      timeout_seconds: 180
+      retry: 3
+      max_size_bytes: 100000000
+      parsers:
+        jpg: {type: jpg, mode: text, require_text: true}
+        png: {type: png, mode: text, require_text: true}
+        webp: {type: webp, mode: text, require_text: true}
+      refetch_on_document_error: true
+    parser: {type: json}
+    identity:
+      external_id: {field: SourceRecordId}
+      record_key:
+        fields: [dataset_code, SourceRecordId]

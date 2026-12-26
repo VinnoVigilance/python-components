@@ -75,6 +75,7 @@ class MediaRawRecordService:
         if not fixed_parser and not format_parsers:
             return
         text_parts = []
+        fallback_parts = []
         parsed_documents = []
         errors = list(record.get("DocumentErrors") or [])
         with TemporaryDirectory(prefix="media_attachments_") as temporary:
@@ -111,6 +112,7 @@ class MediaRawRecordService:
                     if len(parsed) != 1:
                         raise ValueError("Attachment text mode must yield exactly one record")
                     text = parsed[0].get("BodyText") or ""
+                    fallback_parts.append(text)
                     text_parts.append(f"Document: {document['url']}\n{text}")
                     parsed_documents.append({"url": document["url"], **parsed[0]})
                 except Exception as error:
@@ -118,6 +120,9 @@ class MediaRawRecordService:
         record["DocumentTexts"] = parsed_documents
         record["DocumentBodyText"] = "\n\n".join(text_parts)
         record["DocumentErrors"] = errors
+        if (settings.get("body_fallback") and not str(record.get("BodyText") or "").strip()
+                and not errors and fallback_parts):
+            record["BodyText"] = "\n\n".join(fallback_parts)
 
     def process(
         self,

@@ -15,6 +15,24 @@ from parsing.pdfParser import PdfParser
 
 pytestmark = pytest.mark.unit
 
+
+@pytest.mark.parametrize("format_name,expected", [("JPEG", "jpg"), ("PNG", "png"), ("WEBP", "webp")])
+def test_image_attachment_is_validated_from_bytes(format_name, expected):
+    import io
+    from PIL import Image
+
+    payload = io.BytesIO()
+    Image.new("RGB", (5, 5), "white").save(payload, format=format_name)
+    result = MediaSpider._validate_mixed_document(payload.getvalue(), {}, ["jpg", "png", "webp"],
+                                                   "https://example.test/image")
+    assert result["file_type"] == expected
+
+
+def test_html_response_cannot_masquerade_as_notice_image():
+    with pytest.raises(ValueError):
+        MediaSpider._validate_mixed_document(b"<html>challenge</html>", {"content_type": "image/png"},
+                                             ["png"], "https://example.test/image.png")
+
 MEDIA_CONFIG_PATH = (
     Path(__file__).resolve().parents[4] / "config" / "mediaSources.yaml"
 )

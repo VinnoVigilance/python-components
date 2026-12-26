@@ -631,6 +631,7 @@ def run_media_pipeline(
             record_results=record_results,
             discovery_retry_items=getattr(acquisition_result, "discovery_retry_items", []),
             acquisition_complete=getattr(acquisition_result, "acquisition_complete", None),
+            refetch_on_document_error=source_config.get("document_download", {}).get("refetch_on_document_error", False),
         )
 
     # =====================================================
@@ -641,9 +642,14 @@ def run_media_pipeline(
         acquisition_result.failed_count
     )
 
+    document_error_count = sum(
+        1 for result in record_results
+        if result.get("status") in {"INSERTED", "SKIPPED"} and result.get("document_errors")
+    )
     total_failed_count = (
         acquisition_failed_count
         + processing_failed_count
+        + document_error_count
     )
 
     acquisition_completed_safely = bool(
@@ -680,6 +686,8 @@ def run_media_pipeline(
     )
 
     failure_summary: dict[str, int] = {}
+    if document_error_count:
+        failure_summary["DOCUMENT_ERROR"] = document_error_count
 
     discovery_failed_count = int(
         getattr(

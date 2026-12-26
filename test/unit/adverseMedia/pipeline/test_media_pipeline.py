@@ -364,6 +364,23 @@ class TestMediaPipelineWiring:
 
 class TestMediaTodoList:
 
+    def test_document_error_marks_run_partial_and_queues_fresh_fetch(self, monkeypatch):
+        record = {"record_key": "notice", "media_file_id": 10,
+                  "extracted": {"SourceURL": "https://example.test/notice"}}
+        mocks = _wire(monkeypatch, [record])
+        config = _config()
+        config["sources"]["TEST_DATASET"]["document_download"] = {"refetch_on_document_error": True}
+        monkeypatch.setattr(mp, "load_media_config", lambda: config)
+        mocks.raw.process_acquired_record.side_effect = lambda **_: [{"DocumentErrors": [
+            {"stage": "parse", "error": "OCR failed"}]}]
+        result = mp.run_media_pipeline("TEST_DATASET", mode="INCREMENTAL")
+        assert result["run_status"] == "PARTIAL"
+        assert result["total_failed_count"] == 1
+        assert result["failure_summary"]["DOCUMENT_ERROR"] == 1
+        [item] = mp.mediaTodoService.load_items("TEST_DATASET")
+        assert item["kind"] == "fetch"
+        assert item["detail_url"] == "https://example.test/notice"
+
     def test_failed_records_go_to_the_todo_list(self, monkeypatch):
         from services.adverseMediaPipeline import mediaTodoService
 
