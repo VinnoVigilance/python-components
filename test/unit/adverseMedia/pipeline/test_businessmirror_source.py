@@ -31,6 +31,14 @@ def test_all_eight_requested_sections_use_paginated_collection(source):
     assert source["document_download"]["refetch_on_document_error"] is True
 
 
+def test_dataset_code_drives_identity_and_saved_listing_name(source):
+    assert source["dataset_code"] == "BUSINESSMIRROR"
+    assert source["identity"]["record_key"]["fields"] == ["dataset_code", "SourceRecordId"]
+    assert source["bypass_config"]["actions"][0]["filename_pattern"] == (
+        "{dataset_code}_{timestamp}.html"
+    )
+
+
 def _article(source, content):
     html = ('<html><head><meta property="og:title" content="Example">'
             '<meta property="article:published_time" content="2026-01-02T00:00:00Z">'
