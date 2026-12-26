@@ -1,0 +1,110 @@
+fetch_strategy: saved_html
+record_mode: list_optional_detail
+detail_fetch_strategy: direct
+
+discovery:
+  selector_type: xpath
+  row_selector: >-
+    //article/div[contains(@class,'entry-content')]//p//*[
+      self::strong or self::b
+    ][normalize-space(.)][not(ancestor::strong or ancestor::b)]
+  detail_link_selector_type: xpath
+  detail_link_selector: ".//a[@href] | parent::a[@href]"
+  detail_link_attribute: href
+
+list_fields:
+  directory_name:
+    selector_type: xpath
+    selector: "normalize-space(string(.))"
+    value: text
+
+  directory_position:
+    selector_type: xpath
+    selector: "normalize-space((following::text()[normalize-space(.)])[1])"
+    value: text
+
+  directory_section:
+    selector_type: xpath
+    selector: >-
+      normalize-space((ancestor::div[@id='management']/h2 |
+      ancestor::article//div[@id='board-of-directors']/h2)[last()])
+    value: text
+
+  board_position_raw:
+    selector_type: xpath
+    selector: "normalize-space(substring-before(concat(substring-after(string(ancestor::article/div[contains(@class,'entry-content')]/p[.//strong or .//b][1]), normalize-space(string(.))), '\n'), '\n'))"
+    value: text
+
+  management_position_raw:
+    selector_type: xpath
+    selector: "normalize-space(substring-before(concat(substring-after(string(ancestor::article//div[@id='management']/p[.//strong or .//b][1]), normalize-space(string(.))), '\n'), '\n'))"
+    value: text
+
+detail_fields:
+  profile_name:
+    selector_type: xpath
+    selector: >-
+      normalize-space(string(((//article/div[contains(@class,'entry-content')]/p)[1]
+      //*[self::strong or self::b])[1]))
+    value: text
+
+  profile_title:
+    selector_type: xpath
+    selector: >-
+      normalize-space(substring-after(
+      string((//article/div[contains(@class,'entry-content')]/p)[1]),
+      string(((//article/div[contains(@class,'entry-content')]/p)[1]
+      //*[self::strong or self::b])[1])))
+    value: text
+
+  biography:
+    selector_type: xpath
+    selector: >-
+      //article/div[contains(@class,'entry-content')]/p[position()>1]
+      //text()[not(ancestor::script or ancestor::style)] |
+      //article/div[contains(@class,'entry-content')]/ul//text() |
+      //article/div[contains(@class,'entry-content')]/ol//text()
+    value: text
+    join: " "
+
+  profile_text:
+    selector_type: xpath
+    selector: >-
+      //article/div[contains(@class,'entry-content')]
+      //text()[not(ancestor::script or ancestor::style)]
+    value: text
+    join: " "
+
+  image_urls:
+    selector_type: xpath
+    selector: "//article/div[contains(@class,'entry-content')]//img/@src"
+    value: text
+    multiple: true
+
+  image_srcsets:
+    selector_type: xpath
+    selector: "//article/div[contains(@class,'entry-content')]//img/@srcset"
+    value: text
+    multiple: true
+
+attachments:
+  - type: Profile
+    role: detail_page
+
+record_id:
+  strategy: url_regex
+  pattern: "/board-of-directors-management/([^/?#]+)/?"
+
+pagination:
+  type: none
+
+storage:
+  save_listing_page: false
+  save_detail_pages: true
+
+crawler_settings:
+  user_agent: "python-requests/2.34.2"
+  concurrent_requests_per_domain: 2
+  download_delay: 0.25
+  retry_times: 3
+  download_timeout: 45

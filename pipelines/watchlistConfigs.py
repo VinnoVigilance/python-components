@@ -3145,5 +3145,48 @@ WATCHLIST_CONFIGS = {
             },
         ],
     },
+    "DBP_ASSOCIATED_INDIVIDUALS": {
+        "dataset_name": "DBP_ASSOCIATED_INDIVIDUALS",
+        "date_order": "DMY",
+        "download_method": "HTTPS",
+        "download_headers": {
+            "User-Agent": "python-requests/2.34.2",
+        },
+        "extraction_method": "SAVED_HTML_SPIDER",
+        "url": "https://www.dbp.ph/about-dbp/board-of-directors-management/",
+        "file_type": "html",
+        "source_config": "config/watchlistSources/dbp_associated_individuals.yaml",
+        "external_id_path": "source_record_id",
+        "minimum_record_count": 20,
+        "schedule": "weekly",
+        "versioning_strategy": "continuous",
+        "attachments": [
+            {
+                "scope": "member",
+                "attachment_type": "DOCUMENT",
+                "local_path_field": "detail_file_path",
+                "source_url_field": "detail_url",
+            },
+        ],
+        "preprocessing": [
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {
+                    "output_field": "entity_type",
+                    "value": "Individual",
+                },
+            },
+            {
+                "handler": "generate_composite_id",
+                "level": "record",
+                "config": {
+                    "fields": ["list.directory_name"],
+                    "output_field": "source_record_id",
+                    "prefix": "DBP-ASSOCIATED-INDIVIDUAL",
+                },
+            },
+        ],
+    },
 }
 
