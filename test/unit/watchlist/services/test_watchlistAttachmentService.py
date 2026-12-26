@@ -57,8 +57,7 @@ def _make_file(day_dir, name, content="data"):
 
 def _config(attachments):
     return {
-        "source_name": "ATC",
-        "list_name": "ATC-DESIGNATED-TERRORIST-INDIVIDUALS",
+
         "attachments": attachments,
     }
 
@@ -111,7 +110,7 @@ def test_no_attachment_rules_does_nothing(monkeypatch, tmp_path):
     repo = _patch(monkeypatch)
 
     result = att.process_attachments(
-        source_file_path=source, watchlist_file_id=100, config=_config([]),
+        source_file_path=source, watchlist_file_id=100, config=_config([]), dataset_code="ATC_DESIGNATED_TERRORIST_INDIVIDUALS",
     )
 
     assert result == {
@@ -138,7 +137,7 @@ def test_new_attachment_is_stored_and_registered(monkeypatch, tmp_path):
     repo.find_member_attachment.return_value = None        # no mapping yet
 
     result = att.process_attachments(
-        source_file_path=source, watchlist_file_id=100, config=_config([rule]),
+        source_file_path=source, watchlist_file_id=100, config=_config([rule]), dataset_code="ATC_DESIGNATED_TERRORIST_INDIVIDUALS",
     )
 
     # Stored once in object storage + registered once in raw.attachment ...
@@ -175,7 +174,7 @@ def test_duplicate_attachment_is_reused_not_stored_again(monkeypatch, tmp_path):
     repo.find_member_attachment.return_value = None
 
     result = att.process_attachments(
-        source_file_path=source, watchlist_file_id=100, config=_config([rule]),
+        source_file_path=source, watchlist_file_id=100, config=_config([rule]), dataset_code="ATC_DESIGNATED_TERRORIST_INDIVIDUALS",
     )
 
     # Physical file stored exactly once; the duplicate reused the record.
@@ -198,7 +197,7 @@ def test_existing_member_mapping_is_not_duplicated(monkeypatch, tmp_path):
     repo.find_member_attachment.return_value = 77            # mapping already exists
 
     result = att.process_attachments(
-        source_file_path=source, watchlist_file_id=100, config=_config([rule]),
+        source_file_path=source, watchlist_file_id=100, config=_config([rule]), dataset_code="ATC_DESIGNATED_TERRORIST_INDIVIDUALS",
     )
 
     repo.insert_member_attachment.assert_not_called()
@@ -223,7 +222,7 @@ def test_list_scope_attachment_maps_to_the_file(monkeypatch, tmp_path):
     repo.find_list_attachment.return_value = None
 
     result = att.process_attachments(
-        source_file_path=source, watchlist_file_id=100, config=_config([rule]),
+        source_file_path=source, watchlist_file_id=100, config=_config([rule]), dataset_code="ATC_DESIGNATED_TERRORIST_INDIVIDUALS",
     )
 
     repo.insert_list_attachment.assert_called_once()
@@ -249,7 +248,7 @@ def test_attachment_processing_is_logged_started_and_success(monkeypatch, tmp_pa
     repo.find_member_attachment.return_value = None
 
     att.process_attachments(
-        source_file_path=source, watchlist_file_id=100, config=_config([rule]),
+        source_file_path=source, watchlist_file_id=100, config=_config([rule]), dataset_code="ATC_DESIGNATED_TERRORIST_INDIVIDUALS",
     )
 
     started = att.watchlistFileService.insert_file_log.call_args.kwargs
@@ -278,7 +277,7 @@ def test_missing_attachment_file_marks_file_failed_and_raises(monkeypatch, tmp_p
 
     with pytest.raises(FileNotFoundError):
         att.process_attachments(
-            source_file_path=source, watchlist_file_id=100, config=_config([rule]),
+            source_file_path=source, watchlist_file_id=100, config=_config([rule]), dataset_code="ATC_DESIGNATED_TERRORIST_INDIVIDUALS",
         )
 
     att.watchlistFileService.mark_watchlist_file_as_failed.assert_called_once()

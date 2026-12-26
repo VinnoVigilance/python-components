@@ -16,7 +16,7 @@ Onboarding a new list (the template):
   1. Drop its ~50-record sample at test/fixtures/sources/<LIST>_raw_sample.jsonl
   2. Add a line to SAMPLES below.
   3. Add the expected constants to GOLDEN below. Look them up in mapping.xlsx:
-     the Sources[].SourceType / .DatasetCategory / .ListName / .SourceName rows,
+     the Sources[].SourceType / .DatasetCategory rows,
      under that list's column.
   Then run:  pytest test/unit/pipeline/test_source_golden.py -k <LIST>
 """
@@ -34,46 +34,46 @@ pytestmark = pytest.mark.unit
 
 FIXTURES = Path(__file__).resolve().parents[3] / "fixtures" / "sources"
 
-# list_name -> committed sample file (mirrors test_source_conformance.SAMPLES).
+# dataset_code -> committed sample file (mirrors test_source_conformance.SAMPLES).
 SAMPLES = {
     "PNP_MOST_WANTED_WITH_REWARDS_CRIMINALITY_2022": "PNP_MOST_WANTED_WITH_REWARDS_CRIMINALITY_2022_raw_sample.jsonl",
     "HKPF_WANTED_PERSONS_NATIONAL_SECURITY": "HKPF_WANTED_PERSONS_NATIONAL_SECURITY_raw_sample.jsonl",
     "HKPF_WANTED_PERSONS_WITH_REWARD_NOTICES": "HKPF_WANTED_PERSONS_WITH_REWARD_NOTICES_raw_sample.jsonl",
     "BSP_SENIOR_OFFICIALS": "BSP_SENIOR_OFFICIALS_raw_sample.jsonl",
-    "OFAC-SDN": "OFAC-SDN_raw_sample.jsonl",
-    "OFAC-NON-SDN": "OFAC-NON-SDN_raw_sample.jsonl",
+    "OFAC_SDN": "OFAC-SDN_raw_sample.jsonl",
+    "OFAC_NON_SDN": "OFAC-NON-SDN_raw_sample.jsonl",
     "UKSL": "UKSL_raw_sample.jsonl",
     "DFAT": "DFAT_raw_sample.jsonl",
-    "EU-DESIGNATED-VESSELS": "EU-DESIGNATED-VESSELS_raw_sample.jsonl",
-    "EU-TRAVEL-BAN": "EU-TRAVEL-BAN_raw_sample.jsonl",
-    "EU-FINANCIAL-SANCTIONS": "EU-FINANCIAL-SANCTIONS_raw_sample.jsonl",
-    "UN-SANCTIONS": "UN-SANCTIONS_raw_sample.jsonl",
-    "ATC-DESIGNATED-TERRORIST-INDIVIDUALS": "ATC-DESIGNATED-TERRORIST-INDIVIDUALS_raw_sample.jsonl",
-    "ATC-DESIGNATED-TERRORIST-GROUPS": "ATC-DESIGNATED-TERRORIST-GROUPS_raw_sample.jsonl",
+    "EU_DESIGNATED_VESSELS": "EU-DESIGNATED-VESSELS_raw_sample.jsonl",
+    "EU_TRAVEL_BAN": "EU-TRAVEL-BAN_raw_sample.jsonl",
+    "EU_FINANCIAL_SANCTIONS": "EU-FINANCIAL-SANCTIONS_raw_sample.jsonl",
+    "UN_SANCTIONS": "UN-SANCTIONS_raw_sample.jsonl",
+    "ATC_DESIGNATED_TERRORIST_INDIVIDUALS": "ATC-DESIGNATED-TERRORIST-INDIVIDUALS_raw_sample.jsonl",
+    "ATC_DESIGNATED_TERRORIST_GROUPS": "ATC-DESIGNATED-TERRORIST-GROUPS_raw_sample.jsonl",
     "DNFBP": "DNFBP_raw_sample.jsonl",
-    "FBI-WANTED": "FBI-WANTED_raw_sample.jsonl",
-    "DMW-RECRUITMENT-AGENCIES": "DMW-RECRUITMENT-AGENCIES_raw_sample.jsonl",
-    "INTERPOL-RED-NOTICES": "INTERPOL-RED-NOTICES_raw_sample.jsonl",
+    "FBI_WANTED": "FBI-WANTED_raw_sample.jsonl",
+    "DMW_RECRUITMENT_AGENCIES": "DMW-RECRUITMENT-AGENCIES_raw_sample.jsonl",
+    "INTERPOL_RED_NOTICES": "INTERPOL-RED-NOTICES_raw_sample.jsonl",
     "INTERPOL_UNSC_SPECIAL_NOTICES": "INTERPOL_UNSC_SPECIAL_NOTICES_raw_sample.jsonl",
-    "GPPB-BLACKLISTED-ENTITIES": "GPPB-BLACKLISTED-ENTITIES_raw_sample.jsonl",
-    "COMELEC-2025-SENATORS": "COMELEC-2025-SENATORS_raw_sample.jsonl",
-    "DILG-LOCAL-OFFICIALS": "DILG-LOCAL-OFFICIALS_raw_sample.jsonl",
-    "SECO-SANCTIONS": "SECO-SANCTIONS_raw_sample.jsonl",
-    "CFTC-RED-LIST": "CFTC-RED-LIST_raw_sample.jsonl",
-    "US-MARSHALS-PROFILED-FUGITIVES": "US-MARSHALS-PROFILED-FUGITIVES_raw_sample.jsonl",
-    "US-STATE-TERRORIST-EXCLUSION": "US-STATE-TERRORIST-EXCLUSION_raw_sample.jsonl",
-    "EU-MOST-WANTED": "EU-MOST-WANTED_raw_sample.jsonl",
-    "WORLD-BANK-OTHER-SANCTIONS": "WORLD-BANK-OTHER-SANCTIONS_raw_sample.jsonl",
-    "PH-HOUSE-MEMBERS": "PH-HOUSE-MEMBERS_raw_sample.jsonl",
-    "CIA-WORLD-LEADERS-HISTORICAL": "CIA-WORLD-LEADERS-HISTORICAL_raw_sample.jsonl",
-    "ADB-DEBARMENT-SUSPENSION": "ADB-DEBARMENT-SUSPENSION_raw_sample.jsonl",
-    "AFDB-DEBARRED-ENTITIES": "AFDB-DEBARRED-ENTITIES_raw_sample.jsonl",
+    "GPPB_BLACKLISTED_ENTITIES": "GPPB-BLACKLISTED-ENTITIES_raw_sample.jsonl",
+    "COMELEC_2025_SENATORS": "COMELEC-2025-SENATORS_raw_sample.jsonl",
+    "DILG_LOCAL_OFFICIALS": "DILG-LOCAL-OFFICIALS_raw_sample.jsonl",
+    "SECO_SANCTIONS": "SECO-SANCTIONS_raw_sample.jsonl",
+    "CFTC_RED_LIST": "CFTC-RED-LIST_raw_sample.jsonl",
+    "US_MARSHALS_PROFILED_FUGITIVES": "US-MARSHALS-PROFILED-FUGITIVES_raw_sample.jsonl",
+    "US_STATE_TERRORIST_EXCLUSION": "US-STATE-TERRORIST-EXCLUSION_raw_sample.jsonl",
+    "EU_MOST_WANTED": "EU-MOST-WANTED_raw_sample.jsonl",
+    "WORLD_BANK_OTHER_SANCTIONS": "WORLD-BANK-OTHER-SANCTIONS_raw_sample.jsonl",
+    "PH_HOUSE_MEMBERS": "PH-HOUSE-MEMBERS_raw_sample.jsonl",
+    "CIA_WORLD_LEADERS_HISTORICAL": "CIA-WORLD-LEADERS-HISTORICAL_raw_sample.jsonl",
+    "ADB_DEBARMENT_SUSPENSION": "ADB-DEBARMENT-SUSPENSION_raw_sample.jsonl",
+    "AFDB_DEBARRED_ENTITIES": "AFDB-DEBARRED-ENTITIES_raw_sample.jsonl",
     "CANADA_CONSOLIDATED_SANCTIONS": "CANADA_CONSOLIDATED_SANCTIONS_raw_sample.jsonl",
     "EBRD_INELIGIBLE_ENTITIES": "EBRD_INELIGIBLE_ENTITIES_raw_sample.jsonl",
     "PNP_PRO9_MOST_WANTED_2024": "PNP_PRO9_MOST_WANTED_2024_raw_sample.jsonl",
 }
 
-# list_name -> the constant Sources[] fields every record of that list must carry.
+# dataset_code -> the constant Sources[] fields every record of that list must carry.
 # These are the human-blessed expected values; they must match the `constant`
 # handlers in mapping.xlsx exactly -- sanctions lists -> "Sanctions",
 # DNFBP -> "Regulatory".
@@ -84,158 +84,123 @@ SAMPLES = {
 GOLDEN = {
     "PNP_MOST_WANTED_WITH_REWARDS_CRIMINALITY_2022": {
         "SourceType": "Official", "DatasetCategory": "Law Enforcement",
-        "ListName": "PNP_MOST_WANTED_WITH_REWARDS_CRIMINALITY_2022", "SourceName": "PNP",
     },
     "HKPF_WANTED_PERSONS_NATIONAL_SECURITY": {
         "SourceType": "Official", "DatasetCategory": "Law Enforcement",
-        "ListName": "HKPF_WANTED_PERSONS_NATIONAL_SECURITY", "SourceName": "HKPF",
     },
     "HKPF_WANTED_PERSONS_WITH_REWARD_NOTICES": {
         "SourceType": "Official", "DatasetCategory": "Law Enforcement",
-        "ListName": "HKPF_WANTED_PERSONS_WITH_REWARD_NOTICES", "SourceName": "HKPF",
     },
     "BSP_SENIOR_OFFICIALS": {
         "SourceType": "Official", "DatasetCategory": "PEP",
-        "ListName": "BSP_SENIOR_OFFICIALS", "SourceName": "BSP",
     },
     "INTERPOL_UNSC_SPECIAL_NOTICES": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "INTERPOL_UNSC_SPECIAL_NOTICES", "SourceName": "INTERPOL",
     },
-    "OFAC-SDN": {
+    "OFAC_SDN": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "OFAC-SDN", "SourceName": "OFAC",
     },
-    "OFAC-NON-SDN": {
+    "OFAC_NON_SDN": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "OFAC-NON-SDN", "SourceName": "OFAC",
     },
     "UKSL": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "UKSL", "SourceName": "OFSI",
     },
     "DFAT": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "DFAT", "SourceName": "DFAT",
     },
-    "EU-DESIGNATED-VESSELS": {
+    "EU_DESIGNATED_VESSELS": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "EU-DESIGNATED-VESSELS", "SourceName": "EU",
     },
-    "EU-TRAVEL-BAN": {
+    "EU_TRAVEL_BAN": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "EU-TRAVEL-BAN", "SourceName": "EU",
     },
-    "EU-FINANCIAL-SANCTIONS": {
+    "EU_FINANCIAL_SANCTIONS": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "EU-FINANCIAL-SANCTIONS", "SourceName": "EU",
     },
-    "UN-SANCTIONS": {
+    "UN_SANCTIONS": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "UN-SANCTIONS", "SourceName": "UN",
     },
-    "ATC-DESIGNATED-TERRORIST-INDIVIDUALS": {
+    "ATC_DESIGNATED_TERRORIST_INDIVIDUALS": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "ATC-DESIGNATED-TERRORIST-INDIVIDUALS", "SourceName": "ATC",
     },
-    "ATC-DESIGNATED-TERRORIST-GROUPS": {
+    "ATC_DESIGNATED_TERRORIST_GROUPS": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "ATC-DESIGNATED-TERRORIST-GROUPS", "SourceName": "ATC",
     },
     "DNFBP": {
         "SourceType": "Official", "DatasetCategory": "Regulatory",
-        "ListName": "DNFBP", "SourceName": "AMLC",
     },
-    "FBI-WANTED": {
+    "FBI_WANTED": {
         "SourceType": "Official", "DatasetCategory": "Law Enforcement",
-        "ListName": "FBI-WANTED", "SourceName": "FBI",
     },
-    "DMW-RECRUITMENT-AGENCIES": {
+    "DMW_RECRUITMENT_AGENCIES": {
         "SourceType": "Official", "DatasetCategory": "Regulatory",
-        "ListName": "DMW-RECRUITMENT-AGENCIES", "SourceName": "DMW",
     },
-    "INTERPOL-RED-NOTICES": {
+    "INTERPOL_RED_NOTICES": {
         "SourceType": "Official", "DatasetCategory": "Law Enforcement",
-        "ListName": "INTERPOL-RED-NOTICES", "SourceName": "INTERPOL",
     },
-    "GPPB-BLACKLISTED-ENTITIES": {
+    "GPPB_BLACKLISTED_ENTITIES": {
         "SourceType": "Official", "DatasetCategory": "Regulatory",
-        "ListName": "GPPB-BLACKLISTED-ENTITIES", "SourceName": "GPPB",
     },
-    "COMELEC-2025-SENATORS": {
+    "COMELEC_2025_SENATORS": {
         "SourceType": "Official", "DatasetCategory": "PEP",
-        "ListName": "COMELEC-2025-SENATORS", "SourceName": "COMELEC",
     },
-    "DILG-LOCAL-OFFICIALS": {
+    "DILG_LOCAL_OFFICIALS": {
         "SourceType": "Official", "DatasetCategory": "PEP",
-        "ListName": "DILG-LOCAL-OFFICIALS", "SourceName": "DILG",
     },
-    "SECO-SANCTIONS": {
+    "SECO_SANCTIONS": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "SECO-SANCTIONS", "SourceName": "SECO",
     },
-    "CFTC-RED-LIST": {
+    "CFTC_RED_LIST": {
         "SourceType": "Official", "DatasetCategory": "Regulatory",
-        "ListName": "CFTC-RED-LIST", "SourceName": "CFTC",
     },
-    "US-MARSHALS-PROFILED-FUGITIVES": {
+    "US_MARSHALS_PROFILED_FUGITIVES": {
         "SourceType": "Official", "DatasetCategory": "Law Enforcement",
-        "ListName": "US-MARSHALS-PROFILED-FUGITIVES", "SourceName": "US-MARSHALS",
     },
-    "US-STATE-TERRORIST-EXCLUSION": {
+    "US_STATE_TERRORIST_EXCLUSION": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "US-STATE-TERRORIST-EXCLUSION", "SourceName": "US-STATE",
     },
-    "EU-MOST-WANTED": {
+    "EU_MOST_WANTED": {
         "SourceType": "Official", "DatasetCategory": "Law Enforcement",
-        "ListName": "EU-MOST-WANTED", "SourceName": "EU",
     },
-    "WORLD-BANK-OTHER-SANCTIONS": {
+    "WORLD_BANK_OTHER_SANCTIONS": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "WORLD-BANK-OTHER-SANCTIONS", "SourceName": "WORLD-BANK",
     },
-    "PH-HOUSE-MEMBERS": {
+    "PH_HOUSE_MEMBERS": {
         "SourceType": "Official", "DatasetCategory": "PEP",
-        "ListName": "PH-HOUSE-MEMBERS", "SourceName": "CONGRESS-PH",
     },
-    "CIA-WORLD-LEADERS-HISTORICAL": {
+    "CIA_WORLD_LEADERS_HISTORICAL": {
         "SourceType": "Official", "DatasetCategory": "PEP",
-        "ListName": "CIA-WORLD-LEADERS-HISTORICAL", "SourceName": "CIA",
     },
-    "ADB-DEBARMENT-SUSPENSION": {
+    "ADB_DEBARMENT_SUSPENSION": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "ADB-DEBARMENT-SUSPENSION", "SourceName": "ADB",
     },
-    "AFDB-DEBARRED-ENTITIES": {
+    "AFDB_DEBARRED_ENTITIES": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "AFDB-DEBARRED-ENTITIES", "SourceName": "AFDB",
     },
     "CANADA_CONSOLIDATED_SANCTIONS": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
-        "ListName": "CANADA_CONSOLIDATED_SANCTIONS", "SourceName": "GAC",
     },
     "EBRD_INELIGIBLE_ENTITIES": {
         "SourceType": "Official", "DatasetCategory": "Regulatory",
-        "ListName": "EBRD_INELIGIBLE_ENTITIES", "SourceName": "EBRD",
     },
     "PNP_PRO9_MOST_WANTED_2024": {
         "SourceType": "Official", "DatasetCategory": "Law Enforcement",
-        "ListName": "PNP_PRO9_MOST_WANTED_2024", "SourceName": "PNP",
     },
 }
 
 
 @lru_cache(maxsize=None)
-def _canonical_records(list_name):
+def _canonical_records(dataset_code):
     """Run the real normalization chain over the list's committed sample."""
-    config = WATCHLIST_CONFIGS[list_name]
-    pre, mapper, post = norm.create_normalization_engines(config)
+    config = WATCHLIST_CONFIGS[dataset_code]
+    pre, mapper, post = norm.create_normalization_engines(config, dataset_code)
 
-    with open(FIXTURES / SAMPLES[list_name], encoding="utf-8") as f:
+    with open(FIXTURES / SAMPLES[dataset_code], encoding="utf-8") as f:
         raw_records = [json.loads(line) for line in f if line.strip()]
 
     return tuple(
-        norm.normalize_record(r, config, pre, mapper, post) for r in raw_records
+        norm.normalize_record(r, pre, mapper, post, dataset_code) for r in raw_records
     )
 
 
@@ -249,14 +214,14 @@ def test_samples_and_golden_cover_the_same_lists():
     )
 
 
-@pytest.mark.parametrize("list_name", list(GOLDEN))
+@pytest.mark.parametrize("dataset_code", list(GOLDEN))
 class TestSourceGolden:
 
-    def test_sources_constants_match_expected(self, list_name):
-        expected = dict(GOLDEN[list_name])
+    def test_sources_constants_match_expected(self, dataset_code):
+        expected = dict(GOLDEN[dataset_code])
         dataset_expected = expected.pop("DatasetCategory")
-        records = _canonical_records(list_name)
-        assert records, f"{list_name}: no sample records loaded"
+        records = _canonical_records(dataset_code)
+        assert records, f"{dataset_code}: no sample records loaded"
 
         saw_sources = False
         for rec in records:
@@ -266,9 +231,9 @@ class TestSourceGolden:
                 for field, want in expected.items():
                     got = src.get(field)
                     assert got == want, (
-                        f"{list_name}: Sources[].{field} = {got!r}, expected "
+                        f"{dataset_code}: Sources[].{field} = {got!r}, expected "
                         f"{want!r} -- check the Sources[].{field} row under the "
-                        f"'{list_name}' column in mapping.xlsx"
+                        f"'{dataset_code}' column in mapping.xlsx"
                     )
 
             if not sources:
@@ -279,12 +244,12 @@ class TestSourceGolden:
             for src in sources:
                 got = src.get("DatasetCategory")
                 assert isinstance(got, list) and set(got) == expected_categories, (
-                    f"{list_name}: Sources[].DatasetCategory = {got!r}, "
+                    f"{dataset_code}: Sources[].DatasetCategory = {got!r}, "
                     f"expected {expected_categories!r}"
                 )
 
         assert saw_sources, (
-            f"{list_name}: no Sources[] entry was produced for any sample record "
+            f"{dataset_code}: no Sources[] entry was produced for any sample record "
             f"-- the mapping's 'sources' group did not populate"
         )
 

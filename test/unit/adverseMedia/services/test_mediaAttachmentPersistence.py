@@ -54,7 +54,7 @@ def _persist(monkeypatch, record, *, fail_attachment=False):
     monkeypatch.setattr(acquisition.MediaFileService, "build_file_metadata", metadata)
     monkeypatch.setattr(acquisition.MediaRawService, "register_file", register)
     result = acquisition.MediaAcquisitionService._persist_record(
-        record=record, source_id=1, dataset_id=2, source_name="COURT", dataset_name="ENTRIES",
+        record=record, source_id=1, dataset_id=2, dataset_code="COURT_ENTRIES",
         download_method="BYPASS", acquisition_url=URL,
     )
     return result, calls
@@ -96,11 +96,11 @@ def test_detail_listing_context_survives_storage_and_processing_retry(tmp_path, 
     context = {"Title": "Listed title", "ListingPublishedDate": "2026-10-01"}
     record.update(source_record_id="publication-id", identity_fields=context)
     persisted, _ = _persist(monkeypatch, record)
-    mediaTodoService.update_items("ENTRIES", [persisted], [{
+    mediaTodoService.update_items("COURT_ENTRIES", [persisted], [{
         "status": "INSERTED", "document_errors": [{"stage": "parse", "error": "OCR failed"}],
     }])
     retried = acquisition.MediaAcquisitionService._acquire_todo_items(
-        source_config={"dataset_name": "ENTRIES"}, source_id=1, dataset_id=2)
+        source_config={"dataset_code": "COURT_ENTRIES"}, source_id=1, dataset_id=2)
     [recovered] = retried.records
     assert recovered["identity_fields"] == context
     assert recovered["source_record_id"] == "publication-id"

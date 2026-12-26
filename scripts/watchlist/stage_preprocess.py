@@ -25,11 +25,11 @@ from scripts.watchlist._harness import (
 
 def main(argv=None) -> None:
     args = stage_parser("Run PREPROCESSING on the extract artifact.").parse_args(argv)
-    config = get_config(args.list_name)
-    records = load_stage_input(args.list_name, "preprocess", args.infile)
-    source_file = read_meta(args.list_name).get("source_file")
+    config = get_config(args.dataset_code)
+    records = load_stage_input(args.dataset_code, "preprocess", args.infile)
+    source_file = read_meta(args.dataset_code).get("source_file")
     processed = stage_preprocess(config, records, source_file=source_file)
-    finish(args.list_name, "preprocess", processed, out=args.out, preview=args.preview, limit=args.limit)
+    finish(args.dataset_code, "preprocess", processed, out=args.out, preview=args.preview, limit=args.limit)
 
 
 if __name__ == "__main__":

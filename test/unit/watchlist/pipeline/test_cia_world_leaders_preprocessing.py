@@ -25,12 +25,13 @@ from transforms.preProcessingEngine import PreProcessingEngine
 
 pytestmark = pytest.mark.unit
 
-LIST_NAME = "CIA-WORLD-LEADERS-HISTORICAL"
+DATASET_CODE = "CIA_WORLD_LEADERS_HISTORICAL"
+RECORD_ID_PREFIX = "CIA-WORLD-LEADERS-HISTORICAL"
 
 
 @pytest.fixture()
 def rules():
-    return WATCHLIST_CONFIGS[LIST_NAME]["preprocessing"]
+    return WATCHLIST_CONFIGS[DATASET_CODE]["preprocessing"]
 
 
 @pytest.fixture()
@@ -86,8 +87,8 @@ def test_carries_country_context_onto_each_leader(rules, raw_records):
 def test_external_id_is_prefixed_seat_key(rules, raw_records):
     out = _run(rules, raw_records)
     for record in out:
-        assert record["external_id"].startswith(f"{LIST_NAME}-")
-        digest = record["external_id"][len(f"{LIST_NAME}-"):]
+        assert record["external_id"].startswith(f"{RECORD_ID_PREFIX}-")
+        digest = record["external_id"][len(f"{RECORD_ID_PREFIX}-"):]
         assert len(digest) == 64  # sha256 hex
 
 
@@ -137,7 +138,7 @@ def test_unique_title_id_is_unchanged_by_disambiguation(rules, raw_records):
     out = _run(rules, raw_records)
     ghani = next(r for r in out if r["name"] == "Ashraf GHANI")
     expected = hashlib.sha256("AFGHANISTAN|PRES.".encode("utf-8")).hexdigest()
-    assert ghani["external_id"] == f"{LIST_NAME}-{expected}"
+    assert ghani["external_id"] == f"{RECORD_ID_PREFIX}-{expected}"
 
 
 def test_vacant_seat_is_retained_with_a_valid_id(rules, raw_records):
@@ -145,4 +146,4 @@ def test_vacant_seat_is_retained_with_a_valid_id(rules, raw_records):
     vacant = [r for r in out if r["name"] is None]
     assert len(vacant) == 1
     assert vacant[0]["position"] == "Deputy Governor"
-    assert vacant[0]["external_id"].startswith(f"{LIST_NAME}-")
+    assert vacant[0]["external_id"].startswith(f"{RECORD_ID_PREFIX}-")

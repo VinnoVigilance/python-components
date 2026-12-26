@@ -14,8 +14,7 @@ class CrawlerTask:
     """
 
     url: str
-    source_name: str
-    list_name: str
+    dataset_code: str
 
     # Existing Watchlist config path.
     # Optional now because Media can pass source_config directly.

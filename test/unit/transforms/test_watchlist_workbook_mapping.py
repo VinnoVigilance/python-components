@@ -16,22 +16,18 @@ RULES = Path(__file__).resolve().parents[3] / "data" / "rules"
 pytestmark = pytest.mark.unit
 
 
-@pytest.mark.parametrize("config_key,source_name,list_name,entity_type", [
-    ("BIS_DPL", "BIS", "BIS_DPL", "Individual"),
-    ("BIS_DPL", "BIS", "BIS_DPL", "Entity"),
-    ("SC_PH_INCUMBENT_JUSTICES", "SC_PH", "SC_PH_INCUMBENT_JUSTICES", "Individual"),
-    ("SEC_US_PAUSE", "SEC_US", "SEC_US_PAUSE", "Entity"),
-    ("CRIMESTOPPERS_UK_MOST_WANTED", "CRIMESTOPPERS_UK", "CRIMESTOPPERS_UK_MOST_WANTED", "Individual"),
+@pytest.mark.parametrize("dataset_code,entity_type", [
+    ("BIS_DPL", "Individual"),
+    ("BIS_DPL", "Entity"),
+    ("SC_PH_INCUMBENT_JUSTICES", "Individual"),
+    ("SEC_US_PAUSE", "Entity"),
+    ("CRIMESTOPPERS_UK_MOST_WANTED", "Individual"),
 ])
-def test_renamed_sources_match_config_and_workbook(config_key, source_name, list_name, entity_type):
-    config = WATCHLIST_CONFIGS[config_key]
-    mapper = MappingEngine(load_rules(RULES / "mapping.xlsx", config["list_name"]))
+def test_dataset_code_selects_workbook_mapping(dataset_code, entity_type):
+    assert dataset_code in WATCHLIST_CONFIGS
+    mapper = MappingEngine(load_rules(RULES / "mapping.xlsx", dataset_code))
     result = mapper.map_record({"entity_type": entity_type})
-
-    source = result["Sources"][0]
-    assert source["SourceName"] == config["source_name"] == source_name
-    assert source["ListName"] == config["list_name"] == list_name
-
+    assert result["Sources"]
 
 @pytest.fixture(scope="module")
 def pre_normalizer():
@@ -41,7 +37,7 @@ def pre_normalizer():
     )
 
 
-@pytest.fixture(scope="module", params=["OFAC-SDN", "OFAC-NON-SDN"])
+@pytest.fixture(scope="module", params=["OFAC_SDN", "OFAC_NON_SDN"])
 def ofac(request):
     source = request.param
     return source, MappingEngine(load_rules(RULES / "mapping.xlsx", source))
@@ -190,17 +186,17 @@ def test_canada_enriches_bilingual_country_label(pre_normalizer):
     ("UKSL", {"IndividualEntityShip": "Individual", "RegimeName":
               "The Afghanistan (Sanctions) (EU Exit) Regulations 2020"},
      "The Afghanistan (Sanctions) (EU Exit) Regulations 2020", "UK sanctions concerning Afghanistan."),
-    ("UN-SANCTIONS", {"_root_tag": "INDIVIDUAL", "UN_LIST_TYPE": "CAR"},
+    ("UN_SANCTIONS", {"_root_tag": "INDIVIDUAL", "UN_LIST_TYPE": "CAR"},
      "CAR", "UN sanctions concerning the Central African Republic."),
-    ("SECO-SANCTIONS", {"Target type": "ORGANISATION", "Sanctions program": "Belarus"},
+    ("SECO_SANCTIONS", {"Target type": "ORGANISATION", "Sanctions program": "Belarus"},
      "Belarus", "Swiss sanctions concerning Belarus."),
-    ("EU-FINANCIAL-SANCTIONS", {"subjectType": {"code": "person"},
+    ("EU_FINANCIAL_SANCTIONS", {"subjectType": {"code": "person"},
                                "regulation": {"programme": "AFG"}},
      "AFG", "EU sanctions concerning Afghanistan and the Taliban."),
-    ("ATC-DESIGNATED-TERRORIST-INDIVIDUALS",
+    ("ATC_DESIGNATED_TERRORIST_INDIVIDUALS",
      {"entity_type": "Individual", "list": {"category": "ATTG"}},
      "ATTG", "Philippine Anti-Terrorism Council designations under Resolution 43 (2023)."),
-    ("ATC-DESIGNATED-TERRORIST-GROUPS",
+    ("ATC_DESIGNATED_TERRORIST_GROUPS",
      {"entity_type": "Entity", "list": {"category": "CTG"}},
      "CTG", "Philippine Anti-Terrorism Council designation category for communist terrorist groups."),
     ("INTERPOL_UNSC_SPECIAL_NOTICES",

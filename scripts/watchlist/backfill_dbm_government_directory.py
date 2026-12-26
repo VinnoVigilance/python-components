@@ -50,8 +50,7 @@ def build_edition_config(year):
 
 def validate_start_year(start):
     """Read-only check: never replay an older snapshot over a newer one."""
-    config = WATCHLIST_CONFIGS[DBM_KEY]
-    lookup = watchlistFileService.resolve_lookup_values(config)
+    lookup = watchlistFileService.resolve_lookup_values(DBM_KEY)
     with get_db_connection() as connection:
         with connection.cursor() as cursor:
             cursor.execute("""
@@ -88,7 +87,7 @@ def fetch_edition(year):
         return None
     config.pop("url_resolver")
     config["url"] = url
-    path = watchlistFileService.acquire_source_file(config, downloader)
+    path = watchlistFileService.acquire_source_file(config, downloader, DBM_KEY)
     records = list(DbmDirectoryParser().parse(path, config))
     minimum = config["minimum_record_count"]
     if len(records) < minimum:
@@ -108,7 +107,7 @@ def run_edition(year, fetched, *, dry_run, jsonl_dir):
             for record in records:
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
         return {"status": "PARSED", "record_count": len(records), "output": str(output)}
-    return load_snapshot(config, records, path)
+    return load_snapshot(config, records, path, DBM_KEY)
 
 
 def load_edition(year, *, dry_run, jsonl_dir):

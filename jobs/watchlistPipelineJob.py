@@ -3,7 +3,7 @@
 Run with:
 
     python -m jobs.watchlistPipelineJob
-    python -m jobs.watchlistPipelineJob --source CFTC-RED-LIST
+    python -m jobs.watchlistPipelineJob --source CFTC_RED_LIST
     python -m jobs.watchlistPipelineJob --retry-only
 """
 
@@ -80,7 +80,7 @@ def _run_watchlist_worker(
         result = (
             retry_held_watchlist(name)
             if retry_held
-            else run_watchlist_pipeline(watchlist_name=name)
+            else run_watchlist_pipeline(dataset_code=name)
         )
 
     except CrawlOnHold as hold:
@@ -230,7 +230,7 @@ def run_watchlist_job(
     return result
 
 
-def _run_now(config: dict, now, timezone_name) -> SimpleNamespace:
+def _run_now(dataset_code: str, config: dict, now, timezone_name) -> SimpleNamespace:
     return SimpleNamespace(
         should_run=True,
         reason="requested by hand",

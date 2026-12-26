@@ -234,6 +234,18 @@ class TestDetectEntityType:
 
 
 class TestMappingEngineEndToEnd:
+    def test_constant_source_metadata_does_not_require_names(self):
+        rules = [Rule("Individual", "Sources[].SourceURL", "string",
+                      "sources", "constant", "https://example.test/list")]
+        assert MappingEngine(rules).map_record({})["Sources"] == [
+            {"SourceURL": "https://example.test/list"}
+        ]
+
+    def test_empty_constant_source_metadata_is_discarded(self):
+        rules = [Rule("Individual", "Sources[].SourceURL", "string",
+                      "sources", "constant", "")]
+        assert not MappingEngine(rules).map_record({}).get("Sources")
+
     @pytest.mark.parametrize("value, expected", [("true", True), ("false", False)])
     def test_grouped_risk_model_setting_remains_a_boolean(self, value, expected):
         rules = [Rule("Individual", "RiskCategory.RiskModelEnabled", "boolean",

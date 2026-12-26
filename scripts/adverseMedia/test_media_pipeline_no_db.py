@@ -74,7 +74,7 @@ def load_config():
         config = yaml.safe_load(handle)
 
     global_config = config["global"]
-    source_config = config["sources"][SOURCE_KEY]
+    source_config = {**config["sources"][SOURCE_KEY], "dataset_code": SOURCE_KEY}
 
     return global_config, source_config
 

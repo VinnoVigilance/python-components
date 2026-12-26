@@ -148,7 +148,7 @@ def media_pipeline_exit_code(
 
 
 def run_media_pipeline(
-    dataset_name: str,
+    dataset_code: str,
     mode: str,
 ) -> dict[str, Any]:
     """
@@ -197,7 +197,7 @@ def run_media_pipeline(
         {},
     )
 
-    if dataset_name not in sources:
+    if dataset_code not in sources:
 
         available_sources = ", ".join(
             sorted(
@@ -206,13 +206,14 @@ def run_media_pipeline(
         )
 
         raise ValueError(
-            f"Unknown Media dataset: {dataset_name}. "
+            f"Unknown Media dataset: {dataset_code}. "
             f"Available datasets: {available_sources}"
         )
 
-    source_config = sources[
-        dataset_name
-    ]
+    source_config = {
+        **sources[dataset_code],
+        "dataset_code": dataset_code,
+    }
 
     global_acquisition = global_config.get("acquisition", {})
     source_acquisition = source_config.get("acquisition", {})
@@ -235,7 +236,7 @@ def run_media_pipeline(
     ):
         raise ValueError(
             f"Media dataset is disabled: "
-            f"{dataset_name}"
+            f"{dataset_code}"
         )
 
     # =====================================================
@@ -245,7 +246,7 @@ def run_media_pipeline(
     logger.info(
         "Starting Media Pipeline. "
         "dataset=%s mode=%s",
-        dataset_name,
+        dataset_code,
         run_mode,
     )
 
@@ -280,7 +281,7 @@ def run_media_pipeline(
         "Media acquisition completed. "
         "dataset=%s mode=%s discovered=%s stored=%s "
         "duplicates=%s failed=%s",
-        dataset_name,
+        dataset_code,
         run_mode,
         acquisition_result.discovered_count,
         acquisition_result.stored_count,
@@ -296,7 +297,7 @@ def run_media_pipeline(
             "Media acquisition count reconciliation failed. "
             "dataset=%s discovery_delta=%s detail_delta=%s "
             "persistence_delta=%s",
-            dataset_name,
+            dataset_code,
             count_reconciliation["discovery_delta"],
             count_reconciliation["detail_delta"],
             count_reconciliation["persistence_delta"],
@@ -625,7 +626,7 @@ def run_media_pipeline(
 
     if run_mode != "REPROCESS":
         todo_counts = mediaTodoService.update_items(
-            dataset_name=dataset_name,
+            dataset_code=dataset_code,
             acquired_records=acquisition_result.records,
             record_results=record_results,
             discovery_retry_items=getattr(acquisition_result, "discovery_retry_items", []),
@@ -754,15 +755,7 @@ def run_media_pipeline(
         "run_status": run_status,
         "mode": run_mode,
 
-        "dataset_name": (
-            dataset_name
-        ),
-
-        "source_name": (
-            source_config[
-                "source_name"
-            ]
-        ),
+        "dataset_code": dataset_code,
 
         "source_id": (
             source_id
@@ -898,7 +891,7 @@ def run_media_pipeline(
         "inserted=%s "
         "skipped=%s "
         "failed=%s",
-        dataset_name,
+        dataset_code,
         run_mode,
         run_status,
         result["stop_reason"],
@@ -958,7 +951,7 @@ if __name__ == "__main__":
 
         pipeline_result = (
             run_media_pipeline(
-                dataset_name=arguments.dataset,
+                dataset_code=arguments.dataset,
                 mode=arguments.mode,
             )
         )

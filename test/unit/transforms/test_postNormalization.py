@@ -102,22 +102,16 @@ class TestDateWindowStatusHandler:
         date_window_status_handler(entity, self.RULE, self.CONFIG)
         assert entity == {"Measures": None}
 
-    def test_list_scope_skips_other_lists(self):
-        # Global post-norm rule scoped with list=; a different list is untouched.
-        rule = {**self.RULE, "value": "end=EndDate|list=GPPB-BLACKLISTED-ENTITIES"}
+    def test_global_rule_preserves_existing_status(self):
         entity = {"Measures": [{"EffectiveDate": self.PAST, "EndDate": self.PAST,
                                 "Status": "PreSet"}]}
-        date_window_status_handler(entity, rule, {"date_order": "YMD",
-                                                  "list_name": "OFAC-SDN"})
-        assert entity["Measures"][0]["Status"] == "PreSet"  # not clobbered
+        date_window_status_handler(entity, self.RULE, {"date_order": "YMD"})
+        assert entity["Measures"][0]["Status"] == "PreSet"
 
-    def test_list_scope_applies_to_named_list(self):
-        rule = {**self.RULE, "value": "end=EndDate|list=GPPB-BLACKLISTED-ENTITIES"}
+    def test_global_rule_applies_to_active_window(self):
         entity = {"Measures": [{"EffectiveDate": self.PAST, "EndDate": self.FUTURE}]}
-        date_window_status_handler(entity, rule, {"date_order": "YMD",
-                                                  "list_name": "GPPB-BLACKLISTED-ENTITIES"})
+        date_window_status_handler(entity, self.RULE, {"date_order": "YMD"})
         assert entity["Measures"][0]["Status"] == "Active"
-
     def test_category_hold_forces_status_over_date_window(self):
         # A temporarily-removed record is inside its window (would be Active) but
         # the category hold forces Inactive.

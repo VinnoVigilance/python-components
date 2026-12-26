@@ -31,20 +31,13 @@ class MediaReprocessingService:
         self,
         source_config: dict[str, Any],
     ) -> MediaAcquisitionResult:
-        source_name = source_config[
-            "source_name"
-        ]
-        dataset_name = source_config[
-            "dataset_name"
-        ]
 
         (
             source_id,
             dataset_id,
             raw_files,
         ) = self._find_raw_files(
-            source_name=source_name,
-            dataset_name=dataset_name,
+            dataset_code=source_config["dataset_code"],
         )
 
         records: list[dict[str, Any]] = []
@@ -155,43 +148,19 @@ class MediaReprocessingService:
 
     @staticmethod
     def _find_raw_files(
-        source_name: str,
-        dataset_name: str,
+        dataset_code: str,
     ) -> tuple[int, int, list[dict[str, Any]]]:
         connection = connection_pool.getconn()
 
         try:
             with connection:
                 with connection.cursor() as cursor:
-                    source_id = (
-                        mediaRepository
-                        .find_media_source_id(
-                            cursor=cursor,
-                            source_name=source_name,
-                        )
+                    lookup_values = mediaRepository.find_media_dataset_by_code(
+                        cursor=cursor,
+                        dataset_code=dataset_code,
                     )
-
-                    if source_id is None:
-                        raise ValueError(
-                            "Media source not found: "
-                            f"{source_name}"
-                        )
-
-                    dataset_id = (
-                        mediaRepository
-                        .find_media_dataset_id(
-                            cursor=cursor,
-                            dataset_name=dataset_name,
-                            source_id=source_id,
-                        )
-                    )
-
-                    if dataset_id is None:
-                        raise ValueError(
-                            "Media dataset not found: "
-                            f"{dataset_name} for source "
-                            f"{source_name}"
-                        )
+                    source_id = lookup_values["source_id"]
+                    dataset_id = lookup_values["dataset_id"]
 
                     raw_files = (
                         mediaRepository

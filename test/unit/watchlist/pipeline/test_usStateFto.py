@@ -19,7 +19,8 @@ from transforms.preProcessingEngine import PreProcessingEngine
 
 pytestmark = pytest.mark.unit
 ROOT = Path(__file__).resolve().parents[4]
-CONFIG = WATCHLIST_CONFIGS["US_STATE_FTO"]
+DATASET_CODE = "US_STATE_FTO"
+CONFIG = WATCHLIST_CONFIGS[DATASET_CODE]
 
 
 @pytest.fixture(scope="module")
@@ -27,8 +28,7 @@ def records():
     extracted = []
     spider = SavedHtmlSpider(
         task=CrawlerTask(
-            url=CONFIG["url"], source_name=CONFIG["source_name"],
-            list_name=CONFIG["list_name"], source_config_path=CONFIG["source_config"],
+            url=CONFIG["url"], dataset_code=DATASET_CODE, source_config_path=CONFIG["source_config"],
         ),
         crawler_config=yaml.safe_load((ROOT / CONFIG["source_config"]).read_text()),
         storage=None,
@@ -40,8 +40,8 @@ def records():
     )))
     assert yielded == extracted
     raw = PreProcessingEngine().preprocess(deepcopy(extracted), CONFIG["preprocessing"])
-    engines = create_normalization_engines(CONFIG)
-    canonical = [normalize_record(record, CONFIG, *engines) for record in raw]
+    engines = create_normalization_engines(CONFIG, DATASET_CODE)
+    canonical = [normalize_record(record, *engines, dataset_code=DATASET_CODE) for record in raw]
     return extracted, raw, {r["Names"][0]["Name"]: r for r in canonical}
 
 
@@ -50,7 +50,6 @@ def aliases(record):
 
 
 def test_browser_recipe_waits_for_the_table_before_saving_html():
-    assert CONFIG["source_name"] == "US-STATE"
     assert CONFIG["download_method"] == "BYPASS"
     assert CONFIG["extraction_method"] == "SAVED_HTML_SPIDER"
     recipe = CONFIG["bypass_config"]

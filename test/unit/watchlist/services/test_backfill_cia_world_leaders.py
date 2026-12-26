@@ -38,7 +38,7 @@ def fake_services(monkeypatch, tmp_path):
 
     file_service = backfill.watchlistFileService
     monkeypatch.setattr(file_service, "calculate_file_metadata", lambda file_path: {"file_hash": "h"})
-    monkeypatch.setattr(file_service, "resolve_lookup_values", lambda config: {"source_id": 1, "list_type_id": 2})
+    monkeypatch.setattr(file_service, "resolve_lookup_values", lambda dataset_code: {"source_id": 1, "list_type_id": 2} if dataset_code == backfill.CIA_KEY else pytest.fail("Unexpected dataset code"))
     monkeypatch.setattr(file_service, "determine_file_version", lambda **kw: "2")
     monkeypatch.setattr(file_service, "store_source_file", lambda **kw: calls.append("store") or "path")
     monkeypatch.setattr(file_service, "insert_watchlist_file", lambda **kw: calls.append("insert_file") or 99)
@@ -47,13 +47,14 @@ def fake_services(monkeypatch, tmp_path):
         "process_records",
         lambda **kw: calls.append(("raw", kw["watchlist_file_id"])) or {"raw_record_count": 3},
     )
-    monkeypatch.setattr(
-        backfill.watchlistCoreService,
-        "process_watchlist_file",
-        lambda **kw: calls.append(("core", kw["watchlist_file_id"])) or {
-            "new_count": 3, "updated_count": 0, "deleted_count": 0, "skipped_count": 0,
-        },
-    )
+    def process_core(**kwargs):
+        assert kwargs["dataset_code"] == backfill.CIA_KEY
+        assert kwargs["source_id"] == 1
+        assert kwargs["list_type_id"] == 2
+        calls.append(("core", kwargs["watchlist_file_id"]))
+        return {"new_count": 3, "updated_count": 0, "deleted_count": 0, "skipped_count": 0}
+
+    monkeypatch.setattr(backfill.watchlistCoreService, "process_watchlist_file", process_core)
 
     def set_duplicate(status, file_id=None):
         monkeypatch.setattr(
@@ -69,7 +70,7 @@ def test_new_month_registers_file_then_loads(fake_services):
     calls, pdf, set_duplicate = fake_services
     set_duplicate("NEW_VERSION")
 
-    result = backfill.load_month({}, [{}], pdf)
+    result = backfill.load_month({}, [{}], pdf, backfill.CIA_KEY)
 
     assert result["status"] == "LOADED"
     assert calls == ["store", "insert_file", ("raw", 99), ("core", 99)]
@@ -79,7 +80,7 @@ def test_resume_processing_reuses_file_and_inserts_raw(fake_services):
     calls, pdf, set_duplicate = fake_services
     set_duplicate("RESUME_PROCESSING", file_id=7)
 
-    result = backfill.load_month({}, [{}], pdf)
+    result = backfill.load_month({}, [{}], pdf, backfill.CIA_KEY)
 
     assert result["status"] == "RESUMED"
     assert calls == [("raw", 7), ("core", 7)]
@@ -89,7 +90,7 @@ def test_resume_normalization_skips_raw_insert(fake_services):
     calls, pdf, set_duplicate = fake_services
     set_duplicate("RESUME_NORMALIZATION", file_id=7)
 
-    result = backfill.load_month({}, [{}], pdf)
+    result = backfill.load_month({}, [{}], pdf, backfill.CIA_KEY)
 
     assert result["status"] == "RESUMED"
     assert result["raw_record_count"] is None
@@ -156,5 +157,5 @@ def test_completed_month_is_skipped(fake_services):
     calls, pdf, set_duplicate = fake_services
     set_duplicate("DUPLICATE_COMPLETED", file_id=7)
 
-    assert backfill.load_month({}, [{}], pdf) == {"status": "SKIPPED_DUPLICATE"}
+    assert backfill.load_month({}, [{}], pdf, backfill.CIA_KEY) == {"status": "SKIPPED_DUPLICATE"}
     assert calls == []

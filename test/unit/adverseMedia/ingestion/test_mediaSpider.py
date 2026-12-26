@@ -149,22 +149,22 @@ LISTING_HTML_WITH_DECOY = """
 """
 
 
-def _pcij_source_config(dataset_name):
+def _pcij_source_config(dataset_code):
     with MEDIA_CONFIG_PATH.open(encoding="utf-8") as handle:
         media_config = yaml.safe_load(handle)
-    return media_config["sources"][dataset_name]
+    return {**media_config["sources"][dataset_code], "dataset_code": dataset_code}
 
 
 @pytest.mark.parametrize(
-    "dataset_name", ["PCIJ_CORRUPTION_WATCH", "PCIJ_INVESTIGATIVE_REPORTS"]
+    "dataset_code", ["PCIJ_CORRUPTION_WATCH", "PCIJ_INVESTIGATIVE_REPORTS"]
 )
 @pytest.mark.parametrize("widgets", ["", """
     <div class="sharedaddy sd-block sd-like"><h3>Like this:</h3>
       <span>Like Loading…</span></div>
     <div id="jp-relatedposts"><h3>Related</h3><a>Other story</a></div>
 """])
-def test_pcij_body_excludes_widgets_without_losing_article_content(dataset_name, widgets):
-    source = _pcij_source_config(dataset_name)
+def test_pcij_body_excludes_widgets_without_losing_article_content(dataset_code, widgets):
+    source = _pcij_source_config(dataset_code)
     response = HtmlResponse(
         url="https://pcij.org/example/",
         body=f"""<h1 class="entry-title">Article title</h1>
@@ -221,11 +221,11 @@ class TestPcijListingSelectorExcludesPopup:
     change back to a bare `h2.entry-title a` fails this test."""
 
     @pytest.mark.parametrize(
-        "dataset_name",
+        "dataset_code",
         ["PCIJ_CORRUPTION_WATCH", "PCIJ_INVESTIGATIVE_REPORTS"],
     )
-    def test_only_the_main_content_article_is_discovered(self, dataset_name):
-        source_config = _pcij_source_config(dataset_name)
+    def test_only_the_main_content_article_is_discovered(self, dataset_code):
+        source_config = _pcij_source_config(dataset_code)
 
         discovery_service = MagicMock()
         discovery_service.build_record_key.side_effect = (
@@ -464,11 +464,11 @@ class TestPaginationEndStatus:
         assert "handle_httpstatus_list" not in request.meta
 
     @pytest.mark.parametrize(
-        "dataset_name",
+        "dataset_code",
         ["PCIJ_CORRUPTION_WATCH", "PCIJ_INVESTIGATIVE_REPORTS"],
     )
-    def test_pcij_config_declares_404_as_end(self, dataset_name):
-        pagination = _pcij_source_config(dataset_name)["discovery"]["pagination"]
+    def test_pcij_config_declares_404_as_end(self, dataset_code):
+        pagination = _pcij_source_config(dataset_code)["discovery"]["pagination"]
 
         assert pagination["end_status"] == 404
 
@@ -481,13 +481,11 @@ def _stable_doj_listing_spider():
     )
 
     source_config = {
-        "source_name": "DOJ_PH",
-        "dataset_name": "DOJ_PH_NEWS",
+        "dataset_code": "DOJ_PH_NEWS",
         "identity": {
             "record_key": {
                 "fields": [
-                    "source_name",
-                    "dataset_name",
+                    "dataset_code",
                     "ListingPublishedDate",
                     "ListingTitle",
                 ],
@@ -623,9 +621,8 @@ def _navigation_spider(tmp_path, *, document_type="html", replay=False):
         "document": {"type": document_type, "identity_fields": ["NoticeId"]},
     }
     config = {
-        "source_name": "EXAMPLE", "dataset_name": "EXAMPLE_NOTICES",
-        "discovery": {"strategy": "form_search", "form_search": recipe},
-        "identity": {"record_key": {"fields": ["source_name", "NoticeId"], "hash": True}},
+        "dataset_code": "EXAMPLE_NOTICES", "discovery": {"strategy": "form_search", "form_search": recipe},
+        "identity": {"record_key": {"fields": ["dataset_code", "NoticeId"], "hash": True}},
         "extraction": ({"Title": {"selector": "h1", "required": True},
                         "BodyText": {"selector": "article", "output": "html", "required": True}}
                        if document_type == "html" else {}),
@@ -638,7 +635,7 @@ def _navigation_spider(tmp_path, *, document_type="html", replay=False):
     )
     spider = MediaSpider(
         task=SimpleNamespace(timeout=30), source_config=config,
-        storage=CrawlerStorage("EXAMPLE", "EXAMPLE_NOTICES", str(tmp_path), None),
+        storage=CrawlerStorage(dataset_code="EXAMPLE_NOTICES", base_dir=str(tmp_path), detail_directory=None),
         records=[], discovery_service=service,
     )
     return spider, recipe

@@ -92,7 +92,7 @@ def _run_media() -> dict:
 
     return run_media_job(
         mode=mode,
-        dataset_names=chosen,
+        dataset_codes=chosen,
         retry_only=retry_only,
     )
 

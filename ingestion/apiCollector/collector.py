@@ -197,11 +197,11 @@ def collect_source(task: ApiCollectorTask) -> str:
         if task.dedup_path:
             pages = _dedup_pages(pages, task.dedup_path)
 
-        pages = _log_progress(pages, total_hint, task.list_name)
+        pages = _log_progress(pages, total_hint)
 
         written = _write_single_jsonl(pages, output_path)
         logger.info(
-            f"{task.list_name}: wrote {written} records to {output_path}"
+            f"{task.dataset_code}: wrote {written} records to {output_path}"
         )
         _check_completeness(task, written, total_hint, strict=True)
 
@@ -246,7 +246,7 @@ def _collect_list_detail(
     if task.endpoints:
         base_dir = base_dir / f"run={collected_at:%Y%m%d_%H%M%S_%f}"
     timestamp = collected_at.strftime("%Y%m%d_%H%M%S")
-    overview_name = task.filename or f"{task.list_name}_{timestamp}.jsonl"
+    overview_name = task.filename or f"{task.dataset_code}_{timestamp}.jsonl"
     overview_path = base_dir / overview_name
     members_dir = base_dir / "attachments" / "members"
 
@@ -264,7 +264,7 @@ def _collect_list_detail(
     if overview_dedup_path:
         pages = _dedup_pages(pages, overview_dedup_path)
 
-    pages = _log_progress(pages, total_hint, f"{task.list_name} overview")
+    pages = _log_progress(pages, total_hint)
 
     pending_path = (
         overview_path.with_suffix(".jsonl.partial") if task.endpoints else overview_path
@@ -272,7 +272,7 @@ def _collect_list_detail(
     written = _write_single_jsonl(pages, pending_path)
 
     logger.info(
-        f"{task.list_name}: overview wrote {written} unique records to "
+        f"{task.dataset_code}: overview wrote {written} unique records to "
         f"{overview_path}"
     )
 
@@ -283,7 +283,7 @@ def _collect_list_detail(
     if task.endpoints:
         pending_path.replace(overview_path)
 
-    logger.info(f"{task.list_name}: saved {saved} profiles under {members_dir}")
+    logger.info(f"{task.dataset_code}: saved {saved} profiles under {members_dir}")
 
     return str(overview_path)
 
@@ -363,7 +363,7 @@ def _collect_record_files(
     if task.dedup_path:
         pages = _dedup_pages(pages, task.dedup_path)
 
-    pages = _log_progress(pages, total_hint, task.list_name)
+    pages = _log_progress(pages, total_hint)
 
     file_paths = _write_record_files(
         pages=pages,
@@ -374,7 +374,7 @@ def _collect_record_files(
     written = len(file_paths)
 
     logger.info(
-        f"{task.list_name}: wrote {written} individual JSON files to "
+        f"{task.dataset_code}: wrote {written} individual JSON files to "
         f"{output_dir}"
     )
     _check_completeness(task, written, total_hint)
@@ -489,10 +489,10 @@ def _fetch_profiles(
             if saved % log_every == 0:
                 rate = saved / max(time.time() - start, 1e-6)
                 logger.info(
-                    f"{task.list_name}: {saved} profiles fetched ({rate:.1f}/s)"
+                    f"{task.dataset_code}: {saved} profiles fetched ({rate:.1f}/s)"
                 )
 
-    logger.info("%s: profile workers=%s", task.list_name, workers)
+    logger.info("%s: profile workers=%s", task.dataset_code, workers)
 
     with overview_path.open(encoding="utf-8") as handle:
         stubs = (json.loads(line) for line in handle if line.strip())
@@ -518,7 +518,7 @@ def _fetch_profiles(
 
     if skipped:
         logger.info(
-            f"{task.list_name}: skipped {skipped} profiles already on disk"
+            f"{task.dataset_code}: skipped {skipped} profiles already on disk"
         )
 
     return saved
@@ -535,8 +535,7 @@ def _list_detail_base_dir(
 
     return (
         download_root
-        / task.source_name
-        / task.list_name
+        / task.dataset_code
         / f"year={collected_at:%Y}"
         / f"month={collected_at:%m}"
         / f"day={collected_at:%d}"
@@ -634,7 +633,7 @@ def _make_get_total(task: ApiCollectorTask, transport: Any):
         total = read_path(payload, total_path) or 0
 
         logger.info(
-            f"{task.list_name}: total for {facet_params or 'root'} = {total}"
+            f"{task.dataset_code}: total for {facet_params or 'root'} = {total}"
         )
 
         return total
@@ -661,7 +660,7 @@ def _adaptive_variants(
     plan = _build_plan(task, transport)
 
     logger.info(
-        f"{task.list_name}: adaptive fan-out produced {len(plan.leaves)} "
+        f"{task.dataset_code}: adaptive fan-out produced {len(plan.leaves)} "
         f"slices (root total {plan.root_total})"
     )
 
@@ -671,7 +670,7 @@ def _adaptive_variants(
         facets = task.faceting.get("facets", [])
 
         raise RuntimeError(
-            f"{task.list_name}: {len(plan.unresolved)} slice(s) still exceed "
+            f"{task.dataset_code}: {len(plan.unresolved)} slice(s) still exceed "
             f"the cap ({cap}) after all {len(facets)} facets -- fetching would "
             f"drop records. Deepen a name facet (raise max_depth) or add a facet "
             f"type. Example over-cap slice: {example['params']} "
@@ -706,7 +705,7 @@ def _startup_probe(task: ApiCollectorTask, transport: Any) -> int:
     except Exception as error:
         if configured_limit:
             raise RuntimeError(
-                f"{task.list_name}: could not obtain the reported total "
+                f"{task.dataset_code}: could not obtain the reported total "
                 "required to enforce the configured completeness limit"
             ) from error
         return 0
@@ -714,14 +713,14 @@ def _startup_probe(task: ApiCollectorTask, transport: Any) -> int:
     total = read_path(payload, total_path) or 0
     if configured_limit and (type(total) is not int or total <= 0):
         raise ValueError(
-            f"{task.list_name}: a positive integer reported total is required "
+            f"{task.dataset_code}: a positive integer reported total is required "
             "to enforce the configured completeness limit"
         )
     got = len(extract_items(payload, task.items_path))
 
     if total > got and got < cap:
         logger.warning(
-            f"{task.list_name}: the site returned only {got} records for a page "
+            f"{task.dataset_code}: the site returned only {got} records for a page "
             f"of {cap} while {total} exist -- lower faceting.cap to {got}."
         )
 
@@ -741,7 +740,7 @@ def _check_completeness(
     if strict and (limit is not None or percent is not None):
         if type(total_hint) is not int or total_hint <= 0:
             raise RuntimeError(
-                f"{task.list_name}: a positive integer reported total is required "
+                f"{task.dataset_code}: a positive integer reported total is required "
                 "to enforce the configured completeness limit"
             )
         if percent is not None:
@@ -749,11 +748,11 @@ def _check_completeness(
         gap = max(total_hint - written, 0)
         if gap > limit:
             raise RuntimeError(
-                f"Incomplete API snapshot for {task.list_name}: collected {written} of "
+                f"Incomplete API snapshot for {task.dataset_code}: collected {written} of "
                 f"{total_hint}, missing {gap}; limit is {limit}"
             )
         logger.info(
-            f"{task.list_name}: collected {written} of {total_hint}; "
+            f"{task.dataset_code}: collected {written} of {total_hint}; "
             f"missing {gap}, allowed {limit}."
         )
         return
@@ -764,25 +763,24 @@ def _check_completeness(
     gap = total_hint - written
     if strict and gap > 0:
         raise RuntimeError(
-            f"Incomplete API snapshot for {task.list_name}: collected {written} of {total_hint}"
+            f"Incomplete API snapshot for {task.dataset_code}: collected {written} of {total_hint}"
         )
     tolerance = max(10, int(total_hint * 0.005))
 
     if gap > tolerance:
         logger.warning(
-            f"{task.list_name}: collected {written} of {total_hint} (missing "
+            f"{task.dataset_code}: collected {written} of {total_hint} (missing "
             f"{gap}). Add another facet, or lower faceting.cap."
         )
     else:
         logger.info(
-            f"{task.list_name}: completeness OK -- {written} of {total_hint}."
+            f"{task.dataset_code}: completeness OK -- {written} of {total_hint}."
         )
 
 
 def _log_progress(
     pages: Iterable[List[Any]],
     total_hint: int,
-    list_name: str,
     every: int = 200,
 ) -> Iterator[List[Any]]:
     """Pass pages through unchanged while logging throughput and an ETA."""
@@ -879,7 +877,7 @@ def _iter_variant_pages(
             if stop_check is not None:
                 stop_check([])
             consecutive_failures += 1
-            logger.warning("%s: API page pending: %s (%s)", task.list_name, query, error)
+            logger.warning("%s: API page pending: %s (%s)", task.dataset_code, query, error)
             if pagination_type == "none":
                 return
             if pagination_type not in {"page", "offset"} or consecutive_failures >= max_failures:
@@ -970,7 +968,7 @@ def _get_json_with_retry(
             logger.warning(
                 "%s: API request failed (%s). "
                 "retry=%s/%s delay=%.1fs",
-                task.list_name,
+                task.dataset_code,
                 type(error).__name__,
                 attempt + 1,
                 task.retry,
@@ -995,8 +993,7 @@ def _build_output_path(
 
     directory = (
         download_root
-        / task.source_name
-        / task.list_name
+        / task.dataset_code
         / f"year={collected_at:%Y}"
         / f"month={collected_at:%m}"
         / f"day={collected_at:%d}"
@@ -1004,7 +1001,7 @@ def _build_output_path(
 
     timestamp = collected_at.strftime("%Y%m%d_%H%M%S")
 
-    filename = task.filename or f"{task.list_name}_{timestamp}.jsonl"
+    filename = task.filename or f"{task.dataset_code}_{timestamp}.jsonl"
 
     return directory / filename
 
@@ -1245,7 +1242,7 @@ def _fetch_profiles_resilient(
 
     logger.info(
         "%s: workers=%s total=%s cached=%s remaining=%s",
-        task.list_name,
+        task.dataset_code,
         workers,
         len(rows),
         initially_cached,
@@ -1262,7 +1259,7 @@ def _fetch_profiles_resilient(
 
             logger.info(
                 "%s: profile round=%s/%s pending=%s",
-                task.list_name,
+                task.dataset_code,
                 round_no,
                 rounds,
                 len(pending),
@@ -1322,7 +1319,7 @@ def _fetch_profiles_resilient(
 
                                 logger.warning(
                                     "%s: profile %s deferred (%s, HTTP %s)",
-                                    task.list_name,
+                                    task.dataset_code,
                                     record_id(row),
                                     type(error).__name__,
                                     status,
@@ -1353,7 +1350,7 @@ def _fetch_profiles_resilient(
                                     logger.info(
                                         "%s: %s new profiles fetched "
                                         "(%.1f/s)",
-                                        task.list_name,
+                                        task.dataset_code,
                                         saved,
                                         rate,
                                     )
@@ -1362,7 +1359,7 @@ def _fetch_profiles_resilient(
                                 logger.warning(
                                     "%s: pausing this round after "
                                     "repeated source errors",
-                                    task.list_name,
+                                    task.dataset_code,
                                 )
                                 gate.stop.set()
                                 for item in futures:
@@ -1409,7 +1406,7 @@ def _fetch_profiles_resilient(
                     logger.warning(
                         "%s: %s profiles remain; next round in "
                         "%.1fs. Failures: %s",
-                        task.list_name,
+                        task.dataset_code,
                         len(pending),
                         task.retry_max_delay_seconds,
                         failed_path,
@@ -1427,7 +1424,7 @@ def _fetch_profiles_resilient(
 
         logger.info(
             "%s: all %s profiles resolved; reused=%s new=%s",
-            task.list_name,
+            task.dataset_code,
             len(rows),
             initially_cached,
             len(rows) - initially_cached,

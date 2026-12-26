@@ -30,7 +30,7 @@ DATASET = "ATC_PH_RESOLUTIONS"
 @pytest.fixture(scope="module")
 def settings():
     config = yaml.safe_load((ROOT / "config/mediaSources.yaml").read_text(encoding="utf-8"))
-    return config["global"], config["sources"][DATASET]
+    return config["global"], {**config["sources"][DATASET], "dataset_code": DATASET}
 
 
 @pytest.fixture(scope="module")
@@ -87,11 +87,10 @@ def test_listing_to_rendered_article_download_preserves_metadata(
     discovery = MagicMock()
     discovery.build_record_key.side_effect = lambda fields: MediaIdentityService.generate_record_key(source, fields)
     discovery.check_record_key.return_value = (False, False)
-    task = CrawlerTask(url=source["url"], source_name=source["source_name"],
-                       list_name=DATASET, source_config=source)
+    task = CrawlerTask(url=source["url"], dataset_code=DATASET, source_config=source)
     spider = SavedHtmlMediaSpider(
         task=task, source_config=source,
-        storage=CrawlerStorage(source["source_name"], DATASET, base_dir=str(tmp_path)),
+        storage=CrawlerStorage(dataset_code=DATASET, base_dir=str(tmp_path)),
         records=[], discovery_service=discovery)
     pending = spider._discover_from_saved_listing(HtmlResponse(
         url=source["url"], body=listing.encode(), encoding="utf-8"))
@@ -127,7 +126,7 @@ def test_missing_rendered_pdf_link_is_a_retryable_article_failure(settings, samp
     sample = samples[0]
     spider = MediaSpider(
         task=None, source_config=source,
-        storage=CrawlerStorage(source["source_name"], DATASET, base_dir=str(tmp_path)),
+        storage=CrawlerStorage(dataset_code=DATASET, base_dir=str(tmp_path)),
         records=[], discovery_service=None)
     context = {name: sample[name] for name in ("Title", "date.originalValue")}
     [record] = list(spider.parse_detail(

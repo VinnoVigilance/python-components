@@ -3,7 +3,7 @@
 Reads data/raw/<LIST>_mapped.jsonl, writes data/final/<LIST>_final.jsonl.
 
 Usage:
-    python -m scripts.watchlist.stage_postnorm EU-MOST-WANTED --preview
+    python -m scripts.watchlist.stage_postnorm EU_MOST_WANTED --preview
 """
 from __future__ import annotations
 
@@ -24,10 +24,10 @@ from scripts.watchlist._harness import (
 
 def main(argv=None) -> None:
     args = stage_parser("Run POST-NORMALIZATION on the mapping artifact.").parse_args(argv)
-    config = get_config(args.list_name)
-    records = load_stage_input(args.list_name, "postnorm", args.infile)
-    canonical = stage_postnorm(config, records)
-    finish(args.list_name, "postnorm", canonical, out=args.out, preview=args.preview, limit=args.limit)
+    config = get_config(args.dataset_code)
+    records = load_stage_input(args.dataset_code, "postnorm", args.infile)
+    canonical = stage_postnorm(config, records, args.dataset_code)
+    finish(args.dataset_code, "postnorm", canonical, out=args.out, preview=args.preview, limit=args.limit)
     print(f"EntityType : {dict(Counter(record.get('EntityType') for record in canonical))}")
 
 

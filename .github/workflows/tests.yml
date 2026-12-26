@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [1, 2, 3, 4, 5, 6, 7, 8]
+        group: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
     # Dummy values so that modules which read config at import time (via
     # config/settings.py) can be imported. No real secret is ever used or
@@ -56,8 +56,8 @@ jobs:
 
       # Keep unit shards independent of databases and live internet.
       # The database job below runs the bounded article pipeline acceptance.
-      - name: Run tests (shard ${{ matrix.group }} of 8)
-        run: pytest -n auto -m "not db and not network and not e2e" --splits 8 --group ${{ matrix.group }}
+      - name: Run tests (shard ${{ matrix.group }} of 12)
+        run: pytest -n auto -m "not db and not network and not e2e" --splits 12 --group ${{ matrix.group }}
 
   # ---------------------------------------------------------------------------
   # Real-database integration tests. Spins up a disposable PostgreSQL, loads the

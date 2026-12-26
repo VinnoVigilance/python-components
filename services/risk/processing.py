@@ -8,7 +8,8 @@ from infrastructure.database.jobLock import advisory_job_lock
 from intelligence.risk.interface import create_classifier
 from intelligence.risk.result import build_assessment_payload
 from intelligence.risk.watchlistRiskCategory.lookupRules import RiskMappingError
-from repositories import jobStateRepository
+from repositories import jobStateRepository, watchlistFileRepository
+from repositories.adverseMedia import mediaRepository
 from services.common.incrementalDeltaScan import destination_delta_window, iter_effective_dates
 from utils.hashing import calculate_record_hash
 
@@ -71,16 +72,10 @@ def _process(connection, repository, item, mode, classify, *, subject=None):
                     if not historical:
                         repository.expire_current(cursor, item["subject_id"])
                     return "skipped"
-                assessment = classify(payload, run_model=enabled is True)
+                assessment = classify(payload, run_model=enabled is True, dataset_code=source.get("dataset_code"))
             except RiskMappingError as error:
-                sources = payload.get("Sources")
-                list_names = ", ".join(dict.fromkeys(
-                    entry["ListName"].strip() for entry in sources
-                    if isinstance(entry, dict) and isinstance(entry.get("ListName"), str)
-                    and entry["ListName"].strip()
-                )) if isinstance(sources, list) else ""
                 error.add_note(
-                    f"Watchlist risk mapping failed: list={list_names or '<unknown>'!r} field={error.field}"
+                    f"Watchlist risk mapping failed: dataset_code={source.get('dataset_code') or '<unknown>'!r} field={error.field}"
                 )
                 raise
         else:
@@ -126,7 +121,7 @@ def _attempt(connection, repository, subject, item, mode, effective_date, classi
                 return None, error
 
 
-def _scan(connection, repository, subject, mode, effective_date, source_name,
+def _scan(connection, repository, subject, mode, effective_date, dataset_id,
           batch_size, max_rows, classify, on_result=None):
     """Process one complete source scan or one effective date."""
     result = {"effective_date": effective_date, "processed_count": 0,
@@ -143,7 +138,7 @@ def _scan(connection, repository, subject, mode, effective_date, source_name,
             if mode == "incremental":
                 items = repository.find_delta_batch(connection, effective_date, after_id, end_id, size)
             else:
-                items = repository.find_current_batch(connection, after_id, end_id, size, source_name)
+                items = repository.find_current_batch(connection, after_id, end_id, size, dataset_id)
         if not items:
             break
         for item in items:
@@ -162,7 +157,7 @@ def _scan(connection, repository, subject, mode, effective_date, source_name,
                 if mode == "incremental":
                     remaining = repository.find_delta_batch(connection, effective_date, after_id, end_id, 1)
                 else:
-                    remaining = repository.find_current_batch(connection, after_id, end_id, 1, source_name)
+                    remaining = repository.find_current_batch(connection, after_id, end_id, 1, dataset_id)
             result["limit_reached"] = bool(remaining)
             if remaining:
                 result["run_status"] = "LIMIT_REACHED"
@@ -173,7 +168,7 @@ def _scan(connection, repository, subject, mode, effective_date, source_name,
 
 
 def run(subject, repository, lock_id, mode="incremental", effective_date=None,
-        source_name=None, model_path=None, batch_size=1000, max_rows=None,
+        dataset_code=None, model_path=None, batch_size=1000, max_rows=None,
         threads=4, classifier=None):
     """Retry failed work IDs, then scan current records or new delta dates."""
     mode = mode.lower()
@@ -183,8 +178,10 @@ def run(subject, repository, lock_id, mode="incremental", effective_date=None,
         raise ValueError("batch_size and max_rows must be positive.")
     if mode != "incremental" and effective_date is not None:
         raise ValueError("effective_date applies only to incremental processing.")
-    if mode == "incremental" and source_name is not None:
-        raise ValueError("Incremental scope is the selected delta batch; omit source_name.")
+    if mode == "incremental" and dataset_code is not None:
+        raise ValueError("Incremental scope is the selected delta batch; omit dataset_code.")
+    if dataset_code is not None and not dataset_code.strip():
+        raise ValueError("dataset_code must not be blank.")
     result = {"subject": subject, "mode": mode, "effective_date": effective_date,
               "processed_count": 0, "versioned_count": 0, "historical_count": 0,
               "skipped_count": 0, "deleted_count": 0, "failed_count": 0,
@@ -194,7 +191,7 @@ def run(subject, repository, lock_id, mode="incremental", effective_date=None,
 
     lookup_classifier = None
 
-    def classify(payload, run_model=True):
+    def classify(payload, run_model=True, dataset_code=None):
         nonlocal classifier, lookup_classifier
         selected = classifier if run_model else lookup_classifier
         if selected is None:
@@ -207,6 +204,8 @@ def run(subject, repository, lock_id, mode="incremental", effective_date=None,
                 classifier = selected
             else:
                 lookup_classifier = selected
+        if subject == "watchlist":
+            return selected.classify(payload, dataset_code=dataset_code)
         return selected.classify(payload)
 
     with advisory_job_lock(lock_id) as acquired:
@@ -214,6 +213,17 @@ def run(subject, repository, lock_id, mode="incremental", effective_date=None,
             raise RuntimeError(f"Another {subject} risk job is already running.")
         connection = connection_pool.getconn()
         try:
+            dataset_id = None
+            if dataset_code is not None:
+                with connection:
+                    with connection.cursor() as cursor:
+                        if subject == "media":
+                            dataset = mediaRepository.find_media_dataset_by_code(cursor, dataset_code)
+                            dataset_id = dataset["dataset_id"]
+                        else:
+                            dataset = watchlistFileRepository.find_list_type_by_code(cursor, dataset_code)
+                            dataset_id = dataset["list_type_id"]
+
             state = jobStateRepository.load_state("risk", subject) or {}
             pending_items = state.setdefault("items", {})
             target_date = effective_date if effective_date is not None else date.today()
@@ -228,12 +238,15 @@ def run(subject, repository, lock_id, mode="incremental", effective_date=None,
                 key = f"{item_mode}:{item['id']}"
                 previous = pending_items.get(key)
                 if error is not None:
+                    item_dataset_code = None
+                    if item_mode == "initial":
+                        item_dataset_code = item.get("dataset_code", (previous or {}).get("dataset_code"))
                     pending_items[key] = {
                         "item": {key: item[key] for key in
                                  ("id", "subject_id", "source_record_id", "action") if key in item},
                         "mode": item_mode,
                         "effective_date": item_date.isoformat() if item_date else None,
-                        "source_name": (previous or {}).get("source_name", source_name) if item_mode == "initial" else None,
+                        "dataset_code": item_dataset_code,
                         "attempts": (previous or {}).get("attempts", 0) + 3,
                         "error": str(error), "error_type": type(error).__name__,
                     }
@@ -249,7 +262,7 @@ def run(subject, repository, lock_id, mode="incremental", effective_date=None,
                 item_date = date.fromisoformat(entry["effective_date"]) if entry.get("effective_date") else None
                 if item_date and item_date > target_date:
                     continue
-                if mode == "initial" and source_name and entry.get("source_name") != source_name:
+                if mode == "initial" and dataset_code is not None and entry.get("dataset_code") != dataset_code:
                     continue
                 if max_rows and result["processed_count"] >= max_rows:
                     result["limit_reached"] = True
@@ -300,7 +313,7 @@ def run(subject, repository, lock_id, mode="incremental", effective_date=None,
                         state["next_date"] = next_date.isoformat()
                         state.pop("replay_from")
                     jobStateRepository.save_state("risk", subject, state)
-                day = _scan(connection, repository, subject, mode, next_date, source_name,
+                day = _scan(connection, repository, subject, mode, next_date, dataset_id,
                             batch_size,
                             max_rows - result["processed_count"] if max_rows else None,
                             classify, on_result=record_result)

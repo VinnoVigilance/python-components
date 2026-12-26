@@ -25,6 +25,7 @@ def process_watchlist_file(
     source_id: int,
     list_type_id: int,
     config: dict[str, Any],
+    dataset_code: str,
 ) -> dict[str, int]:
     """Normalize Raw records and synchronize the Core Layer."""
 
@@ -46,6 +47,7 @@ def process_watchlist_file(
             watchlistNormalizationService
             .create_normalization_engines(
                 config=config,
+                dataset_code=dataset_code,
             )
         )
 
@@ -92,7 +94,7 @@ def process_watchlist_file(
                                 watchlistNormalizationService
                                 .normalize_record(
                                     raw_record=raw_json,
-                                    config=config,
+                                    dataset_code=dataset_code,
                                     pre_normalizer=(
                                         pre_normalizer
                                     ),

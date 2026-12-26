@@ -43,7 +43,7 @@ def _media_spool_paths(task: CrawlerTask) -> tuple[Path, Path]:
         raise ValueError("Crawler spool_scope must be alphanumeric")
     directory = (
         Path(task.download_dir or "data/downloads")
-        / task.source_name / task.list_name / ".spool"
+        / task.dataset_code / ".spool"
     )
     return (
         directory / f"{spool_scope}.records.pending.jsonl",
@@ -279,8 +279,7 @@ def crawl_source(
         )
 
     storage = CrawlerStorage(
-        source_name=task.source_name,
-        list_name=task.list_name,
+        dataset_code=task.dataset_code,
         base_dir=(
             task.download_dir
             or "data/downloads"
@@ -390,7 +389,7 @@ def crawl_source(
             if manifest.get("version") == 1:
                 logger.info(
                     "Resuming completed Media crawl from disk spool. dataset=%s records=%s",
-                    task.list_name,
+                    task.dataset_code,
                     manifest["record_count"],
                 )
                 return CrawlResult(

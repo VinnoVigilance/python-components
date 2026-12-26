@@ -23,10 +23,9 @@ class TestCrimestoppersUkExtraction(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.config = yaml.safe_load((ROOT / 'config/watchlistSources/crimestoppers_uk_most_wanted.yaml')
                                      .read_text(encoding='utf-8'))
-        self.storage = CrawlerStorage('TEST', 'CRIMESTOPPERS-TEST', self.directory.name)
+        self.storage = CrawlerStorage(dataset_code='CRIMESTOPPERS_UK_MOST_WANTED', base_dir=self.directory.name)
         self.records = []
-        self.spider = GenericSpider(task=CrawlerTask(url=BASE, source_name='TEST',
-            list_name='CRIMESTOPPERS-TEST'), crawler_config=self.config,
+        self.spider = GenericSpider(task=CrawlerTask(url=BASE, dataset_code='CRIMESTOPPERS_UK_MOST_WANTED'), crawler_config=self.config,
             storage=self.storage, records=self.records)
         self.first_requests = list(self.spider.parse(self.page('listing_first.html', BASE)))
         self.details = {r.cb_kwargs['record_id']: r for r in self.first_requests

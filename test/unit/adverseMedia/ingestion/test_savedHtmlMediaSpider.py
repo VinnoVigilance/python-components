@@ -118,8 +118,7 @@ def _build_spider(
     """
 
     source_config = {
-        "source_name": "DOJ-PH",
-        "dataset_name": "DOJ-PH-NEWS",
+        "dataset_code": "DOJ_PH_NEWS",
 
         "url": (
             "https://www.doj.gov.ph/"
@@ -206,8 +205,7 @@ def _build_spider(
 
             "record_key": {
                 "fields": [
-                    "source_name",
-                    "dataset_name",
+                    "dataset_code",
                     "SourceRecordId",
                 ],
             },
@@ -226,12 +224,7 @@ def _build_spider(
 
     task = CrawlerTask(
         url=source_config["url"],
-        source_name=(
-            source_config["source_name"]
-        ),
-        list_name=(
-            source_config["dataset_name"]
-        ),
+        dataset_code=source_config["dataset_code"],
         source_config=source_config,
         source_file_path=str(
             listing_file
@@ -242,12 +235,7 @@ def _build_spider(
     )
 
     storage = CrawlerStorage(
-        source_name=(
-            source_config["source_name"]
-        ),
-        list_name=(
-            source_config["dataset_name"]
-        ),
+        dataset_code=source_config["dataset_code"],
         base_dir=str(
             tmp_path
         ),
@@ -339,8 +327,8 @@ def test_saved_listing_uses_media_discovery_and_stops(
     )
 
     discovery_service.build_record_key.side_effect = [
-        "DOJ-PH|DOJ-PH-NEWS|101",
-        "DOJ-PH|DOJ-PH-NEWS|102",
+        "DOJ_PH_NEWS|101",
+        "DOJ_PH_NEWS|102",
     ]
 
     # Stop after the second discovered record.
@@ -376,7 +364,7 @@ def test_saved_listing_uses_media_discovery_and_stops(
         item["record_key"]
         for item in pending_details
     ] == [
-        "DOJ-PH|DOJ-PH-NEWS|101",
+        "DOJ_PH_NEWS|101",
     ]
 
     assert pending_details[0][
@@ -458,8 +446,8 @@ def test_known_doj_records_are_not_queued_for_download(
     )
 
     discovery_service.build_record_key.side_effect = [
-        "DOJ-PH|DOJ-PH-NEWS|101",
-        "DOJ-PH|DOJ-PH-NEWS|102",
+        "DOJ_PH_NEWS|101",
+        "DOJ_PH_NEWS|102",
     ]
     discovery_service.check_record_key.side_effect = [
         (True, False),
@@ -514,8 +502,7 @@ def test_media_details_are_saved_as_individual_files(
             "detail_url": first_url,
 
             "record_key": (
-                "DOJ-PH|"
-                "DOJ-PH-NEWS|101"
+                "DOJ_PH_NEWS|101"
             ),
 
             "is_known": False,
@@ -526,8 +513,7 @@ def test_media_details_are_saved_as_individual_files(
             "detail_url": second_url,
 
             "record_key": (
-                "DOJ-PH|"
-                "DOJ-PH-NEWS|102"
+                "DOJ_PH_NEWS|102"
             ),
 
             "is_known": True,
@@ -669,8 +655,7 @@ def test_media_details_are_saved_as_individual_files(
     assert results[0][
         "record_key"
     ] == (
-        "DOJ-PH|"
-        "DOJ-PH-NEWS|101"
+        "DOJ_PH_NEWS|101"
     )
 
     assert results[0][
@@ -697,8 +682,7 @@ def test_media_details_are_saved_as_individual_files(
     assert results[1][
         "record_key"
     ] == (
-        "DOJ-PH|"
-        "DOJ-PH-NEWS|102"
+        "DOJ_PH_NEWS|102"
     )
 
     assert results[1][

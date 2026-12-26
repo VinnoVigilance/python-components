@@ -65,7 +65,7 @@ PSE_LINK = '<a href="/wp-content/uploads/2026/01/unrelated-footer.pdf">Footer</a
 
 def _sec_config() -> dict:
     with MEDIA_CONFIG_PATH.open("r", encoding="utf-8") as handle:
-        return yaml.safe_load(handle)["sources"]["SEC_PH_ADVISORIES"]
+        return {**yaml.safe_load(handle)["sources"]["SEC_PH_ADVISORIES"], "dataset_code": "SEC_PH_ADVISORIES"}
 
 
 @pytest.mark.parametrize("filename,expected_text", [
@@ -169,8 +169,7 @@ def _spider(tmp_path, document_download: dict) -> SavedHtmlMediaSpider:
     source_config = {**_sec_config(), "document_download": document_download}
     task = CrawlerTask(
         url=source_config["url"],
-        source_name=source_config["source_name"],
-        list_name=source_config["dataset_name"],
+        dataset_code=source_config["dataset_code"],
         source_config=source_config,
         download_dir=str(tmp_path),
     )
@@ -185,7 +184,7 @@ def _spider(tmp_path, document_download: dict) -> SavedHtmlMediaSpider:
 
 def _result(button=None, viewer=None) -> dict:
     return {
-        "record_key": "SEC_PH|SEC_PH_ADVISORIES|advisories-2026/aiquest-trading",
+        "record_key": "SEC_PH_ADVISORIES|advisories-2026/aiquest-trading",
         "is_known": False,
         "detail_file_path": "detail.html",
         "extracted": {
@@ -215,7 +214,7 @@ def test_existing_detail_pdf_replacement_is_written_to_disk_buffer(tmp_path):
     from utils.jsonlRecordBuffer import JsonlRecordBuffer
 
     spider = _spider(tmp_path, CONFIG)
-    spider.storage = CrawlerStorage("SEC_PH", "ADVISORIES", base_dir=str(tmp_path))
+    spider.storage = CrawlerStorage(dataset_code="SEC_PH_ADVISORIES", base_dir=str(tmp_path))
     spider.records = JsonlRecordBuffer(tmp_path / "records.jsonl")
     fetcher = _fetcher()
     fetcher.fetch.return_value = iter([(

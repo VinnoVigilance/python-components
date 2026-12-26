@@ -74,7 +74,7 @@ def test_discovery_timeout_captures_diagnostics_without_replacing_primary_output
     for index, link in enumerate(links):
         link.get_dom_attribute.return_value = f"popup-{index % 13}"
     driver.find_elements.return_value = links
-    context = {"source_name": "SC_PH", "list_name": "SC_PH_INCUMBENT_JUSTICES",
+    context = {"dataset_code": "SC_PH_INCUMBENT_JUSTICES",
                "outputDir": tmp_path, "savedFile": "primary.html"}
     original_context = dict(context)
 
@@ -110,7 +110,7 @@ def test_discovery_timeout_captures_diagnostics_without_replacing_primary_output
     assert driver.current_url in caplog.text
     assert "ready_state=complete" in caplog.text
     assert "Popup collection failed" in caplog.text
-    snapshots = list(tmp_path.glob("SC_PH_SC_PH_INCUMBENT_JUSTICES_popup_discovery_*.html"))
+    snapshots = list(tmp_path.glob("SC_PH_INCUMBENT_JUSTICES_popup_discovery_*.html"))
     if save_result == "saved":
         assert len(snapshots) == 1
         assert snapshots[0].read_text(encoding="utf-8") == engine.getHtml.return_value

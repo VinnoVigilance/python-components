@@ -17,8 +17,7 @@ PDF = "https://court.example/order.pdf"
 
 def _spider(tmp_path, monkeypatch, *, fail=False):
     config = {
-        "source_name": "COURT", "dataset_name": "ENTRIES",
-        "parser": {"type": "json"},
+        "dataset_code": "COURT_ENTRIES", "parser": {"type": "json"},
         "discovery": {"strategy": "list_only", "article": {
             "row_selector": "table tbody tr", "fields": {
                 "CaseNumber": {"selector": "td:first-child"},
@@ -34,10 +33,10 @@ def _spider(tmp_path, monkeypatch, *, fail=False):
     discovery.build_record_key.side_effect = lambda fields: fields["CaseNumber"]
     discovery.check_record_key.return_value = (False, False)
     records = JsonlRecordBuffer(tmp_path / "records.jsonl")
-    task = CrawlerTask(url=URL, source_name="COURT", list_name="ENTRIES", source_config=config)
+    task = CrawlerTask(url=URL, dataset_code="COURT_ENTRIES", source_config=config)
     spider = SavedHtmlMediaSpider(
         task=task, source_config=config,
-        storage=CrawlerStorage(source_name="COURT", list_name="ENTRIES", base_dir=str(tmp_path)),
+        storage=CrawlerStorage(dataset_code="COURT_ENTRIES", base_dir=str(tmp_path)),
         records=records, discovery_service=discovery,
     )
     fetcher = MagicMock()

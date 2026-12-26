@@ -32,51 +32,39 @@ from services.watchlistPipeline import watchlistFileService as fs  # noqa: E402
 pytestmark = pytest.mark.unit
 
 
-@pytest.mark.parametrize("config_key,source_name,list_name", [
-    ("DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY", "DBM_PH", "DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY"),
-    ("BIS_DPL", "BIS", "BIS_DPL"),
-    ("SC_PH_INCUMBENT_JUSTICES", "SC_PH", "SC_PH_INCUMBENT_JUSTICES"),
-    ("SEC_US_PAUSE", "SEC_US", "SEC_US_PAUSE"),
-    ("CRIMESTOPPERS_UK_MOST_WANTED", "CRIMESTOPPERS_UK", "CRIMESTOPPERS_UK_MOST_WANTED"),
+@pytest.mark.parametrize("dataset_code", [
+    "DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY",
+    "BIS_DPL",
+    "SC_PH_INCUMBENT_JUSTICES",
+    "SEC_US_PAUSE",
+    "CRIMESTOPPERS_UK_MOST_WANTED",
 ])
-def test_config_resolves_registered_source_and_dataset(monkeypatch, config_key, source_name, list_name):
+def test_config_resolves_registered_source_and_dataset(monkeypatch, dataset_code):
     from pipelines.watchlistConfigs import WATCHLIST_CONFIGS
 
+    assert dataset_code in WATCHLIST_CONFIGS
     connection = MagicMock()
     monkeypatch.setattr(fs.connection_pool, "getconn", lambda: connection)
     release = MagicMock()
     monkeypatch.setattr(fs.connection_pool, "putconn", release)
-    source_lookup = MagicMock(
-        side_effect=lambda *, cursor, source_name: 17 if source_name == expected_source else None
-    )
-    dataset_lookup = MagicMock(
-        side_effect=lambda *, cursor, source_id, list_name: (
-            23 if (source_id, list_name) == (17, expected_list) else None
-        )
-    )
-    monkeypatch.setattr(fs.watchlistFileRepository, "find_source_id", source_lookup)
-    monkeypatch.setattr(fs.watchlistFileRepository, "find_list_type_id", dataset_lookup)
+    lookup = MagicMock(return_value={"source_id": 17, "list_type_id": 23})
+    monkeypatch.setattr(fs.watchlistFileRepository, "find_list_type_by_code", lookup)
 
-    expected_source, expected_list = source_name, list_name
-    result = fs.resolve_lookup_values(WATCHLIST_CONFIGS[config_key])
+    result = fs.resolve_lookup_values(dataset_code)
 
     assert result == {"source_id": 17, "list_type_id": 23}
     cursor = connection.cursor.return_value.__enter__.return_value
-    source_lookup.assert_called_once_with(cursor=cursor, source_name=source_name)
-    dataset_lookup.assert_called_once_with(
-        cursor=cursor, source_id=17, list_name=list_name
-    )
+    lookup.assert_called_once_with(cursor=cursor, dataset_code=dataset_code)
     release.assert_called_once_with(connection)
 
 
 def test_meti_uses_existing_resolver_and_downloader(monkeypatch, tmp_path):
     config = {
-        "source_name": "METI", "list_name": "METI_FOREIGN_END_USER_LIST",
         "download_method": "HTTPS", "file_type": "xlsx",
         "download_headers": {"User-Agent": "configured client"},
         "url_resolver": {"type": "link_text", "source_page_url": "https://www.meti.go.jp/policy/anpo/law00.html", "value": "外国ユーザーリスト"},
     }
-    source = tmp_path / "current.xlsx"
+    source = tmp_path / "current.bin"
     source.write_bytes(b"downloaded workbook")
     url = "https://www.meti.go.jp/policy/anpo/future.xlsx"
     resolver = MagicMock(return_value=url)
@@ -85,7 +73,7 @@ def test_meti_uses_existing_resolver_and_downloader(monkeypatch, tmp_path):
     monkeypatch.setattr(fs, "_collect_bypass_source", browser)
     downloader = MagicMock()
     downloader.download.return_value = str(source)
-    assert fs.acquire_source_file(config, downloader) == source.resolve()
+    assert fs.acquire_source_file(config, downloader, dataset_code="METI_FOREIGN_END_USER_LIST") == source.resolve()
     resolver.assert_called_once_with(config)
     task = downloader.download.call_args.args[0]
     assert task.url == url
@@ -101,8 +89,6 @@ def test_https_acquisition_passes_optional_headers_to_downloader(tmp_path, heade
     downloader = MagicMock()
     downloader.download.return_value = str(source_file)
     config = {
-        "source_name": "BSP",
-        "list_name": "BSP_SENIOR_OFFICIALS",
         "download_method": "HTTPS",
         "url": "https://example.test/officials",
         "file_type": "html",
@@ -110,14 +96,13 @@ def test_https_acquisition_passes_optional_headers_to_downloader(tmp_path, heade
     if headers is not None:
         config["download_headers"] = headers
 
-    result = fs.acquire_source_file(config, downloader)
+    result = fs.acquire_source_file(config, downloader, dataset_code="BSP_SENIOR_OFFICIALS")
 
     assert result == source_file.resolve()
     task = downloader.download.call_args.args[0]
     assert task.headers == (headers or {})
     assert task.url == config["url"]
-    assert task.source_name == "BSP"
-    assert task.list_name == "BSP_SENIOR_OFFICIALS"
+    assert task.dataset_code == "BSP_SENIOR_OFFICIALS"
 
 
 @pytest.mark.parametrize("content,require_pdf,accepted", [
@@ -132,17 +117,16 @@ def test_optional_pdf_validation_rejects_and_removes_non_pdf_downloads(tmp_path,
     downloader = MagicMock()
     downloader.download.return_value = str(downloaded)
     config = {
-        "source_name": "EXAMPLE", "list_name": "ANNUAL_REGISTER",
-        "download_method": "HTTPS", "url": "https://annual.test/file.pdf",
+"download_method": "HTTPS", "url": "https://annual.test/file.pdf",
         "file_type": "pdf", "require_pdf_header": require_pdf,
         "download_timeout": 120,
     }
     if accepted:
-        assert fs.acquire_source_file(config, downloader) == downloaded.resolve()
+        assert fs.acquire_source_file(config, downloader, dataset_code="ANNUAL_REGISTER") == downloaded.resolve()
         assert downloaded.read_bytes() == content
     else:
         with pytest.raises(ValueError, match="Downloaded response is not a PDF"):
-            fs.acquire_source_file(config, downloader)
+            fs.acquire_source_file(config, downloader, dataset_code="ANNUAL_REGISTER")
         assert not downloaded.exists()
     task = downloader.download.call_args.args[0]
     assert task.timeout == 120
@@ -168,7 +152,7 @@ def test_annual_resolver_download_and_pdf_validation_work_together(tmp_path, mon
     downloader = MagicMock()
     downloader.download.return_value = str(downloaded)
     config = {
-        "source_name": "EXAMPLE", "list_name": "ANNUAL_REGISTER", "file_type": "pdf",
+        "file_type": "pdf",
         "url_resolver": {
             "type": "latest_year_page", "page_url_template": "https://annual.test/{year}",
             "page_heading_template": "Register {year}", "first_year": 2026,
@@ -176,7 +160,7 @@ def test_annual_resolver_download_and_pdf_validation_work_together(tmp_path, mon
         },
         "download_timeout": 120, "require_pdf_header": True,
     }
-    assert fs.acquire_source_file(config, downloader) == downloaded.resolve()
+    assert fs.acquire_source_file(config, downloader, dataset_code="ANNUAL_REGISTER") == downloaded.resolve()
     assert downloader.download.call_args.args[0].url == "https://annual.test/register.pdf"
     get.assert_called_once_with("https://annual.test/2026", timeout=60)
 

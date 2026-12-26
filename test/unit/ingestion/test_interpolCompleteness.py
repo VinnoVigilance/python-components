@@ -13,7 +13,7 @@ pytestmark = pytest.mark.unit
 
 
 def test_interpol_config_accepts_at_most_one_percent_missing():
-    task = ApiCollectorTask.from_config(WATCHLIST_CONFIGS["INTERPOL-RED-NOTICES"])
+    task = ApiCollectorTask.from_config(WATCHLIST_CONFIGS["INTERPOL_RED_NOTICES"], dataset_code="INTERPOL_RED_NOTICES")
     assert task.max_missing_percent == 1
     collector._check_completeness(task, 6310, 6373, strict=True)
     with pytest.raises(RuntimeError, match="missing 64; limit is 63"):
@@ -22,26 +22,24 @@ def test_interpol_config_accepts_at_most_one_percent_missing():
 
 @pytest.mark.parametrize("total", [0, -1, None, True, "6373"])
 def test_unusable_total_fails_closed(total):
-    task = ApiCollectorTask(url="https://example.org", source_name="test",
-                            list_name="test", max_missing_records=100)
+    task = ApiCollectorTask(url="https://example.org", dataset_code="TEST", max_missing_records=100)
     with pytest.raises(RuntimeError, match="positive integer"):
         collector._check_completeness(task, 1, total, strict=True)
 
 
 @pytest.mark.parametrize("limit", [-1, 1.5, True, "100"])
 def test_invalid_allowance_is_rejected(limit):
-    config = {"url": "https://example.org", "source_name": "test",
+    config = {"url": "https://example.org",
               "api_config": {"max_missing_records": limit}}
     with pytest.raises(ValueError, match="non-negative integer"):
-        ApiCollectorTask.from_config(config)
+        ApiCollectorTask.from_config(config, dataset_code="TEST")
 
 
 @pytest.mark.parametrize("total, succeeds", [(102, True), (103, False)])
 def test_allowance_is_checked_before_fetching_profiles(tmp_path, total, succeeds):
     from datetime import datetime
 
-    task = ApiCollectorTask(url="https://example.org", source_name="test",
-                            list_name="test", download_dir=str(tmp_path),
+    task = ApiCollectorTask(url="https://example.org", dataset_code="TEST", download_dir=str(tmp_path),
                             max_missing_records=100)
     with patch.object(collector, "_startup_probe", return_value=total), \
          patch.object(collector, "_iter_pages", return_value=iter([[{"id": 1}, {"id": 2}]])), \

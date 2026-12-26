@@ -26,7 +26,7 @@ TRUNKS = ("8733-07-90", "8733-12-06", "8733-36-30", "8734-56-11")
 
 @pytest.fixture(scope="module")
 def engines():
-    return create_normalization_engines(CONFIG)
+    return create_normalization_engines(CONFIG, LIST)
 
 
 def directory_html(organization="Example Communications Office", address="42 Example St., Philippines",
@@ -56,13 +56,13 @@ def directory_html(organization="Example Communications Office", address="42 Exa
 def records(html, engines):
     crawler_config = yaml.safe_load((ROOT / CONFIG["source_config"]).read_text(encoding="utf-8"))
     spider = SavedHtmlSpider(
-        task=CrawlerTask(url=CONFIG["url"], source_name=CONFIG["source_name"], list_name=LIST),
+        task=CrawlerTask(url=CONFIG["url"], dataset_code=LIST),
         crawler_config=crawler_config, storage=MagicMock(), records=[], expected_details=[],
     )
     response = HtmlResponse(url=CONFIG["url"], body=html.encode("utf-8"), encoding="utf-8")
     extracted = list(spider.parse(response))
     prepared = PreProcessingEngine().preprocess(extracted, CONFIG["preprocessing"])
-    return {row["list"]["name"]: normalize_record(row, CONFIG, *engines) for row in prepared}
+    return {row["list"]["name"]: normalize_record(row, *engines, LIST) for row in prepared}
 
 
 def values(person, kind):

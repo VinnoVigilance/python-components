@@ -86,8 +86,7 @@ def _amlc_style_config():
     """discovery.policy=full_scan -- the AMLC shape."""
 
     return {
-        "source_name": "AMLC",
-        "dataset_name": "AMLC_NEWS_AND_ANNOUNCEMENTS",
+        "dataset_code": "AMLC_NEWS_AND_ANNOUNCEMENTS",
         "url": "https://www.amlc.gov.ph/api/news/combined/feed",
         "acquisition": {
             "type": "api",
@@ -103,8 +102,7 @@ def _amlc_style_config():
         "identity": {
             "record_key": {
                 "fields": [
-                    "source_name",
-                    "dataset_name",
+                    "dataset_code",
                     "content_id",
                 ],
             },
@@ -117,8 +115,7 @@ def _ukgov_style_config():
 
     config = _amlc_style_config()
 
-    config["source_name"] = "UK_GOV"
-    config["dataset_name"] = "UK_GOV_NEWS_COMMUNICATIONS"
+    config["dataset_code"] = "UK_GOV_NEWS_COMMUNICATIONS"
 
     config["discovery"] = {
         "policy": "stop_after_known",

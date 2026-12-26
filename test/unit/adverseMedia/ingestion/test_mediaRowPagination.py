@@ -24,10 +24,10 @@ URL = "https://regulator.example/publications"
 def make_spider(tmp_path, monkeypatch):
     def build(*, known=(), policy="full_scan", retry_items=()):
         config = {
-            "source_name": "REGULATOR", "dataset_name": "PUBLICATIONS", "url": URL,
+            "dataset_code": "PUBLICATIONS", "url": URL,
             "parser": {"type": "json"},
             "identity": {"record_key": {
-                "fields": ["source_name", "dataset_name", "PublicationURL"],
+                "fields": ["dataset_code", "PublicationURL"],
             }},
             "discovery": {
                 "strategy": "list_only", "policy": policy, "start_page": 0,
@@ -51,14 +51,14 @@ def make_spider(tmp_path, monkeypatch):
                 "parsers": {"pdf": {"type": "pdf"}, "txt": {"type": "txt"}},
             },
         }
-        known_keys = {"REGULATOR|PUBLICATIONS|" + url for url in known}
+        known_keys = {"PUBLICATIONS|" + url for url in known}
         lookup = Mock(side_effect=lambda **kw: kw["record_key"] in known_keys)
         monkeypatch.setattr(
             "services.adverseMediaPipeline.mediaDiscoveryService.exists_by_record_key", lookup,
         )
         discovery = MediaDiscoveryService(None, 1, 2, config, policy == "stop_after_known", 5)
-        storage = CrawlerStorage("REGULATOR", "PUBLICATIONS", str(tmp_path), detail_directory="")
-        task = SimpleNamespace(url=URL, discovery_items=list(retry_items))
+        storage = CrawlerStorage("PUBLICATIONS", str(tmp_path), detail_directory="")
+        task = SimpleNamespace(url=URL, dataset_code="PUBLICATIONS", discovery_items=list(retry_items))
         spider = MediaSpider(task=task, source_config=config, storage=storage,
                              records=[], discovery_service=discovery)
         crawler = Crawler(MediaSpider, {"RETRY_TIMES": 3})
@@ -250,8 +250,8 @@ def test_overlapping_page_and_saved_row_retries_acquire_known_rows_once(make_spi
     first, second = "https://regulator.example/first.pdf", "https://regulator.example/second.txt"
     row_path = tmp_path / "saved-row.html"
     row_path.write_text(page(first), encoding="utf-8")
-    row_item = {"kind": "listing_page", "record_key": "REGULATOR|PUBLICATIONS|" + first,
-                "row_record_key": "REGULATOR|PUBLICATIONS|" + first,
+    row_item = {"kind": "listing_page", "record_key": "PUBLICATIONS|" + first,
+                "row_record_key": "PUBLICATIONS|" + first,
                 "row_file_path": str(row_path), "index_file_url": URL, "page_number": 0}
     page_item = {"kind": "listing_page", "record_key": "listing:" + URL,
                  "index_file_url": URL, "page_number": 0}

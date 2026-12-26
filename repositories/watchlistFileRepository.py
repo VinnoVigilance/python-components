@@ -1,35 +1,25 @@
-def find_source_id(cursor,source_name: str,) -> int | None:
+def find_list_type_by_code(cursor, dataset_code: str) -> dict:
     cursor.execute(
         """
-        SELECT id
-        FROM common.lkup_source
-        WHERE name = %s
-        """,
-        (source_name,),
-    )
-
-    row = cursor.fetchone()
-
-    return row[0] if row else None
-
-
-def find_list_type_id(cursor,source_id: int,list_name: str,) -> int | None:
-    cursor.execute(
-        """
-        SELECT id
+        SELECT id, source_id
         FROM common.lkup_source_list_type
-        WHERE source_id = %s
-          AND name = %s
+        WHERE code = %s
+        LIMIT 2
         """,
-        (
-            source_id,
-            list_name,
-        ),
+        (dataset_code,),
     )
 
-    row = cursor.fetchone()
+    rows = cursor.fetchall()
+    if not rows:
+        raise ValueError(f"No watchlist dataset found for code: {dataset_code}")
+    if len(rows) > 1:
+        raise ValueError(f"Multiple watchlist datasets found for code: {dataset_code}")
+    if rows[0][1] is None:
+        raise ValueError(f"Watchlist dataset has no source ID for code: {dataset_code}")
 
-    return row[0] if row else None
+    return {"list_type_id": rows[0][0], "source_id": rows[0][1]}
+
+
 
 def find_latest_file(
     cursor,
@@ -182,5 +172,3 @@ def mark_file_as_failed(
         """,
         (watchlist_file_id,),
     )
-
-    

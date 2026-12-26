@@ -83,19 +83,16 @@ def scan_bounds(connection):
         return core_id, delta_id, analysis_id
 
 
-def find_dataset_ids(connection, datasets):
-    """Resolve configured (source name, dataset name) pairs in one query."""
-    if not datasets:
+def find_dataset_ids(connection, dataset_codes):
+    """Resolve configured dataset codes to database IDs in one query."""
+    if not dataset_codes:
         return frozenset()
-    source_names, dataset_names = zip(*datasets)
     with connection.cursor() as cur:
         cur.execute('''
-            SELECT d.id
-            FROM unnest(%s::text[], %s::text[]) AS configured(source_name, dataset_name)
-            JOIN common.lkup_media_source s ON s.name = configured.source_name
-            JOIN common.lkup_media_dataset d
-                ON d.source_id = s.id AND d.name = configured.dataset_name
-        ''', (list(source_names), list(dataset_names)))
+            SELECT id
+            FROM common.lkup_media_dataset
+            WHERE code = ANY(%s)
+        ''', (list(dataset_codes),))
         return frozenset(row[0] for row in cur.fetchall())
 
 

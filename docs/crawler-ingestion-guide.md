@@ -68,7 +68,7 @@ Three files, one job each:
 
 | File | Its job |
 |---|---|
-| `pipelines/watchlistConfigs.py` | Declares the list: `source_name`, `list_name`, `url`, `download_method: CRAWLER`, `source_config`, `attachments`, `preprocessing`. |
+| `pipelines/watchlistConfigs.py` | Declares the list under its dataset code key, with a descriptive `dataset_name`, `url`, `download_method: CRAWLER`, `source_config`, `attachments`, and `preprocessing`. |
 | `config/watchlistSources/<list>.yaml` | The **scraping recipe**: which rows, which fields, which page, which attachments. |
 | `ingestion/crawler/spiders/genericSpider.py` | The **generic** spider. Do not add list-specific code here — drive behaviour from the yaml. |
 
@@ -227,9 +227,8 @@ an `enum` rule (see `CLAUDE.md` §1).
 ## 6. Downloads, dev harness, data quirks
 
 - **Filenames are timestamped:** `CrawlerStorage` saves the listing as
-  `<LIST>_<YYYYMMDD_HHMMSS>.html` (matches the downloader convention). Avoid
-  `source_name == list_name` in the config — it makes a doubled
-  `X/X/…` directory.
+  `<DATASET_CODE>_<YYYYMMDD_HHMMSS>.html`. Its current storage path
+  includes the code twice: `data/downloads/<DATASET_CODE>/<DATASET_CODE>/...`.
 - **Dev stages** (`scripts/watchlist/stage_*.py`, `scripts/watchlist/run_all_no_db.py`)
   run the pipeline DB-free. The real output of `extract` is
   `data/raw/<LIST>_extracted.jsonl`. `meta.json` is a sidecar for chaining
@@ -244,7 +243,7 @@ an `enum` rule (see `CLAUDE.md` §1).
 ---
 
 ## 7. New-crawler checklist
-1. Add the config block in `watchlistConfigs.py` (distinct `source_name`).
+1. Add the config block in `watchlistConfigs.py` under the dataset code key; use `dataset_name` only as a descriptive label.
 2. Write the yaml recipe; test selectors against the **saved** HTML.
 3. Confirm each field reads from the page that shows the **filled** value (§2a).
 4. Attachment types = picklist values; profile page = `role: detail_page` (§3).

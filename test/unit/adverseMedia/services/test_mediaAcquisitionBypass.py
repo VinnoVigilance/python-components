@@ -38,8 +38,7 @@ pytestmark = pytest.mark.unit
 
 def _browser_source(queries=False):
     return {
-        "source_name": "GENERIC", "dataset_name": "GENERIC_NEWS",
-        "url": "https://archive.example/alpha",
+        "dataset_code": "GENERIC_NEWS", "url": "https://archive.example/alpha",
         "acquisition": {"fetch_strategy": "saved_html", "allow_partial_listings": True},
         "bypass_config": {"actions": [{"action": "save_paginated_html", "pagination_type": "next_link"}]},
         "discovery": {
@@ -51,7 +50,7 @@ def _browser_source(queries=False):
         "extraction": {"SourceRecordId": {"source": "response_url", "extraction": {
             "strategy": "regex", "pattern": r"[?&]id=([^&]+)" if queries else r"/article/([^/]+)$",
         }}},
-        "identity": {"record_key": {"fields": ["source_name", "dataset_name", "SourceRecordId"]}},
+        "identity": {"record_key": {"fields": ["dataset_code", "SourceRecordId"]}},
     }
 
 
@@ -77,8 +76,8 @@ def _mock_browser_collection(monkeypatch, tmp_path, pages):
     monkeypatch.setattr(module, "connection_pool", MagicMock())
     monkeypatch.setattr(module, "ROOT_DIR", tmp_path)
 
-    def collect(config, *, allow_partial, page_callback):
-        assert mediaTodoService.load_items(config["dataset_name"])
+    def collect(config, *, allow_partial, page_callback, dataset_code):
+        assert mediaTodoService.load_items(config["dataset_code"])
         seen = []
         for url, html in pages[config["url"]]:
             observed.append(url)
@@ -113,10 +112,10 @@ def test_incremental_boundary_reuses_parser_for_different_layouts(monkeypatch, t
     observed, crawl = _mock_browser_collection(monkeypatch, tmp_path, pages)
     old = {"kind": "listing_continuation", "record_key": "historical",
            "archive_url": alpha, "url": alpha + "/page/50"}
-    mediaTodoService.queue_items(config["dataset_name"], [old])
+    mediaTodoService.queue_items(config["dataset_code"], [old])
     module.MediaAcquisitionService._crawl_source(
         source_config=config, source_id=1, dataset_id=2, stop_after_known=True,
-        known_threshold=2, source_name=config["source_name"], dataset_name=config["dataset_name"],
+        known_threshold=2,
         source_url=alpha, mode="INCREMENTAL",
     )
     assert observed == [alpha, alpha + "/page/2", beta, beta + "/page/2"]
@@ -125,7 +124,7 @@ def test_incremental_boundary_reuses_parser_for_different_layouts(monkeypatch, t
     assert [item["source_record_id"] for item in selected] == ["new"]
     assert all(snapshot["summary"]["known_count"] == 2 for snapshot in task.saved_listing_discovery.values())
     assert not crawl.call_args.kwargs["discovery_service"].stop_after_known
-    remaining = mediaTodoService.load_items(config["dataset_name"])
+    remaining = mediaTodoService.load_items(config["dataset_code"])
     assert old in remaining
     assert sum(item["kind"] == "listing_segment" for item in remaining) == 2
 
@@ -139,7 +138,7 @@ def test_identity_failure_cannot_stop_later_on_same_page(monkeypatch, tmp_path):
     observed, crawl = _mock_browser_collection(monkeypatch, tmp_path, pages)
     module.MediaAcquisitionService._crawl_source(
         source_config=config, source_id=1, dataset_id=2, stop_after_known=True,
-        known_threshold=2, source_name=config["source_name"], dataset_name=config["dataset_name"],
+        known_threshold=2,
         source_url=url, mode="INCREMENTAL",
     )
     assert observed == [url, url + "/page/2"]
@@ -162,15 +161,15 @@ def test_initial_and_historical_recovery_never_stop_at_known_boundary(monkeypatc
     if mode == "RETRY":
         work = [{"kind": "listing_continuation", "record_key": "historical",
                  "archive_url": archive, "url": start}]
-        mediaTodoService.queue_items(config["dataset_name"], work)
+        mediaTodoService.queue_items(config["dataset_code"], work)
     module.MediaAcquisitionService._crawl_source(
         source_config=config, source_id=1, dataset_id=2, stop_after_known=False,
-        known_threshold=2, source_name=config["source_name"], dataset_name=config["dataset_name"],
+        known_threshold=2,
         source_url=archive, mode=mode, listing_items=work,
     )
     assert observed == [start, archive + "/page/51"]
     assert crawl.call_args.kwargs["task"].saved_listing_discovery == {}
-    assert all(item["kind"] != "listing_continuation" for item in mediaTodoService.load_items(config["dataset_name"]))
+    assert all(item["kind"] != "listing_continuation" for item in mediaTodoService.load_items(config["dataset_code"]))
 
 
 def _mock_database(
@@ -275,8 +274,7 @@ def test_saved_html_media_collects_listing_before_crawl(
     )
 
     source_config = {
-        "source_name": "DOJ-PH",
-        "dataset_name": "DOJ-PH-NEWS",
+        "dataset_code": "DOJ_PH_NEWS",
 
         "url": (
             "https://www.doj.gov.ph/"
@@ -311,8 +309,6 @@ def test_saved_html_media_collects_listing_before_crawl(
             dataset_id=20,
             stop_after_known=True,
             known_threshold=10,
-            source_name="DOJ-PH",
-            dataset_name="DOJ-PH-NEWS",
             source_url=source_config[
                 "url"
             ],
@@ -329,9 +325,8 @@ def test_saved_html_media_collects_listing_before_crawl(
         collector.collect.call_args.args[0]
     )
 
-    assert bypass_config_passed[
-        "list_name"
-    ] == "DOJ-PH-NEWS"
+    assert bypass_config_passed["dataset_code"] == "DOJ_PH_NEWS"
+    assert collector.collect.call_args.kwargs["dataset_code"] == "DOJ_PH_NEWS"
 
     # The original Media configuration must
     # not be mutated.
@@ -411,10 +406,7 @@ def test_direct_media_does_not_run_bypass_collector(
     )
 
     source_config = {
-        "source_name": "NBI",
-        "dataset_name": (
-            "NBI_PRESS_RELEASES"
-        ),
+        "dataset_code": "NBI_PRESS_RELEASES",
 
         "url": (
             "https://nbi.gov.ph/"
@@ -437,10 +429,6 @@ def test_direct_media_does_not_run_bypass_collector(
             dataset_id=2,
             stop_after_known=True,
             known_threshold=10,
-            source_name="NBI",
-            dataset_name=(
-                "NBI_PRESS_RELEASES"
-            ),
             source_url=source_config[
                 "url"
             ],
@@ -486,8 +474,7 @@ def test_saved_html_media_requires_bypass_config():
     """
 
     source_config = {
-        "source_name": "DOJ-PH",
-        "dataset_name": "DOJ-PH-NEWS",
+        "dataset_code": "DOJ_PH_NEWS",
 
         "url": (
             "https://www.doj.gov.ph/"

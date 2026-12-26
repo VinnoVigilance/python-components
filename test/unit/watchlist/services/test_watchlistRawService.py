@@ -113,10 +113,10 @@ def test_dbm_rejects_major_extraction_loss_before_raw_insertion(monkeypatch, cou
     config = WATCHLIST_CONFIGS["DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY"]
 
     if accepted:
-        result = raw.process_watchlist_source(acquisition, config, 100)
+        result = raw.process_watchlist_source(acquisition, config, 100, dataset_code="DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY")
         assert result["processed_record_count"] == count
         process.assert_called_once()
     else:
         with pytest.raises(ValueError, match="minimum expected count is 5000"):
-            raw.process_watchlist_source(acquisition, config, 100)
+            raw.process_watchlist_source(acquisition, config, 100, dataset_code="DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY")
         process.assert_not_called()

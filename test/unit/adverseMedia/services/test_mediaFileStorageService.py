@@ -25,8 +25,7 @@ def test_raw_object_path_contains_content_hash(
     )
 
     result = module.MediaRawService._store_file(
-        source_name="DOJ_PH",
-        dataset_name="DOJ_PH_NEWS",
+        dataset_code="DOJ_PH_NEWS",
         local_path=str(raw_file),
         file_hash="abcdef0123456789ffff",
     )

@@ -39,8 +39,7 @@ def mock_retry_database(monkeypatch):
 
 def _crawler_config():
     return {
-        "source_name": "SRC",
-        "dataset_name": "DATA",
+        "dataset_code": "DATA",
         "url": "https://example.test/news",
     }
 
@@ -149,8 +148,7 @@ def _persist_with_fakes(monkeypatch, record):
         record=record,
         source_id=1,
         dataset_id=2,
-        source_name="SRC",
-        dataset_name="DS",
+        dataset_code="DS",
         download_method="BYPASS",
         acquisition_url="https://example.com/list",
     )

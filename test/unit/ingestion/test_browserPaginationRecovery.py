@@ -57,7 +57,7 @@ def setup(tmp_path):
         "wait_timeout": 1, "page_attempts": 3, "page_retry_delay_seconds": 0,
         "delay_seconds": 0, "max_pages": 3, "filename_pattern": "listing.html",
     }
-    context = {"url": BASE, "source_name": "OTHER", "list_name": "ARCHIVE",
+    context = {"url": BASE, "dataset_code": "ARCHIVE",
                "outputDir": tmp_path, "allowPartial": True}
     return action, context
 
@@ -114,9 +114,9 @@ def test_collector_keeps_complete_only_callers_compatible(tmp_path, monkeypatch,
     collector = BypassCollector(outputDir=tmp_path)
     monkeypatch.setattr(collector, "_createEngine", lambda config: Browser(3))
     monkeypatch.setattr(collector, "_cleanupBrowserArtifacts", lambda: None)
-    config = {"source_name": "OTHER", "list_name": "ARCHIVE", "url": BASE,
+    config = {"url": BASE,
               "bypass_config": {"actions": [action]}}
-    result = collector.collect_result(config, allow_partial=allow_partial)
+    result = collector.collect_result(config, dataset_code="ARCHIVE", allow_partial=allow_partial)
     if allow_partial:
         assert result.status == "partial"
         assert result.file_path.is_file()

@@ -25,7 +25,7 @@ from scripts.adverseMedia._media_harness import DEFAULT_MAX_RECORDS, STAGES, run
 
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Full DB-free transform chain for one media dataset.")
-    parser.add_argument("dataset_name", help="key under 'sources' in config/mediaSources.yaml")
+    parser.add_argument("dataset_code", help="dataset code under 'sources' in config/mediaSources.yaml")
     parser.add_argument("--to", choices=STAGES, default="postnorm", help="stop after this stage")
     parser.add_argument("--max-records", type=int, default=DEFAULT_MAX_RECORDS, help="cap the crawl to this many articles (default: no cap)")
     parser.add_argument("--preview", action="store_true", help="print the first --limit records per stage")
@@ -33,7 +33,7 @@ def main(argv=None) -> None:
     args = parser.parse_args(argv)
 
     run_chain(
-        args.dataset_name,
+        args.dataset_code,
         stop=args.to,
         max_records=args.max_records,
         preview=args.preview,

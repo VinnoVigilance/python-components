@@ -7,20 +7,15 @@ from typing import Optional
 class CrawlerStorage:
     def __init__(
         self,
-        source_name: str,
-        list_name: str,
+        dataset_code: str,
         base_dir: str = "data/downloads",
         detail_directory: Optional[str] = "attachments/members",
     ):
         now = datetime.now()
 
-        self.source_name = source_name
-        self.list_name = list_name
-
         self.base_path = (
             Path(base_dir)
-            / source_name
-            / list_name
+            / dataset_code
             / f"year={now.year}"
             / f"month={now.month:02d}"
             / f"day={now.day:02d}"
@@ -56,7 +51,7 @@ class CrawlerStorage:
 
         self.source_file_path = (
             self.base_path
-            / f"{list_name}_{now:%Y%m%d_%H%M%S}.html"
+            / f"{dataset_code}_{now:%Y%m%d_%H%M%S}.html"
         )
 
     def save_source_html(

@@ -4,7 +4,7 @@ Crawler sources have no separate ingest step: the spider fetches AND extracts, s
 run stage_extract for those instead.
 
 Usage:
-    python -m scripts.watchlist.stage_ingest US-STATE-TERRORIST-EXCLUSION
+    python -m scripts.watchlist.stage_ingest US_STATE_TERRORIST_EXCLUSION
 """
 from __future__ import annotations
 
@@ -19,21 +19,21 @@ from scripts.watchlist._harness import get_config, is_crawler, stage_ingest, wri
 
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Acquire the source file (file / API / bypass).")
-    parser.add_argument("list_name", help="key in WATCHLIST_CONFIGS")
+    parser.add_argument("dataset_code", help="key in WATCHLIST_CONFIGS")
     args = parser.parse_args(argv)
 
-    config = get_config(args.list_name)
+    config = get_config(args.dataset_code)
 
     if is_crawler(config):
         print(
-            f"{args.list_name} is a CRAWLER source: ingestion is fused with extraction "
+            f"{args.dataset_code} is a CRAWLER source: ingestion is fused with extraction "
             f"(the spider fetches AND extracts).\n"
-            f"Run: python -m scripts.watchlist.stage_extract {args.list_name}"
+            f"Run: python -m scripts.watchlist.stage_extract {args.dataset_code}"
         )
         return
 
-    source_file = stage_ingest(config)
-    write_meta(args.list_name, source_file=source_file)
+    source_file = stage_ingest(config, args.dataset_code)
+    write_meta(args.dataset_code, source_file=source_file)
     print(f"ingest     : source file -> {source_file}")
     print(f"size       : {source_file.stat().st_size:,} bytes")
 

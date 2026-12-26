@@ -18,8 +18,7 @@ pytestmark = pytest.mark.unit
 def _task(detail_items=None):
     return CrawlerTask(
         url="https://x/list",
-        source_name="SRC",
-        list_name="LIST",
+        dataset_code="TEST_LIST",
         detail_items=detail_items,
     )
 

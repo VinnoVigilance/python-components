@@ -21,6 +21,7 @@ RULES_DIR = ROOT_DIR / "data" / "rules"
 
 def create_normalization_engines(
     config: dict[str, Any],
+    dataset_code: str,
 ) -> tuple[
     PreNormalizationEngine,
     MappingEngine,
@@ -42,7 +43,7 @@ def create_normalization_engines(
 
     mapping_rules = load_rules(
         mapping_file=RULES_DIR / "mapping.xlsx",
-        source_name=config["list_name"],
+        dataset_code=dataset_code,
     )
 
     pre_normalizer = PreNormalizationEngine(
@@ -68,16 +69,16 @@ def create_normalization_engines(
 
 def normalize_record(
     raw_record: dict[str, Any],
-    config: dict[str, Any],
     pre_normalizer: PreNormalizationEngine,
     mapper: MappingEngine,
     post_normalizer: PostNormalizationEngine,
+    dataset_code: str,
 ) -> dict[str, Any]:
     """Convert one Raw record into a Canonical record."""
 
     pre_normalized_record = (
         pre_normalizer.pre_normalize_record(
-            source=config["list_name"],
+            dataset_code=dataset_code,
             raw_json=raw_record,
         )
     )

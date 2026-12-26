@@ -5,7 +5,7 @@ source it runs the real transform chain over a committed extracted sample --
 preprocess (MediaRawRecordService) -> normalize (MediaNormalizationService:
 entity_type stamp -> pre-normalization -> mapping -> post-normalization) -- and
 pins the Sources[] fields that are CONSTANT for a whole dataset (SourceType,
-DatasetCategory, DatasetName, SourceName) plus Publisher.Name where it too is a
+DatasetCategory) plus Publisher.Name where it too is a
 constant. Those come from `constant` handlers in mediaMapping.xlsx, so they
 change only on a deliberate re-map. (UK_GOV's Publisher.Name is a per-record
 path, so it is not pinned -- omit PublisherName from GOLDEN in that case.)
@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[4]
 FIXTURES = ROOT / "test" / "fixtures" / "media"
 MEDIA_CONFIG = ROOT / "config" / "mediaSources.yaml"
 
-# dataset_name -> committed extracted sample file.
+# dataset_code -> committed extracted sample file.
 SAMPLES = {
     "DOJ_US_FRAUD_ENFORCEMENT_NEWS": "DOJ_US_FRAUD_ENFORCEMENT_NEWS_extracted_sample.jsonl",
     "NBI_PRESS_RELEASES": "NBI_PRESS_RELEASES_extracted_sample.jsonl",
@@ -56,73 +56,60 @@ SAMPLES = {
     "ATC_PH_RESOLUTIONS": "ATC_PH_RESOLUTIONS_extracted_sample.jsonl",
 }
 
-# dataset_name -> the constant Sources[]/Publisher fields every record must carry.
+# dataset_code -> the constant Sources[]/Publisher fields every record must carry.
 # These mirror the `constant` handlers under each dataset's column in
 # data/rules/mediaMapping.xlsx.
 GOLDEN = {
     "DOJ_US_FRAUD_ENFORCEMENT_NEWS": {
         "SourceType": "Official", "DatasetCategory": "Regulatory",
-        "DatasetName": "DOJ_US_FRAUD_ENFORCEMENT_NEWS", "SourceName": "DOJ_US",
     },
     "NBI_PRESS_RELEASES": {
         "SourceType": "Official", "DatasetCategory": "Media",
-        "DatasetName": "NBI_PRESS_RELEASES", "SourceName": "NBI",
         "PublisherName": "NBI",
     },
     "AMLC_NEWS_AND_ANNOUNCEMENTS": {
         "SourceType": "Official", "DatasetCategory": "Media",
-        "DatasetName": "AMLC_NEWS_AND_ANNOUNCEMENTS", "SourceName": "AMLC",
         "PublisherName": "AMLC",
     },
     "PCIJ_CORRUPTION_WATCH": {
         "SourceType": "Media", "DatasetCategory": "Media",
-        "DatasetName": "PCIJ_CORRUPTION_WATCH", "SourceName": "PCIJ",
         "PublisherName": "PCIJ",
     },
     "PCIJ_INVESTIGATIVE_REPORTS": {
         "SourceType": "Media", "DatasetCategory": "Media",
-        "DatasetName": "PCIJ_INVESTIGATIVE_REPORTS", "SourceName": "PCIJ",
         "PublisherName": "PCIJ",
     },
     # UK_GOV's Publisher.Name is a per-record `path` (the publishing org), not a
     # dataset constant, so it is not pinned here.
     "UK_GOV_NEWS_COMMUNICATIONS": {
         "SourceType": "Media", "DatasetCategory": "Media",
-        "DatasetName": "UK_GOV_NEWS_COMMUNICATIONS", "SourceName": "UK_GOV",
     },
     "DTI_PH_FAIR_TRADE_PRESS_RELEASES": {
         "SourceType": "Official", "DatasetCategory": "Media",
-        "DatasetName": "DTI_PH_FAIR_TRADE_PRESS_RELEASES", "SourceName": "DTI_PH",
         "PublisherName": "Department of Trade and Industry (Philippines)",
     },
     "DTI_PH_FAIR_TRADE_UPDATES": {
         "SourceType": "Official", "DatasetCategory": "Regulatory",
-        "DatasetName": "DTI_PH_FAIR_TRADE_UPDATES", "SourceName": "DTI_PH",
         "PublisherName": "Department of Trade and Industry (Philippines)",
     },
     "ADB_CASE_SUMMARIES": {
         "SourceType": "Official", "DatasetCategory": "Regulatory",
-        "DatasetName": "ADB_CASE_SUMMARIES", "SourceName": "ADB",
         "PublisherName": "Asian Development Bank",
     },
     "SEC_PH_ADVISORIES": {
         "SourceType": "Official", "DatasetCategory": "Regulatory",
-        "DatasetName": "SEC_PH_ADVISORIES", "SourceName": "SEC_PH",
         "PublisherName": "Securities and Exchange Commission (Philippines)",
     },
     "PTV_NEWS": {
         "SourceType": "Official", "DatasetCategory": "Media",
-        "DatasetName": "PTV_NEWS", "SourceName": "PTV",
         "PublisherName": "People's Television Network (Philippines)",
     },
     "INTERAKSYON_POLITICS_ISSUES": {
         "SourceType": "Media", "DatasetCategory": "Media",
-        "DatasetName": "INTERAKSYON_POLITICS_ISSUES", "SourceName": "INTERAKSYON",
         "PublisherName": "Interaksyon",
     },
     "ATC_PH_RESOLUTIONS": {
         "SourceType": "Official", "DatasetCategory": "Regulatory",
-        "DatasetName": "ATC_PH_RESOLUTIONS", "SourceName": "ATC_PH",
         "PublisherName": "Anti-Terrorism Council (Philippines)",
     },
 }
@@ -136,12 +123,12 @@ def _config():
 
 
 @lru_cache(maxsize=None)
-def _canonical_records(dataset_name):
+def _canonical_records(dataset_code):
     """Run the real preprocess + normalization chain over the committed sample."""
     global_config, sources = _config()
-    source_config = sources[dataset_name]
+    source_config = {**sources[dataset_code], "dataset_code": dataset_code}
 
-    with open(FIXTURES / SAMPLES[dataset_name], encoding="utf-8") as f:
+    with open(FIXTURES / SAMPLES[dataset_code], encoding="utf-8") as f:
         extracted = [json.loads(line) for line in f if line.strip()]
 
     # The service is chatty (debug prints); silence it so test output stays clean.
@@ -171,7 +158,7 @@ def test_sample_body_reaches_final_record(dataset):
 
 def test_interaksyon_excel_rule_preserves_quotation_and_original_html_in_canonical_body():
     global_config, sources = _config()
-    source = sources["INTERAKSYON_POLITICS_ISSUES"]
+    source = {**sources["INTERAKSYON_POLITICS_ISSUES"], "dataset_code": "INTERAKSYON_POLITICS_ISSUES"}
     html = (
         '<p>Article introduction.</p><blockquote class="twitter-tweet">'
         '<p>The tribunal received the appeal.</p>'
@@ -209,7 +196,7 @@ def test_abs_cbn_plain_text_reaches_canonical_body(legacy):
     source_id = "war-on-drugs/part1" if legacy else "news/nation/2026/11/23/example-1234"
     body = "First paragraph.\n\nSecond paragraph."
     global_config, sources = _config()
-    config = sources["ABS_CBN_NEWS"]
+    config = {**sources["ABS_CBN_NEWS"], "dataset_code": "ABS_CBN_NEWS"}
     sample = {
         "SourceURL": f"https://www.abs-cbn.com/{source_id}",
         "SourceRecordId": source_id,
@@ -223,44 +210,43 @@ def test_abs_cbn_plain_text_reaches_canonical_body(legacy):
 
     assert result["Content"]["BodyOriginalValue"] == body
     assert result["Content"]["BodyText"] == body
-    assert result["Sources"][0]["DatasetName"] == "ABS_CBN_NEWS"
     assert result["Sources"][0]["SourceRecordId"] == source_id
     assert result["Publisher"]["Name"] == "ABS-CBN News"
     assert any(item.get("FullDate") for item in result["Dates"]) is (not legacy)
 
 
-@pytest.mark.parametrize("dataset_name", list(GOLDEN))
+@pytest.mark.parametrize("dataset_code", list(GOLDEN))
 class TestMediaSourceGolden:
 
-    def test_sources_constants_match_expected(self, dataset_name):
-        expected = GOLDEN[dataset_name]
+    def test_sources_constants_match_expected(self, dataset_code):
+        expected = GOLDEN[dataset_code]
         publisher_expected = expected.get("PublisherName")
         source_fields = {k: v for k, v in expected.items() if k != "PublisherName"}
 
-        records = _canonical_records(dataset_name)
-        assert records, f"{dataset_name}: no sample records produced"
+        records = _canonical_records(dataset_code)
+        assert records, f"{dataset_code}: no sample records produced"
 
         saw_sources = False
         for rec in records:
             if publisher_expected is not None:
                 assert (rec.get("Publisher") or {}).get("Name") == publisher_expected, (
-                    f"{dataset_name}: Publisher.Name = "
+                    f"{dataset_code}: Publisher.Name = "
                     f"{(rec.get('Publisher') or {}).get('Name')!r}, expected "
                     f"{publisher_expected!r} -- check the Publisher.Name row under the "
-                    f"'{dataset_name}' column in mediaMapping.xlsx"
+                    f"'{dataset_code}' column in mediaMapping.xlsx"
                 )
             for src in rec.get("Sources") or []:
                 saw_sources = True
                 for field, want in source_fields.items():
                     got = src.get(field)
                     assert got == want, (
-                        f"{dataset_name}: Sources[].{field} = {got!r}, expected "
+                        f"{dataset_code}: Sources[].{field} = {got!r}, expected "
                         f"{want!r} -- check the Sources[].{field} row under the "
-                        f"'{dataset_name}' column in mediaMapping.xlsx"
+                        f"'{dataset_code}' column in mediaMapping.xlsx"
                     )
 
         assert saw_sources, (
-            f"{dataset_name}: no Sources[] entry produced -- the mapping's "
+            f"{dataset_code}: no Sources[] entry produced -- the mapping's "
             f"'sources' group did not populate"
         )
 

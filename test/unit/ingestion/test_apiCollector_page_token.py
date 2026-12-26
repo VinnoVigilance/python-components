@@ -17,10 +17,10 @@ def response(*, status=200, text="", payload=None, content_type="application/jso
 
 def test_configured_page_token_is_used_and_refreshed_after_rejection():
     config = {
-        "url": "https://example.test/api", "source_name": "EXAMPLE",
+        "url": "https://example.test/api",
         "api_config": {"page_token": {"url": "https://example.test/page", "pattern": r'token="([^"]+)"'}},
     }
-    task = ApiCollectorTask.from_config(config)
+    task = ApiCollectorTask.from_config(config, dataset_code="EXAMPLE")
     calls = []
 
     def get(url, **kwargs):

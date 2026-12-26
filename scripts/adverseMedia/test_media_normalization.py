@@ -27,8 +27,7 @@ GLOBAL_CONFIG = {
 
 
 SOURCE_CONFIG = {
-    "source_name": "NBI",
-    "dataset_name": "NBI_PRESS_RELEASES",
+    "dataset_code": "NBI_PRESS_RELEASES",
     "dataset_category": "PRESS_RELEASE",
     "date_order": "MDY",
 }

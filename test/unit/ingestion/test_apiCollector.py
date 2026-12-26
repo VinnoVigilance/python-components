@@ -116,8 +116,7 @@ class TestShouldStop:
 def _task(pagination, items_path="items", params=None, param_variants=None):
     return ApiCollectorTask(
         url="https://example.test/api",
-        source_name="TEST",
-        list_name="TEST",
+        dataset_code="TEST",
         pagination=pagination,
         items_path=items_path,
         params=params or {},

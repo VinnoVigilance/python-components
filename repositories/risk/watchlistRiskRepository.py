@@ -17,15 +17,17 @@ def find_scan_end(cursor, mode, effective_date=None):
     return cursor.fetchone()[0]
 
 
-def find_current_batch(connection, after_id, end_id, batch_size, source_name=None):
+def find_current_batch(connection, after_id, end_id, batch_size, dataset_id=None):
     with connection.cursor(cursor_factory=RealDictCursor) as cursor:
         cursor.execute("""
-            SELECT id, vv_member_id AS subject_id, version_no, full_payload AS payload, change_type
-            FROM core.watchlist_member
-            WHERE is_current = TRUE AND id > %(after)s AND id <= %(end)s
-              AND (%(source)s IS NULL OR full_payload @> jsonb_build_object('Sources', jsonb_build_array(jsonb_build_object('ListName', %(source)s))))
-            ORDER BY id LIMIT %(size)s
-        """, {"after": after_id, "end": end_id, "size": batch_size, "source": source_name})
+            SELECT m.id, m.vv_member_id AS subject_id, m.version_no,
+                   m.full_payload AS payload, m.change_type, l.code AS dataset_code
+            FROM core.watchlist_member m
+            LEFT JOIN common.lkup_source_list_type l ON l.id = m.list_type_id
+            WHERE m.is_current = TRUE AND m.id > %(after)s AND m.id <= %(end)s
+              AND (%(dataset_id)s IS NULL OR m.list_type_id = %(dataset_id)s)
+            ORDER BY m.id LIMIT %(size)s
+        """, {"after": after_id, "end": end_id, "size": batch_size, "dataset_id": dataset_id})
         return [dict(row) for row in cursor.fetchall()]
 
 
@@ -43,9 +45,12 @@ def find_delta_batch(connection, effective_date, after_id, end_id, batch_size):
 def find_current_source(connection, subject_id):
     with connection.cursor(cursor_factory=RealDictCursor) as cursor:
         cursor.execute("""
-            SELECT id, vv_member_id AS subject_id, version_no, full_payload AS payload, change_type
-            FROM core.watchlist_member WHERE vv_member_id = %s AND is_current = TRUE
-            ORDER BY id DESC LIMIT 1 FOR UPDATE
+            SELECT m.id, m.vv_member_id AS subject_id, m.version_no, m.full_payload AS payload,
+                   m.change_type, l.code AS dataset_code
+            FROM core.watchlist_member m
+            LEFT JOIN common.lkup_source_list_type l ON l.id = m.list_type_id
+            WHERE m.vv_member_id = %s AND m.is_current = TRUE
+            ORDER BY m.id DESC LIMIT 1 FOR UPDATE OF m
         """, (subject_id,))
         row = cursor.fetchone()
         return dict(row) if row else None
@@ -54,8 +59,11 @@ def find_current_source(connection, subject_id):
 def find_source_version(connection, source_record_id):
     with connection.cursor(cursor_factory=RealDictCursor) as cursor:
         cursor.execute("""
-            SELECT id, vv_member_id AS subject_id, version_no, full_payload AS payload, change_type
-            FROM core.watchlist_member WHERE id = %s
+            SELECT m.id, m.vv_member_id AS subject_id, m.version_no, m.full_payload AS payload,
+                   m.change_type, l.code AS dataset_code
+            FROM core.watchlist_member m
+            LEFT JOIN common.lkup_source_list_type l ON l.id = m.list_type_id
+            WHERE m.id = %s
         """, (source_record_id,))
         row = cursor.fetchone()
         return dict(row) if row else None

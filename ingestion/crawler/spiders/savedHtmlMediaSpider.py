@@ -525,8 +525,7 @@ class SavedHtmlMediaSpider(MediaSpider):
                     document_path = download(
                         DownloadTask(
                             url=document_url,
-                            source_name=self.task.source_name,
-                            list_name=self.task.list_name,
+                            dataset_code=self.task.dataset_code,
                             download_dir=self.task.download_dir,
                             filename=f"{file_name_id}_{index}{suffix}",
                             headers=fetcher.session_headers(),

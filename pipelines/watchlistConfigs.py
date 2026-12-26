@@ -1,8 +1,7 @@
 WATCHLIST_CONFIGS = {
     "DFAT": {
-        "source_name": "DFAT",
+        "dataset_name": "DFAT",
         "date_order": "DMY",
-        "list_name": "DFAT",
         "download_method": "HTTPS",
         "url": ("https://www.dfat.gov.au/sites/default/files/Australian_Sanctions_Consolidated_List.xlsx"),
         "file_type": "xlsx",
@@ -18,10 +17,9 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "OFAC-SDN": {
-        "source_name": "OFAC",
+    "OFAC_SDN": {
+        "dataset_name": "OFAC_SDN",
         "date_order": "DMY",
-        "list_name": "OFAC-SDN",
         "download_method": "HTTPS",
         "url": (
             "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN_ENHANCED.XML"
@@ -43,10 +41,9 @@ WATCHLIST_CONFIGS = {
         "versioning_strategy": "continuous",
     },
 
-    "OFAC-NON-SDN": {
-        "source_name": "OFAC",
+    "OFAC_NON_SDN": {
+        "dataset_name": "OFAC_NON_SDN",
         "date_order": "DMY",
-        "list_name": "OFAC-NON-SDN",
         "download_method": "HTTPS",
         "versioning_strategy": "continuous",
         "url": (
@@ -69,9 +66,8 @@ WATCHLIST_CONFIGS = {
     },
 
     "UKSL": {
-        "source_name": "OFSI",
+        "dataset_name": "UKSL",
         "date_order": "DMY",
-        "list_name": "UKSL",
         "download_method": "HTTPS",
         "versioning_strategy": "continuous",
         "url": (
@@ -81,13 +77,11 @@ WATCHLIST_CONFIGS = {
         "root_tags": ["Designation"],
         "external_id_path": "UniqueID",
         "schedule": "daily",
-        "filename_aliases": ["UK-Sanctions-List"],
     },
 
     "DNFBP": {
-        "source_name": "AMLC",
+        "dataset_name": "DNFBP",
         "date_order": "MDY",
-        "list_name": "DNFBP",
         "download_method": "Manual",
         "external_id_path": "INSTITUTION CODE",
         "versioning_strategy": "continuous",
@@ -116,12 +110,9 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "ATC-DESIGNATED-TERRORIST-INDIVIDUALS": {
-        "source_name": "ATC",
+    "ATC_DESIGNATED_TERRORIST_INDIVIDUALS": {
+        "dataset_name": "ATC_DESIGNATED_TERRORIST_INDIVIDUALS",
         "date_order": "DMY",
-        "list_name": (
-            "ATC-DESIGNATED-TERRORIST-INDIVIDUALS"
-        ),
         "download_method": "BYPASS",
         "extraction_method": "SAVED_HTML_SPIDER",
         "url": "https://atc.gov.ph/individuals/",
@@ -158,7 +149,7 @@ WATCHLIST_CONFIGS = {
                     "next_selector": "button[aria-controls='tablepress-33'].next",
                     "wait_timeout": 30,
                     "max_pages": 100,
-                    "filename_pattern": "{source}_{list}_{timestamp}.html"
+                    "filename_pattern": "{dataset_code}_{timestamp}.html"
                 }
             ],
             "validation": {
@@ -233,10 +224,9 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "ATC-DESIGNATED-TERRORIST-GROUPS": {
-        "source_name": "ATC",
+    "ATC_DESIGNATED_TERRORIST_GROUPS": {
+        "dataset_name": "ATC_DESIGNATED_TERRORIST_GROUPS",
         "date_order": "DMY",
-        "list_name": "ATC-DESIGNATED-TERRORIST-GROUPS",
         "download_method": "BYPASS",
         "extraction_method": "SAVED_HTML_SPIDER",
         "versioning_strategy": "continuous",
@@ -273,7 +263,7 @@ WATCHLIST_CONFIGS = {
                     "next_selector": "button[aria-controls='tablepress-31'].next",
                     "wait_timeout": 30,
                     "max_pages": 100,
-                    "filename_pattern": "{source}_{list}_{timestamp}.html"
+                    "filename_pattern": "{dataset_code}_{timestamp}.html"
                 }
             ],
             "validation": {
@@ -309,10 +299,9 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "EU-DESIGNATED-VESSELS": {
-        "source_name": "EU",
+    "EU_DESIGNATED_VESSELS": {
+        "dataset_name": "EU_DESIGNATED_VESSELS",
         "date_order": "DMY",
-        "list_name": "EU-DESIGNATED-VESSELS",
         "download_method": "HTTPS",
         "url": (
             "https://dk9q89lxhn3e0.cloudfront.net/"
@@ -330,10 +319,9 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "EU-TRAVEL-BAN": {
-        "source_name": "EU",
+    "EU_TRAVEL_BAN": {
+        "dataset_name": "EU_TRAVEL_BAN",
         "date_order": "DMY",
-        "list_name": "EU-TRAVEL-BAN",
         "download_method": "HTTPS",
         "versioning_strategy": "continuous",
         "url_resolver": {
@@ -356,7 +344,6 @@ WATCHLIST_CONFIGS = {
         "external_id_path": "logicalId",
         "root_tags": ["sanctionEntity"],
         "schedule": "daily",
-        "filename_aliases": ["TRAVEL"],
         "preprocessing": [
             {
                 "handler": "filter_missing_required_field",
@@ -368,38 +355,33 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "UN-SANCTIONS": {
-        "source_name": "UN",
-        "list_name": "UN-SANCTIONS",
+    "UN_SANCTIONS": {
+        "dataset_name": "UN_SANCTIONS",
         "date_order": "DMY",
         "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
         "file_type": "xml",
         "root_tags": ["INDIVIDUAL", "ENTITY"],
         "external_id_path": "DATAID",
-        "filename_aliases": ["UN"],
         "download_method": "HTTPS",
         "versioning_strategy": "continuous",
         "schedule": "daily",
     },
 
-    "EU-FINANCIAL-SANCTIONS": {
-        "source_name": "EU",
-        "list_name": "EU-FINANCIAL-SANCTIONS",
+    "EU_FINANCIAL_SANCTIONS": {
+        "dataset_name": "EU_FINANCIAL_SANCTIONS",
         "date_order": "DMY",
         "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
         "file_type": "xml",
         "root_tags": ["sanctionEntity"],
         "external_id_path": "logicalId",
-        "filename_aliases": ["EU"],
         "download_method": "HTTPS",
         "versioning_strategy": "continuous",
         "schedule": "daily",
     },
 
-    "SECO-SANCTIONS": {
-        "source_name": "SECO",
+    "SECO_SANCTIONS": {
+        "dataset_name": "SECO_SANCTIONS",
         "date_order": "DMY",
-        "list_name": "SECO-SANCTIONS",
         "download_method": "HTTPS",
         "url": (
             "https://www.sesam.search.admin.ch/sesam-search-web/pages/"
@@ -412,8 +394,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "CANADA_CONSOLIDATED_SANCTIONS": {
-        "source_name": "GAC",
-        "list_name": "CANADA_CONSOLIDATED_SANCTIONS",
+        "dataset_name": "CANADA_CONSOLIDATED_SANCTIONS",
         "date_order": "DMY",
         "download_method": "HTTPS",
         "versioning_strategy": "continuous",
@@ -469,9 +450,8 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "FBI-WANTED": {
-        "source_name": "FBI",
-        "list_name": "FBI-WANTED",
+    "FBI_WANTED": {
+        "dataset_name": "FBI_WANTED",
         "date_order": "MDY",
         "download_method": "API",
         "url": "https://api.fbi.gov/wanted/v1/list",
@@ -493,10 +473,9 @@ WATCHLIST_CONFIGS = {
         },
     },
 
-    "DILG-LOCAL-OFFICIALS": {
-        "source_name": "DILG",
+    "DILG_LOCAL_OFFICIALS": {
+        "dataset_name": "DILG_LOCAL_OFFICIALS",
         "date_order": "DMY",
-        "list_name": "DILG-LOCAL-OFFICIALS",
         "download_method": "HTTPS",
         "url": (
             r"https://region5.dilg.gov.ph/wp-content/uploads/2026/05/Masterlist-of-Local-Officials-2025-2028.pdf"
@@ -540,10 +519,9 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "CFTC-RED-LIST": {
-        "source_name": "CFTC",
+    "CFTC_RED_LIST": {
+        "dataset_name": "CFTC_RED_LIST",
         "date_order": "MDY",
-        "list_name": "CFTC-RED-LIST",
         "download_method": "CRAWLER",
         "url": "https://www.cftc.gov/LearnAndProtect/Resources/Check/redlist.htm",
         "file_type": "html",
@@ -571,10 +549,9 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "EU-MOST-WANTED": {
-        "source_name": "EU",
+    "EU_MOST_WANTED": {
+        "dataset_name": "EU_MOST_WANTED",
         "date_order": "MDY",
-        "list_name": "EU-MOST-WANTED",
         "download_method": "CRAWLER",
         "url": "https://eumostwanted.eu/",
         "file_type": "html",
@@ -592,9 +569,8 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "CIA-WORLD-LEADERS-HISTORICAL": {
-        "source_name": "CIA",
-        "list_name": "CIA-WORLD-LEADERS-HISTORICAL",
+    "CIA_WORLD_LEADERS_HISTORICAL": {
+        "dataset_name": "CIA_WORLD_LEADERS_HISTORICAL",
         "date_order": "MDY",
         "download_method": "BYPASS",
         "extraction_method": "SAVED_HTML_SPIDER",
@@ -636,7 +612,7 @@ WATCHLIST_CONFIGS = {
                 {"action": "wait", "type": "time", "seconds": 2},
                 {
                     "action": "save_html",
-                    "filename_pattern": "{source}_{list}_{timestamp}.html",
+                    "filename_pattern": "{dataset_code}_{timestamp}.html",
                 },
             ],
             "validation": {
@@ -679,10 +655,9 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "GPPB-BLACKLISTED-ENTITIES": {
-        "source_name": "GPPB",
+    "GPPB_BLACKLISTED_ENTITIES": {
+        "dataset_name": "GPPB_BLACKLISTED_ENTITIES",
         "date_order": "YMD",
-        "list_name": "GPPB-BLACKLISTED-ENTITIES",
         "download_method": "API",
         "url": "https://onlineblacklistingportal.gppb.gov.ph/obp-backend/cbr/cbr_public/",
         "file_type": "jsonl",
@@ -727,10 +702,9 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "DMW-RECRUITMENT-AGENCIES": {
-        "source_name": "DMW",
+    "DMW_RECRUITMENT_AGENCIES": {
+        "dataset_name": "DMW_RECRUITMENT_AGENCIES",
         "date_order": "YMD",
-        "list_name": "DMW-RECRUITMENT-AGENCIES",
         "download_method": "API",
         "url": "https://master-api.dmw.gov.ph/api/v1/public/licensed-agencies",
         "file_type": "jsonl",
@@ -780,9 +754,8 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-"COMELEC-2025-SENATORS": {
-        "source_name": "COMELEC",
-        "list_name": "COMELEC-2025-SENATORS",
+"COMELEC_2025_SENATORS": {
+        "dataset_name": "COMELEC_2025_SENATORS",
         "date_order": "YMD",
         "download_method": "BYPASS",
         "url": "https://2025electionresults.comelec.gov.ph/coc-result",
@@ -799,7 +772,7 @@ WATCHLIST_CONFIGS = {
                 {
                     "action": "save_json",
                     "url": "https://2025electionresults.comelec.gov.ph/data/coc/0.json",
-                    "filename_pattern": "{list}_{timestamp}.json",
+                    "filename_pattern": "{dataset_code}_{timestamp}.json",
                 },
             ],
         },
@@ -870,9 +843,8 @@ WATCHLIST_CONFIGS = {
     },
 
 
-    "US-MARSHALS-PROFILED-FUGITIVES": {
-        "source_name": "US-MARSHALS",
-        "list_name": "US-MARSHALS-PROFILED-FUGITIVES",
+    "US_MARSHALS_PROFILED_FUGITIVES": {
+        "dataset_name": "US_MARSHALS_PROFILED_FUGITIVES",
         "date_order": "MDY",
         "download_method": "BYPASS",
         "extraction_method": "SAVED_HTML_SPIDER",
@@ -921,7 +893,7 @@ WATCHLIST_CONFIGS = {
                     "start_page": 0,
                     "max_pages": 40,
                     "filename_pattern": (
-                        "{source}_{list}_{timestamp}.html"
+                        "{dataset_code}_{timestamp}.html"
                     ),
                 },
             ],
@@ -936,8 +908,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "US_STATE_FTO": {
-        "source_name": "US-STATE",
-        "list_name": "US_STATE_FTO",
+        "dataset_name": "US_STATE_FTO",
         "date_order": "MDY",
         "download_method": "BYPASS",
         "extraction_method": "SAVED_HTML_SPIDER",
@@ -960,7 +931,7 @@ WATCHLIST_CONFIGS = {
                 },
                 {
                     "action": "save_html",
-                    "filename_pattern": "{source}_{list}_{timestamp}.html",
+                    "filename_pattern": "{dataset_code}_{timestamp}.html",
                 },
             ],
             "validation": {
@@ -995,9 +966,8 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "US-STATE-TERRORIST-EXCLUSION": {
-        "source_name": "US-STATE",
-        "list_name": "US-STATE-TERRORIST-EXCLUSION",
+    "US_STATE_TERRORIST_EXCLUSION": {
+        "dataset_name": "US_STATE_TERRORIST_EXCLUSION",
         "date_order": "MDY",
         "download_method": "BYPASS",
         "extraction_method": "SAVED_HTML_SPIDER",
@@ -1050,7 +1020,7 @@ WATCHLIST_CONFIGS = {
                 {
                     "action": "save_html",
                     "filename_pattern": (
-                        "{source}_{list}_{timestamp}.html"
+                        "{dataset_code}_{timestamp}.html"
                     ),
                 },
             ],
@@ -1064,10 +1034,9 @@ WATCHLIST_CONFIGS = {
         },
     },
 
-    "NCA-MOST-WANTED": {
-        "source_name": "NCA",
+    "NCA_MOST_WANTED": {
+        "dataset_name": "NCA_MOST_WANTED",
         "date_order": "YMD",
-        "list_name": "NCA-MOST-WANTED",
         "download_method": "CRAWLER",
         "url": (
             "https://www.nationalcrimeagency.gov.uk/most-wanted-search"
@@ -1104,10 +1073,9 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "WORLD-BANK-DEBARRED": {
-        "source_name": "WORLD-BANK",
+    "WORLD_BANK_DEBARRED": {
+        "dataset_name": "WORLD_BANK_DEBARRED",
         "date_order": "YMD",
-        "list_name": "WORLD-BANK-DEBARRED",
         "download_method": "API",
         "url": (
             "https://apigwext.worldbank.org/dvsvc/v1.0/json/"
@@ -1181,10 +1149,9 @@ WATCHLIST_CONFIGS = {
     ],
     },
 
-    "WORLD-BANK-OTHER-SANCTIONS": {
-        "source_name": "WORLD-BANK",
+    "WORLD_BANK_OTHER_SANCTIONS": {
+        "dataset_name": "WORLD_BANK_OTHER_SANCTIONS",
         "date_order": "MDY",
-        "list_name": "WORLD-BANK-OTHER-SANCTIONS",
         "download_method": "HTTPS",
         "extraction_method": "SAVED_HTML_SPIDER",
         "url": (
@@ -1252,10 +1219,9 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "ADB-DEBARMENT-SUSPENSION": {
-        "source_name": "ADB",
+    "ADB_DEBARMENT_SUSPENSION": {
+        "dataset_name": "ADB_DEBARMENT_SUSPENSION",
         "date_order": "YMD",
-        "list_name": "ADB-DEBARMENT-SUSPENSION",
         "download_method": "API",
         "url": "https://apim.adb.org/sanctions/lists/v1/published-list",
         "file_type": "jsonl",
@@ -1280,9 +1246,8 @@ WATCHLIST_CONFIGS = {
         },
     },
 
-    "AFDB-DEBARRED-ENTITIES": {
-        "source_name": "AFDB",
-        "list_name": "AFDB-DEBARRED-ENTITIES",
+    "AFDB_DEBARRED_ENTITIES": {
+        "dataset_name": "AFDB_DEBARRED_ENTITIES",
         "date_order": "YMD",
         "download_method": "BYPASS",
         "url": "https://www.afdb.org/en/debarred-entities-json-feed",
@@ -1298,7 +1263,7 @@ WATCHLIST_CONFIGS = {
                 {
                     "action": "save_json",
                     "url": "https://www.afdb.org/en/debarred-entities-json-feed",
-                    "filename_pattern": "{list}_{timestamp}.json",
+                    "filename_pattern": "{dataset_code}_{timestamp}.json",
                 },
             ],
         },
@@ -1335,8 +1300,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "HKPF_WANTED_PERSONS_NATIONAL_SECURITY": {
-        "source_name": "HKPF",
-        "list_name": "HKPF_WANTED_PERSONS_NATIONAL_SECURITY",
+        "dataset_name": "HKPF_WANTED_PERSONS_NATIONAL_SECURITY",
         "date_order": "DMY",
         "download_method": "HTTPS",
         "url": "https://www.police.gov.hk/info/appeals_public/nsc/en.xml",
@@ -1375,8 +1339,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "HKPF_WANTED_PERSONS_WITH_REWARD_NOTICES": {
-        "source_name": "HKPF",
-        "list_name": "HKPF_WANTED_PERSONS_WITH_REWARD_NOTICES",
+        "dataset_name": "HKPF_WANTED_PERSONS_WITH_REWARD_NOTICES",
         "date_order": "DMY",
         "download_method": "HTTPS",
         "url": "https://www.police.gov.hk/info/appeals_public/wanted_persons/w_en.xml",
@@ -1522,8 +1485,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "INTERPOL_UNSC_SPECIAL_NOTICES": {
-        "source_name": "INTERPOL",
-        "list_name": "INTERPOL_UNSC_SPECIAL_NOTICES",
+        "dataset_name": "INTERPOL_UNSC_SPECIAL_NOTICES",
         "date_order": "YMD",
         "download_method": "API",
         "url": "https://ws-public.interpol.int/notices/v1/un/persons",
@@ -1597,9 +1559,8 @@ WATCHLIST_CONFIGS = {
         },
     },
 
-     "INTERPOL-RED-NOTICES": {
-            "source_name": "INTERPOL",
-            "list_name": "INTERPOL-RED-NOTICES",
+     "INTERPOL_RED_NOTICES": {
+        "dataset_name": "INTERPOL_RED_NOTICES",
             "date_order": "DMY",
             "download_method": "API",
             "url": "https://ws-public.interpol.int/notices/v1/red",
@@ -1691,10 +1652,9 @@ WATCHLIST_CONFIGS = {
             },
         },
 
-    "PH-HOUSE-MEMBERS": {
-        "source_name": "CONGRESS-PH",
+    "PH_HOUSE_MEMBERS": {
+        "dataset_name": "PH_HOUSE_MEMBERS",
         "date_order": "MDY",
-        "list_name": "PH-HOUSE-MEMBERS",
         "download_method": "BYPASS",
         "extraction_method": "SAVED_HTML_SPIDER",
         "url": (
@@ -1729,7 +1689,7 @@ WATCHLIST_CONFIGS = {
                 {
                     "action": "save_html",
                     "filename_pattern": (
-                        "{source}_{list}_"
+                        "{dataset_code}_"
                         "{timestamp}.html"
                     ),
                 },
@@ -1808,8 +1768,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "BIS_DPL": {
-        "source_name": "BIS",
-        "list_name": "BIS_DPL",
+        "dataset_name": "BIS_DPL",
         "date_order": "MDY",
         "download_method": "HTTPS",
         "url": (
@@ -1890,8 +1849,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "BIS_UNVERIFIED_LIST": {
-        "source_name": "BIS",
-        "list_name": "BIS_UNVERIFIED_LIST",
+        "dataset_name": "BIS_UNVERIFIED_LIST",
         "download_method": "HTTPS",
         "date_order": "MDY",
         "url": (
@@ -1925,8 +1883,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "BIS_MILITARY_END_USER_LIST": {
-        "source_name": "BIS",
-        "list_name": "BIS_MILITARY_END_USER_LIST",
+        "dataset_name": "BIS_MILITARY_END_USER_LIST",
         "date_order": "MDY",
         "download_method": "HTTPS",
         "url": (
@@ -1964,8 +1921,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "EBRD_INELIGIBLE_ENTITIES": {
-        "source_name": "EBRD",
-        "list_name": "EBRD_INELIGIBLE_ENTITIES",
+        "dataset_name": "EBRD_INELIGIBLE_ENTITIES",
         "date_order": "DMY",
         "download_method": "API",
         "url": "https://www.ebrd.com/bin/ebrd_dxp/filterlistservlet",
@@ -2067,9 +2023,8 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
-    "UN-DESIGNATED-VESSELS": {
-        "source_name": "UN",
-        "list_name": "UN-DESIGNATED-VESSELS",
+    "UN_DESIGNATED_VESSELS": {
+        "dataset_name": "UN_DESIGNATED_VESSELS",
         "date_order": "DMY",
         "download_method": "BYPASS",
         "url": (
@@ -2107,7 +2062,7 @@ WATCHLIST_CONFIGS = {
                         "1718_designated_vessels_list_final.pdf"
                     ),
                     "filename_pattern": (
-                        "{source}_{list}_{timestamp}.pdf"
+                        "{dataset_code}_{timestamp}.pdf"
                     ),
                     "timeout_seconds": 60,
                     "max_size_bytes": 10_000_000,
@@ -2154,8 +2109,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "IDB_SANCTIONED_ENTITIES": {
-        "source_name": "IDB",
-        "list_name": "IDB_SANCTIONED_ENTITIES",
+        "dataset_name": "IDB_SANCTIONED_ENTITIES",
         "date_order": "YMD",
         "download_method": "API",
         "url": "https://data.iadb.org/api/action/datastore_search",
@@ -2201,8 +2155,7 @@ WATCHLIST_CONFIGS = {
 ],
     },
     "SC_PH_INCUMBENT_JUSTICES": {
-        "source_name": "SC_PH",
-        "list_name": "SC_PH_INCUMBENT_JUSTICES",
+        "dataset_name": "SC_PH_INCUMBENT_JUSTICES",
         "date_order": "MDY",
         "download_method": "BYPASS",
         "extraction_method": "SAVED_HTML_SPIDER",
@@ -2253,7 +2206,7 @@ WATCHLIST_CONFIGS = {
                 {
                     "action": "save_html",
                     "filename_pattern": (
-                        "{source}_{list}_{timestamp}.html"
+                        "{dataset_code}_{timestamp}.html"
                     ),
                 },
             ],
@@ -2312,8 +2265,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "SEC_US_PAUSE": {
-        "source_name": "SEC_US",
-        "list_name": "SEC_US_PAUSE",
+        "dataset_name": "SEC_US_PAUSE",
         "date_order": "MDY",
         "download_method": "CRAWLER",
         "url": (
@@ -2359,8 +2311,7 @@ WATCHLIST_CONFIGS = {
 
 
     "BSP_SENIOR_OFFICIALS": {
-        "source_name": "BSP",
-        "list_name": "BSP_SENIOR_OFFICIALS",
+        "dataset_name": "BSP_SENIOR_OFFICIALS",
         "date_order": "DMY",
         "download_method": "HTTPS",
         "download_headers": {
@@ -2409,8 +2360,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "CRIMESTOPPERS_UK_MOST_WANTED": {
-        "source_name": "CRIMESTOPPERS_UK",
-        "list_name": "CRIMESTOPPERS_UK_MOST_WANTED",
+        "dataset_name": "CRIMESTOPPERS_UK_MOST_WANTED",
         "download_method": "CRAWLER",
         "url": (
             "https://crimestoppers-uk.org/"
@@ -2446,8 +2396,7 @@ WATCHLIST_CONFIGS = {
     },
     
     "PDEA_MOST_WANTED": {
-        "source_name": "PDEA",
-        "list_name": "PDEA_MOST_WANTED",
+        "dataset_name": "PDEA_MOST_WANTED",
         "download_method": "BYPASS",
         "url": "https://pdea.gov.ph/most-wanted/",
         "file_type": "image",
@@ -2546,8 +2495,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "PNP_MOST_WANTED_WITH_REWARDS_CRIMINALITY_2022": {
-        "source_name": "PNP",
-        "list_name": "PNP_MOST_WANTED_WITH_REWARDS_CRIMINALITY_2022",
+        "dataset_name": "PNP_MOST_WANTED_WITH_REWARDS_CRIMINALITY_2022",
         "download_method": "BYPASS",
         "url": (
             "https://www.spd.ncrpo.pnp.gov.ph/wp-content/uploads/2024/02/"
@@ -2571,7 +2519,7 @@ WATCHLIST_CONFIGS = {
                     "https://www.spd.ncrpo.pnp.gov.ph/wp-content/uploads/2024/02/"
                     "AsOfOct13_MWPs-with-Reward-criminality_1665621706.pdf"
                 ),
-                "filename_pattern": "{source}_{list}_{timestamp}.pdf",
+                "filename_pattern": "{dataset_code}_{timestamp}.pdf",
                 "timeout_seconds": 60,
                 "max_size_bytes": 10_000_000,
             }],
@@ -2656,8 +2604,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "PNP_PRO9_MOST_WANTED_2024": {
-        "source_name": "PNP",
-        "list_name": "PNP_PRO9_MOST_WANTED_2024",
+        "dataset_name": "PNP_PRO9_MOST_WANTED_2024",
         "download_method": "BYPASS",
         "url": (
             "https://pro9.pnp.gov.ph/wp-content/uploads/2024/08/"
@@ -2683,7 +2630,7 @@ WATCHLIST_CONFIGS = {
                         "https://pro9.pnp.gov.ph/wp-content/uploads/2024/08/"
                         "02-TMWP-PROVINCIAL-LEVEL.pdf"
                     ),
-                    "filename_pattern": "{source}_{list}_{timestamp}.pdf",
+                    "filename_pattern": "{dataset_code}_{timestamp}.pdf",
                     "timeout_seconds": 60,
                     "max_size_bytes": 10_000_000,
                 },
@@ -2787,8 +2734,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "PNP_SDSPPO_MOST_WANTED": {
-        "source_name": "PNP",
-        "list_name": "PNP_SDSPPO_MOST_WANTED",
+        "dataset_name": "PNP_SDSPPO_MOST_WANTED",
         "download_method": "BYPASS",
         "url": "https://sdsppo.pro13.pnp.gov.ph/?page_id=288",
         "file_type": "html",
@@ -2887,12 +2833,11 @@ WATCHLIST_CONFIGS = {
                     "prefix": "PNP-SDSPPO-MOST-WANTED"
                 }
             }
-        ]
+        ],
     },
 
     "FINRA_INDIVIDUALS_BARRED": {
-        "source_name": "FINRA",
-        "list_name": "FINRA_INDIVIDUALS_BARRED",
+        "dataset_name": "FINRA_INDIVIDUALS_BARRED",
         "download_method": "HTTPS",
         "url": (
             "https://www.finra.org/rules-guidance/enforcement/"
@@ -2954,9 +2899,8 @@ WATCHLIST_CONFIGS = {
     },
 
     "SAM_EXCLUSIONS": {
-        "source_name": "GSA",
+        "dataset_name": "SAM_EXCLUSIONS",
         "date_order": "MDY",
-        "list_name": "SAM_EXCLUSIONS",
         "download_method": "HTTPS",
         "url": (
             "https://api.sam.gov/data-services/v1/extracts"
@@ -2997,8 +2941,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY": {
-        "source_name": "DBM_PH",
-        "list_name": "DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY",
+        "dataset_name": "DBM_PH_GOVERNMENT_OFFICIALS_DIRECTORY",
         "schedule": "weekly",
         "date_order": "YMD",
         "download_method": "HTTPS",
@@ -3045,8 +2988,7 @@ WATCHLIST_CONFIGS = {
     },
 
     "METI_FOREIGN_END_USER_LIST": {
-        "source_name": "METI",
-        "list_name": "METI_FOREIGN_END_USER_LIST",
+        "dataset_name": "METI_FOREIGN_END_USER_LIST",
         "date_order": "YMD",
         "download_method": "HTTPS",
         "url": "https://www.meti.go.jp/policy/anpo/law00.html#userlist",
@@ -3094,9 +3036,8 @@ WATCHLIST_CONFIGS = {
         ],
     },
     "SAM_FASCSA_EXCLUSIONS": {
-        "source_name": "GSA",
+        "dataset_name": "SAM_FASCSA_EXCLUSIONS",
         "date_order": "MDY",
-        "list_name": "SAM_FASCSA_EXCLUSIONS",
         "download_method": "HTTPS",
         "url": (
             "https://api.sam.gov/data-services/v1/extracts"
@@ -3150,8 +3091,7 @@ WATCHLIST_CONFIGS = {
         ],
     },
     "PCO_PH_OFFICIALS_DIRECTORY": {
-        "source_name": "PCO_PH",
-        "list_name": "PCO_PH_OFFICIALS_DIRECTORY",
+        "dataset_name": "PCO_PH_OFFICIALS_DIRECTORY",
         "date_order": "MDY",
         "download_method": "BYPASS",
         "extraction_method": "SAVED_HTML_SPIDER",
@@ -3168,7 +3108,7 @@ WATCHLIST_CONFIGS = {
             "actions": [
                 {
                     "action": "save_html",
-                    "filename_pattern": "{source}_{list}_{timestamp}.html",
+                    "filename_pattern": "{dataset_code}_{timestamp}.html",
                 },
             ],
             "validation": {

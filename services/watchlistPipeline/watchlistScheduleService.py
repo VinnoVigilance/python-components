@@ -19,26 +19,18 @@ class RunDecision:
     last_successful_check: datetime | None
 
 
-def get_last_successful_check(config: dict) -> datetime | None:
-    """Resolve this exact source/list and read its last successful check."""
+def get_last_successful_check(dataset_code: str) -> datetime | None:
+    """Resolve the dataset code and read its last successful check."""
     connection = connection_pool.getconn()
     try:
         with connection:
             with connection.cursor() as cursor:
-                source_name = config["source_name"]
-                list_name = config["list_name"]
-                source_id = watchlistFileRepository.find_source_id(cursor, source_name)
-                if source_id is None:
-                    raise LookupError(f"Source lookup missing: {source_name}")
-                list_type_id = watchlistFileRepository.find_list_type_id(
-                    cursor, source_id, list_name
+                lookup = watchlistFileRepository.find_list_type_by_code(
+                    cursor=cursor,
+                    dataset_code=dataset_code,
                 )
-                if list_type_id is None:
-                    raise LookupError(
-                        f"List type lookup missing: {source_name}/{list_name}"
-                    )
                 return watchlistJobRepository.find_last_successful_check(
-                    cursor, source_id, list_type_id
+                    cursor, lookup["source_id"], lookup["list_type_id"]
                 )
     finally:
         connection_pool.putconn(connection)
@@ -119,10 +111,10 @@ def decide_run(
     )
 
 
-def should_run_today(config: dict, now: datetime, timezone_name: str | None) -> RunDecision:
+def should_run_today(dataset_code: str, config: dict, now: datetime, timezone_name: str | None) -> RunDecision:
     """The job's single entry point for schedule and database checks."""
     schedule = config.get("schedule")
     # Validate before opening a database connection for an invalid config.
     decide_run(schedule, None, now, timezone_name)
-    last_check = get_last_successful_check(config)
+    last_check = get_last_successful_check(dataset_code)
     return decide_run(schedule, last_check, now, timezone_name)

@@ -207,7 +207,7 @@ def resolve_json_list_filter(
     if logger:
         logger.info(
             "Resolved %s: id=%s url=%s",
-            cfg.get("list_name", source_url),
+            source_url,
             selected[id_field],
             resolved_url,
         )

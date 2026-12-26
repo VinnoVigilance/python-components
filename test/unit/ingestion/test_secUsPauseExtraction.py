@@ -26,13 +26,12 @@ class TestSecUsPauseExtraction(unittest.TestCase):
         config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
         self.records = []
         self.storage = CrawlerStorage(
-            source_name="TEST-SEC-US",
-            list_name="TEST-PAUSE",
+            dataset_code="SEC_US_PAUSE",
             base_dir=self.directory.name,
         )
         self.spider = GenericSpider(
             task=CrawlerTask(
-                url=BASE, source_name="TEST-SEC-US", list_name="TEST-PAUSE"
+                url=BASE, dataset_code="SEC_US_PAUSE"
             ),
             crawler_config=config,
             storage=self.storage,

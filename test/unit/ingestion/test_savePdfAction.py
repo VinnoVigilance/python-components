@@ -1,6 +1,7 @@
 """PDF save actions use browser downloads without bypassing payload validation."""
 
 import base64
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -29,8 +30,7 @@ def _setup(tmp_path):
     engine = SimpleNamespace(downloadDirectory=browser)
     context = {
         "url": URL,
-        "source_name": "PNP",
-        "list_name": "PNP_PRO9_MOST_WANTED_2024",
+        "dataset_code": "PNP_PRO9_MOST_WANTED_2024",
         "outputDir": tmp_path / "saved",
     }
     action = {
@@ -94,3 +94,14 @@ def test_existing_fetch_mode_remains_default(work_dir):
 
     fetch.assert_called_once_with(engine, URL, 1, len(PDF) + 1)
     assert Path(context["savedFile"]).read_bytes() == PDF
+
+
+def test_navigation_pdf_default_filename_uses_dataset_code_once(work_dir):
+    browser, engine, context, action = _setup(work_dir)
+    (browser / "download.pdf").write_bytes(PDF)
+    action.pop("filename_pattern")
+
+    assert SavePdfAction().execute(action, context, engine)
+    saved = Path(context["savedFile"])
+    assert re.fullmatch(r"PNP_PRO9_MOST_WANTED_2024_\d{8}_\d{6}\.pdf", saved.name)
+    assert saved.read_bytes() == PDF

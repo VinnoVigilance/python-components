@@ -34,7 +34,12 @@ class WatchlistAutoLabelTests(unittest.TestCase):
         self.classifier.calculation_version = "sha256:calculation"
         self.classifier.rules_version = "sha256:rules"
         self.classifier.lookup_calculation_version = "sha256:lookup"
-        self.payload = {"Sources": [{"ListName": "TEST-LIST"}]}
+        self.payload = {"Sources": [{"ListName": "A descriptive label"}]}
+
+    def test_missing_dataset_code_is_rejected(self):
+        for code in (None, "", "   "):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, "dataset code"):
+                self.classifier.classify(self.payload, dataset_code=code)
 
     def test_auto_label_keeps_highest_score_and_all_evidence(self):
         self.classifier.student.score.return_value = [0.8, 0.9, 0.7, 0.1]
@@ -44,11 +49,12 @@ class WatchlistAutoLabelTests(unittest.TestCase):
                       (2, "PEP", "")]
         with patch("intelligence.risk.watchlistRiskClassifier.watchlistText.render", return_value="text"), \
                 patch("intelligence.risk.watchlistRiskClassifier.highlighter.split_units", return_value=units), \
-                patch("intelligence.risk.watchlistRiskClassifier.highlighter.flag_units", return_value=candidates), \
+                patch("intelligence.risk.watchlistRiskClassifier.highlighter.flag_units", return_value=candidates) as flag_units, \
                 patch("intelligence.risk.watchlistRiskClassifier.lookupRules.record_rule_labels",
                       return_value={"Law Enforcement": "list TEST-LIST"}):
-            result = self.classifier.classify(self.payload)
+            result = self.classifier.classify(self.payload, dataset_code="TEST_LIST")
 
+        flag_units.assert_called_once_with(units, self.classifier.triggers, source="TEST_LIST", version="v6")
         categories = {item["riskCategoryId"]: item for item in result["riskCategories"]}
         self.assertEqual(set(categories), {"LE_GEN", "CR_FRAUD"})
         self.assertEqual(categories["CR_FRAUD"]["score"], 0.9)
@@ -72,7 +78,7 @@ class WatchlistAutoLabelTests(unittest.TestCase):
                       return_value=[(0, "Crime-Fraud", "")]), \
                 patch("intelligence.risk.watchlistRiskClassifier.lookupRules.record_rule_labels",
                       return_value={"Crime-Fraud": "structured fraud"}):
-            result = self.classifier.classify(self.payload)
+            result = self.classifier.classify(self.payload, dataset_code="TEST_LIST")
 
         self.assertEqual(len(result["riskCategories"]), 1)
         label = result["riskCategories"][0]
@@ -91,7 +97,7 @@ class WatchlistAutoLabelTests(unittest.TestCase):
                       return_value=[(0, "Crime-Fraud", "")]), \
                 patch("intelligence.risk.watchlistRiskClassifier.lookupRules.record_rule_labels",
                       return_value={"Law Enforcement": "list TEST-LIST"}):
-            result = self.classifier.classify(self.payload)
+            result = self.classifier.classify(self.payload, dataset_code="TEST_LIST")
         self.assertEqual([item["riskCategoryId"] for item in result["riskCategories"]], ["LE_GEN"])
         self.assertEqual(result["reviewRequired"], [])
 

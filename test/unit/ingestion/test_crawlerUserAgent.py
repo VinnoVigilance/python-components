@@ -35,8 +35,7 @@ class TestCrawlerUserAgent(unittest.TestCase):
             config['crawler_settings'] = options
         settings = Settings()
         process = MagicMock()
-        task = CrawlerTask(url='https://example.test/list', source_name='TEST',
-                           list_name='TEST-LIST', source_config=config,
+        task = CrawlerTask(url='https://example.test/list', dataset_code='TEST_LIST', source_config=config,
                            download_dir=self.temp.name)
         with (
             patch.dict(os.environ, environment or {}, clear=True),

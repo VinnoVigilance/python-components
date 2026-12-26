@@ -18,10 +18,10 @@ from scripts.adverseMedia._media_harness import get_media_config, media_stage_pa
 
 def main(argv=None) -> None:
     args = media_stage_parser("Run PREPROCESSING on the extract artifact.").parse_args(argv)
-    _, source_config = get_media_config(args.dataset_name)
-    records = load_stage_input(args.dataset_name, "preprocess", args.infile)
+    _, source_config = get_media_config(args.dataset_code)
+    records = load_stage_input(args.dataset_code, "preprocess", args.infile)
     processed = stage_preprocess(source_config, records)
-    finish(args.dataset_name, "preprocess", processed, out=args.out, preview=args.preview, limit=args.limit)
+    finish(args.dataset_code, "preprocess", processed, out=args.out, preview=args.preview, limit=args.limit)
 
 
 if __name__ == "__main__":

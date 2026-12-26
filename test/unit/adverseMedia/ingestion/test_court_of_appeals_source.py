@@ -15,7 +15,7 @@ DATASET = "COURT_OF_APPEALS_PH_DECISIONS_AND_RESOLUTIONS"
 @pytest.fixture
 def source():
     path = Path(__file__).resolve().parents[4] / "config" / "mediaSources.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8"))["sources"][DATASET]
+    return {**yaml.safe_load(path.read_text(encoding="utf-8"))["sources"][DATASET], "dataset_code": DATASET}
 
 
 def test_daily_source_uses_native_pdf_text_with_document_ocr_fallback(source):
@@ -50,7 +50,7 @@ def test_initial_covers_three_bounded_stations_and_recent_incremental_only_recen
 def test_actual_listing_rules_preserve_metadata_and_deduplicate_pdf_across_routes(source, tmp_path):
     initial = source["discovery_by_mode"]["INITIAL"]
     historical, *_, recent = initial["form_search"]
-    storage = CrawlerStorage(source["source_name"], DATASET, str(tmp_path), None)
+    storage = CrawlerStorage(dataset_code=DATASET, base_dir=str(tmp_path), detail_directory=None)
     spider = MediaSpider(None, source, storage, [], None)
     spider.persist_pending_work = False
 

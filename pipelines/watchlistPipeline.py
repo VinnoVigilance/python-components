@@ -27,25 +27,26 @@ logger = logging.getLogger(__name__)
 
 
 def run_watchlist_pipeline(
-    watchlist_name: str,
+    dataset_code: str,
     acquisition: watchlistFileService.AcquisitionResult | None = None,
 ) -> dict[str, Any]:
     """Run the watchlist ingestion pipeline."""
 
-    if watchlist_name not in WATCHLIST_CONFIGS:
+    if dataset_code not in WATCHLIST_CONFIGS:
         available_watchlists = ", ".join(sorted(WATCHLIST_CONFIGS))
         raise ValueError(
-            f"Unknown watchlist: {watchlist_name}. "
+            f"Unknown watchlist: {dataset_code}. "
             f"Available watchlists: {available_watchlists}"
         )
 
     started_at = perf_counter()
-    config: dict[str, Any] = WATCHLIST_CONFIGS[watchlist_name]
+    config: dict[str, Any] = WATCHLIST_CONFIGS[dataset_code]
 
     if acquisition is None:
         acquisition = watchlistFileService.acquire_source(
             config=config,
             downloader=downloader,
+            dataset_code=dataset_code,
         )
 
     source_file_path = acquisition.source_file_path
@@ -55,7 +56,7 @@ def run_watchlist_pipeline(
     )
 
     lookup_values = watchlistFileService.resolve_lookup_values(
-        config=config
+        dataset_code=dataset_code
     )
 
     duplicate_result = watchlistFileService.check_duplicate(
@@ -67,9 +68,8 @@ def run_watchlist_pipeline(
     duplicate_status = duplicate_result["duplicate_status"]
 
     result = {
-        "watchlist_name": watchlist_name,
-        "source_name": config["source_name"],
-        "list_name": config["list_name"],
+        "dataset_code": dataset_code,
+        "dataset_name": config.get("dataset_name"),
         "source_file_path": str(source_file_path),
         "file_metadata": file_metadata,
         "lookup_values": lookup_values,
@@ -141,8 +141,8 @@ def run_watchlist_pipeline(
         )
 
         storage_path = watchlistFileService.store_source_file(
-            config=config,
             file_path=source_file_path,
+            dataset_code=dataset_code,
         )
 
         watchlist_file_id = watchlistFileService.insert_watchlist_file(
@@ -166,12 +166,14 @@ def run_watchlist_pipeline(
             acquisition=acquisition,
             config=config,
             watchlist_file_id=watchlist_file_id,
+            dataset_code=dataset_code,
         )
 
     attachment_result = watchlistAttachmentService.process_attachments(
         source_file_path=source_file_path,
         watchlist_file_id=watchlist_file_id,
         config=config,
+        dataset_code=dataset_code,
     )
 
     core_result = watchlistCoreService.process_watchlist_file(
@@ -179,6 +181,7 @@ def run_watchlist_pipeline(
         source_id=lookup_values["source_id"],
         list_type_id=lookup_values["list_type_id"],
         config=config,
+        dataset_code=dataset_code,
     )
 
     result.update(
@@ -254,20 +257,20 @@ def run_watchlist_pipeline(
     return result
 
 
-def retry_held_watchlist(watchlist_name: str) -> dict[str, Any] | None:
+def retry_held_watchlist(dataset_code: str) -> dict[str, Any] | None:
     """Fetch a held list's missing pages and save the list once it is complete."""
 
-    config: dict[str, Any] = WATCHLIST_CONFIGS[watchlist_name]
-    acquisition = watchlistFileService.retry_held_crawl(config)
+    config: dict[str, Any] = WATCHLIST_CONFIGS[dataset_code]
+    acquisition = watchlistFileService.retry_held_crawl(config, dataset_code)
 
     if acquisition is None:
         return None
 
     result = run_watchlist_pipeline(
-        watchlist_name,
+        dataset_code,
         acquisition=acquisition,
     )
-    watchlistFileService.release_held_crawl(config)
+    watchlistFileService.release_held_crawl(dataset_code)
 
     return result
 
@@ -277,7 +280,7 @@ if __name__ == "__main__":
 
     try:
         pipeline_result = run_watchlist_pipeline(
-            watchlist_name="FINRA_INDIVIDUALS_BARRED"
+            dataset_code="FINRA_INDIVIDUALS_BARRED"
         )
 
         pprint(pipeline_result)

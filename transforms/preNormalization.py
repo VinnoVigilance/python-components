@@ -820,13 +820,13 @@ class PreNormalizationEngine:
 
         for _, row in self.source_config_df.iterrows():
 
-            source = str(row["source"]).strip()
+            dataset_code = str(row["source"]).strip()
 
             entity_field = str(
                 row["entity_field"]
             ).strip()
 
-            result[source] = entity_field
+            result[dataset_code] = entity_field
 
         return result
     
@@ -834,9 +834,9 @@ class PreNormalizationEngine:
     # Detect Entity Type
     # -----------------------------------------------------
 
-    def detect_entity_type(self, source, raw_json):
+    def detect_entity_type(self, dataset_code, raw_json):
 
-        entity_field = self.source_entity_fields.get(source)
+        entity_field = self.source_entity_fields.get(dataset_code)
 
         if not entity_field:
 
@@ -856,7 +856,7 @@ class PreNormalizationEngine:
         rule_row = next(
             (
                 rule
-                for rule in self.rules_by_source.get(source, [])
+                for rule in self.rules_by_source.get(dataset_code, [])
                 if rule["field"] == entity_field
                 and rule["normalization_type"] == "enum"
             ),
@@ -880,7 +880,7 @@ class PreNormalizationEngine:
     # Normalize One Record
     # -----------------------------------------------------
 
-    def pre_normalize_record(self, source, raw_json):
+    def pre_normalize_record(self, dataset_code, raw_json):
 
         normalized_json = deepcopy(raw_json)
 
@@ -888,10 +888,10 @@ class PreNormalizationEngine:
         # Detect Entity Type
         # ---------------------------------------------
 
-        entity_field = self.source_entity_fields.get(source)
+        entity_field = self.source_entity_fields.get(dataset_code)
 
         entity_type = self.detect_entity_type(
-            source,
+            dataset_code,
             normalized_json,
         )
 
@@ -933,7 +933,7 @@ class PreNormalizationEngine:
 
         rules = [
             rule
-            for rule in self.rules_by_source.get(source, [])
+            for rule in self.rules_by_source.get(dataset_code, [])
             if rule["entity_type"] in (entity_type, "*")
         ]
 
@@ -1042,7 +1042,7 @@ class PreNormalizationEngine:
 
     def normalize_jsonl(
         self,
-        source,
+        dataset_code,
         input_jsonl_path,
         output_jsonl_path,
     ):
@@ -1071,7 +1071,7 @@ class PreNormalizationEngine:
                 raw_json = json.loads(line)
 
                 normalized_json = self.pre_normalize_record(
-                    source,
+                    dataset_code,
                     raw_json,
                 )
 
@@ -1086,7 +1086,7 @@ class PreNormalizationEngine:
 
 
 def run_pre_normalization(
-    source,
+    dataset_code,
     input_jsonl_path,
     output_jsonl_path,
     prenormalization_path,
@@ -1101,7 +1101,7 @@ def run_pre_normalization(
     )
 
     engine.normalize_jsonl(
-        source=source,
+        dataset_code=dataset_code,
         input_jsonl_path=input_jsonl_path,
         output_jsonl_path=output_jsonl_path,
     )

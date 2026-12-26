@@ -34,11 +34,11 @@ def spider(tmp_path):
     config = WATCHLIST_CONFIGS[SOURCE]
     return SavedHtmlSpider(
         task=CrawlerTask(
-            url=config["url"], source_name=config["source_name"], list_name=SOURCE,
+            url=config["url"], dataset_code=SOURCE,
         ),
         crawler_config=load_crawler_config(str(ROOT / config["source_config"])),
         storage=CrawlerStorage(
-            source_name="BSP", list_name=SOURCE, base_dir=str(tmp_path),
+            dataset_code=SOURCE, base_dir=str(tmp_path),
         ),
         records=[],
     )
@@ -55,10 +55,10 @@ def _listing(spider):
 @pytest.fixture(scope="module")
 def canonical():
     config = WATCHLIST_CONFIGS[SOURCE]
-    engines = create_normalization_engines(config)
+    engines = create_normalization_engines(config, SOURCE)
     rows = [json.loads(line) for line in
             (FIXTURES / f"{SOURCE}_raw_sample.jsonl").read_text(encoding="utf-8").splitlines()]
-    return {row["list"]["name"]: normalize_record(row, config, *engines) for row in rows}
+    return {row["list"]["name"]: normalize_record(row, *engines, dataset_code=SOURCE) for row in rows}
 
 
 def test_listing_keeps_all_role_groups_and_recovers_split_card_photo(spider):

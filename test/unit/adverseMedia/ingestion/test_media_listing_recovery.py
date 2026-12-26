@@ -13,7 +13,7 @@ pytestmark = pytest.mark.unit
 
 def spider_for():
     config = {
-        "source_name": "SRC", "dataset_name": "DATA", "url": "https://example.test/news",
+        "dataset_code": "DATA", "url": "https://example.test/news",
         "discovery": {"policy": "full_scan", "article": {"link_selector": "a.article"},
                       "pagination": {"type": "page_number", "url_pattern": "https://example.test/page/{page}"}},
     }

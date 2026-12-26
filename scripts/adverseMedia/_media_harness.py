@@ -48,18 +48,18 @@ STAGES = ["extract", "preprocess", "prenorm", "map", "postnorm"]
 DEFAULT_MAX_RECORDS = None
 
 
-def get_media_config(dataset_name: str) -> tuple[dict, dict]:
+def get_media_config(dataset_code: str) -> tuple[dict, dict]:
     """Return (global_config, source_config) for a dataset, or exit with the known keys."""
     with MEDIA_CONFIG_PATH.open("r", encoding="utf-8") as handle:
         config = yaml.safe_load(handle)
     sources = config.get("sources", {}) if isinstance(config, dict) else {}
-    source_config = sources.get(dataset_name)
+    source_config = sources.get(dataset_code)
     if source_config is None:
         raise SystemExit(
-            f"Unknown media dataset: {dataset_name}\n"
+            f"Unknown media dataset: {dataset_code}\n"
             f"Known: {', '.join(sorted(sources))}"
         )
-    return config.get("global", {}), source_config
+    return config.get("global", {}), {**source_config, "dataset_code": dataset_code}
 
 
 def acquisition_type(source_config: dict) -> str:
@@ -132,7 +132,7 @@ def stage_extract(source_config: dict, max_records: int) -> list[dict]:
         return _extract_api(source_config, max_records)
     raise SystemExit(
         f"The media harness extract stage does not support acquisition type "
-        f"'{a_type or 'unknown'}' for '{source_config.get('dataset_name')}'."
+        f"'{a_type or 'unknown'}' for '{source_config.get('dataset_code')}'."
     )
 
 
@@ -149,8 +149,7 @@ def _extract_crawler(source_config: dict, max_records: int) -> list[dict]:
     )
     task = CrawlerTask(
         url=source_config["url"],
-        source_name=source_config["source_name"],
-        list_name=source_config["dataset_name"],
+        dataset_code=source_config["dataset_code"],
         source_config=source_config,
         fetch_strategy=fetch_strategy,
         source_file_path=source_file_path,
@@ -171,7 +170,7 @@ def _extract_crawler(source_config: dict, max_records: int) -> list[dict]:
 def _collect_bypass_listing(source_config: dict) -> str:
     """Save a Cloudflare-protected listing page through BypassCollector."""
     listing_path = BypassCollector(outputDir=DOWNLOADS).collect(
-        {**source_config, "list_name": source_config["dataset_name"]}
+        source_config, dataset_code=source_config["dataset_code"]
     )
     if listing_path is None:
         raise SystemExit("Bypass collection of the listing page failed.")
@@ -193,7 +192,7 @@ def _extract_api(source_config: dict, max_records: int) -> list[dict]:
         api_config["params"] = params
         api_config["pagination"] = {"type": "none"}
 
-    task = ApiCollectorTask.from_config(config)
+    task = ApiCollectorTask.from_config(config, dataset_code=source_config["dataset_code"])
     task.download_dir = str(DOWNLOADS)
 
     result = collect_artifacts(task)
@@ -217,7 +216,7 @@ def stage_prenorm(service: MediaNormalizationService, records: list[dict]) -> li
         staged["entity_type"] = "Media"
         if service.pre_normalizer is not None:
             staged = service.pre_normalizer.pre_normalize_record(
-                source=service.dataset_name,
+                dataset_code=service.dataset_code,
                 raw_json=staged,
             )
         pre_normalized.append(staged)
@@ -244,7 +243,7 @@ def stage_postnorm(service: MediaNormalizationService, records: list[dict]) -> l
 def media_stage_parser(description: str) -> argparse.ArgumentParser:
     """Shared argument parser for the record-transforming media stage CLIs."""
     parser = argparse.ArgumentParser(description=description)
-    parser.add_argument("dataset_name", help="key under 'sources' in config/mediaSources.yaml")
+    parser.add_argument("dataset_code", help="dataset code under 'sources' in config/mediaSources.yaml")
     parser.add_argument("--in", dest="infile", default=None, help="override input artifact (.jsonl)")
     parser.add_argument("--out", default=None, help="override output artifact path")
     parser.add_argument("--preview", action="store_true", help="print the first --limit records")
@@ -253,7 +252,7 @@ def media_stage_parser(description: str) -> argparse.ArgumentParser:
 
 
 def run_chain(
-    dataset_name: str,
+    dataset_code: str,
     stop: str = "postnorm",
     max_records: int = DEFAULT_MAX_RECORDS,
     preview: bool = False,
@@ -261,17 +260,17 @@ def run_chain(
     quiet: bool = False,
 ) -> dict:
     """Run extract -> ... -> `stop` for one media dataset, snapshotting each stage. DB-free."""
-    global_config, source_config = get_media_config(dataset_name)
-    summary: dict = {"dataset": dataset_name}
+    global_config, source_config = get_media_config(dataset_code)
+    summary: dict = {"dataset": dataset_code}
 
     records = stage_extract(source_config, max_records=max_records)
-    emit(dataset_name, "extract", records, quiet, preview, limit)
+    emit(dataset_code, "extract", records, quiet, preview, limit)
     summary["extract"] = len(records)
     if stop == "extract":
         return summary
 
     records = stage_preprocess(source_config, records)
-    emit(dataset_name, "preprocess", records, quiet, preview, limit)
+    emit(dataset_code, "preprocess", records, quiet, preview, limit)
     summary["preprocess"] = len(records)
     if stop == "preprocess":
         return summary
@@ -284,7 +283,7 @@ def run_chain(
         ("postnorm", stage_postnorm),
     ):
         records = transform(service, records)
-        emit(dataset_name, stage, records, quiet, preview, limit)
+        emit(dataset_code, stage, records, quiet, preview, limit)
         summary[stage] = len(records)
         if stop == stage and stage != "postnorm":
             return summary

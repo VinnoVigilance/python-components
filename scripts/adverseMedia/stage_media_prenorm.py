@@ -23,11 +23,11 @@ from scripts.adverseMedia._media_harness import (
 
 def main(argv=None) -> None:
     args = media_stage_parser("Run PRE-NORMALIZATION on the preprocess artifact.").parse_args(argv)
-    global_config, source_config = get_media_config(args.dataset_name)
-    records = load_stage_input(args.dataset_name, "prenorm", args.infile)
+    global_config, source_config = get_media_config(args.dataset_code)
+    records = load_stage_input(args.dataset_code, "prenorm", args.infile)
     service = _load_engines(global_config, source_config)
     pre_normalized = stage_prenorm(service, records)
-    finish(args.dataset_name, "prenorm", pre_normalized, out=args.out, preview=args.preview, limit=args.limit)
+    finish(args.dataset_code, "prenorm", pre_normalized, out=args.out, preview=args.preview, limit=args.limit)
 
 
 if __name__ == "__main__":

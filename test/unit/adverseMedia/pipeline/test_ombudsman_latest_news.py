@@ -19,7 +19,7 @@ DATASET = "OMBUDSMAN_PH_LATEST_NEWS"
 
 def _config():
     config = yaml.safe_load((ROOT / "config/mediaSources.yaml").read_text(encoding="utf-8"))
-    return config["global"], config["sources"][DATASET]
+    return config["global"], {**config["sources"][DATASET], "dataset_code": DATASET}
 
 
 def test_source_normalizes_real_image_and_pdf_records():
@@ -34,8 +34,6 @@ def test_source_normalizes_real_image_and_pdf_records():
     by_id = {record["Sources"][0]["SourceRecordId"]: record for record in results}
     assert set(by_id) == {133877, 2154}
     for record in by_id.values():
-        assert record["Sources"][0]["DatasetName"] == DATASET
-        assert record["Sources"][0]["SourceName"] == "OMBUDSMAN_PH"
         assert record["Sources"][0]["SourceType"] == "Official"
         assert record["Publisher"]["Name"] == "Office of the Ombudsman (Philippines)"
         assert record["Content"]["Title"]
@@ -54,7 +52,7 @@ def test_source_normalizes_real_image_and_pdf_records():
 def test_full_scan_requests_descending_pages_until_empty():
     _, source = _config()
     source = {**source, "api_config": {**source["api_config"], "throttle_delay": 0}}
-    task = ApiCollectorTask.from_config(source)
+    task = ApiCollectorTask.from_config(source, dataset_code=DATASET)
     assert source["discovery"]["policy"] == "full_scan"
 
     class Transport:
