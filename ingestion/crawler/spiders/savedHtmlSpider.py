@@ -1,5 +1,7 @@
 import asyncio
+import hashlib
 import re
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -14,6 +16,7 @@ from ingestion.crawler.spiders.genericSpider import GenericSpider
 from ingestion.crawler.browserDetailFetcher import (
     BrowserDetailFetcher,
 )
+from parsing.pdfParser import PdfParser
 
 
 _ITERATION_FINISHED = object()
@@ -130,6 +133,21 @@ class SavedHtmlSpider(GenericSpider):
 
         if detail_fetch_strategy == "browser":
             yield from self._fetch_browser_details(items)
+            return
+
+        if detail_fetch_strategy == "pdf":
+            for item in items:
+                yield scrapy.Request(
+                    url=item["detail_url"],
+                    callback=self.parse_pdf_detail,
+                    errback=(
+                        self._handle_optional_detail_failure
+                        if self._is_optional_detail_mode()
+                        else self.detail_failed
+                    ),
+                    cb_kwargs=item,
+                    dont_filter=True,
+                )
             return
 
         for item in items:
@@ -332,6 +350,21 @@ class SavedHtmlSpider(GenericSpider):
             )
             return
 
+        if detail_fetch_strategy == "pdf":
+            for item in pending_details:
+                yield scrapy.Request(
+                    url=item["detail_url"],
+                    callback=self.parse_pdf_detail,
+                    errback=(
+                        self._handle_optional_detail_failure
+                        if record_mode == "list_optional_detail"
+                        else self.detail_failed
+                    ),
+                    cb_kwargs=item,
+                    dont_filter=True,
+                )
+            return
+
         raise ValueError(
             "Unsupported detail_fetch_strategy: "
             f"{detail_fetch_strategy}"
@@ -475,6 +508,156 @@ class SavedHtmlSpider(GenericSpider):
         self.records.append(record)
         yield record
 
+    def parse_pdf_detail(self, response, list_data, record_id, detail_url):
+        """Parse a PDF linked from a saved HTML listing.
+
+        The normal SavedHtmlSpider path expects HTML detail pages.  Some
+        official directories link directly to text PDFs instead.  This path
+        persists the PDF when configured, extracts native text through the
+        shared PdfParser, and returns the same raw record shape as HTML detail
+        pages so mapping and attachment processing remain unchanged.
+        """
+        pdf_config = self.config.get("pdf_detail", {}) or {}
+        parser_config = dict(pdf_config.get("parser") or {})
+        parser_config.setdefault("mode", "text")
+
+        saved_path = None
+        temporary_path = None
+
+        try:
+            if self.config.get("storage", {}).get("save_detail_pages", False):
+                storage_id = self._pdf_storage_id(record_id, detail_url)
+                saved_path = self.storage.save_detail_file(
+                    record_id=storage_id,
+                    content=response.body,
+                    extension="pdf",
+                )
+                parse_path = Path(saved_path)
+            else:
+                with tempfile.NamedTemporaryFile(
+                    suffix=".pdf",
+                    delete=False,
+                ) as temporary:
+                    temporary.write(response.body)
+                    temporary_path = Path(temporary.name)
+                parse_path = temporary_path
+
+            parsed = PdfParser().parse(
+                file_path=parse_path,
+                config={"parser": parser_config},
+            )
+            profile_text = "\n\n".join(
+                str(item.get("BodyText") or "").strip()
+                for item in parsed
+                if item.get("BodyText")
+            ).strip()
+
+            if not profile_text:
+                raise ValueError("PDF detail did not contain extractable text")
+
+            detail = {"profile_text": profile_text}
+            for field_name, field_config in (
+                pdf_config.get("fields", {}) or {}
+            ).items():
+                value = self._extract_pdf_field(
+                    profile_text,
+                    field_config,
+                )
+                if value not in (None, "", []):
+                    detail[field_name] = value
+
+            record = {
+                "source_record_id": record_id,
+                "list": list_data,
+                "detail": detail,
+                "attachments": [{
+                    "type": self._detail_attachment_type("Document"),
+                    "url": detail_url,
+                }],
+                "detail_url": detail_url,
+            }
+
+            if saved_path:
+                record["detail_file_path"] = saved_path
+
+            self.records.append(record)
+            yield record
+
+        finally:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
+
+    @staticmethod
+    def _pdf_storage_id(record_id, detail_url):
+        raw = f"{record_id}|{detail_url}"
+        readable = re.sub(r"[^A-Za-z0-9]", "", str(record_id))
+        readable = readable[:64] or "detail"
+        digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
+        return f"{readable}{digest}"
+
+    @staticmethod
+    def _extract_pdf_field(text, field_config):
+        pattern = field_config.get("pattern")
+        if not pattern:
+            return None
+
+        flags = 0
+        if field_config.get("ignore_case"):
+            flags |= re.IGNORECASE
+        if field_config.get("multiline"):
+            flags |= re.MULTILINE
+        if field_config.get("dotall"):
+            flags |= re.DOTALL
+
+        section_start_pattern = field_config.get("section_start_pattern")
+        if section_start_pattern:
+            section_start = re.search(
+                section_start_pattern,
+                text,
+                flags,
+            )
+            if not section_start:
+                return [] if field_config.get("multiple") else None
+
+            section_text = text[section_start.end():]
+            section_end_pattern = field_config.get("section_end_pattern")
+            if section_end_pattern:
+                section_end = re.search(
+                    section_end_pattern,
+                    section_text,
+                    flags,
+                )
+                if section_end:
+                    section_text = section_text[:section_end.start()]
+
+            text = section_text
+
+        matcher = re.compile(pattern, flags)
+        group = field_config.get("group", "value")
+        matches = list(matcher.finditer(text))
+
+        values = []
+        for match in matches:
+            try:
+                value = match.group(group)
+            except (IndexError, KeyError):
+                value = match.group(0)
+            if value:
+                values.append(" ".join(value.split()).strip())
+
+        if field_config.get("multiple"):
+            return values
+        return values[0] if values else None
+
+    def _detail_attachment_type(self, default):
+        for config in self.config.get("attachments", []):
+            if (
+                config.get("role") == "detail_page"
+                or config.get("type") == "DETAIL_PAGE"
+            ):
+                return config.get("type", default)
+        return default
+
     def _is_optional_detail_mode(self):
         return str(
             self.config.get("record_mode", "")
@@ -502,6 +685,13 @@ class SavedHtmlSpider(GenericSpider):
                 ):
                     detail_type = config.get("type", "DETAIL_PAGE")
                     break
+
+            if (
+                detail_type == "DETAIL_PAGE"
+                and str(self.config.get("detail_fetch_strategy", "")).lower()
+                == "pdf"
+            ):
+                detail_type = "Document"
 
             attachments.append(
                 {

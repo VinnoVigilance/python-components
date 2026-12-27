@@ -3269,5 +3269,73 @@ WATCHLIST_CONFIGS = {
             },
         ],
     },
+    "PHILHEALTH_BOARD_OF_DIRECTORS": {
+        "dataset_name": "PHILHEALTH_BOARD_OF_DIRECTORS",
+        "date_order": "MDY",
+        "download_method": "HTTPS",
+        "download_headers": {
+            "User-Agent": "python-requests/2.34.2",
+        },
+        "extraction_method": "SAVED_HTML_SPIDER",
+        "url": "https://www.philhealth.gov.ph/about_us/bod.php",
+        "file_type": "html",
+        "source_config": (
+            "config/watchlistSources/"
+            "philhealth_board_of_directors.yaml"
+        ),
+        "external_id_path": "source_record_id",
+        "minimum_record_count": 20,
+        "schedule": "monthly",
+        "versioning_strategy": "continuous",
+        "attachments": [
+            {
+                "scope": "member",
+                "attachment_type": "DOCUMENT",
+                "local_path_field": "detail_file_path",
+                "source_url_field": "detail_url",
+            },
+        ],
+        "preprocessing": [
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {
+                    "output_field": "entity_type",
+                    "value": "Individual",
+                },
+            },
+            {
+                "handler": "generate_composite_id",
+                "level": "record",
+                "config": {
+                    "fields": ["list.name", "list.section"],
+                    "output_field": "source_record_id",
+                    "prefix": "PHILHEALTH-BOARD",
+                },
+            },
+            {
+                "handler": "split_field_regex",
+                "level": "record",
+                "config": {
+                    "input_field": "list.assumed_line",
+                    "pattern": (
+                        r"(?is)^.*?\bAssumed(?:\s+duties)?\s+on\s+"
+                        r"(?P<assumed_month>January|February|March|April|"
+                        r"May|June|July|August|September|October|November|December)"
+                        r"\s+(?P<assumed_day>\d{1,2})\s*,?\s+"
+                        r"(?P<assumed_year>(?:19|20)\d{2})"
+                        r"(?:\s*-\s*Present)?\s*"
+                        r"(?:Age:\s*(?P<age>\d{1,3}))?.*$"
+                    ),
+                    "outputs": {
+                        "assumed_month": "assumed_month",
+                        "assumed_day": "assumed_day",
+                        "assumed_year": "assumed_year",
+                        "age": "age",
+                    },
+                },
+            },
+        ],
+    },
 }
 

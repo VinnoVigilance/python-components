@@ -420,7 +420,13 @@ class GenericSpider(scrapy.Spider):
         value_type = field_config.get("value", "text")
         join = field_config.get("join")
 
-        if selector_type == "xpath":
+        if value_type in {"sibling_text", "sibling_lines"}:
+            values = self._extract_sibling_text_values(
+                node=node,
+                field_config=field_config,
+            )
+
+        elif selector_type == "xpath":
             values = node.xpath(selector).getall()
 
             if "@href" in selector or "@src" in selector:
@@ -452,6 +458,23 @@ class GenericSpider(scrapy.Spider):
         cleaned_values = [self._clean_text(value) for value in values]
         cleaned_values = [value for value in cleaned_values if value]
 
+        sibling_pattern = field_config.get("sibling_pattern")
+        if sibling_pattern:
+            matcher = re.compile(sibling_pattern)
+            cleaned_values = [
+                value for value in cleaned_values
+                if matcher.search(value)
+            ]
+
+        sibling_index = field_config.get("sibling_index")
+        if sibling_index is not None:
+            index = int(sibling_index)
+            cleaned_values = (
+                [cleaned_values[index]]
+                if -len(cleaned_values) <= index < len(cleaned_values)
+                else []
+            )
+
         if join is not None:
             return join.join(cleaned_values)
 
@@ -459,6 +482,54 @@ class GenericSpider(scrapy.Spider):
             return cleaned_values
 
         return cleaned_values[0] if cleaned_values else None
+
+    @staticmethod
+    def _extract_sibling_text_values(node, field_config):
+        """Extract text lines following an anchor until the next anchor.
+
+        A few official directories represent one person as an anchor followed
+        by a variable number of ``<br>``-separated text lines, with several
+        people sharing the same table cell.  A normal row selector cannot
+        represent that shape without mixing one person's lines into the next
+        person's record.  This config-driven value mode keeps the generic
+        spider source-agnostic while allowing the anchor to be the record
+        boundary.
+        """
+        root = getattr(node, "root", None)
+        if root is None:
+            return []
+
+        values = []
+
+        if getattr(root, "tail", None):
+            values.append(root.tail)
+
+        for sibling in root.itersiblings():
+            tag = sibling.tag
+            if isinstance(tag, str):
+                tag = tag.rsplit("}", 1)[-1].lower()
+            else:
+                # lxml exposes HTML comments as sibling nodes too.  They are
+                # not XML elements and therefore do not support itertext().
+                # Preserve any tail text after the comment, then continue.
+                if getattr(sibling, "tail", None):
+                    values.append(sibling.tail)
+                continue
+
+            if tag == "a":
+                break
+
+            parts = []
+            if tag != "br":
+                parts.extend(sibling.itertext())
+            if getattr(sibling, "tail", None):
+                parts.append(sibling.tail)
+
+            value = " ".join(" ".join(parts).split()).strip()
+            if value:
+                values.append(value)
+
+        return values
 
     def _extract_record_id(self, detail_url, list_data):
         record_config = self.config.get("record_id", {})

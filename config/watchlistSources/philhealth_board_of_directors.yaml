@@ -1,0 +1,128 @@
+fetch_strategy: saved_html
+record_mode: list_optional_detail
+detail_fetch_strategy: pdf
+
+discovery:
+  selector_type: xpath
+  row_selector: >-
+    //table[contains(concat(' ', normalize-space(@class), ' '), ' bod ')]
+    /tbody/tr/td/a[normalize-space(.)]
+  detail_link_selector_type: xpath
+  detail_link_selector: >-
+    self::a[
+      @href and string-length(normalize-space(@href)) > 0
+      and not(starts-with(normalize-space(@href), '#'))
+    ]
+  detail_link_attribute: href
+
+list_fields:
+  name:
+    selector_type: xpath
+    selector: "normalize-space(string(.))"
+    value: text
+
+  profile_url:
+    selector_type: xpath
+    selector: "normalize-space(@href)"
+    value: attribute
+
+  position:
+    selector_type: xpath
+    selector: "."
+    value: sibling_text
+
+  position_context:
+    selector_type: xpath
+    selector: "."
+    value: sibling_text
+    join: " | "
+
+  assumed_line:
+    selector_type: xpath
+    selector: "."
+    value: sibling_text
+    sibling_pattern: "(?i)assumed"
+
+  section:
+    selector_type: xpath
+    selector: >-
+      concat(
+        substring('Office of the Corporate Secretary', 1,
+          100 * boolean(
+            ancestor::tr[1]/preceding-sibling::tr[
+              .//strong[normalize-space()='Office of the Corporate Secretary']
+            ]
+          )
+        ),
+        substring('Appointive Members', 1,
+          100 * boolean(
+            not(boolean(
+              ancestor::tr[1]/preceding-sibling::tr[
+                .//strong[normalize-space()='Office of the Corporate Secretary']
+              ]
+            ))
+            and boolean(
+              ancestor::tr[1]/preceding-sibling::tr[
+                .//strong[normalize-space()='Appointive Members']
+              ]
+            )
+          )
+        ),
+        substring('Ex-Officio Members', 1,
+          100 * boolean(
+            not(boolean(
+              ancestor::tr[1]/preceding-sibling::tr[
+                .//strong[normalize-space()='Office of the Corporate Secretary']
+              ]
+            ))
+            and not(boolean(
+              ancestor::tr[1]/preceding-sibling::tr[
+                .//strong[normalize-space()='Appointive Members']
+              ]
+            ))
+          )
+        )
+      )
+    value: text
+
+pdf_detail:
+  parser:
+    mode: text
+    require_text: true
+  fields:
+    pdf_age:
+      pattern: "(?m)^\\s*Age:\\s*(?P<value>\\d{1,3})\\s*$"
+      multiline: true
+    pdf_directorships:
+      section_start_pattern: "(?im)^\\s*Directorship in other GOCCs and PLCs:\\s*"
+      section_end_pattern: >-
+        (?im)^\s*(?=[A-Z][^\r\n]{0,120}\b(?:is|currently|has|was|serves|holds)\b)
+      pattern: "(?im)^\\s*(?:Member|Alternate|Chairperson|Board Member|Director|Trustee|Officer),\\s*(?P<value>[^\\r\\n]+(?:\\r?\\n\\s*Board\\s*(?=\\r?$))?)"
+      multiline: true
+      multiple: true
+
+attachments:
+  - type: Document
+    role: detail_page
+  - scope: member
+    attachment_type: DOCUMENT
+    local_path_field: detail_file_path
+    source_url_field: detail_url
+
+record_id:
+  strategy: field
+  source: profile_url
+
+pagination:
+  type: none
+
+storage:
+  save_listing_page: false
+  save_detail_pages: true
+
+crawler_settings:
+  user_agent: "python-requests/2.34.2"
+  concurrent_requests_per_domain: 2
+  download_delay: 0.25
+  retry_times: 3
+  download_timeout: 60

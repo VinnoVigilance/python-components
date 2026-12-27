@@ -72,6 +72,7 @@ SAMPLES = {
     "EBRD_INELIGIBLE_ENTITIES": "EBRD_INELIGIBLE_ENTITIES_raw_sample.jsonl",
     "PNP_PRO9_MOST_WANTED_2024": "PNP_PRO9_MOST_WANTED_2024_raw_sample.jsonl",
     "LANDBANK_BOARD_OF_DIRECTORS_AND_MANAGEMENT_TEAM": "LANDBANK_BOARD_OF_DIRECTORS_AND_MANAGEMENT_TEAM_raw_sample.jsonl",
+    "PHILHEALTH_BOARD_OF_DIRECTORS": "PHILHEALTH_BOARD_OF_DIRECTORS_raw_sample.jsonl",
 }
 
 # dataset_code -> the constant Sources[] fields every record of that list must carry.
@@ -192,6 +193,9 @@ GOLDEN = {
         "SourceType": "Official", "DatasetCategory": "Law Enforcement",
     },
     "LANDBANK_BOARD_OF_DIRECTORS_AND_MANAGEMENT_TEAM": {
+        "SourceType": "Official", "DatasetCategory": "SOE Associated Individuals",
+    },
+    "PHILHEALTH_BOARD_OF_DIRECTORS": {
         "SourceType": "Official", "DatasetCategory": "SOE Associated Individuals",
     },
 }
