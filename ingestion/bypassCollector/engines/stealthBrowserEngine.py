@@ -18,8 +18,10 @@ from ingestion.bypassCollector.engines.compatibleDriver import (
 )
 logger = logging.getLogger(__name__)
 
-CHALLENGE_INDICATORS = ("turnstile", "just a moment", "verify you are human")
-
+CHALLENGE_INDICATORS = (
+    "turnstile", "just a moment", "verify you are human",
+    "incapsula incident id", "request unsuccessful",
+)
 
 def _reset_closed_event_loop() -> None:
     """Replace an event loop closed by SeleniumBase CDP mode so Scrapy can run next."""
@@ -103,6 +105,12 @@ class StealthBrowserEngine(BaseEngine):
 
             self._bot.__enter__()
             self.sb = self._bot.sb
+
+            if self.navigationMode == "uc_open":
+                try:
+                    self.sb.activate_cdp_mode()
+                except Exception as e:
+                    logger.warning(f"CDP mode activation failed: {e}")
             if self.downloadPdfs:
                 self._downloadTemp = TemporaryDirectory(prefix="watchlist_pdf_")
                 self.downloadDirectory = Path(self._downloadTemp.name)
@@ -171,6 +179,10 @@ class StealthBrowserEngine(BaseEngine):
                     f"{self.navigationMode}"
                 )
             logger.info("Navigation completed successfully")
+            try:
+                self.sb.solve_captcha()
+            except Exception as e:
+                logger.debug(f"solve_captcha skipped: {type(e).__name__}: {e}")
 
             if settle_seconds > 0:
                 time.sleep(settle_seconds)

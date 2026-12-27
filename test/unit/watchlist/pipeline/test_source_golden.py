@@ -71,6 +71,7 @@ SAMPLES = {
     "CANADA_CONSOLIDATED_SANCTIONS": "CANADA_CONSOLIDATED_SANCTIONS_raw_sample.jsonl",
     "EBRD_INELIGIBLE_ENTITIES": "EBRD_INELIGIBLE_ENTITIES_raw_sample.jsonl",
     "PNP_PRO9_MOST_WANTED_2024": "PNP_PRO9_MOST_WANTED_2024_raw_sample.jsonl",
+    "LANDBANK_BOARD_OF_DIRECTORS_AND_MANAGEMENT_TEAM": "LANDBANK_BOARD_OF_DIRECTORS_AND_MANAGEMENT_TEAM_raw_sample.jsonl",
 }
 
 # dataset_code -> the constant Sources[] fields every record of that list must carry.
@@ -93,6 +94,9 @@ GOLDEN = {
     },
     "BSP_SENIOR_OFFICIALS": {
         "SourceType": "Official", "DatasetCategory": "PEP",
+    },
+    "LANDBANK_BOARD_OF_DIRECTORS_AND_MANAGEMENT_TEAM": {
+        "SourceType": "Official", "DatasetCategory": "SOE Associated Individuals",
     },
     "INTERPOL_UNSC_SPECIAL_NOTICES": {
         "SourceType": "Official", "DatasetCategory": "Sanctions",
@@ -186,6 +190,9 @@ GOLDEN = {
     },
     "PNP_PRO9_MOST_WANTED_2024": {
         "SourceType": "Official", "DatasetCategory": "Law Enforcement",
+    },
+    "LANDBANK_BOARD_OF_DIRECTORS_AND_MANAGEMENT_TEAM": {
+        "SourceType": "Official", "DatasetCategory": "SOE Associated Individuals",
     },
 }
 

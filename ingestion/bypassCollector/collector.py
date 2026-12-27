@@ -55,6 +55,8 @@ class BypassCollector:
     CHALLENGE_ENGINES = {
         "cloudflare": "stealth_browser",
         "akamai": "stealth_browser",
+        "imperva": "stealth_browser",
+        "incapsula": "stealth_browser",
     }
 
     def __init__(

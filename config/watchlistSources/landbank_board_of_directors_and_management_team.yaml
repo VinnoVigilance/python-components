@@ -1,0 +1,187 @@
+fetch_strategy: saved_html
+record_mode: list_optional_detail
+detail_fetch_strategy: browser
+
+detail_browser:
+  headless: false
+  timeout_seconds: 120
+  navigation_mode: safe_get
+  wait_selector: "main"
+
+discovery:
+  selector_type: xpath
+  row_selector: >-
+    //a[starts-with(@href, '/board-of-directors-and-management-team/')]
+      [normalize-space(.)='Read More' or normalize-space(.)='Read more']
+  detail_link_selector_type: xpath
+  detail_link_selector: "self::a"
+  detail_link_attribute: href
+
+list_fields:
+  name:
+    selector_type: xpath
+    selector: "normalize-space(string(../div[1]))"
+    value: text
+
+  position:
+    selector_type: xpath
+    selector: "normalize-space(string(../div[2]))"
+    value: text
+
+  profile_url:
+    selector_type: xpath
+    selector: "string(@href)"
+    value: text
+
+  card_image_url:
+    selector_type: xpath
+    selector: "(ancestor::*[.//img][1]//img/@src)[1]"
+    value: text
+
+  card_image_alt:
+    selector_type: xpath
+    selector: >-
+      normalize-space(string((ancestor::*[.//img][1]//img/@alt)[1]))
+    value: text
+
+  as_of_text:
+    selector_type: xpath
+    selector: >-
+      normalize-space(string((ancestor::main[1]//span[
+      contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+      'abcdefghijklmnopqrstuvwxyz'), 'as of')])[1]))
+    value: text
+
+  section:
+    selector_type: xpath
+    selector: >-
+      concat(
+      substring('Management Team', 1,
+      15 * number(boolean(preceding::h2[normalize-space(.)='Management Team']))),
+      substring('Board of Directors', 1,
+      18 * number(not(boolean(preceding::h2[normalize-space(.)='Management Team']))))
+      )
+    value: text
+
+detail_fields:
+  profile_title:
+    selector_type: xpath
+    selector: >-
+      normalize-space(string((//main//h1 | //main//h2 | //main//h3)[1]))
+    value: text
+
+  profile_text:
+    selector_type: xpath
+    selector: >-
+      //main//*[contains(concat(' ', normalize-space(@class), ' '),
+      ' tinymce-content ')]//text()[not(ancestor::script)][not(ancestor::style)]
+    value: text
+    join: " "
+
+  profile_headings:
+    selector_type: xpath
+    selector: >-
+      (//main//h1)[1]//text()
+    value: text
+    multiple: true
+
+  profile_paragraphs:
+    selector_type: xpath
+    selector: >-
+      //main//*[contains(concat(' ', normalize-space(@class), ' '),
+      ' tinymce-content ')]//p//text()
+      [not(ancestor::script)][not(ancestor::style)]
+    value: text
+    multiple: true
+
+  profile_list_items:
+    selector_type: xpath
+    selector: >-
+      //main//*[contains(concat(' ', normalize-space(@class), ' '),
+      ' tinymce-content ')]//li//text()
+      [not(ancestor::script)][not(ancestor::style)]
+    value: text
+    multiple: true
+
+  profile_table_cells:
+    selector_type: xpath
+    selector: >-
+      //main//*[contains(concat(' ', normalize-space(@class), ' '),
+      ' tinymce-content ')]//tr//*[self::th or self::td]//text()
+      [not(ancestor::script)][not(ancestor::style)]
+    value: text
+    multiple: true
+
+  profile_html:
+    selector_type: xpath
+    selector: >-
+      (//main//*[contains(concat(' ', normalize-space(@class), ' '),
+      ' tinymce-content ')])[1]
+    value: html
+
+  profile_image_urls:
+    selector_type: xpath
+    selector: >-
+      (//main//img[contains(concat(' ', normalize-space(@class), ' '),
+      ' rounded-full ')][not(ancestor::footer)]/@src)[1]
+    value: text
+    multiple: true
+
+  profile_links:
+    selector_type: xpath
+    selector: >-
+      //main//*[contains(concat(' ', normalize-space(@class), ' '),
+      ' tinymce-content ')]//a/@href
+    value: text
+    multiple: true
+
+  profile_link_texts:
+    selector_type: xpath
+    selector: >-
+      //main//*[contains(concat(' ', normalize-space(@class), ' '),
+      ' tinymce-content ')]//a//text()
+      [not(ancestor::script)][not(ancestor::style)]
+    value: text
+    multiple: true
+
+  profile_email_urls:
+    selector_type: xpath
+    selector: >-
+      //main//*[contains(concat(' ', normalize-space(@class), ' '),
+      ' tinymce-content ')]//a[starts-with(@href, 'mailto:')]/@href
+    value: text
+    multiple: true
+
+  profile_phone_urls:
+    selector_type: xpath
+    selector: >-
+      //main//*[contains(concat(' ', normalize-space(@class), ' '),
+      ' tinymce-content ')]//a[starts-with(@href, 'tel:')]/@href
+    value: text
+    multiple: true
+
+attachments:
+  - type: DETAIL_PAGE
+  - type: Photograph
+    selector: "main img.rounded-full"
+    attribute: src
+    multiple: true
+    metadata:
+      alt:
+        attribute: alt
+
+record_id:
+  strategy: url_regex
+  source: detail_url
+  pattern: "/board-of-directors-and-management-team/([^/?#]+)/?$"
+
+pagination:
+  type: none
+
+storage:
+  save_listing_page: false
+  save_detail_pages: true
+  detail_role: attachment
+  detail_directory: attachments/members
+  reuse_saved_detail_pages: true
+  minimum_detail_size_bytes: 1000

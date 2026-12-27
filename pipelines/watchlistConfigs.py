@@ -3188,5 +3188,86 @@ WATCHLIST_CONFIGS = {
             },
         ],
     },
+    "LANDBANK_BOARD_OF_DIRECTORS_AND_MANAGEMENT_TEAM": {
+        "dataset_name": "LANDBANK_BOARD_OF_DIRECTORS_AND_MANAGEMENT_TEAM",
+        "date_order": "MDY",
+        "download_method": "BYPASS",
+        "extraction_method": "SAVED_HTML_SPIDER",
+        "url": "https://www.landbank.com/board-of-directors-and-management-team",
+        "file_type": "html",
+        "source_config": (
+            "config/watchlistSources/"
+            "landbank_board_of_directors_and_management_team.yaml"
+        ),
+        "external_id_path": "source_record_id",
+        "minimum_record_count": 10,
+        "schedule": "monthly",
+        "versioning_strategy": "continuous",
+        "bypass_config": {
+            "challenge": "imperva",
+            "engine": "stealth_browser",
+            "headless": False,
+            "timeout_seconds": 120,
+            "navigation_mode": "safe_get",
+            "actions": [
+                {
+                    "action": "wait",
+                    "type": "selector",
+                    "selector": (
+                        'a[href^="/board-of-directors-and-management-team/"]'
+                    ),
+                    "timeout": 60,
+                },
+                {
+                    "action": "save_html",
+                    "filename_pattern": "{dataset_code}_{timestamp}.html",
+                },
+            ],
+            "validation": {
+                "required_content": [
+                    "Board of Directors",
+                    "Management Team",
+                    "/board-of-directors-and-management-team/",
+                ],
+                "min_size_bytes": 10000,
+            },
+        },
+        "preprocessing": [
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {
+                    "output_field": "entity_type",
+                    "value": "Individual",
+                },
+            },
+            {
+                "handler": "generate_composite_id",
+                "level": "record",
+                "config": {
+                    "fields": ["list.profile_url"],
+                    "output_field": "source_record_id",
+                    "prefix": "LANDBANK-BOARD-MANAGEMENT",
+                },
+            },
+            {
+                "handler": "split_field_regex",
+                "level": "record",
+                "config": {
+                    "input_field": "list.as_of_text",
+                    "pattern": (
+                        r"(?i)^.*?\bas\s+of\s+"
+                        r"(?P<effective_month>January|February|March|April|"
+                        r"May|June|July|August|September|October|November|December)"
+                        r"\s+(?P<effective_year>(?:19|20)\d{2}).*$"
+                    ),
+                    "outputs": {
+                        "effective_month": "effective_month",
+                        "effective_year": "effective_year",
+                    },
+                },
+            },
+        ],
+    },
 }
 
