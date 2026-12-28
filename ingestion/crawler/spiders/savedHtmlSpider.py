@@ -159,6 +159,37 @@ class SavedHtmlSpider(GenericSpider):
                 dont_filter=True,
             )
 
+    def _listing_entries(self, rows, response):
+        """Optionally collect repeated rows before deduplicating detail requests."""
+        grouping = self.config.get("discovery", {}).get("group_rows")
+        groups = {}
+        for row in rows:
+            data = self._extract_fields(row, self.config.get("list_fields", {}))
+            url = self._extract_saved_detail_url(row=row, response=response)
+            if not grouping:
+                yield data, url
+                continue
+            key = tuple((data.get(k) or "").casefold() for k in grouping["keys"])
+            if not all(key):
+                continue
+            if key not in groups:
+                groups[key] = ({k: data[k] for k in grouping["keys"]}, url)
+            entry, previous_url = groups[key]
+            if url and not previous_url:
+                groups[key] = (entry, url)
+            for target, rule in grouping["collections"].items():
+                values = entry.setdefault(target, [])
+                item = {k: data.get(k) or "" for k in rule["fields"]}
+                field = rule.get("split_field")
+                if field:
+                    for match in re.finditer(rule["pattern"], item[field]):
+                        part = {**item, field: match.group().strip()}
+                        if part not in values:
+                            values.append(part)
+                elif any(item.values()) and item not in values:
+                    values.append(item)
+        yield from groups.values()
+
     def parse(self, response):
         self.current_url = response.url
 
@@ -210,22 +241,7 @@ class SavedHtmlSpider(GenericSpider):
         pending_details = []
         seen_record_ids = set()
 
-        for row in rows:
-            list_data = self._extract_fields(
-                row,
-                self.config.get(
-                    "list_fields",
-                    {},
-                ),
-            )
-
-            detail_url = (
-                self._extract_saved_detail_url(
-                    row=row,
-                    response=response,
-                )
-            )
-
+        for list_data, detail_url in self._listing_entries(rows, response):
             if record_mode == "listing_only":
                 record_id = (
                     self._extract_record_id(detail_url, list_data)
@@ -250,6 +266,10 @@ class SavedHtmlSpider(GenericSpider):
 
                 if detail_url:
                     record["detail_url"] = detail_url
+                    if any(a.get("role") == "detail_page" for a in self.config.get("attachments", [])):
+                        record = self._build_optional_detail_record(
+                            list_data=list_data, record_id=record_id, detail_url=detail_url
+                        )
 
                 self.records.append(record)
                 yield record

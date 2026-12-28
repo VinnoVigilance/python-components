@@ -14,6 +14,7 @@ from ingestion.apiCollector.interface import (
     collect_profiles,
 )
 from ingestion.crawler.interface import crawl
+from ingestion.crawler.configLoader import load_crawler_config
 from ingestion.crawler.models import CrawlerTask
 from ingestion.downloader.models import DownloadTask
 from ingestion.urlResolver.interface import resolve_url
@@ -191,11 +192,17 @@ def retry_held_crawl(config: dict[str, Any], dataset_code: str) -> AcquisitionRe
     if held is None:
         return None
 
+    config_path = (ROOT_DIR / config["source_config"]).resolve()
+    # A saved listing can outlive a change from detail fetching to links only.
+    if (config.get("extraction_method") == "SAVED_HTML_SPIDER"
+            and load_crawler_config(str(config_path)).get("record_mode") == "listing_only"):
+        held = {**held, "records": [], "missing": [], "broken": []}
+
     crawl_result = crawl(
         CrawlerTask(
             url=config["url"],
             dataset_code=dataset_code,
-            source_config_path=str((ROOT_DIR / config["source_config"]).resolve()),
+            source_config_path=str(config_path),
             source_file_path=held["source_file_path"],
             download_dir=str(ROOT_DIR / "data" / "downloads"),
             detail_items=held["missing"],

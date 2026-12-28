@@ -1,0 +1,31 @@
+fetch_strategy: saved_html
+record_mode: listing_only
+discovery:
+  selector_type: xpath
+  row_selector: >-
+    //table[.//tr[td[1][normalize-space(.)='NAME'] and td[2][normalize-space(.)='POSITION']]]
+    //tr[count(td)=4 or count(td)=5][normalize-space(td[1])!='NAME' and normalize-space(td[2])]
+  detail_link_selector_type: xpath
+  detail_link_selector: "td[1]//a[contains(translate(@href,'PDF','pdf'),'.pdf')]"
+  group_rows:
+    keys: [name]
+    collections:
+      roles:
+        fields: [position, office]
+      phones:
+        fields: [phone]
+        split_field: phone
+        pattern: '\(0\d+\)\s*\d{3,4}[- ]\d{4}'
+list_fields:
+  name: {selector_type: xpath, selector: 'td[1]//text()', join: ' '}
+  position: {selector_type: xpath, selector: 'td[2]//text()', join: ' '}
+  office:
+    selector_type: xpath
+    selector: "td[3][count(../td)=5]//text() | self::tr[count(td)=4]/preceding::*[normalize-space(.)='SOCIAL SECURITY COMMISSION'][1]/text()"
+    join: ' '
+  phone: {selector_type: xpath, selector: 'td[last()-1]//text()', join: ' '}
+attachments:
+  - {type: Document, role: detail_page}
+record_id: {strategy: field, source: name}
+pagination: {type: none}
+storage: {save_listing_page: false, save_detail_pages: false}

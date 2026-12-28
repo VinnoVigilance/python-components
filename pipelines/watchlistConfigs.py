@@ -3269,6 +3269,35 @@ WATCHLIST_CONFIGS = {
             },
         ],
     },
+    "SSS_MANAGEMENT_DIRECTORY": {
+        "dataset_name": "SSS_MANAGEMENT_DIRECTORY",
+        "date_order": "MDY",
+        "download_method": "HTTPS",
+        "extraction_method": "SAVED_HTML_SPIDER",
+        "url": "https://www.sss.gov.ph/2026-management-directory/",
+        "file_type": "html",
+        "source_config": "config/watchlistSources/sss_management_directory.yaml",
+        "external_id_path": "source_record_id",
+        "minimum_record_count": 20,
+        "schedule": "monthly",
+        "versioning_strategy": "continuous",
+        "preprocessing": [
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {"output_field": "entity_type", "value": "Individual"},
+            },
+            {
+                "handler": "generate_composite_id",
+                "level": "record",
+                "config": {
+                    "fields": ["list.name"],
+                    "output_field": "source_record_id",
+                    "prefix": "SSS-MANAGEMENT",
+                },
+            },
+        ],
+    },
     "PHILHEALTH_BOARD_OF_DIRECTORS": {
         "dataset_name": "PHILHEALTH_BOARD_OF_DIRECTORS",
         "date_order": "MDY",
