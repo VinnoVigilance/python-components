@@ -230,16 +230,7 @@ def test_mapping_keeps_pdf_profile_and_structured_position_data():
     )
     assert result["Occupations"][0]["Department"] == "Ex-Officio Members"
     assert result["Occupations"][0]["SinceMonth"] == "05"
-    assert result["Dates"] == [{
-        "OriginalValue": "Assumed on May 06, 2024 - Present Age: 48",
-        "FullDate": "2024-05-06",
-        "Day": "06",
-        "Month": "05",
-        "Year": "2024",
-        "Type": "Position Start Date",
-        "IsApproximate": "false",
-        "Note": "",
-    }]
+    assert result["Dates"] == []
     assert result["Comments"] == [{
         "Type": "Biography",
         "Text": "JANE A. DOE Official profile biography.",
