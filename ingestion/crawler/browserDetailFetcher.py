@@ -1,5 +1,6 @@
 import logging
 import random
+import re
 import time
 
 from collections.abc import (
@@ -10,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from scrapy.http import HtmlResponse
+from ingestion.apiCollector.pagination import read_path
 
 from ingestion.bypassCollector.engines.stealthBrowserEngine import (
     StealthBrowserEngine,
@@ -87,6 +89,8 @@ class BrowserDetailFetcher:
         pending_details: list[
             dict[str, Any]
         ],
+        *,
+        require_live_page: bool = False,
     ) -> Iterator[
         tuple[
             dict[str, Any],
@@ -156,7 +160,7 @@ class BrowserDetailFetcher:
                             item=item,
                             detail_url=detail_url,
                             reuse_saved_pages=(
-                                reuse_saved_pages
+                                reuse_saved_pages and not require_live_page
                             ),
                             minimum_saved_size=(
                                 minimum_saved_size
@@ -164,7 +168,7 @@ class BrowserDetailFetcher:
                         )
                     )
 
-                    if cached_response is not None:
+                    if cached_response is not None and self._matches_content(cached_response, item):
                         yield (
                             item,
                             cached_response,
@@ -234,6 +238,17 @@ class BrowserDetailFetcher:
                         encoding="utf-8",
                     )
 
+                    # Fragment navigation can initially expose the previous profile.
+                    # Compare configured content with this item before yielding it.
+                    deadline = time.monotonic() + timeout_seconds
+                    while not self._matches_content(detail_response, item):
+                        if time.monotonic() >= deadline:
+                            error_category = "CONTENT_MISMATCH"
+                            raise RuntimeError(f"Detail content does not match expected item: {detail_url}")
+                        time.sleep(0.25)
+                        detail_response = HtmlResponse(
+                            url=detail_url, body=engine.getHtml().encode("utf-8"), encoding="utf-8")
+
                     yield (
                         item,
                         detail_response,
@@ -272,6 +287,33 @@ class BrowserDetailFetcher:
 
         finally:
             self._close_engine()
+
+    def _matches_content(self, response, item) -> bool:
+        """Optionally match an HTML value against the current item's expected identity.
+
+        This is declarative readiness for dynamic pages, not source extraction.
+        The same check applies to cached and live HTML. Selectors remain static;
+        item values are compared as text, never interpolated into executable code.
+        """
+        settings = self.browser_config.get("content_match")
+        if not settings:
+            return True
+        expected = read_path(item, settings["expected_field"])
+        if not expected:
+            raise ValueError("Browser content_match expected field is empty")
+        nodes = response.css(settings["selector"])
+        attribute = settings.get("attribute")
+        actual = [node.attrib.get(attribute, "") if attribute else node.xpath("string(.)").get()
+                  for node in nodes]
+        def normalize(value):
+            value = " ".join(str(value).split()).casefold()
+            return re.sub(r"[\W_]+", "", value) if settings.get("ignore_punctuation", False) else value
+        expected = normalize(expected)
+        mode = settings.get("match", "exact")
+        if mode not in {"exact", "contains"}:
+            raise ValueError("Browser content_match.match must be exact or contains")
+        return any(expected == normalize(value) if mode == "exact" else expected in normalize(value)
+                   for value in actual)
 
     def session_headers(self) -> dict[str, str]:
         """Return the browser session's User-Agent and cookies for plain HTTP downloads."""

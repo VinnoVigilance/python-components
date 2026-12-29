@@ -3366,5 +3366,72 @@ WATCHLIST_CONFIGS = {
             },
         ],
     },
+    "PDIC_PH_ASSOCIATED_INDIVIDUALS": {
+        "dataset_name": "PDIC_PH_ASSOCIATED_INDIVIDUALS",
+        "date_order": "DMY",
+        "download_method": "BYPASS",
+        "extraction_method": "SAVED_HTML_SPIDER",
+        "url": "https://www.pdic.gov.ph/about-pdic#about-pdic-link-ap_gov_board_of_directors",
+        "file_type": "html",
+        "source_config": "config/watchlistSources/pdic_ph_associated_individuals.yaml",
+        "external_id_path": "source_record_id",
+        "document_snapshot": True,
+        "minimum_record_count": 7,
+        "schedule": "monthly",
+        "versioning_strategy": "continuous",
+        "bypass_config": {
+            "engine": "stealth_browser",
+            "headless": True,
+            "timeout_seconds": 90,
+            "actions": [
+                {
+                    "action": "wait",
+                    "type": "selector",
+                    "selector": ".about-pdic-cms-body p strong",
+                    "timeout": 60,
+                },
+                {
+                    "action": "save_html",
+                    "filename_pattern": "{dataset_code}_{timestamp}.html",
+                },
+            ],
+            "validation": {
+                "required_content": ["Board of Directors"],
+                "min_size_bytes": 10000,
+            },
+        },
+        "attachments": [
+            {
+                "scope": "member",
+                "attachment_type": "DOCUMENT",
+                "local_path_field": "DocumentFilePaths",
+                "source_url_field": "DocumentFileUrls",
+            },
+        ],
+        "preprocessing": [
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {"output_field": "entity_type", "value": "Individual"},
+            },
+            {
+                "handler": "generate_composite_id",
+                "level": "record",
+                "config": {
+                    "fields": ["source_record_id"],
+                    "output_field": "source_record_id",
+                    "prefix": "PDIC-PH",
+                },
+            },
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {
+                    "output_field": "source_page_url",
+                    "value": "https://www.pdic.gov.ph/about-pdic#about-pdic-link-ap_gov_board_of_directors",
+                },
+            },
+        ],
+    },
 }
 

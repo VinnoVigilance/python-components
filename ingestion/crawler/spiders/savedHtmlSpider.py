@@ -4,7 +4,7 @@ import re
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import scrapy
 from scrapy.http import HtmlResponse
@@ -16,6 +16,7 @@ from ingestion.crawler.spiders.genericSpider import GenericSpider
 from ingestion.crawler.browserDetailFetcher import (
     BrowserDetailFetcher,
 )
+from ingestion.apiCollector.pagination import read_path
 from parsing.pdfParser import PdfParser
 
 
@@ -48,6 +49,12 @@ class SavedHtmlSpider(GenericSpider):
     name = "saved_html_spider"
 
     async def start(self):
+        if self.config.get("document_download") and (
+            self.config.get("detail_fetch_strategy") != "browser"
+            or self.config.get("record_mode") not in {"list_detail", "list_optional_detail"}
+        ):
+            raise ValueError("Watchlist documents require browser details and a list/detail mode")
+
         if not self.task.source_file_path:
             raise ValueError(
                 "source_file_path is required "
@@ -277,8 +284,11 @@ class SavedHtmlSpider(GenericSpider):
 
             if not detail_url:
                 if record_mode == "list_optional_detail":
+                    record_id = (self._extract_record_id(None, list_data)
+                                 if self.config.get("record_id", {}).get("required", False) else None)
                     record = self._build_optional_detail_record(
                         list_data=list_data,
+                        record_id=record_id,
                     )
                     self.records.append(record)
                     yield record
@@ -365,9 +375,22 @@ class SavedHtmlSpider(GenericSpider):
             return
 
         if detail_fetch_strategy == "browser":
-            yield from self._fetch_browser_details(
-                pending_details
-            )
+            if self.config.get("direct_pdf_details"):
+                pdf_items = [item for item in pending_details
+                             if urlsplit(item["detail_url"]).path.lower().endswith(".pdf")]
+                browser_items = [item for item in pending_details if item not in pdf_items]
+                for item in pdf_items:
+                    yield scrapy.Request(
+                        url=item["detail_url"], callback=self.parse_optional_pdf_detail,
+                        errback=self._handle_optional_detail_failure, cb_kwargs=item,
+                        meta={"download_maxsize": self.config["document_download"].get(
+                            "max_size_bytes", 100_000_000)},
+                        dont_filter=True,
+                    )
+                if browser_items:
+                    yield from self._fetch_browser_details(browser_items)
+            else:
+                yield from self._fetch_browser_details(pending_details)
             return
 
         if detail_fetch_strategy == "pdf":
@@ -446,10 +469,12 @@ class SavedHtmlSpider(GenericSpider):
             item,
             detail_response,
         ) in fetcher.fetch(
-            pending_details
+            pending_details,
+            **({"require_live_page": True} if self.config.get("document_download") else {}),
         ):
             if detail_response is None:
-                if self._is_optional_detail_mode():
+                if (self._is_optional_detail_mode()
+                        and not self.config.get("document_download", {}).get("required", False)):
                     record = self._build_optional_detail_record(
                         list_data=item.get("list_data", {}),
                         record_id=item.get("record_id"),
@@ -491,12 +516,135 @@ class SavedHtmlSpider(GenericSpider):
             # attachments
             # detail_url
             # detail_file_path (when the page is saved)
-            yield from super().parse_detail(
-                response=detail_response,
-                list_data=item["list_data"],
-                record_id=item["record_id"],
-                detail_url=item["detail_url"],
-            )
+            try:
+                yield from super().parse_detail(
+                    response=detail_response,
+                    list_data=item["list_data"],
+                    record_id=item["record_id"],
+                    detail_url=item["detail_url"],
+                    prepare_record=lambda record: self._enrich_detail_documents(record, fetcher),
+                )
+            except Exception as error:
+                if not self.config.get("document_download"):
+                    raise
+                expected = self._expected_by_id.get(str(item["record_id"]))
+                if expected is not None:
+                    expected.update(error=str(error), error_type=type(error).__name__,
+                                    error_category="DOCUMENT_FAILED", permanent=False)
+                self.logger.exception(
+                    "Required detail document remains pending. record_id=%s url=%s",
+                    item["record_id"], item["detail_url"],
+                )
+
+    def _enrich_detail_documents(self, record, fetcher):
+        """Keep downloaded documents and all parsed text on one watchlist person.
+
+        Runs in the browser iterator's thread before record completion, so PDF
+        failures use the existing missing-detail retry path. Config supplies
+        only field paths and parser/transport settings, never executable code.
+        """
+        settings = self.config.get("document_download")
+        if not settings:
+            return
+        if settings.get("transport") != "browser":
+            raise ValueError("Watchlist detail documents require browser transport")
+        parser_settings = settings.get("parser") or {}
+        if (settings.get("type") != "pdf" or parser_settings.get("type") != "pdf"
+                or parser_settings.get("mode") != "text"):
+            raise ValueError("Watchlist detail documents require a PDF parser in text mode")
+        attempts = settings.get("retry", 3)
+        if type(attempts) is not int or attempts < 1:
+            raise ValueError("document_download.retry must be a positive integer")
+        urls = []
+        for field in settings.get("url_fields", []):
+            values = read_path(record, field)
+            for value in values if isinstance(values, list) else [values]:
+                if value:
+                    url = urljoin(record["detail_url"], value)
+                    if url not in urls:
+                        urls.append(url)
+        record.update(DocumentUrls=urls, DocumentFilePaths=[], DocumentFileUrls=[],
+                      DocumentFiles=[], DocumentTexts=[], DocumentBodyText="", DocumentErrors=[])
+        if not urls and settings.get("required", False):
+            raise ValueError("Required document URL was not found on the detail page")
+        for url in urls:
+            try:
+                if urlsplit(url).scheme not in {"http", "https"}:
+                    raise ValueError("Document URL must use HTTP or HTTPS")
+                for attempt in range(attempts):
+                    try:
+                        payload, metadata = fetcher.download_document(
+                            url, page_url=record["detail_url"],
+                            timeout_seconds=settings.get("timeout_seconds", 900),
+                            max_bytes=settings.get("max_size_bytes", 100_000_000),
+                        )
+                        if not payload.startswith(b"%PDF-"):
+                            raise ValueError("Downloaded document is not a PDF")
+                        break
+                    except Exception:
+                        if attempt == attempts - 1:
+                            raise
+                        self.logger.warning("Retrying attachment %s (%s/%s)",
+                                            url, attempt + 2, attempts)
+                file_hash = hashlib.sha256(payload).hexdigest()
+            except Exception as error:
+                record["DocumentErrors"].append({"url": url, "stage": "download", "error": str(error)})
+                continue
+
+            stage = "download"
+
+            def document_saved(local_path):
+                nonlocal stage
+                record["DocumentFilePaths"].append(local_path)
+                record["DocumentFileUrls"].append(url)
+                record["DocumentFiles"].append({
+                    **metadata, "final_url": metadata.get("final_url") or url,
+                    "file_type": "pdf", "url": url, "local_path": local_path,
+                    "file_hash": file_hash,
+                })
+                stage = "parse"
+
+            try:
+                _, parsed = self._save_and_parse_pdf(
+                    payload, parser_settings, storage_id=file_hash, on_saved=document_saved)
+                if len(parsed) != 1:
+                    raise ValueError("PDF text mode must yield exactly one record")
+                text = parsed[0].get("BodyText") or ""
+                for pattern in settings.get("reject_text_patterns", []):
+                    if re.search(pattern, text, flags=re.IGNORECASE | re.DOTALL):
+                        raise ValueError("Document text matches a configured unavailable-content pattern")
+                record["DocumentTexts"].append({"url": url, **parsed[0]})
+            except Exception as error:
+                record["DocumentErrors"].append({"url": url, "stage": stage, "error": str(error)})
+        record["DocumentBodyText"] = "\n\n".join(
+            f"Document: {document['url']}\n{document.get('BodyText') or ''}"
+            for document in record["DocumentTexts"]
+        )
+        if settings.get("required", False) and record["DocumentErrors"]:
+            raise ValueError(f"Required document work failed: {record['DocumentErrors']}")
+
+    def _save_and_parse_pdf(self, content, parser_config, *, storage_id=None, on_saved=None):
+        """Save or temporarily hold PDF bytes and parse them with the shared parser."""
+        saved_path = None
+        temporary_path = None
+        try:
+            if storage_id is not None:
+                saved_path = self.storage.save_detail_file(
+                    record_id=storage_id, content=content, extension="pdf")
+                parse_path = Path(saved_path)
+                if on_saved is not None:
+                    on_saved(saved_path)
+            else:
+                with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temporary:
+                    temporary.write(content)
+                    temporary_path = Path(temporary.name)
+                parse_path = temporary_path
+            parsed = list(PdfParser().parse(
+                file_path=parse_path, config={"parser": parser_config}))
+            return saved_path, parsed
+        finally:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
 
     def _handle_optional_detail_failure(self, failure):
         """Return the listing record when a direct detail request fails."""
@@ -528,6 +676,19 @@ class SavedHtmlSpider(GenericSpider):
         self.records.append(record)
         yield record
 
+    def parse_optional_pdf_detail(self, response, list_data, record_id, detail_url):
+        try:
+            yield from self.parse_pdf_detail(response, list_data, record_id, detail_url)
+        except Exception as error:
+            self.logger.warning("Optional PDF detail could not be parsed. url=%s error=%s", detail_url, error)
+            record = self._build_optional_detail_record(
+                list_data, record_id, detail_url,
+                fetch_error=str(error), fetch_error_type=type(error).__name__,
+                fetch_error_category="DETAIL_PARSE_FAILED",
+            )
+            self.records.append(record)
+            yield record
+
     def parse_pdf_detail(self, response, list_data, record_id, detail_url):
         """Parse a PDF linked from a saved HTML listing.
 
@@ -540,72 +701,81 @@ class SavedHtmlSpider(GenericSpider):
         pdf_config = self.config.get("pdf_detail", {}) or {}
         parser_config = dict(pdf_config.get("parser") or {})
         parser_config.setdefault("mode", "text")
+        document_settings = (
+            self.config.get("document_download", {})
+            if self.config.get("direct_pdf_details") else {}
+        )
+        if document_settings:
+            if not response.body.startswith(b"%PDF-"):
+                raise ValueError("Downloaded document is not a PDF")
+            if len(response.body) > document_settings.get("max_size_bytes", 100_000_000):
+                raise ValueError("Downloaded document exceeds the configured size limit")
+            parser_config.update(document_settings.get("parser") or {})
 
-        saved_path = None
-        temporary_path = None
+        storage_id = (
+            self._pdf_storage_id(record_id, detail_url)
+            if self.config.get("storage", {}).get("save_detail_pages", False)
+            else None
+        )
+        saved_path, parsed = self._save_and_parse_pdf(
+            response.body, parser_config, storage_id=storage_id)
+        profile_text = "\n\n".join(
+            str(item.get("BodyText") or "").strip()
+            for item in parsed
+            if item.get("BodyText")
+        ).strip()
 
-        try:
-            if self.config.get("storage", {}).get("save_detail_pages", False):
-                storage_id = self._pdf_storage_id(record_id, detail_url)
-                saved_path = self.storage.save_detail_file(
-                    record_id=storage_id,
-                    content=response.body,
-                    extension="pdf",
-                )
-                parse_path = Path(saved_path)
-            else:
-                with tempfile.NamedTemporaryFile(
-                    suffix=".pdf",
-                    delete=False,
-                ) as temporary:
-                    temporary.write(response.body)
-                    temporary_path = Path(temporary.name)
-                parse_path = temporary_path
+        if not profile_text:
+            raise ValueError("PDF detail did not contain extractable text")
 
-            parsed = PdfParser().parse(
-                file_path=parse_path,
-                config={"parser": parser_config},
+        if document_settings:
+            for pattern in document_settings.get("reject_text_patterns", []):
+                if re.search(pattern, profile_text, flags=re.IGNORECASE | re.DOTALL):
+                    raise ValueError("Document text matches a configured unavailable-content pattern")
+            if not saved_path:
+                raise ValueError("Direct PDF documents require saved detail files")
+
+        detail = {"profile_text": profile_text}
+        for field_name, field_config in (
+            pdf_config.get("fields", {}) or {}
+        ).items():
+            value = self._extract_pdf_field(
+                profile_text,
+                field_config,
             )
-            profile_text = "\n\n".join(
-                str(item.get("BodyText") or "").strip()
-                for item in parsed
-                if item.get("BodyText")
-            ).strip()
+            if value not in (None, "", []):
+                detail[field_name] = value
 
-            if not profile_text:
-                raise ValueError("PDF detail did not contain extractable text")
+        record = {
+            "source_record_id": record_id,
+            "list": list_data,
+            "detail": detail,
+            "attachments": [{
+                "type": self._detail_attachment_type("Document"),
+                "url": detail_url,
+            }],
+            "detail_url": detail_url,
+        }
 
-            detail = {"profile_text": profile_text}
-            for field_name, field_config in (
-                pdf_config.get("fields", {}) or {}
-            ).items():
-                value = self._extract_pdf_field(
-                    profile_text,
-                    field_config,
-                )
-                if value not in (None, "", []):
-                    detail[field_name] = value
+        if saved_path:
+            record["detail_file_path"] = saved_path
 
-            record = {
-                "source_record_id": record_id,
-                "list": list_data,
-                "detail": detail,
-                "attachments": [{
-                    "type": self._detail_attachment_type("Document"),
-                    "url": detail_url,
-                }],
-                "detail_url": detail_url,
-            }
+        if document_settings:
+            record["detail"]["resume_url"] = detail_url
+            record["attachments"] = [{"type": "DOCUMENT", "url": detail_url}]
+            record.update(
+                DocumentUrls=[detail_url], DocumentFilePaths=[saved_path],
+                DocumentFileUrls=[detail_url],
+                DocumentFiles=[{"url": detail_url, "final_url": response.url,
+                                "local_path": saved_path, "file_type": "pdf",
+                                "file_hash": hashlib.sha256(response.body).hexdigest()}],
+                DocumentTexts=[{"url": detail_url, "BodyText": profile_text}],
+                DocumentBodyText=f"Document: {detail_url}\n{profile_text}",
+                DocumentErrors=[],
+            )
 
-            if saved_path:
-                record["detail_file_path"] = saved_path
-
-            self.records.append(record)
-            yield record
-
-        finally:
-            if temporary_path is not None:
-                temporary_path.unlink(missing_ok=True)
+        self.records.append(record)
+        yield record
 
     @staticmethod
     def _pdf_storage_id(record_id, detail_url):

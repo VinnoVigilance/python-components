@@ -15,6 +15,8 @@ class CollectPopupProfilesAction(BaseAction):
     def execute(self, actionConfig, context, engine) -> bool:
         try:
             driver = engine.sb.driver
+            if actionConfig.get("reconnect_driver", False) and not driver.is_connected():
+                driver.connect()
 
             link_selector = actionConfig["link_selector"]
             profile_selector = actionConfig["profile_selector"]
@@ -22,6 +24,11 @@ class CollectPopupProfilesAction(BaseAction):
             container_id = actionConfig["container_id"]
 
             key_attribute = actionConfig.get("key_attribute", "href")
+            profile_key_attribute = actionConfig.get("profile_key_attribute")
+            capture_attribute = actionConfig.get("capture_attribute")
+            output_attribute = actionConfig.get("output_attribute")
+            if bool(capture_attribute) != bool(output_attribute):
+                raise ValueError("capture_attribute and output_attribute must be configured together")
             required = actionConfig.get("required_selectors", [])
             minimum = int(actionConfig.get("minimum_count", 1))
             minimum_text = int(
@@ -52,13 +59,15 @@ class CollectPopupProfilesAction(BaseAction):
                 )
 
                 for node in nodes:
-                    key = node.get_dom_attribute(key_attribute)
+                    key = self._key(node, key_attribute)
 
                     if not key:
                         raise ValueError(
                             f"Popup link is missing {key_attribute}"
                         )
 
+                    if key in keys and capture_attribute:
+                        raise ValueError(f"Ambiguous profile control: {key}")
                     if key not in keys:
                         keys.append(key)
 
@@ -111,6 +120,7 @@ class CollectPopupProfilesAction(BaseAction):
             )
 
             snapshots = []
+            captured = {}
 
             for index, key in enumerate(keys, start=1):
                 logger.info(
@@ -151,6 +161,16 @@ class CollectPopupProfilesAction(BaseAction):
                 if not snapshot:
                     raise ValueError("Popup HTML is empty")
 
+                if profile_key_attribute:
+                    profile_key = profile.get_dom_attribute(profile_key_attribute) or ""
+                    if " ".join(profile_key.split()).casefold() != " ".join(key.split()).casefold():
+                        raise ValueError(f"Profile does not match selected control: {key}")
+                if capture_attribute:
+                    value = profile.get_dom_attribute(capture_attribute)
+                    if not value:
+                        raise ValueError(f"Profile is missing {capture_attribute}: {key}")
+                    captured[key] = value
+
                 snapshots.append(snapshot)
 
                 close = wait.until(
@@ -176,6 +196,14 @@ class CollectPopupProfilesAction(BaseAction):
                     index,
                     len(keys),
                 )
+
+            if capture_attribute:
+                # The listing may be recreated after each return. Annotate its
+                # final controls only after every profile has been captured.
+                for key, value in captured.items():
+                    link = wait.until(lambda d: self._find_link(d, link_selector, key_attribute, key))
+                    driver.execute_script("arguments[0].setAttribute(arguments[1], arguments[2])",
+                                          link, output_attribute, value)
 
             driver.execute_script(
                 """
@@ -217,12 +245,18 @@ class CollectPopupProfilesAction(BaseAction):
             return False
 
     @staticmethod
+    def _key(node, attribute):
+        if attribute == "textContent":
+            return " ".join((node.get_attribute("textContent") or "").split())
+        return node.get_dom_attribute(attribute) or ""
+
+    @staticmethod
     def _find_link(driver, selector, attribute, key):
         matches = []
 
         for node in driver.find_elements(By.CSS_SELECTOR, selector):
             try:
-                if node.get_dom_attribute(attribute) == key:
+                if CollectPopupProfilesAction._key(node, attribute) == key:
                     if node.is_displayed():
                         return node
 
