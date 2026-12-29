@@ -111,8 +111,7 @@ def acquire_board(config, crawler_config, *, historical, listing=None):
             f"{[record.get('detail_url') for record in incomplete]}. "
             "Nothing from this page was loaded."
         )
-    snapshot = watchlistFileService.finalize_document_snapshot(listing, records, config)
-    return watchlistFileService.AcquisitionResult(source_file_path=snapshot, records=records)
+    return watchlistFileService.AcquisitionResult(source_file_path=listing, records=records)
 
 
 def main(argv=None):

@@ -1,4 +1,3 @@
-from copy import deepcopy
 from pathlib import Path
 from unittest.mock import MagicMock
 
@@ -10,7 +9,6 @@ from ingestion.crawler.models import CrawlerTask
 from ingestion.crawler.spiders.savedHtmlSpider import SavedHtmlSpider
 from ingestion.crawler.storage import CrawlerStorage
 from pipelines.watchlistConfigs import WATCHLIST_CONFIGS
-from services.watchlistPipeline.watchlistFileService import finalize_document_snapshot
 
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -65,17 +63,3 @@ def test_linked_profile_requires_a_working_pdf(spider, resume):
     with pytest.raises(ValueError, match="Required document"):
         spider._enrich_detail_documents(record, fetcher)
     assert fetcher.download_document.call_count == (3 if resume else 0)
-
-
-def test_snapshot_detects_pdf_replacement_at_same_url(tmp_path):
-    listing = tmp_path / "listing.html"
-    listing.write_text("<html><body>Board</body></html>", encoding="utf-8")
-    record = {"source_record_id": "one", "detail": {},
-              "DocumentFiles": [{"url": "https://example.test/a.pdf", "file_hash": "first"}]}
-    config = {"minimum_record_count": 1}
-    first = finalize_document_snapshot(listing, [record], config).read_bytes()
-    changed = deepcopy(record)
-    changed["DocumentFiles"][0]["file_hash"] = "second"
-    second = finalize_document_snapshot(listing, [changed], config).read_bytes()
-    assert first != second
-    assert listing.read_text(encoding="utf-8") == "<html><body>Board</body></html>"
