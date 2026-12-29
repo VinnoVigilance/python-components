@@ -1,4 +1,5 @@
 import re
+import hashlib
 from html import escape
 from urllib.parse import urldefrag
 from typing import Any
@@ -262,7 +263,7 @@ class GenericSpider(scrapy.Spider):
                 dont_filter=True,
             )
 
-    def parse_detail(self, response, list_data, record_id, detail_url):
+    def parse_detail(self, response, list_data, record_id, detail_url, *, prepare_record=None):
         self.current_url = response.url
         detail_data = self._extract_fields(response, self.config.get("detail_fields", {}))
         detail_file_path = None
@@ -295,6 +296,9 @@ class GenericSpider(scrapy.Spider):
 
         if detail_file_path:
             record["detail_file_path"] = detail_file_path
+
+        if prepare_record is not None:
+            prepare_record(record)
 
         self.records.append(record)
         yield record
@@ -537,6 +541,9 @@ class GenericSpider(scrapy.Spider):
 
         if strategy == "field":
             value = list_data.get(record_config.get("source"))
+            if value and record_config.get("hash", False):
+                normalized = " ".join(str(value).split()).upper()
+                return hashlib.sha256(normalized.encode("utf-8")).hexdigest() if normalized else None
             return str(value).strip() if value else None
 
         if strategy == "url_regex":

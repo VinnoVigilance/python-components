@@ -1,0 +1,87 @@
+# Current board only. Historical links are not discovery candidates.
+fetch_strategy: saved_html
+record_mode: list_optional_detail
+detail_fetch_strategy: browser
+
+discovery:
+  selector_type: xpath
+  row_selector: >-
+    //div[contains(concat(' ',normalize-space(@class),' '),' about-pdic-cms-body ')]
+    /p[strong[normalize-space(.)='Board of Directors']]
+    /following-sibling::p[strong and br]
+  detail_link_selector_type: xpath
+  detail_link_selector: "./strong/a[@href]"
+  detail_link_attribute: href
+
+list_fields:
+  name:
+    selector_type: xpath
+    selector: "normalize-space(string(strong))"
+  board_role:
+    selector_type: xpath
+    selector: "normalize-space(text()[normalize-space(.)][1])"
+  description:
+    selector_type: xpath
+    selector: "normalize-space(text()[normalize-space(.)][2])"
+
+detail_fields:
+  profile_title:
+    selector: "main iframe[title]"
+    value: attribute
+    attribute: title
+  resume_url:
+    selector: "main iframe[src]"
+    value: attribute
+    attribute: src
+
+detail_browser:
+  headless: true
+  navigation_mode: safe_get
+  timeout_seconds: 60
+  wait_selector: "main iframe[src]"
+  content_match:
+    selector: "main iframe[title]"
+    attribute: title
+    expected_field: list_data.name
+    ignore_punctuation: true
+    match: contains
+
+attachments:
+  - type: Profile
+    role: detail_page
+  - type: DOCUMENT
+    selector: "main iframe[src]"
+    attribute: src
+
+document_download:
+  transport: browser
+  type: pdf
+  url_fields: [detail.resume_url]
+  required: true
+  retry: 3
+  timeout_seconds: 60
+  max_size_bytes: 20000000
+  parser:
+    type: pdf
+    mode: text
+    require_text: true
+  reject_text_patterns:
+    - '^\s*NO\s+AVAILABLE\s+RESUM[EÉ]\s*$'
+
+record_id:
+  strategy: field
+  source: name
+  required: true
+  hash: true
+
+pagination:
+  type: none
+
+storage:
+  save_listing_page: false
+  save_detail_pages: true
+  reuse_saved_detail_pages: false
+
+crawler_settings:
+  retry_times: 3
+  download_timeout: 60
