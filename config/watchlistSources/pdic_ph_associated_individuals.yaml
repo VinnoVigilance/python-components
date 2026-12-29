@@ -65,9 +65,6 @@ document_download:
     type: pdf
     mode: text
     require_text: true
-  reject_text_patterns:
-    - '^\s*NO\s+AVAILABLE\s+RESUM[EÉ]\s*$'
-
 record_id:
   strategy: field
   source: name
@@ -85,3 +82,29 @@ storage:
 crawler_settings:
   retry_times: 3
   download_timeout: 60
+
+backfill:
+  historical_link_selector: >-
+    //a[starts-with(normalize-space(.),'PDIC Board of Directors as of')]
+  historical_link_prefix: 'PDIC Board of Directors as of '
+  historical_date_format: '%B %d, %Y'
+  row_selector: >-
+    //main//div[h3[starts-with(normalize-space(.),'Board of Directors')]]
+    /div/p[strong and br]
+  heading_selector: >-
+    //main//div/h3[starts-with(normalize-space(.),'Board of Directors')]
+  wait_selector: 'main h3 + div > p > strong'
+  detail_link_selector: './strong/button[@data-profile-url]'
+  detail_link_attribute: data-profile-url
+  profile_collection:
+    action: collect_popup_profiles
+    reconnect_driver: true
+    link_selector: 'main h3 + div > p > strong > button'
+    profile_selector: 'main iframe[title][src]'
+    close_selector: 'main button.mb-4'
+    container_id: pdic-historical-profile-captures
+    key_attribute: textContent
+    profile_key_attribute: title
+    capture_attribute: src
+    output_attribute: data-profile-url
+    timeout_per_profile: 30

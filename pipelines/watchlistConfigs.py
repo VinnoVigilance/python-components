@@ -3423,6 +3423,14 @@ WATCHLIST_CONFIGS = {
                     "prefix": "PDIC-PH",
                 },
             },
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {
+                    "output_field": "source_page_url",
+                    "value": "https://www.pdic.gov.ph/about-pdic#about-pdic-link-ap_gov_board_of_directors",
+                },
+            },
         ],
     },
 }

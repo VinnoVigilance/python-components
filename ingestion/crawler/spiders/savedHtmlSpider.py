@@ -375,9 +375,22 @@ class SavedHtmlSpider(GenericSpider):
             return
 
         if detail_fetch_strategy == "browser":
-            yield from self._fetch_browser_details(
-                pending_details
-            )
+            if self.config.get("direct_pdf_details"):
+                pdf_items = [item for item in pending_details
+                             if urlsplit(item["detail_url"]).path.lower().endswith(".pdf")]
+                browser_items = [item for item in pending_details if item not in pdf_items]
+                for item in pdf_items:
+                    yield scrapy.Request(
+                        url=item["detail_url"], callback=self.parse_optional_pdf_detail,
+                        errback=self._handle_optional_detail_failure, cb_kwargs=item,
+                        meta={"download_maxsize": self.config["document_download"].get(
+                            "max_size_bytes", 100_000_000)},
+                        dont_filter=True,
+                    )
+                if browser_items:
+                    yield from self._fetch_browser_details(browser_items)
+            else:
+                yield from self._fetch_browser_details(pending_details)
             return
 
         if detail_fetch_strategy == "pdf":
@@ -663,6 +676,19 @@ class SavedHtmlSpider(GenericSpider):
         self.records.append(record)
         yield record
 
+    def parse_optional_pdf_detail(self, response, list_data, record_id, detail_url):
+        try:
+            yield from self.parse_pdf_detail(response, list_data, record_id, detail_url)
+        except Exception as error:
+            self.logger.warning("Optional PDF detail could not be parsed. url=%s error=%s", detail_url, error)
+            record = self._build_optional_detail_record(
+                list_data, record_id, detail_url,
+                fetch_error=str(error), fetch_error_type=type(error).__name__,
+                fetch_error_category="DETAIL_PARSE_FAILED",
+            )
+            self.records.append(record)
+            yield record
+
     def parse_pdf_detail(self, response, list_data, record_id, detail_url):
         """Parse a PDF linked from a saved HTML listing.
 
@@ -675,6 +701,16 @@ class SavedHtmlSpider(GenericSpider):
         pdf_config = self.config.get("pdf_detail", {}) or {}
         parser_config = dict(pdf_config.get("parser") or {})
         parser_config.setdefault("mode", "text")
+        document_settings = (
+            self.config.get("document_download", {})
+            if self.config.get("direct_pdf_details") else {}
+        )
+        if document_settings:
+            if not response.body.startswith(b"%PDF-"):
+                raise ValueError("Downloaded document is not a PDF")
+            if len(response.body) > document_settings.get("max_size_bytes", 100_000_000):
+                raise ValueError("Downloaded document exceeds the configured size limit")
+            parser_config.update(document_settings.get("parser") or {})
 
         storage_id = (
             self._pdf_storage_id(record_id, detail_url)
@@ -691,6 +727,13 @@ class SavedHtmlSpider(GenericSpider):
 
         if not profile_text:
             raise ValueError("PDF detail did not contain extractable text")
+
+        if document_settings:
+            for pattern in document_settings.get("reject_text_patterns", []):
+                if re.search(pattern, profile_text, flags=re.IGNORECASE | re.DOTALL):
+                    raise ValueError("Document text matches a configured unavailable-content pattern")
+            if not saved_path:
+                raise ValueError("Direct PDF documents require saved detail files")
 
         detail = {"profile_text": profile_text}
         for field_name, field_config in (
@@ -716,6 +759,20 @@ class SavedHtmlSpider(GenericSpider):
 
         if saved_path:
             record["detail_file_path"] = saved_path
+
+        if document_settings:
+            record["detail"]["resume_url"] = detail_url
+            record["attachments"] = [{"type": "DOCUMENT", "url": detail_url}]
+            record.update(
+                DocumentUrls=[detail_url], DocumentFilePaths=[saved_path],
+                DocumentFileUrls=[detail_url],
+                DocumentFiles=[{"url": detail_url, "final_url": response.url,
+                                "local_path": saved_path, "file_type": "pdf",
+                                "file_hash": hashlib.sha256(response.body).hexdigest()}],
+                DocumentTexts=[{"url": detail_url, "BodyText": profile_text}],
+                DocumentBodyText=f"Document: {detail_url}\n{profile_text}",
+                DocumentErrors=[],
+            )
 
         self.records.append(record)
         yield record
