@@ -3375,7 +3375,6 @@ WATCHLIST_CONFIGS = {
         "file_type": "html",
         "source_config": "config/watchlistSources/pdic_ph_associated_individuals.yaml",
         "external_id_path": "source_record_id",
-        "document_snapshot": True,
         "minimum_record_count": 7,
         "schedule": "monthly",
         "versioning_strategy": "continuous",

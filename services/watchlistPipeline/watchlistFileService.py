@@ -1,6 +1,4 @@
 import mimetypes
-import json
-import hashlib
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -91,24 +89,6 @@ def acquire_source(
         )
     )
 
-    # A listing can remain unchanged while a linked document is replaced.
-    # Opt-in sources finish document acquisition before pipeline deduplication.
-    if config.get("document_snapshot"):
-        if str(config.get("extraction_method", "")).upper() != "SAVED_HTML_SPIDER":
-            raise ValueError("document_snapshot requires SAVED_HTML_SPIDER extraction")
-        result = crawl(CrawlerTask(
-            url=config["url"], dataset_code=dataset_code,
-            source_config_path=str((ROOT_DIR / config["source_config"]).resolve()),
-            source_file_path=str(source_file_path),
-            download_dir=str(ROOT_DIR / "data" / "downloads"),
-        ))
-        broken = hold_incomplete_crawl(result, source_file_path, dataset_code)
-        records = list(result.records)
-        return AcquisitionResult(
-            source_file_path=finalize_document_snapshot(source_file_path, records, config),
-            records=records, broken_details=broken,
-        )
-
     if config.get("api_config", {}).get("enrich_profiles"):
         if source_file_path.suffix.lower() != ".jsonl":
             result = crawl(CrawlerTask(
@@ -152,39 +132,6 @@ def acquire_source(
     return AcquisitionResult(
         source_file_path=source_file_path
     )
-
-
-def finalize_document_snapshot(source_file_path: Path, records: list[dict], config: dict) -> Path:
-    """Fingerprint complete acquisition without changing the original rendered HTML.
-
-    The separate HTML artifact contains the captured listing plus a non-executable
-    manifest of source IDs, document URLs and content hashes. The ordinary file
-    hash therefore sees PDF replacements even if their links never change.
-    Local paths and timestamps stay out of the manifest. Raw keeps the records
-    with their full parsed text; attachment storage still archives the PDF bytes.
-    """
-    minimum = int(config.get("minimum_record_count", 1))
-    if len(records) < minimum:
-        raise ValueError(f"Only {len(records)} complete records; minimum expected count is {minimum}")
-    manifest = [
-        {"source_record_id": record["source_record_id"], "detail": record.get("detail", {}), "documents": sorted(
-            [{"url": document["url"], "file_hash": document["file_hash"]}
-             for document in record.get("DocumentFiles", [])], key=lambda document: document["url"])}
-        for record in sorted(records, key=lambda record: str(record["source_record_id"]))
-    ]
-    payload = json.dumps(manifest, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
-    # Never allow document/source text to close the inert JSON script element.
-    payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-    html = Path(source_file_path).read_text(encoding="utf-8")
-    block = '\n<script id="watchlist-document-manifest" type="application/json">' + payload + '</script>\n'
-    boundary = html.lower().rfind("</body>")
-    if boundary < 0:
-        raise ValueError("Document snapshot requires a rendered HTML body")
-    path = Path(source_file_path).with_name(Path(source_file_path).stem + ".documents.html")
-    temporary = path.with_suffix(".html.tmp")
-    temporary.write_text(html[:boundary] + block + html[boundary:], encoding="utf-8")
-    temporary.replace(path)
-    return path.resolve()
 
 
 class CrawlOnHold(Exception):
@@ -275,10 +222,7 @@ def retry_held_crawl(config: dict[str, Any], dataset_code: str) -> AcquisitionRe
         raise CrawlOnHold(dataset_code, held["expected_count"], held["missing"])
 
     return AcquisitionResult(
-        source_file_path=(
-            finalize_document_snapshot(Path(held["source_file_path"]), held["records"], config)
-            if config.get("document_snapshot") else Path(held["source_file_path"])
-        ),
+        source_file_path=Path(held["source_file_path"]),
         records=held["records"],
         broken_details=held["broken"],
     )
