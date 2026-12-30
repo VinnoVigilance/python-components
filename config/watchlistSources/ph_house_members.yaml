@@ -1,6 +1,6 @@
 fetch_strategy: saved_html
 
-record_mode: list_optional_detail
+record_mode: list_detail
 
 detail_fetch_strategy: browser
 
@@ -17,8 +17,8 @@ discovery:
   selector_type: xpath
 
   row_selector: >-
-    //table//tbody/tr[
-      .//a[contains(@href, '/house-members/view/')]
+    //table[@id='membersListTable']//tbody/tr[
+      contains(concat(' ', normalize-space(@class), ' '), ' member-row ')
     ]
 
   detail_link_selector_type: xpath
@@ -32,11 +32,7 @@ discovery:
 list_fields:
   full_name:
     selector_type: xpath
-    # The explicit attribute axis keeps the crawler from resolving this text as a URL.
-    selector: >-
-      normalize-space(
-        string((.//a[contains(attribute::href, '/house-members/view/')])[1])
-      )
+    selector: "normalize-space(string((./td[2]//h6)[1]))"
     value: text
 
   representing:

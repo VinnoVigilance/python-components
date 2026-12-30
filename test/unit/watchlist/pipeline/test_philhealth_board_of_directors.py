@@ -92,6 +92,7 @@ def test_listing_uses_each_person_anchor_and_preserves_sections(tmp_path):
         ),
         "assumed_line": "Assumed on May 06, 2024 - Present Age: 48",
         "section": "Ex-Officio Members",
+        "name_section_id": "JANE A. DOE|Ex-Officio Members",
     }
     assert listing_records[0]["list"]["section"] == "Ex-Officio Members"
     assert listing_records[1]["list"]["section"] == "Appointive Members"

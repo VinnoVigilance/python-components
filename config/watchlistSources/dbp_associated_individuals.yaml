@@ -32,12 +32,31 @@ list_fields:
 
   board_position_raw:
     selector_type: xpath
-    selector: "normalize-space(substring-before(concat(substring-after(string(ancestor::article/div[contains(@class,'entry-content')]/p[.//strong or .//b][1]), normalize-space(string(.))), '\n'), '\n'))"
+    selector: >-
+      substring(normalize-space((following::text()[normalize-space(.)])[1]),
+      1, 10000 * number(not(ancestor::div[@id='management'])))
     value: text
 
   management_position_raw:
     selector_type: xpath
-    selector: "normalize-space(substring-before(concat(substring-after(string(ancestor::article//div[@id='management']/p[.//strong or .//b][1]), normalize-space(string(.))), '\n'), '\n'))"
+    selector: >-
+      substring(normalize-space((following::text()[normalize-space(.)])[1]),
+      1, 10000 * number(boolean(ancestor::div[@id='management'])))
+    value: text
+
+  name_section_id:
+    selector_type: xpath
+    # Remove a trailing comma that may be included in the bold name element.
+    selector: >-
+      concat(
+        normalize-space(substring(normalize-space(string(.)), 1,
+          string-length(normalize-space(string(.))) -
+          (substring(normalize-space(string(.)),
+            string-length(normalize-space(string(.)))) = ','))),
+        '|',
+        normalize-space((ancestor::div[@id='management']/h2 |
+          ancestor::article//div[@id='board-of-directors']/h2)[last()])
+      )
     value: text
 
 detail_fields:
@@ -92,8 +111,10 @@ attachments:
     role: detail_page
 
 record_id:
-  strategy: url_regex
-  pattern: "/board-of-directors-management/([^/?#]+)/?"
+  strategy: field
+  source: name_section_id
+  hash: true
+  required: true
 
 pagination:
   type: none

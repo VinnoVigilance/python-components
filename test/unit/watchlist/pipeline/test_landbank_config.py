@@ -22,7 +22,7 @@ def test_landbank_uses_visible_bypass_browser():
         / config["source_config"]
     )
     source_config = yaml.safe_load(source_config_path.read_text(encoding="utf-8"))
-    assert source_config["record_mode"] == "list_optional_detail"
+    assert source_config["record_mode"] == "list_detail"
     assert source_config["detail_fetch_strategy"] == "browser"
     assert source_config["storage"]["save_detail_pages"] is True
     assert "profile_text" in source_config["detail_fields"]

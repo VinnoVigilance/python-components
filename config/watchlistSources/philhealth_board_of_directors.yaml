@@ -85,6 +85,36 @@ list_fields:
       )
     value: text
 
+  name_section_id:
+    selector_type: xpath
+    # Match the section rules above so deduplication preserves each roster section.
+    selector: >-
+      concat(
+          normalize-space(string(.)), '|',
+          substring('Office of the Corporate Secretary', 1,
+            100 * boolean(ancestor::tr[1]/preceding-sibling::tr[
+              .//strong[normalize-space()='Office of the Corporate Secretary']
+            ])
+          ),
+          substring('Appointive Members', 1,
+            100 * boolean(
+              not(ancestor::tr[1]/preceding-sibling::tr[
+                .//strong[normalize-space()='Office of the Corporate Secretary']
+              ])
+              and ancestor::tr[1]/preceding-sibling::tr[
+                .//strong[normalize-space()='Appointive Members']
+              ]
+            )
+          ),
+          substring('Ex-Officio Members', 1,
+            100 * not(ancestor::tr[1]/preceding-sibling::tr[
+              .//strong[normalize-space()='Office of the Corporate Secretary'
+                or normalize-space()='Appointive Members']
+            ])
+          )
+      )
+    value: text
+
 pdf_detail:
   parser:
     mode: text
@@ -111,7 +141,9 @@ attachments:
 
 record_id:
   strategy: field
-  source: profile_url
+  source: name_section_id
+  hash: true
+  required: true
 
 pagination:
   type: none
