@@ -82,3 +82,5 @@ storage:
   detail_role: attachment
 
   detail_directory: attachments/members
+
+keep_permanently_broken_details_as_list_only: true

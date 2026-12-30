@@ -404,15 +404,16 @@ def crawl_source(
         records = []
     expected_details = []
 
-    # Direct next-link listings must reach their final page.
+    # Paginated and list/detail listings must finish discovery.
     # Detail-only retries and other acquisition modes retain their behavior.
     pagination_state = None
     if (
         not is_media
-        and spider_class is GenericSpider
-        and str(
-            crawler_config.get("pagination", {}).get("type", "none")
-        ).strip().lower() == "next_link"
+        and spider_class in (GenericSpider, SavedHtmlSpider)
+        and (
+            (spider_class is GenericSpider and str(crawler_config.get("pagination", {}).get("type", "none")).strip().lower() == "next_link")
+            or str(crawler_config.get("record_mode", "")).strip().lower() in {"list_detail", "list_optional_detail"}
+        )
         and not getattr(task, "detail_items", None)
     ):
         pagination_state = {"complete": False, "error": None}
@@ -632,7 +633,7 @@ def crawl_source(
                 or "The final listing page was not reached."
             )
             raise RuntimeError(
-                f"Incomplete listing pagination: {reason}"
+                f"Incomplete listing: {reason}"
             )
 
     # =====================================================
@@ -703,10 +704,18 @@ def crawl_source(
     broken_details = []
 
     if not is_media:
-        broken_details = _keep_broken_as_list_only(
-            expected_details=expected_details,
-            records=records,
-        )
+        record_mode = str(crawler_config.get("record_mode", "")).strip().lower()
+        if (
+            (
+                record_mode != "list_detail"
+                or crawler_config.get("keep_permanently_broken_details_as_list_only", False)
+            )
+            and not crawler_config.get("document_download", {}).get("required", False)
+        ):
+            broken_details = _keep_broken_as_list_only(
+                expected_details=expected_details,
+                records=records,
+            )
 
         (
             selected_detail_count,
