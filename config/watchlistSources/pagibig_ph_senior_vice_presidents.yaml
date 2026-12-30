@@ -1,0 +1,30 @@
+fetch_strategy: saved_html
+record_mode: listing_only
+
+discovery:
+  selector_type: xpath
+  row_selector: >-
+    //section[@id='senior-vice-presidents']
+    //article[contains(concat(' ', normalize-space(@class), ' '), ' senior-vp-card ')]
+    [normalize-space(.//h2) and normalize-space(.//h2) != '—'
+    and normalize-space(.//h2) != '-']
+
+list_fields:
+  name:
+    selector_type: xpath
+    selector: "normalize-space(string(.//h2))"
+  position:
+    selector_type: xpath
+    selector: >-
+      normalize-space(string(.//p[contains(concat(' ', normalize-space(@class), ' '), ' trustee-position ')]))
+  sector:
+    selector_type: xpath
+    selector: >-
+      normalize-space(string(.//p[contains(concat(' ', normalize-space(@class), ' '), ' trustee-affiliation ')]))
+
+pagination:
+  type: none
+
+storage:
+  save_listing_page: false
+  save_detail_pages: false
