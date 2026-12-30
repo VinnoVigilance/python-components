@@ -3432,5 +3432,63 @@ WATCHLIST_CONFIGS = {
             },
         ],
     },
-}
 
+    "PAGIBIG_PH_SENIOR_VICE_PRESIDENTS": {
+        "dataset_name": "PAGIBIG_PH_SENIOR_VICE_PRESIDENTS",
+        "date_order": "MDY",
+        "download_method": "BYPASS",
+        "extraction_method": "SAVED_HTML_SPIDER",
+        "url": "https://www.pagibigfund.gov.ph/about_peoplebehind.html#senior-vice-presidents",
+        "file_type": "html",
+        "source_config": "config/watchlistSources/pagibig_ph_senior_vice_presidents.yaml",
+        "external_id_path": "source_record_id",
+        "minimum_record_count": 2,
+        "schedule": "monthly",
+        "versioning_strategy": "continuous",
+        "bypass_config": {
+            "engine": "stealth_browser",
+            "headless": True,
+            "timeout_seconds": 90,
+            "actions": [
+                {
+                    "action": "wait",
+                    "type": "selector",
+                    "selector": "#senior-vice-presidents .senior-vp-card",
+                    "timeout": 60,
+                },
+                {
+                    "action": "save_html",
+                    "filename_pattern": "{dataset_code}_{timestamp}.html",
+                },
+            ],
+            "validation": {
+                "required_content": ["senior-vice-presidents", "senior-vp-card"],
+            },
+        },
+        "preprocessing": [
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {"output_field": "entity_type", "value": "Individual"},
+            },
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {
+                    "output_field": "organization",
+                    "value": "Home Development Mutual Fund (Pag-IBIG Fund)",
+                },
+            },
+            {
+                "handler": "generate_composite_id",
+                "level": "record",
+                "config": {
+                    "fields": ["list.name", "list.sector"],
+                    "output_field": "source_record_id",
+                    "prefix": "PAGIBIG-PH-SVP",
+                },
+            },
+        ],
+    },
+
+}
