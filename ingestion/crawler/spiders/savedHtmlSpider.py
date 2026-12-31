@@ -139,14 +139,14 @@ class SavedHtmlSpider(GenericSpider):
             )
 
         if detail_fetch_strategy == "browser":
-            yield from self._fetch_browser_details(items)
+            yield from self._fetch_browser_or_direct_pdfs(items)
             return
 
         if detail_fetch_strategy == "pdf":
             for item in items:
                 yield scrapy.Request(
                     url=item["detail_url"],
-                    callback=self.parse_pdf_detail,
+                    callback=self.parse_optional_pdf_detail if self._is_optional_detail_mode() else self.parse_pdf_detail,
                     errback=(
                         self._handle_optional_detail_failure
                         if self._is_optional_detail_mode()
@@ -160,8 +160,8 @@ class SavedHtmlSpider(GenericSpider):
         for item in items:
             yield scrapy.Request(
                 url=item["detail_url"],
-                callback=self.parse_detail,
-                errback=self.detail_failed,
+                callback=self.parse_optional_detail if self._is_optional_detail_mode() else self.parse_detail,
+                errback=self._handle_optional_detail_failure if self._is_optional_detail_mode() else self.detail_failed,
                 cb_kwargs=item,
                 dont_filter=True,
             )
@@ -198,6 +198,18 @@ class SavedHtmlSpider(GenericSpider):
         yield from groups.values()
 
     def parse(self, response):
+        try:
+            yield from self._parse_saved_listing(response)
+            if self._requires_detail() or self._is_optional_detail_mode():
+                self.pagination_state["complete"] = True
+        except Exception as error:
+            if self._requires_detail() or self._is_optional_detail_mode():
+                self.pagination_state["error"] = (
+                    f"{response.url}: {type(error).__name__}: {error}"
+                )
+            raise
+
+    def _parse_saved_listing(self, response):
         self.current_url = response.url
 
         discovery = self.config.get(
@@ -238,6 +250,9 @@ class SavedHtmlSpider(GenericSpider):
                 "css",
             ),
         )
+
+        if record_mode == "list_detail" and not rows:
+            raise ValueError(f"No listing rows found at {response.url}")
 
         self.logger.info(
             "Listing rows discovered before "
@@ -282,40 +297,58 @@ class SavedHtmlSpider(GenericSpider):
                 yield record
                 continue
 
+            record_id_config = self.config.get("record_id", {})
+            required_listing_id = (
+                record_mode == "list_optional_detail"
+                and record_id_config.get("required", False)
+            )
+            record_id = None
+            if required_listing_id and record_id_config.get("strategy") != "field":
+                raise ValueError("A required optional-detail ID must come from a listing field")
+            if record_mode == "list_optional_detail" and record_id_config.get("strategy") == "field":
+                record_id = self._extract_record_id(None, list_data)
+                if required_listing_id and not record_id:
+                    raise ValueError(f"Missing required listing record ID at {response.url}")
+
+            if detail_url and not record_id:
+                record_id = self._extract_record_id(detail_url, list_data)
+
+            if record_mode == "list_optional_detail" and record_id:
+                if record_id in seen_record_ids:
+                    self.logger.debug("Skipping duplicate record: %s", record_id)
+                    continue
+                seen_record_ids.add(record_id)
+
             if not detail_url:
                 if record_mode == "list_optional_detail":
-                    record_id = (self._extract_record_id(None, list_data)
-                                 if self.config.get("record_id", {}).get("required", False) else None)
                     record = self._build_optional_detail_record(
                         list_data=list_data,
                         record_id=record_id,
                     )
                     self.records.append(record)
                     yield record
+                elif record_mode == "list_detail":
+                    raise ValueError(f"Listing row has no detail link at {response.url}: {list_data}")
                 continue
 
-            record_id = self._extract_record_id(
-                detail_url, list_data
-            )
-
             if not record_id:
+                if record_mode == "list_detail":
+                    raise ValueError(f"Missing listing record ID at {response.url}")
                 if record_mode == "list_optional_detail":
-                    record = self._build_optional_detail_record(
-                        list_data=list_data,
-                        detail_url=detail_url,
-                    )
+                    record = self._build_optional_detail_record(list_data=list_data, detail_url=detail_url)
                     self.records.append(record)
                     yield record
                 continue
 
-            if record_id in seen_record_ids:
+            if record_mode != "list_optional_detail" and record_id in seen_record_ids:
                 self.logger.debug(
                     "Skipping duplicate record: %s",
                     record_id,
                 )
                 continue
 
-            seen_record_ids.add(record_id)
+            if record_mode != "list_optional_detail":
+                seen_record_ids.add(record_id)
 
             pending_details.append(
                 {
@@ -363,41 +396,27 @@ class SavedHtmlSpider(GenericSpider):
             for item in pending_details:
                 yield scrapy.Request(
                     url=item["detail_url"],
-                    callback=self.parse_detail,
+                    callback=self.parse_optional_detail if record_mode == "list_optional_detail" else self.parse_detail,
                     errback=(
                         self._handle_optional_detail_failure
                         if record_mode == "list_optional_detail"
                         else self.detail_failed
                     ),
                     cb_kwargs=item,
+                    dont_filter=True,
                 )
 
             return
 
         if detail_fetch_strategy == "browser":
-            if self.config.get("direct_pdf_details"):
-                pdf_items = [item for item in pending_details
-                             if urlsplit(item["detail_url"]).path.lower().endswith(".pdf")]
-                browser_items = [item for item in pending_details if item not in pdf_items]
-                for item in pdf_items:
-                    yield scrapy.Request(
-                        url=item["detail_url"], callback=self.parse_optional_pdf_detail,
-                        errback=self._handle_optional_detail_failure, cb_kwargs=item,
-                        meta={"download_maxsize": self.config["document_download"].get(
-                            "max_size_bytes", 100_000_000)},
-                        dont_filter=True,
-                    )
-                if browser_items:
-                    yield from self._fetch_browser_details(browser_items)
-            else:
-                yield from self._fetch_browser_details(pending_details)
+            yield from self._fetch_browser_or_direct_pdfs(pending_details)
             return
 
         if detail_fetch_strategy == "pdf":
             for item in pending_details:
                 yield scrapy.Request(
                     url=item["detail_url"],
-                    callback=self.parse_pdf_detail,
+                    callback=self.parse_optional_pdf_detail if record_mode == "list_optional_detail" else self.parse_pdf_detail,
                     errback=(
                         self._handle_optional_detail_failure
                         if record_mode == "list_optional_detail"
@@ -412,6 +431,30 @@ class SavedHtmlSpider(GenericSpider):
             "Unsupported detail_fetch_strategy: "
             f"{detail_fetch_strategy}"
         )
+
+    def _fetch_browser_or_direct_pdfs(self, items):
+        if not self.config.get("direct_pdf_details"):
+            yield from self._fetch_browser_details(items)
+            return
+
+        pdf_items = [item for item in items
+                     if urlsplit(item["detail_url"]).path.lower().endswith(".pdf")]
+        browser_items = [item for item in items if item not in pdf_items]
+        document_config = self.config.get("document_download", {})
+        optional = self._is_optional_detail_mode() and not document_config.get("required", False)
+
+        for item in pdf_items:
+            yield scrapy.Request(
+                url=item["detail_url"],
+                callback=self.parse_optional_pdf_detail if optional else self.parse_pdf_detail,
+                errback=self._handle_optional_detail_failure if optional else self.detail_failed,
+                cb_kwargs=item,
+                meta={"download_maxsize": document_config.get("max_size_bytes", 100_000_000)},
+                dont_filter=True,
+            )
+
+        if browser_items:
+            yield from self._fetch_browser_details(browser_items)
 
     def _fetch_browser_details(
         self,
@@ -525,6 +568,16 @@ class SavedHtmlSpider(GenericSpider):
                     prepare_record=lambda record: self._enrich_detail_documents(record, fetcher),
                 )
             except Exception as error:
+                if self._is_optional_detail_mode() and not self.config.get("document_download", {}).get("required", False):
+                    record = self._build_optional_detail_record(
+                        item["list_data"], item["record_id"], item["detail_url"],
+                        fetch_error=str(error), fetch_error_type=type(error).__name__,
+                        fetch_error_category="DETAIL_PARSE_FAILED",
+                    )
+                    self.logger.warning("Optional detail could not be parsed. url=%s error=%s", item["detail_url"], error)
+                    self.records.append(record)
+                    yield record
+                    continue
                 if not self.config.get("document_download"):
                     raise
                 expected = self._expected_by_id.get(str(item["record_id"]))
@@ -645,36 +698,6 @@ class SavedHtmlSpider(GenericSpider):
         finally:
             if temporary_path is not None:
                 temporary_path.unlink(missing_ok=True)
-
-    def _handle_optional_detail_failure(self, failure):
-        """Return the listing record when a direct detail request fails."""
-
-        item = dict(
-            getattr(failure.request, "cb_kwargs", {})
-        )
-        status = getattr(getattr(failure.value, "response", None), "status", None)
-        error_category = (
-            "HTTP_NOT_FOUND" if status == 404 else
-            "HTTP_GONE" if status == 410 else
-            "HTTP_ERROR" if status else
-            "REQUEST_FAILED"
-        )
-        record = self._build_optional_detail_record(
-            list_data=item.get("list_data", {}),
-            record_id=item.get("record_id"),
-            detail_url=item.get("detail_url"),
-            fetch_error=str(failure.value),
-            fetch_error_type=type(failure.value).__name__,
-            fetch_error_category=error_category,
-            fetch_http_status=status,
-        )
-        self.logger.warning(
-            "Optional detail was not successfully read; keeping listing data. "
-            "url=%s error_category=%s http_status=%s error=%s",
-            item.get("detail_url"), error_category, status, record.get("fetch_error"),
-        )
-        self.records.append(record)
-        yield record
 
     def parse_optional_pdf_detail(self, response, list_data, record_id, detail_url):
         try:
@@ -848,72 +871,6 @@ class SavedHtmlSpider(GenericSpider):
                 return config.get("type", default)
         return default
 
-    def _is_optional_detail_mode(self):
-        return str(
-            self.config.get("record_mode", "")
-        ).strip().lower() == "list_optional_detail"
-
-    def _build_optional_detail_record(
-        self,
-        list_data,
-        record_id=None,
-        detail_url=None,
-        fetch_error=None,
-        fetch_error_type=None,
-        fetch_error_category=None,
-        fetch_http_status=None,
-    ):
-        attachments = []
-
-        if detail_url:
-            detail_type = "DETAIL_PAGE"
-
-            for config in self.config.get("attachments", []):
-                if (
-                    config.get("role") == "detail_page"
-                    or config.get("type") == "DETAIL_PAGE"
-                ):
-                    detail_type = config.get("type", "DETAIL_PAGE")
-                    break
-
-            if (
-                detail_type == "DETAIL_PAGE"
-                and str(self.config.get("detail_fetch_strategy", "")).lower()
-                == "pdf"
-            ):
-                detail_type = "Document"
-
-            attachments.append(
-                {
-                    "type": detail_type,
-                    "url": detail_url,
-                }
-            )
-
-        record = {
-            "source_record_id": record_id,
-            "list": list_data,
-            "detail": {},
-            "attachments": attachments,
-        }
-
-        if detail_url:
-            record["detail_url"] = detail_url
-
-        if fetch_error:
-            record["fetch_error"] = fetch_error
-
-        if fetch_error_type:
-            record["fetch_error_type"] = fetch_error_type
-
-        if fetch_error_category:
-            record["fetch_error_category"] = fetch_error_category
-
-        if fetch_http_status is not None:
-            record["fetch_http_status"] = fetch_http_status
-
-        return record
-
     def _extract_saved_detail_url(
         self,
         row,
@@ -955,6 +912,8 @@ class SavedHtmlSpider(GenericSpider):
             return None
 
         href = href.strip()
+        if not href or href == "#":
+            return None
 
         # Preserve valid absolute URLs, including encoded characters and URLs
         # appearing inside their query strings. Some malformed links instead

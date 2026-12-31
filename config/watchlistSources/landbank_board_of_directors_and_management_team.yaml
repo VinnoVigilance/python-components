@@ -1,5 +1,5 @@
 fetch_strategy: saved_html
-record_mode: list_optional_detail
+record_mode: list_detail
 detail_fetch_strategy: browser
 
 detail_browser:
@@ -11,37 +11,46 @@ detail_browser:
 discovery:
   selector_type: xpath
   row_selector: >-
-    //a[starts-with(@href, '/board-of-directors-and-management-team/')]
-      [normalize-space(.)='Read More' or normalize-space(.)='Read more']
+    //main//div[
+      contains(concat(' ', normalize-space(@class), ' '), ' rounded-[16px] ')
+      and contains(concat(' ', normalize-space(@class), ' '), ' shadow-sm ')
+    ][
+      ./div[contains(concat(' ', normalize-space(@class), ' '), ' p-4 ')]/div[1]
+      and ./div[contains(concat(' ', normalize-space(@class), ' '), ' p-4 ')]/div[2]
+    ]
   detail_link_selector_type: xpath
-  detail_link_selector: "self::a"
+  detail_link_selector: >-
+    .//a[starts-with(@href, '/board-of-directors-and-management-team/')]
+      [normalize-space(.)='Read More' or normalize-space(.)='Read more'][1]
   detail_link_attribute: href
 
 list_fields:
   name:
     selector_type: xpath
-    selector: "normalize-space(string(../div[1]))"
+    selector: "normalize-space(string(./div[contains(concat(' ', normalize-space(@class), ' '), ' p-4 ')]/div[1]))"
     value: text
 
   position:
     selector_type: xpath
-    selector: "normalize-space(string(../div[2]))"
+    selector: "normalize-space(string(./div[contains(concat(' ', normalize-space(@class), ' '), ' p-4 ')]/div[2]))"
     value: text
 
   profile_url:
     selector_type: xpath
-    selector: "string(@href)"
+    selector: >-
+      string((.//a[starts-with(@href, '/board-of-directors-and-management-team/')]
+      [normalize-space(.)='Read More' or normalize-space(.)='Read more']/@href)[1])
     value: text
 
   card_image_url:
     selector_type: xpath
-    selector: "(ancestor::*[.//img][1]//img/@src)[1]"
+    selector: "(.//img/@src)[1]"
     value: text
 
   card_image_alt:
     selector_type: xpath
     selector: >-
-      normalize-space(string((ancestor::*[.//img][1]//img/@alt)[1]))
+      normalize-space(string((.//img/@alt)[1]))
     value: text
 
   as_of_text:
@@ -56,6 +65,19 @@ list_fields:
     selector_type: xpath
     selector: >-
       concat(
+      substring('Management Team', 1,
+      15 * number(boolean(preceding::h2[normalize-space(.)='Management Team']))),
+      substring('Board of Directors', 1,
+      18 * number(not(boolean(preceding::h2[normalize-space(.)='Management Team']))))
+      )
+    value: text
+
+  name_section_id:
+    selector_type: xpath
+    selector: >-
+      concat(
+      normalize-space(string(./div[contains(concat(' ', normalize-space(@class), ' '), ' p-4 ')]/div[1])),
+      '|',
       substring('Management Team', 1,
       15 * number(boolean(preceding::h2[normalize-space(.)='Management Team']))),
       substring('Board of Directors', 1,
@@ -171,9 +193,9 @@ attachments:
         attribute: alt
 
 record_id:
-  strategy: url_regex
-  source: detail_url
-  pattern: "/board-of-directors-and-management-team/([^/?#]+)/?$"
+  strategy: field
+  source: name_section_id
+  hash: true
 
 pagination:
   type: none

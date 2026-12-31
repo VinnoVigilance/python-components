@@ -27,13 +27,13 @@ def listing_html():
     return """
     <main>
       <p><span>as of May 2026</span></p>
-      <article><div>Frederick D. Go</div><div>Secretary - Department of Finance</div>
+      <div class="rounded-[16px] shadow-sm"><div class="p-4"><div>Frederick D. Go</div><div>Secretary - Department of Finance</div></div>
         <img src="/images/frederick.jpg" alt="Frederick portrait">
-        <a href="/board-of-directors-and-management-team/frederick-d-go">Read More</a></article>
+        <a href="/board-of-directors-and-management-team/frederick-d-go">Read More</a></div>
       <h2>Management Team</h2>
-      <article><div>Lynette V. Ortiz</div><div>President and CEO</div>
+      <div class="rounded-[16px] shadow-sm"><div class="p-4"><div>Lynette V. Ortiz</div><div>President and CEO</div></div>
         <img src="/images/lynette.jpg" alt="Lynette portrait">
-        <a href="/board-of-directors-and-management-team/lynette-v-ortiz">Read More</a></article>
+        <a href="/board-of-directors-and-management-team/lynette-v-ortiz">Read More</a></div>
     </main>
     """
 

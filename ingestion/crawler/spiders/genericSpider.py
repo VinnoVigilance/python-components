@@ -1,9 +1,8 @@
 import re
 import hashlib
 from html import escape
-from urllib.parse import urldefrag
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit, urljoin
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit, urljoin, urldefrag
 
 import scrapy
 
@@ -24,6 +23,7 @@ class GenericSpider(scrapy.Spider):
         self.records = records
         self.expected_details = [] if expected_details is None else expected_details
         self._expected_by_id = {}
+        self._seen_optional_record_ids = set()
         self.pagination_state = (
             pagination_state if pagination_state is not None
             else {"complete": False, "error": None}
@@ -42,7 +42,7 @@ class GenericSpider(scrapy.Spider):
             "callback": self.parse,
             "dont_filter": True,
         }
-        if self._uses_next_link_pagination():
+        if self._uses_next_link_pagination() or self._requires_detail() or self._is_optional_detail_mode():
             request_options["errback"] = self.listing_failed
         yield scrapy.Request(**request_options)
 
@@ -62,8 +62,8 @@ class GenericSpider(scrapy.Spider):
             self._expect_detail(cb_kwargs["record_id"], cb_kwargs["detail_url"], cb_kwargs["list_data"])
             yield scrapy.Request(
                 url=item["detail_url"],
-                callback=self.parse_detail,
-                errback=self.detail_failed,
+                callback=self.parse_optional_detail if self._is_optional_detail_mode() else self.parse_detail,
+                errback=self._handle_optional_detail_failure if self._is_optional_detail_mode() else self.detail_failed,
                 cb_kwargs=cb_kwargs,
                 dont_filter=True,
             )
@@ -102,6 +102,116 @@ class GenericSpider(scrapy.Spider):
             self.config.get("pagination", {}).get("type", "none")
         ).strip().lower() == "next_link"
 
+    def _requires_detail(self):
+        return str(self.config.get("record_mode", "")).strip().lower() == "list_detail"
+
+    def _is_optional_detail_mode(self):
+        return str(self.config.get("record_mode", "")).strip().lower() == "list_optional_detail"
+
+    def _handle_optional_detail_failure(self, failure):
+        """Return the listing record when a direct detail request fails."""
+
+        item = dict(
+            getattr(failure.request, "cb_kwargs", {})
+        )
+        status = getattr(getattr(failure.value, "response", None), "status", None)
+        error_category = (
+            "HTTP_NOT_FOUND" if status == 404 else
+            "HTTP_GONE" if status == 410 else
+            "HTTP_ERROR" if status else
+            "REQUEST_FAILED"
+        )
+        record = self._build_optional_detail_record(
+            list_data=item.get("list_data", {}),
+            record_id=item.get("record_id"),
+            detail_url=item.get("detail_url"),
+            fetch_error=str(failure.value),
+            fetch_error_type=type(failure.value).__name__,
+            fetch_error_category=error_category,
+            fetch_http_status=status,
+        )
+        self.logger.warning(
+            "Optional detail was not successfully read; keeping listing data. "
+            "url=%s error_category=%s http_status=%s error=%s",
+            item.get("detail_url"), error_category, status, record.get("fetch_error"),
+        )
+        self.records.append(record)
+        yield record
+
+    def parse_optional_detail(self, response, list_data, record_id, detail_url):
+        try:
+            yield from self.parse_detail(response, list_data, record_id, detail_url)
+        except Exception as error:
+            self.logger.warning("Optional detail could not be parsed. url=%s error=%s", detail_url, error)
+            record = self._build_optional_detail_record(
+                list_data, record_id, detail_url,
+                fetch_error=str(error), fetch_error_type=type(error).__name__,
+                fetch_error_category="DETAIL_PARSE_FAILED",
+            )
+            self.records.append(record)
+            yield record
+
+    def _build_optional_detail_record(
+        self,
+        list_data,
+        record_id=None,
+        detail_url=None,
+        fetch_error=None,
+        fetch_error_type=None,
+        fetch_error_category=None,
+        fetch_http_status=None,
+    ):
+        attachments = []
+
+        if detail_url:
+            detail_type = "DETAIL_PAGE"
+
+            for config in self.config.get("attachments", []):
+                if (
+                    config.get("role") == "detail_page"
+                    or config.get("type") == "DETAIL_PAGE"
+                ):
+                    detail_type = config.get("type", "DETAIL_PAGE")
+                    break
+
+            if (
+                detail_type == "DETAIL_PAGE"
+                and str(self.config.get("detail_fetch_strategy", "")).lower()
+                == "pdf"
+            ):
+                detail_type = "Document"
+
+            attachments.append(
+                {
+                    "type": detail_type,
+                    "url": detail_url,
+                }
+            )
+
+        record = {
+            "source_record_id": record_id,
+            "list": list_data,
+            "detail": {},
+            "attachments": attachments,
+        }
+
+        if detail_url:
+            record["detail_url"] = detail_url
+
+        if fetch_error:
+            record["fetch_error"] = fetch_error
+
+        if fetch_error_type:
+            record["fetch_error_type"] = fetch_error_type
+
+        if fetch_error_category:
+            record["fetch_error_category"] = fetch_error_category
+
+        if fetch_http_status is not None:
+            record["fetch_http_status"] = fetch_http_status
+
+        return record
+
     def listing_failed(self, failure):
         self.pagination_state["complete"] = False
         self.pagination_state["error"] = (
@@ -113,7 +223,16 @@ class GenericSpider(scrapy.Spider):
 
     def parse(self, response):
         if not self._uses_next_link_pagination():
-            yield from self._parse_listing_records(response)
+            try:
+                yield from self._parse_listing_records(response)
+                if self._requires_detail() or self._is_optional_detail_mode():
+                    self.pagination_state["complete"] = True
+            except Exception as error:
+                if self._requires_detail() or self._is_optional_detail_mode():
+                    self.pagination_state["error"] = (
+                        f"{response.url}: {type(error).__name__}: {error}"
+                    )
+                raise
             return
 
         try:
@@ -233,28 +352,65 @@ class GenericSpider(scrapy.Spider):
         page_fields = self.config.get("page_fields", {})
         page_data = self._extract_fields(response, page_fields) if page_fields else {}
 
-        for row in response.css(row_selector):
+        rows = response.css(row_selector)
+        if self._requires_detail() and not rows:
+            raise ValueError(f"No listing rows found at {response.url}")
+
+        for row in rows:
             list_data = self._extract_fields(row, self.config.get("list_fields", {}))
 
             if page_data:
                 list_data = {**page_data, **list_data}
 
+            optional = self._is_optional_detail_mode()
+            record_id_config = self.config.get("record_id", {})
+            required_listing_id = optional and record_id_config.get("required", False)
+            record_id = None
+            if required_listing_id and record_id_config.get("strategy") != "field":
+                raise ValueError("A required optional-detail ID must come from a listing field")
+            if optional and record_id_config.get("strategy") == "field":
+                record_id = self._extract_record_id(None, list_data)
+                if required_listing_id and not record_id:
+                    raise ValueError(f"Missing required listing record ID at {response.url}")
+
             detail_url = self._extract_detail_url(row, response)
 
+            if detail_url and not record_id:
+                record_id = self._extract_record_id(detail_url, list_data)
+
+            if optional and record_id:
+                identity = str(record_id)
+                if identity in self._seen_optional_record_ids:
+                    continue
+                self._seen_optional_record_ids.add(identity)
+
             if not detail_url:
+                if self._requires_detail():
+                    raise ValueError(f"Listing row has no detail link at {response.url}: {list_data}")
+                if optional:
+                    record = self._build_optional_detail_record(list_data, record_id)
+                    self.records.append(record)
+                    yield record
                 continue
 
-            record_id = self._extract_record_id(detail_url, list_data)
+            if not record_id:
+                if self._requires_detail():
+                    raise ValueError(f"Missing listing record ID at {response.url}")
+                if optional:
+                    record = self._build_optional_detail_record(list_data, detail_url=detail_url)
+                    self.records.append(record)
+                    yield record
+                continue
 
-            if not record_id or str(record_id) in self._expected_by_id:
+            if str(record_id) in self._expected_by_id:
                 continue
 
             self._expect_detail(record_id, detail_url, list_data)
 
             yield scrapy.Request(
                 url=detail_url,
-                callback=self.parse_detail,
-                errback=self.detail_failed,
+                callback=self.parse_optional_detail if optional else self.parse_detail,
+                errback=self._handle_optional_detail_failure if optional else self.detail_failed,
                 cb_kwargs={
                     "list_data": list_data,
                     "record_id": record_id,
@@ -266,6 +422,18 @@ class GenericSpider(scrapy.Spider):
     def parse_detail(self, response, list_data, record_id, detail_url, *, prepare_record=None):
         self.current_url = response.url
         detail_data = self._extract_fields(response, self.config.get("detail_fields", {}))
+        if self._requires_detail():
+            missing = [
+                name for name, options in self.config.get("detail_fields", {}).items()
+                if options.get("required") and not detail_data.get(name)
+            ]
+            if missing:
+                item = self._expected_by_id.get(str(record_id))
+                if item is not None:
+                    item["error"] = "Required detail fields missing: " + ", ".join(missing)
+                    item["error_category"] = "REQUIRED_DETAIL_MISSING"
+                self.logger.error("Required detail fields missing. url=%s fields=%s", detail_url, missing)
+                return
         detail_file_path = None
 
         if self.config.get("storage", {}).get("save_detail_pages", False):
@@ -297,6 +465,7 @@ class GenericSpider(scrapy.Spider):
         if detail_file_path:
             record["detail_file_path"] = detail_file_path
 
+        # Required document work must finish before this record counts as acquired.
         if prepare_record is not None:
             prepare_record(record)
 
@@ -341,7 +510,8 @@ class GenericSpider(scrapy.Spider):
         else:
             href = row.css(f"{selector}::attr({attribute})").get()
 
-        return response.urljoin(href.strip()) if href else None
+        href = href.strip() if href else ""
+        return response.urljoin(href) if href and href != "#" else None
 
     def _extract_fields(
         self,

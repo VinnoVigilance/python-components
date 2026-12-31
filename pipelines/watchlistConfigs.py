@@ -121,7 +121,7 @@ WATCHLIST_CONFIGS = {
             "config/watchlistSources/"
             "atc_designated_terrorist_individuals.yaml"
         ),
-        "external_id_path": "unique_id",
+        "external_id_path": "source_record_id",
         "minimum_record_count": 50,
         "schedule": "weekly",
         "versioning_strategy": "continuous",
@@ -3181,7 +3181,7 @@ WATCHLIST_CONFIGS = {
                 "handler": "generate_composite_id",
                 "level": "record",
                 "config": {
-                    "fields": ["list.directory_name"],
+                    "fields": ["list.name_section_id"],
                     "output_field": "source_record_id",
                     "prefix": "DBP-ASSOCIATED-INDIVIDUAL",
                 },
@@ -3245,7 +3245,7 @@ WATCHLIST_CONFIGS = {
                 "handler": "generate_composite_id",
                 "level": "record",
                 "config": {
-                    "fields": ["list.profile_url"],
+                    "fields": ["list.name", "list.section"],
                     "output_field": "source_record_id",
                     "prefix": "LANDBANK-BOARD-MANAGEMENT",
                 },

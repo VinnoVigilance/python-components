@@ -1,4 +1,4 @@
-"""House listing names survive missing or different profile-page names."""
+"""House listing names and required profile handling."""
 
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -7,6 +7,7 @@ import pytest
 import yaml
 from scrapy.http import HtmlResponse
 
+from ingestion.crawler.crawler import _find_missing_details
 from ingestion.crawler.models import CrawlerTask
 from ingestion.crawler.spiders.savedHtmlSpider import SavedHtmlSpider
 from pipelines.watchlistConfigs import WATCHLIST_CONFIGS
@@ -46,10 +47,11 @@ def test_listing_link_text_becomes_the_canonical_name(engines):
     listing = HtmlResponse(
         url=CONFIG["url"],
         body=b"""
-        <table><tbody><tr>
-            <td><a href="/house-members/view/I007">
+        <table id="membersListTable"><tbody><tr class="member-row">
+            <td>Photo</td>
+            <td><h6><a href="/house-members/view/I007">
                 <span>Austria-Barzaga,</span> <strong>Jennifer</strong>
-            </a></td>
+            </a></h6></td>
             <td>District</td>
             <td>Cavite, 4th District</td>
         </tr></tbody></table>
@@ -82,7 +84,7 @@ def test_listing_link_text_becomes_the_canonical_name(engines):
     assert canonical["Names"][0]["Search_Tokens"] == ["austria", "barzaga", "jennifer"]
 
 
-def test_failed_browser_profile_keeps_a_named_canonical_record(engines):
+def test_failed_browser_profile_remains_pending_for_retry():
     config = yaml.safe_load((ROOT / CONFIG["source_config"]).read_text())
     spider = SavedHtmlSpider(
         task=CrawlerTask(url=CONFIG["url"], dataset_code=DATASET_CODE),
@@ -96,20 +98,21 @@ def test_failed_browser_profile_keeps_a_named_canonical_record(engines):
     }
     failed = {**item, "fetch_error": "navigation timeout", "fetch_error_type": "TimeoutError",
               "fetch_error_category": "NAVIGATION_TIMEOUT"}
+    spider._expect_detail(item["record_id"], item["detail_url"], item["list_data"])
     fetcher = MagicMock()
     fetcher.fetch.return_value = [(failed, None)]
     with patch("ingestion.crawler.spiders.savedHtmlSpider.BrowserDetailFetcher", return_value=fetcher):
-        record, = spider._fetch_browser_details([item])
+        assert list(spider._fetch_browser_details([item])) == []
 
-    assert record["detail"] == {}
-    assert record["fetch_error_category"] == "NAVIGATION_TIMEOUT"
-    processed, = PreProcessingEngine().preprocess([record], CONFIG["preprocessing"])
-    assert processed["last_name"] == "Abalos"
-    assert processed["nickname"] == "Jay"
-    canonical = normalize_record(processed, *engines, dataset_code=DATASET_CODE)
-    assert canonical["EntityId"] == "K106"
-    assert canonical["Names"][0]["Name"] == item["list_data"]["full_name"]
-    assert canonical["Sources"][0]["ListName"] == "PH_HOUSE_MEMBERS"
+    assert spider.records == []
+    expected_count, missing = _find_missing_details(spider.expected_details, spider.records)
+    assert expected_count == 1
+    assert len(missing) == 1
+    assert missing[0]["record_id"] == "K106"
+    assert missing[0]["list_data"] == item["list_data"]
+    assert missing[0]["error"] == "navigation timeout"
+    assert missing[0]["error_category"] == "NAVIGATION_TIMEOUT"
+    assert missing[0]["permanent"] is False
 
 
 def test_listing_name_remains_primary_when_profile_name_differs(engines):

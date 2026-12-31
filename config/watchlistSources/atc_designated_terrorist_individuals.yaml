@@ -21,6 +21,10 @@ discovery:
   row_selector: >-
     //table[@id='tablepress-33']//tbody/tr[
       normalize-space(string(.//td[contains(@class, 'column-1')]))
+      and not(
+        normalize-space(string(.//td[contains(@class, 'column-1')]))
+        = 'Designated Individuals under UN Security Council Consolidated List'
+      )
     ]
   detail_link_selector_type: xpath
   detail_link_selector: >-
@@ -135,15 +139,16 @@ detail_fields:
     join: " "
 
 attachments:
-  - type: DETAIL_PAGE
+  - type: Profile
     role: detail_page
 
-  - type: PHOTO
+  - type: Photograph
     selector: "article img"
     attribute: src
     multiple: true
 
 record_id:
-  strategy: url_regex
-  source: detail_url
-  pattern: "/([^/?#]+)/?$"
+  strategy: field
+  source: name
+  hash: true
+  required: true

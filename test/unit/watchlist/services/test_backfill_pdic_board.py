@@ -135,7 +135,15 @@ def test_historical_listing_routes_pdf_to_pdf_parser(tmp_path, settings):
                                           body=html, encoding="utf-8")))
     assert len(items) == 1
     assert items[0].url == "https://www.pdic.gov.ph/resume.pdf"
-    assert items[0].callback.__name__ == "parse_optional_pdf_detail"
+    assert items[0].callback == spider.parse_pdf_detail
+    assert items[0].errback == spider.detail_failed
+
+    # A linked PDF is required: an invalid document must not become a
+    # successful list-only record.
+    with pytest.raises(ValueError, match="not a PDF"):
+        list(items[0].callback(Response(url=items[0].url, body=b"invalid"),
+                               **items[0].cb_kwargs))
+    assert spider.records == []
 
 
 def test_placeholder_resume_is_accepted(tmp_path, settings, monkeypatch):

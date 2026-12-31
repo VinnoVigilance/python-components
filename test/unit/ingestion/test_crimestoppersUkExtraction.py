@@ -7,7 +7,6 @@ import yaml
 from scrapy.http import HtmlResponse
 
 from ingestion.crawler.models import CrawlerTask
-from ingestion.crawler.pagination import PaginationError
 from ingestion.crawler.spiders.genericSpider import GenericSpider
 from ingestion.crawler.storage import CrawlerStorage
 
@@ -157,7 +156,7 @@ class TestCrimestoppersUkExtraction(unittest.TestCase):
     def test_challenge_page_fails_instead_of_reporting_complete_pagination(self):
         response = HtmlResponse(BASE + '?page=2', body=b'<html><body>Access challenge</body></html>',
                                 encoding='utf-8')
-        with self.assertRaises(PaginationError):
+        with self.assertRaisesRegex(ValueError, "No listing rows found"):
             list(self.spider.parse(response))
         self.assertFalse(self.spider.pagination_state['complete'])
         self.assertFalse(self.storage.source_file_path.exists())
