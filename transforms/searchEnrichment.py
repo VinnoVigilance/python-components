@@ -56,6 +56,36 @@ _SCRIPT_LABELS = {
 # is the first thing canonicalize_script checks.
 _CANONICAL_SCRIPTS = {label.lower(): label for label in _SCRIPT_LABELS.values()}
 
+# Only remove recognized titles at the beginning and credentials at the end.
+# Suffixes such as Jr. and III remain part of the name used for matching.
+_PERSON_TITLE = re.compile(r"^(?:atty|dr|prof|mr|mrs|ms|hon)\.?\s+", re.IGNORECASE)
+_PERSON_CREDENTIAL = re.compile(
+    r"(?:,\s*(?:ph\.?\s*d\.?|m\.?d\.?|c\.?p\.?a\.?|m\.?b\.?a\.?|j\.?d\.?)"
+    r"|\s+ph\.?\s*d\.?)\s*$", re.IGNORECASE,
+)
+
+
+def clean_person_name_for_search(text):
+    """Remove common titles and credentials from a person's search copy only.
+
+    Keep the published name intact. Require at least two remaining name tokens
+    and only remove recognized boundary tokens, so ambiguous cases stay as-is.
+    """
+    if not isinstance(text, str):
+        return text
+
+    cleaned = text.strip()
+    while True:
+        updated = _PERSON_TITLE.sub("", cleaned, count=1)
+        updated = _PERSON_CREDENTIAL.sub("", updated, count=1).strip()
+        if updated == cleaned:
+            break
+        cleaned = updated
+
+    if len(re.findall(r"[^\W\d_]+", cleaned, re.UNICODE)) < 2:
+        return text
+    return cleaned
+
 # The non-standard spellings and ISO 15924 codes sources publish for the same
 # script. Only variants live here — the standard labels themselves are matched
 # via _CANONICAL_SCRIPTS above, so they are not repeated.

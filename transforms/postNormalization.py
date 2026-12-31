@@ -18,6 +18,7 @@ from transforms.post_normalization.dateResolver import (
     read_year,
 )
 from transforms.searchEnrichment import (
+    clean_person_name_for_search,
     normalize_text,
     tokenize,
     phonetic_key,
@@ -189,6 +190,65 @@ def date_component_handler(entity, rule, config=None):
                 item[leaf] = reader(item.get(leaf))
 
 
+def date_assumption_to_occupation_handler(entity, rule, config=None):
+    """Copy a clearly labelled appointment/assumption date to occupations.
+
+    The source text remains in ``Comments``.  This rule only adds structured
+    ``SinceDay/SinceMonth/SinceYear`` values when a comment contains the
+    configured label and the occupation does not already publish those parts.
+    Parsing is delegated to the shared date resolver so this does not create a
+    second date grammar for post-normalization.
+    """
+    source_path = str(rule.get("condition_path") or "Comments[].Text")
+    source_list, _, source_leaf = source_path.partition("[]")
+    source_leaf = source_leaf.lstrip(".") or "Text"
+    target_path = str(rule.get("target_path") or "Occupations[]")
+    target_list = target_path.split("[]", 1)[0].strip(".")
+
+    comments = entity.get(source_list)
+    occupations = entity.get(target_list)
+    if not isinstance(comments, list) or not isinstance(occupations, list):
+        return
+
+    pattern = str(rule.get("value") or "").strip()
+    if not pattern:
+        pattern = (
+            r"Date of Assumption to Office:\s*"
+            r"(?:Appointment Date:\s*)?"
+            r"(\d{1,2}\s+[A-Za-z]+\s+\d{4}|"
+            r"[A-Za-z]+\s+\d{1,2},\s*\d{4})"
+        )
+
+    date_order = (config or {}).get("date_order", "DMY")
+    for comment in comments:
+        if not isinstance(comment, dict):
+            continue
+        text = comment.get(source_leaf)
+        if not isinstance(text, str):
+            continue
+        match = re.search(pattern, text, flags=re.IGNORECASE)
+        if not match:
+            continue
+        date_text = next((group for group in match.groups() if group), match.group(0))
+        parsed = parse_date_string(date_text, date_order)
+        if not parsed:
+            continue
+        year, month, day, _ = parsed
+        day, month, year = read_day(day), read_month(month), read_year(year)
+        if not (day and month and year):
+            continue
+        for occupation in occupations:
+            if not isinstance(occupation, dict):
+                continue
+            if not occupation.get("SinceDay"):
+                occupation["SinceDay"] = day
+            if not occupation.get("SinceMonth"):
+                occupation["SinceMonth"] = month
+            if not occupation.get("SinceYear"):
+                occupation["SinceYear"] = year
+        return
+
+
 def normalize_body_text_handler(entity, rule, config=None):
     """Clean mapped plain text consistently, preserving the original source body."""
 
@@ -347,7 +407,17 @@ def search_enrich_handler(entity, rule, config=None):
         if only_if_empty and item.get(target_leaf) not in (None, "", [], {}):
             continue
 
-        item[target_leaf] = transform(item.get(source_leaf))
+        value = item.get(source_leaf)
+        # Search fields for people share the same cleaned input. Keep all
+        # published names and non-person entities unchanged.
+        if (
+            str(entity.get("EntityType") or "").casefold() == "individual"
+            and (source_list, source_leaf) in {("Names", "Name"), ("Aliases", "Alias")}
+            and target_list == source_list
+            and action in {"NORMALIZE", "TOKENIZE", "PHONETIC"}
+        ):
+            value = clean_person_name_for_search(value)
+        item[target_leaf] = transform(value)
 
 
 def enum_normalize_handler(entity, rule, config=None):
@@ -609,6 +679,7 @@ def sanitize_html_handler(entity, rule, config=None):
 HANDLERS = {
     "EMPTY_DEPENDENCY": empty_dependency_handler,
     "DATE_NORMALIZATION": date_normalization_handler,
+    "DATE_TO_OCCUPATION_START": date_assumption_to_occupation_handler,
     "ENUM_NORMALIZE": enum_normalize_handler,
     "DATE_WINDOW_STATUS": date_window_status_handler,
     "SANITIZE_HTML": sanitize_html_handler,

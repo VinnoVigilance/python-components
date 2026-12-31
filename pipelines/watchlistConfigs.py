@@ -3491,4 +3491,65 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
+    "GSIS_BOARD_OF_TRUSTEES": {
+        "dataset_name": "GSIS_BOARD_OF_TRUSTEES",
+        "date_order": "MDY",
+        "download_method": "BYPASS",
+        "extraction_method": "SAVED_HTML_SPIDER",
+        "url": "https://www.gsis.gov.ph/board-of-trustees/",
+        "file_type": "html",
+        "source_config": "config/watchlistSources/gsis_board_of_trustees.yaml",
+        "external_id_path": "source_record_id",
+        "minimum_record_count": 10,
+        "schedule": "monthly",
+        "versioning_strategy": "continuous",
+        "bypass_config": {
+            "challenge": "cloudflare",
+            "headless": False,
+            "timeout_seconds": 120,
+            "navigation_mode": "safe_get",
+            "actions": [
+                {
+                    "action": "wait",
+                    "type": "text",
+                    "text": "Chairperson",
+                    "timeout": 120,
+                },
+                {
+                    "action": "wait",
+                    "type": "selector",
+                    "selector": ".pname",
+                    "timeout": 60,
+                },
+                {
+                    "action": "save_html",
+                    "filename_pattern": "{dataset_code}_{timestamp}.html",
+                },
+            ],
+            "validation": {
+                "required_content": [
+                    "pname",
+                    "Board of Trustees",
+                    "Chairperson",
+                ],
+            },
+        },
+        "preprocessing": [
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {"output_field": "entity_type", "value": "Individual"},
+            },
+            {
+                "handler": "generate_composite_id",
+                "level": "record",
+                "config": {
+                    "fields": ["list.name"],
+                    "output_field": "source_record_id",
+                    "prefix": "GSIS-BOARD",
+                },
+            },
+        ],
+    },
+
 }

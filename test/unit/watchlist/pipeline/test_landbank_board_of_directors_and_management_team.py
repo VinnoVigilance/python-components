@@ -123,7 +123,7 @@ def test_extracts_both_sections_and_canonical_source_metadata(engines):
     assert result[1]["Occupations"][0]["Note"] == "Management Team"
     assert official["EntityId"]
     assert all(
-        "SourceRecordId" not in source
+        source["SourceRecordId"] == ""
         for item in result
         for source in item.get("Sources", [])
     )
@@ -167,7 +167,7 @@ def test_extracts_detail_text_metadata_and_attachments(engines):
     canonical = normalize_record(first, *engines, CODE)
     assert canonical["EntityId"] == first["source_record_id"]
     assert all(
-        "SourceRecordId" not in source
+        source["SourceRecordId"] == ""
         for source in canonical.get("Sources", [])
     )
     comments = canonical["Comments"]

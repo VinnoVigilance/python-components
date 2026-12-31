@@ -15,6 +15,7 @@ import pytest
 from transforms.searchEnrichment import (
     _pycountry_iso2,
     canonicalize_script,
+    clean_person_name_for_search,
     country_to_iso2,
     country_code_to_name,
     detect_script,
@@ -26,6 +27,21 @@ from transforms.searchEnrichment import (
 )
 
 pytestmark = pytest.mark.unit
+
+
+@pytest.mark.parametrize("name,expected", [
+    ("Atty. Garry V. De Guzman, CPA", "Garry V. De Guzman"),
+    ("Dr. Prof. Maria Santos, Ph.D.", "Maria Santos"),
+    ("Evelina G. Escudero PhD", "Evelina G. Escudero"),
+    ("Cenon C. Audencial, Jr.", "Cenon C. Audencial, Jr."),
+    ("John Smith III", "John Smith III"),
+    ("John Dr. Smith", "John Dr. Smith"),
+    ("Dr. No", "Dr. No"),
+    ("Doctorow Smith", "Doctorow Smith"),
+    ("Atty", "Atty"),
+])
+def test_clean_person_name_for_search(name, expected):
+    assert clean_person_name_for_search(name) == expected
 
 
 class TestCountryCodeToName:

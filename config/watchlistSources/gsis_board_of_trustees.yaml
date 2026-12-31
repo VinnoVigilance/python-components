@@ -1,0 +1,57 @@
+fetch_strategy: saved_html
+record_mode: listing_only
+
+discovery:
+  selector_type: xpath
+  row_selector: >-
+    //*[self::p or self::div][contains(concat(' ', normalize-space(@class), ' '), ' pname ')]
+      [b and (contains(normalize-space(.), 'Chairperson')
+       or contains(normalize-space(.), 'Trustee')
+       or (contains(normalize-space(.), 'President') and contains(normalize-space(.), 'General Manager'))
+       or contains(normalize-space(.), 'Corporate Secretary'))]
+
+list_fields:
+  name:
+    selector_type: xpath
+    selector: 'b//text()'
+    join: ' '
+  roles:
+    selector_type: xpath
+    selector: '.'
+    fields:
+      position:
+        selector_type: xpath
+        selector: 'text()[normalize-space(.)]'
+        join: ' '
+      office:
+        selector_type: xpath
+        selector: "'Board of Trustees'"
+  age:
+    selector_type: xpath
+    selector: ".//text()[contains(., 'Age:')]"
+
+# GSIS opens these in-page panels when a card is clicked. The class pairs
+# follow the page's click handlers, including the Toledo/maintorno pair.
+profile_panels:
+  card_selector: "ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' cardcont ')][1]"
+  name_selector: ".//*[contains(concat(' ', normalize-space(@class), ' '), ' nameholder ')]//text()"
+  text_selector: ".//*[contains(concat(' ', normalize-space(@class), ' '), ' infotext ')]//text()"
+  image_class: infoboxpic
+  class_pairs:
+    chaircard: mainchairman
+    pgmcard: mainpgm
+    escuderocard: mainescudero
+    garycard: maingary
+    fongcard: mainfong
+    cenoncard: maincenon
+    cardtrinidad: maintrinidad
+    cardsadsad: mainsadsad
+    tornocard: maintorno
+    cardcorsec: maininfocorsec
+
+pagination:
+  type: none
+
+storage:
+  save_listing_page: false
+  save_detail_pages: false

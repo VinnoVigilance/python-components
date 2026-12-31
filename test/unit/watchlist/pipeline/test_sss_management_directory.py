@@ -50,7 +50,7 @@ def test_directory_groups_without_pdf_requests_and_maps_direct_lines():
     assert person["EntityId"].startswith("SSS-MANAGEMENT-")
     assert person["RiskCategory"]["RiskModelEnabled"] is False
     assert {"Type": "List", "Value": "SOE Associated Individuals"} in person["RiskCategory"]["Labels"]
-    assert "SourceRecordId" not in person["Sources"][0]
+    assert person["Sources"][0]["SourceRecordId"] == ""
     assert [(o["OccupationTitle"], o["Department"]) for o in person["Occupations"]] == [
         ("Commissioner", "SOCIAL SECURITY COMMISSION"), ("President", "CEO Office")
     ]
