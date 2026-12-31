@@ -226,7 +226,7 @@ def test_mapping_keeps_pdf_profile_and_structured_position_data():
         "SOE Associated Individuals"
     ]
     assert all(
-        "SourceRecordId" not in source
+        source["SourceRecordId"] == ""
         for source in result["Sources"]
     )
     assert result["Occupations"][0]["Department"] == "Ex-Officio Members"

@@ -4,7 +4,7 @@ import re
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 
 import scrapy
 from scrapy.http import HtmlResponse
@@ -169,9 +169,15 @@ class SavedHtmlSpider(GenericSpider):
     def _listing_entries(self, rows, response):
         """Optionally collect repeated rows before deduplicating detail requests."""
         grouping = self.config.get("discovery", {}).get("group_rows")
+        panels = self.config.get("profile_panels")
+        styles = "\n".join(response.xpath("//style/text()").getall()) if panels else ""
         groups = {}
         for row in rows:
             data = self._extract_fields(row, self.config.get("list_fields", {}))
+            if panels:
+                roles = data.get("roles") or []
+                role = roles[0].get("position") if roles else None
+                data["profile"] = self._extract_profile_panel(row, response, panels, styles, data.get("name"), role)
             url = self._extract_saved_detail_url(row=row, response=response)
             if not grouping:
                 yield data, url
@@ -196,6 +202,55 @@ class SavedHtmlSpider(GenericSpider):
                 elif any(item.values()) and item not in values:
                     values.append(item)
         yield from groups.values()
+
+    def _extract_profile_panel(self, row, response, config, styles, expected_name, expected_role):
+        """Read a local profile panel linked to a card by its published classes."""
+        cards = row.xpath(config["card_selector"])
+        if len(cards) != 1:
+            raise ValueError("Profile card was not found uniquely.")
+        classes = set((cards[0].attrib.get("class") or "").split())
+        matches = [panel for card, panel in config["class_pairs"].items() if card in classes]
+        if len(matches) != 1:
+            raise ValueError("Profile card has no unique panel mapping.")
+        panel_class = matches[0]
+        panels = response.xpath(
+            "//*[contains(concat(' ', normalize-space(@class), ' '), $token)]",
+            token=f" {panel_class} ",
+        )
+        if len(panels) != 1:
+            raise ValueError(f"Profile panel {panel_class!r} was not found uniquely.")
+        panel = panels[0]
+        if config.get("name_selector"):
+            name_and_role = "".join(panel.xpath(config["name_selector"]).getall())
+            canonical = lambda name: re.sub(r"[\W_]+", "", (name or "").casefold())
+            if (not expected_name or not expected_role
+                    or canonical(name_and_role) != canonical(expected_name) + canonical(expected_role)):
+                raise ValueError(f"Profile panel {panel_class!r} does not match the card name.")
+        parts = [self._clean_text(value) for value in panel.xpath(config["text_selector"]).getall()]
+        biography = "\n".join(part for part in parts if part)
+        if not biography:
+            raise ValueError(f"Profile panel {panel_class!r} has no text.")
+
+        image_class = config.get("image_class", "infoboxpic")
+        images = panel.xpath(
+            ".//*[contains(concat(' ', normalize-space(@class), ' '), $token)]",
+            token=f" {image_class} ",
+        )
+        inline = images[0].attrib.get("style", "") if images else ""
+        rules = re.finditer(
+            r"(?:^|})\s*\." + re.escape(panel_class) + r"\s+\."
+            + re.escape(image_class) + r"\s*\{([^}]*)\}", styles, re.DOTALL,
+        )
+        image_url = None
+        for style in (inline, *(rule.group(1) for rule in reversed(list(rules)))):
+            match = re.search(r"background-image\s*:[^;]*?url\(\s*(['\"]?)(.*?)\1\s*\)", style, re.I)
+            if match:
+                candidate = urljoin(response.url, match.group(2).strip())
+                parsed = urlsplit(candidate)
+                if parsed.scheme in {"http", "https"} and parsed.path and not parsed.path.endswith("/"):
+                    image_url = quote(candidate, safe=":/?#[]@!$&'()*+,;=%")
+                    break
+        return {"biography": biography, "image_url": image_url}
 
     def parse(self, response):
         try:

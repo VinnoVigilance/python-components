@@ -13,6 +13,8 @@ from ingestion.bypassCollector.engines.stealthBrowserEngine import StealthBrowse
 from ingestion.bypassCollector.actionExecutor import ActionExecutor
 logger = logging.getLogger(__name__)
 
+DEFAULT_MIN_SIZE_BYTES = 1000
+
 
 @dataclass(frozen=True)
 class BypassCollectionResult:
@@ -157,7 +159,7 @@ class BypassCollector:
                     logger.error("Actions failed")
                     return None
                 
-                # Validate if configured
+                # Validate the saved artifact before returning it.
                 if self._validateArtifact(
                     context,
                     bypassConfig
@@ -304,16 +306,23 @@ class BypassCollector:
             True if validation passed
         """
         
-        validation = bypassConfig.get("validation")
-        
-        if not validation:
-            return True  # No validation configured
-        
         savedFile = context.get("savedFile")
         
         if not savedFile:
             logger.error("No saved file to validate")
             return False
+
+        configured_validation = bypassConfig.get("validation")
+        if configured_validation is None:
+            if context.get("paginationOutcome", {}).get("status") == "partial":
+                return True
+            if Path(savedFile).suffix.lower() not in {".html", ".htm"}:
+                return True
+
+        validation = {
+            "min_size_bytes": DEFAULT_MIN_SIZE_BYTES,
+            **(configured_validation or {}),
+        }
         
         filepath = Path(savedFile)
         

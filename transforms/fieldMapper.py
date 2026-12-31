@@ -552,18 +552,6 @@ class RawHandler(BaseHandler):
         return raw_json
 
 
-class ExcludeHandler(BaseHandler):
-    """Reserved mapping directive for fields omitted from one source.
-
-    ``load_rules`` removes these rules before schema construction.  Keeping a
-    handler name for the directive lets the mapping workbook's structural
-    validation treat it as an intentional instruction rather than a typo.
-    """
-
-    def handle(self, rule, raw_json, item=None, anchor=None):
-        return None
-
-
 class ExpandHandler(BaseHandler):
     def handle(self, rule, raw_json, item=None, anchor=None):
         if not rule.source_value:
@@ -1029,7 +1017,6 @@ HANDLERS = {
     "path": PathHandler(),
     "constant": ConstantHandler(),
     "raw": RawHandler(),
-    "exclude": ExcludeHandler(),
     "expand": ExpandHandler(),
     "explode": ExplodeHandler(),
     "parallel_path": ParallelPathHandler(),
@@ -1520,12 +1507,6 @@ def load_rules(
         )
 
         if rule.entity_type and rule.target_path:
-            # A source-specific ``exclude`` directive removes the field from
-            # both the output schema and mapped record.  This is different
-            # from an empty mapping, which would still create an empty field
-            # because schema construction is driven by target paths.
-            if rule.source_type == "exclude":
-                continue
             rules.append(rule)
 
     return rules

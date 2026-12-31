@@ -19,6 +19,7 @@ from transforms.postNormalization import (
     _split_array_path,
     _strip_html,
     date_component_handler,
+    date_assumption_to_occupation_handler,
     date_normalization_handler,
     date_window_status_handler,
     deduplicate_all_arrays_handler,
@@ -186,6 +187,28 @@ class TestSearchEnrichHandler:
 
         assert entity["Names"][0]["Normalized_Name"] == "frank muller"
 
+    @pytest.mark.parametrize("entity_type,expected", [
+        ("Individual", "garry v de guzman"),
+        ("Entity", "atty garry v de guzman cpa"),
+        ("Vessel", "atty garry v de guzman cpa"),
+        (None, "atty garry v de guzman cpa"),
+    ])
+    def test_person_title_cleanup_only_for_individual_search_fields(self, entity_type, expected):
+        name = "Atty. Garry V. De Guzman, CPA"
+        entity = {"EntityType": entity_type, "Names": [{"Name": name}], "Aliases": [{"Alias": name}]}
+        for array, source, normalized in (("Names", "Name", "Normalized_Name"),
+                                           ("Aliases", "Alias", "Normalized_Alias")):
+            for action, target in (("NORMALIZE", normalized), ("TOKENIZE", "Search_Tokens"),
+                                   ("PHONETIC", "Phonetic_Key")):
+                search_enrich_handler(entity, {
+                    "condition_path": f"{array}[].{source}",
+                    "target_path": f"{array}[].{target}", "action": action,
+                })
+            assert entity[array][0][source] == name
+            assert entity[array][0][normalized] == expected
+            assert entity[array][0]["Search_Tokens"] == expected.split()
+        assert entity["Names"][0]["Phonetic_Key"] == entity["Aliases"][0]["Phonetic_Key"]
+
     def test_script_is_derived_from_name_when_empty(self):
         entity = {"Names": [{"Name": "محمد"}]}
         rule = {
@@ -285,6 +308,49 @@ class TestDateComponentHandler:
             "Names": [{"Name": "x"}],
             "Occupations": [{"OccupationTitle": "Mayor"}],
         }
+
+
+def test_date_assumption_is_copied_to_occupation_start_without_losing_comment():
+    entity = {
+        "Comments": [{
+            "Type": "Biography",
+            "Text": "Date of Assumption to Office: Appointment Date: June 8, 2026",
+        }],
+        "Occupations": [{
+            "OccupationTitle": "Chairperson",
+            "SinceDay": "",
+            "SinceMonth": "",
+            "SinceYear": "",
+        }],
+    }
+    date_assumption_to_occupation_handler(
+        entity,
+        {
+            "condition_path": "Comments[].Text",
+            "target_path": "Occupations[]",
+            "value": (
+                r"Date of Assumption to Office:\s*(?:Appointment Date:\s*)?"
+                r"(\d{1,2}\s+[A-Za-z]+\s+\d{4}|"
+                r"[A-Za-z]+\s+\d{1,2},\s*\d{4})"
+            ),
+        },
+        {"date_order": "MDY"},
+    )
+    assert entity["Occupations"][0]["SinceDay"] == "08"
+    assert entity["Occupations"][0]["SinceMonth"] == "06"
+    assert entity["Occupations"][0]["SinceYear"] == "2026"
+    assert "June 8, 2026" in entity["Comments"][0]["Text"]
+
+
+def test_date_assumption_supports_day_first_dates():
+    entity = {
+        "Comments": [{"Text": "Date of Assumption to Office: 2 May 2025"}],
+        "Occupations": [{}],
+    }
+    date_assumption_to_occupation_handler(entity, {"value": ""}, {"date_order": "MDY"})
+    assert entity["Occupations"][0] == {
+        "SinceDay": "02", "SinceMonth": "05", "SinceYear": "2025",
+    }
 
 
 class TestEnumNormalizeHandler:

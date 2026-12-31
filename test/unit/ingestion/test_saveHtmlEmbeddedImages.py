@@ -229,7 +229,7 @@ class TestSaveHtmlEmbeddedImages(unittest.TestCase):
         config = {
                   "url": PAGE_URL, "file_type": "html", "bypass_config": {
                       "challenge": "cloudflare", "navigation_mode": "safe_get",
-                      "actions": [self.config], "validation": {"min_size_bytes": 1000},
+                      "actions": [self.config],
                   }}
         self.engine.__enter__.return_value = self.engine
         self.engine.navigate.return_value = True
