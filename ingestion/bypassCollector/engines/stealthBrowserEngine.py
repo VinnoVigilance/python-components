@@ -50,6 +50,7 @@ class StealthBrowserEngine(BaseEngine):
         binaryLocation: Optional[str] = None,
         navigationMode: str = "safe_get",
         downloadPdfs: bool = False,
+        bodyWaitSeconds: Optional[int] = None,
 
     ):
         """
@@ -72,6 +73,7 @@ class StealthBrowserEngine(BaseEngine):
         self.sb = None
         self.navigationMode = navigationMode
         self.downloadPdfs = downloadPdfs
+        self.bodyWaitSeconds = bodyWaitSeconds
         self.downloadDirectory = None
         self._downloadTemp = None
         self.last_navigation_error = None
@@ -101,6 +103,8 @@ class StealthBrowserEngine(BaseEngine):
                     external_pdf=self.downloadPdfs,
                 ),
             )
+            if self.bodyWaitSeconds is not None:
+                self._bot.DEFAULT_TIMEOUT = self.bodyWaitSeconds
             self._bot.CHALLENGE_INDICATORS = CHALLENGE_INDICATORS
 
             self._bot.__enter__()

@@ -3298,6 +3298,65 @@ WATCHLIST_CONFIGS = {
             },
         ],
     },
+    "GSIS_MANAGEMENT_DIRECTORY": {
+        "dataset_name": "GSIS_MANAGEMENT_DIRECTORY",
+        "date_order": "MDY",
+        "download_method": "BYPASS",
+        "extraction_method": "SAVED_HTML_SPIDER",
+        "url": "https://www.gsis.gov.ph/management-directory/",
+        "file_type": "html",
+        "source_config": "config/watchlistSources/gsis_management_directory.yaml",
+        "external_id_path": "source_record_id",
+        # The live page currently exposes 43 assignment rows.
+        # Keep a small buffer for ordinary staffing changes while still
+        # rejecting a partial crawl.
+        "minimum_record_count": 40,
+        "schedule": "monthly",
+        "versioning_strategy": "continuous",
+        "bypass_config": {
+            "challenge": "cloudflare",
+            "headless": False,
+            "timeout_seconds": 120,
+            "navigation_mode": "safe_get",
+            "body_wait_seconds": 60,
+            "actions": [
+                {
+                    "action": "wait",
+                    "type": "text",
+                    "text": "List of Officials and Contact Information",
+                    "timeout": 120,
+                },
+                {
+                    "action": "save_html",
+                    "filename_pattern": "{dataset_code}_{timestamp}.html",
+                },
+            ],
+            "validation": {
+                "required_content": [
+                    "LIST OF OFFICIALS AND CONTACT INFORMATION",
+                    "Office of the President and General Manager",
+                    "Contact Number/s",
+                ],
+            },
+        },
+        "preprocessing": [
+            {
+                "handler": "set_constant_field",
+                "level": "record",
+                "config": {"output_field": "entity_type", "value": "Individual"},
+            },
+            {
+                "handler": "generate_composite_id",
+                "level": "record",
+                "config": {
+                    # Keep concurrent assignments as separate source records.
+                    "fields": ["list.name", "list.position", "list.department"],
+                    "output_field": "source_record_id",
+                    "prefix": "GSIS-MANAGEMENT",
+                },
+            },
+        ],
+    },
     "PHILHEALTH_BOARD_OF_DIRECTORS": {
         "dataset_name": "PHILHEALTH_BOARD_OF_DIRECTORS",
         "date_order": "MDY",

@@ -73,6 +73,7 @@ SAMPLES = {
     "PNP_PRO9_MOST_WANTED_2024": "PNP_PRO9_MOST_WANTED_2024_raw_sample.jsonl",
     "LANDBANK_BOARD_OF_DIRECTORS_AND_MANAGEMENT_TEAM": "LANDBANK_BOARD_OF_DIRECTORS_AND_MANAGEMENT_TEAM_raw_sample.jsonl",
     "SSS_MANAGEMENT_DIRECTORY": "SSS_MANAGEMENT_DIRECTORY_raw_sample.jsonl",
+    "GSIS_MANAGEMENT_DIRECTORY": "GSIS_MANAGEMENT_DIRECTORY_raw_sample.jsonl",
     "PHILHEALTH_BOARD_OF_DIRECTORS": "PHILHEALTH_BOARD_OF_DIRECTORS_raw_sample.jsonl",
 }
 
@@ -197,6 +198,9 @@ GOLDEN = {
         "SourceType": "Official", "DatasetCategory": "SOE Associated Individuals",
     },
     "SSS_MANAGEMENT_DIRECTORY": {
+        "SourceType": "Official", "DatasetCategory": "SOE Associated Individuals",
+    },
+    "GSIS_MANAGEMENT_DIRECTORY": {
         "SourceType": "Official", "DatasetCategory": "SOE Associated Individuals",
     },
     "PHILHEALTH_BOARD_OF_DIRECTORS": {

@@ -50,6 +50,25 @@ def test_engine_installs_indicators_on_the_bot():
     bot.__enter__.assert_called_once()
 
 
+def test_source_body_wait_does_not_change_other_browser_sessions():
+    from sb_stealth_wrapper import StealthBot
+    from ingestion.bypassCollector.collector import BypassCollector
+
+    original_timeout = StealthBot.DEFAULT_TIMEOUT
+    collector = BypassCollector()
+    extended = collector._createEngine({
+        "challenge": "cloudflare", "body_wait_seconds": 60,
+    })
+    normal = collector._createEngine({"challenge": "cloudflare"})
+    with patch.object(StealthBot, "__enter__", return_value=None):
+        extended.__enter__()
+        normal.__enter__()
+
+    assert extended._bot.DEFAULT_TIMEOUT == 60
+    assert normal._bot.DEFAULT_TIMEOUT == original_timeout
+    assert StealthBot.DEFAULT_TIMEOUT == original_timeout
+
+
 def test_navigation_pdf_configures_isolated_browser_downloads():
     bot = MagicMock()
     with patch(

@@ -1,0 +1,131 @@
+fetch_strategy: saved_html
+record_mode: listing_only
+
+discovery:
+  selector_type: xpath
+  # The page has one three-cell row per official.  The first row is the
+  # column heading; section rows have an empty Position cell and blank rows
+  # have no officer value, so neither is admitted here.
+  row_selector: >-
+    //table[
+      .//tr[
+        (td[1][normalize-space(.)='Officer'] and td[2][normalize-space(.)='Position'])
+        or (th[1][normalize-space(.)='Officer'] and th[2][normalize-space(.)='Position'])
+      ]
+    ]//tr[count(td)=3]
+    [normalize-space(td[1])]
+    [normalize-space(td[2])]
+    [not(normalize-space(td[1])='Officer')]
+    [not(normalize-space(td[2])='Position')]
+
+list_fields:
+  name:
+    selector_type: xpath
+    selector: "td[1]//text()"
+    join: ' '
+  position:
+    selector_type: xpath
+    selector: "td[2]//text()"
+    join: ' '
+  department:
+    selector_type: xpath
+    selector: >-
+      normalize-space(string(
+        preceding-sibling::tr[
+          th[normalize-space(.) and not(normalize-space(th[1])='Officer')]
+          or (td[@colspan] and not(normalize-space(td[2])))
+          or (
+            count(td)>=3 and normalize-space(td[1])
+            and not(normalize-space(td[2]))
+            and not(normalize-space(td[3]))
+          )
+        ][1]/*[self::th or self::td][1]
+      ))
+    value: text
+  roles:
+    selector_type: xpath
+    selector: "."
+    fields:
+      position:
+        selector_type: xpath
+        # A unit is published before <br>, followed by the actual job title.
+        # Only split a line explicitly containing Office, Staff or Area so a
+        # wrapped title such as Executive <br> Vice President remains intact.
+        selector: >-
+          td[2][not(br and (
+            contains(concat(' ', normalize-space(text()[1]), ' '), ' Office ')
+            or contains(concat(' ', normalize-space(text()[1]), ' '), ' Staff ')
+            or contains(concat(' ', normalize-space(text()[1]), ' '), ' Area ')
+          ))]//text()
+          | td[2][br and (
+            contains(concat(' ', normalize-space(text()[1]), ' '), ' Office ')
+            or contains(concat(' ', normalize-space(text()[1]), ' '), ' Staff ')
+            or contains(concat(' ', normalize-space(text()[1]), ' '), ' Area ')
+          )]/br[1]/following-sibling::node()/descendant-or-self::text()
+        join: ' '
+      department:
+        selector_type: xpath
+        # The last available level is the published unit, group or section.
+        selector: >-
+          (
+            preceding-sibling::tr[
+              count(th)=1 or td[@colspan]
+              or (count(td)>=3 and normalize-space(td[1])
+                  and not(normalize-space(td[2])) and not(normalize-space(td[3])))
+            ][1]/*[self::th or self::td][1]//text()[normalize-space(.)]
+            | td[2][br and (
+              contains(concat(' ', normalize-space(text()[1]), ' '), ' Office ')
+              or contains(concat(' ', normalize-space(text()[1]), ' '), ' Staff ')
+              or contains(concat(' ', normalize-space(text()[1]), ' '), ' Area ')
+            )]/text()[1]
+          )[last()]
+        value: text
+      hierarchy:
+        selector_type: xpath
+        # Major sections are visually separated with padding-top on the site.
+        # Also recognize Sector headings and the first section. Union keeps a
+        # directly enclosing major heading once and preserves document order.
+        # The scalar department above stays as the source-row identity input.
+        selector: >-
+          preceding-sibling::tr[
+            count(th)=1 or td[@colspan]
+            or (count(td)>=3 and normalize-space(td[1])
+                and not(normalize-space(td[2])) and not(normalize-space(td[3])))
+          ][
+            *[contains(translate(@style, ' ', ''), 'padding-top:20px')]
+            or substring(normalize-space(string((th|td)[1])),
+                 string-length(normalize-space(string((th|td)[1]))) - 5) = 'Sector'
+            or not(preceding-sibling::tr[
+              count(th)=1 or td[@colspan]
+              or (count(td)>=3 and normalize-space(td[1])
+                  and not(normalize-space(td[2])) and not(normalize-space(td[3])))
+            ])
+          ][1]/*[self::th or self::td][1]//text()[normalize-space(.)]
+          | preceding-sibling::tr[
+            count(th)=1 or td[@colspan]
+            or (count(td)>=3 and normalize-space(td[1])
+                and not(normalize-space(td[2])) and not(normalize-space(td[3])))
+          ][1]/*[self::th or self::td][1]//text()[normalize-space(.)]
+          | td[2][br and (
+            contains(concat(' ', normalize-space(text()[1]), ' '), ' Office ')
+            or contains(concat(' ', normalize-space(text()[1]), ' '), ' Staff ')
+            or contains(concat(' ', normalize-space(text()[1]), ' '), ' Area ')
+          )]/text()[1]
+        join: ' > '
+  phones:
+    selector_type: xpath
+    # Two officers currently publish a masked value (**********).  It is not
+    # a phone number and is intentionally omitted from canonical Contacts.
+    selector: "td[3][normalize-space(.) and not(contains(normalize-space(.), '*'))]"
+    fields:
+      phone:
+        selector_type: xpath
+        selector: ".//text()"
+        join: ' '
+
+pagination:
+  type: none
+
+storage:
+  save_listing_page: false
+  save_detail_pages: false

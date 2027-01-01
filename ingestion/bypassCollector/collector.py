@@ -258,6 +258,7 @@ class BypassCollector:
                     "navigation_mode",
                     "safe_get",
                 ),
+                bodyWaitSeconds=bypassConfig.get("body_wait_seconds"),
                 downloadPdfs=any(
                     action.get("action") == "save_pdf"
                     and action.get("download_mode") == "navigation"
