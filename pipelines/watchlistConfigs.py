@@ -3552,4 +3552,49 @@ WATCHLIST_CONFIGS = {
         ],
     },
 
+    "PMDC_PH_BOARD_OF_DIRECTORS": {
+        "dataset_name": "PMDC_PH_BOARD_OF_DIRECTORS",
+        "date_order": "DMY",
+        "download_method": "CRAWLER",
+        "url": "https://pmdc.gov.ph/about-us/bod/",
+        "file_type": "html",
+        "source_config": "config/watchlistSources/pmdc_ph_board_of_directors.yaml",
+        "external_id_path": "source_record_id",
+        "schedule": "monthly",
+        "versioning_strategy": "continuous",
+        "attachments": [{
+            "scope": "member",
+            "attachment_type": "DOCUMENT",
+            "local_path_field": "detail_file_path",
+            "source_url_field": "detail_url",
+        }],
+        "preprocessing": [{
+            "handler": "set_constant_field",
+            "level": "record",
+            "config": {"output_field": "entity_type", "value": "Individual"},
+        }],
+    },
+
+    "PMDC_PH_KEY_OFFICERS": {
+        "dataset_name": "PMDC_PH_KEY_OFFICERS",
+        "date_order": "DMY",
+        "download_method": "CRAWLER",
+        "url": "https://pmdc.gov.ph/about-us/key-officers/",
+        "file_type": "html",
+        "source_config": "config/watchlistSources/pmdc_ph_key_officers.yaml",
+        "external_id_path": "source_record_id",
+        "schedule": "monthly",
+        "versioning_strategy": "continuous",
+        "attachments": [{
+            "scope": "member",
+            "attachment_type": "DOCUMENT",
+            "local_path_field": "detail_file_path",
+            "source_url_field": "detail_url",
+        }],
+        "preprocessing": [{
+            "handler": "set_constant_field",
+            "level": "record",
+            "config": {"output_field": "entity_type", "value": "Individual"},
+        }],
+    },
 }
