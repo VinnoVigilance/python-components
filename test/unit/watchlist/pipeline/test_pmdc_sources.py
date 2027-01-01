@@ -138,15 +138,20 @@ def test_roster_profiles_map_every_appearance(code):
 
     by_roster = {original["list"]["name"]: record for original, record in zip(raw, records)}
     if code == BOARD:
-        assert by_roster["ATTY. Victor Paul E. Mallillin"]["Titles"][0]["Title"] == "ATTY."
+        mallillin = by_roster["ATTY. Victor Paul E. Mallillin"]
+        assert {n["Name"] for n in mallillin["Names"]} == {
+            "Victor Paul E. Mallillin", "ATTY. Victor Paul E. Mallillin"
+        }
+        assert not mallillin["Titles"]
     else:
         marissa = by_roster["Atty. Marissa M. Torentera"]
         assert {n["Name"] for n in marissa["Names"]} == {
-            "marissa marasigan torentera", "Marissa M. Torentera"
+            "atty. marissa marasigan torentera", "Atty. Marissa M. Torentera"
         }
-        assert marissa["Titles"][0]["Title"].lower() == "atty."
-        assert by_roster["Engr. Marites M. Reotutar"]["Titles"][0]["Title"] == "Engr."
-        assert by_roster["Geo. Mark Jim G. Balido"]["Titles"][0]["Title"] == "Geo."
+        assert not marissa["Titles"]
+        for name in ("Engr. Marites M. Reotutar", "Geo. Mark Jim G. Balido"):
+            assert name in {n["Name"] for n in by_roster[name]["Names"]}
+            assert not by_roster[name]["Titles"]
         mary = [record for original, record in zip(raw, records)
                 if original["list"]["name"] == "Mary Ann P. Zarcilla"]
         assert {r["Occupations"][0]["OccupationTitle"] for r in mary} == {
