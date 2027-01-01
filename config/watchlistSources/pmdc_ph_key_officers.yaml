@@ -1,0 +1,68 @@
+fetch_strategy: direct
+record_mode: list_detail
+
+discovery:
+  row_selector: div.elementor-image-box-content
+  detail_link_selector: h3.elementor-image-box-title a
+  detail_link_attribute: href
+
+record_id:
+  strategy: field
+  source: appearance_id
+  hash: true
+
+list_fields:
+  appearance_id:
+    selector_type: xpath
+    selector: "concat('OFFICERS | ', normalize-space(string(.//h3)), ' | ', normalize-space(string(.//p)))"
+  name:
+    selector_type: xpath
+    selector: "normalize-space(string(.//h3))"
+  position:
+    selector_type: xpath
+    selector: "normalize-space(string(.//p))"
+  department:
+    selector_type: xpath
+    selector: >-
+      normalize-space(substring-after(.//p[contains(., ',') and contains(., 'Department')], ','))
+  section:
+    selector_type: xpath
+    selector: "normalize-space(string((preceding::h2)[last()]))"
+  roster_photographs:
+    selector_type: xpath
+    selector: "../figure//img[@src]"
+    fields:
+      url:
+        selector_type: xpath
+        selector: "./@src"
+
+detail_fields:
+  name:
+    selector_type: xpath
+    selector: "normalize-space(string((//h2)[1]))"
+  position:
+    selector_type: xpath
+    selector: "normalize-space(string(((//h2)[1]/following::div[@data-widget_type='text-editor.default'])[1]))"
+  biography:
+    selector_type: xpath
+    selector: "((//h2)[1]/following::div[@data-widget_type='text-editor.default'])[2]//text()"
+    join: " "
+    required: true
+  photograph_url:
+    selector_type: xpath
+    selector: "((//h2)[1]/ancestor::div[contains(concat(' ', normalize-space(@class), ' '), ' e-child ')][1]//img/@src)[1]"
+
+attachments:
+  - type: Profile
+    role: detail_page
+
+storage:
+  save_listing_page: true
+  save_detail_pages: true
+
+crawler_settings:
+  user_agent: "python-requests/2.34.2"
+  concurrent_requests_per_domain: 2
+  download_delay: 0.25
+  retry_times: 3
+  download_timeout: 45

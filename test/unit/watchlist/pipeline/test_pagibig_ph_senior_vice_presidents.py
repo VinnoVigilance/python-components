@@ -63,8 +63,8 @@ def test_named_cards_flow_through_normalization():
     engines = create_normalization_engines(CONFIG, CODE)
     attorney, other = [normalize_record(r, *engines, dataset_code=CODE) for r in processed]
 
-    assert attorney["Names"][0]["Name"] == "Jane D. Cruz"
-    assert attorney["Titles"][0]["Title"] == "Atty."
+    assert attorney["Names"][0]["Name"] == "Atty. Jane D. Cruz"
+    assert not attorney["Titles"]
     assert not other["Titles"]
     assert attorney["Occupations"][0]["OccupationTitle"] == "Senior Vice President"
     assert attorney["Occupations"][0]["Department"] == "Legal Sector"

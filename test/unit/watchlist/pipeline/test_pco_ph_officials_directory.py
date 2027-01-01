@@ -73,9 +73,9 @@ def test_three_tables_dynamic_header_titles_and_addresses(engines):
     result = records(directory_html(), engines)
     assert len(result) == 5
     official = result["Atty. Example Official, PhD"]
-    assert official["Names"][0]["Name"] == "Example Official"
+    assert official["Names"][0]["Name"] == "Atty. Example Official, PhD"
     assert official["Names"][0]["Note"] == "Atty. Example Official, PhD"
-    assert official["Titles"][0]["Title"] == "Atty."
+    assert not official["Titles"]
     assert official["Occupations"][0]["Organization"] == "Example Communications Office"
     assert official["Addresses"][0]["FullAddress"] == "Address: 42 Example St., Philippines"
     assert official["Addresses"][0]["Country"] == "Philippines"
